@@ -236,7 +236,6 @@ select option{background:#111114}
 #gameHeader{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem}
 #gameHudRight{display:flex;gap:.6rem;align-items:center;font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
 .hud-sep{color:var(--muted)}
-#gameGold{font-size:.9rem;color:var(--gold);font-weight:700}
 #gameRankBadge{font-size:.78rem;color:var(--muted);letter-spacing:.05em}
 
 #gameTimer{
@@ -303,11 +302,6 @@ select option{background:#111114}
 /* ── RESULTS ───────────────────────────────────────────────────────────── */
 #results{max-width:600px}
 
-.gold-earned{
-  font-family:'IBM Plex Mono',monospace;font-size:1.5rem;font-weight:900;
-  color:var(--gold);text-shadow:none;
-  text-align:left;margin-bottom:.6rem;animation:streakPop .5s ease;
-}
 .rankup-banner{
   font-family:'IBM Plex Mono',monospace;font-size:.88rem;font-weight:700;
   color:var(--crimson);text-shadow:none;
@@ -359,37 +353,8 @@ select option{background:#111114}
 /* ── SHOP ──────────────────────────────────────────────────────────────── */
 #shop{max-width:680px}
 
-.shop-tabs{display:flex;gap:0;margin-bottom:1.1rem;border:1px solid var(--glass-border);border-radius:var(--radius);overflow:hidden}
-.shop-tab{
-  flex:1;padding:.55rem;text-align:center;cursor:pointer;
-  background:rgba(255,255,255,.02);color:var(--muted);
-  font-family:'IBM Plex Mono',monospace;font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
-  border:none;transition:all .15s;
-}
-.shop-tab:not(:last-child){border-right:1px solid var(--glass-border)}
-.shop-tab.active{background:transparent;color:var(--gold);box-shadow:inset 0 -2px 0 var(--gold)}
 
-.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:.7rem}
-.shop-item{
-  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);
-  border-radius:var(--radius);padding:.9rem .7rem;text-align:center;
-  display:flex;flex-direction:column;align-items:center;gap:.35rem;
-  transition:border-color .2s,background .2s;
-}
-.shop-item:hover{border-color:rgba(255,203,5,.28);background:rgba(255,203,5,.03)}
-.shop-item.owned{border-color:rgba(255,203,5,.22)}
-.shop-item.equipped{border-color:rgba(255,203,5,.5);background:rgba(255,203,5,.05);box-shadow:0 0 16px rgba(255,203,5,.1)}
-.si-icon{font-size:2rem;line-height:1;filter:drop-shadow(0 0 6px rgba(255,203,5,.3))}
-.si-name{font-family:'IBM Plex Mono',monospace;font-size:.68rem;font-weight:700;color:var(--ink);letter-spacing:.05em}
-.si-cost{font-size:.75rem;color:var(--gold);font-weight:700}
-.si-desc{font-size:.7rem;color:var(--muted);line-height:1.3}
-.si-badge{font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
 
-.shop-gold{
-  font-family:'IBM Plex Mono',monospace;font-size:1rem;font-weight:700;
-  color:var(--gold);text-shadow:none;
-}
-.shop-gold.tick{animation:goldTick .3s ease}
 
 /* ── Keyframes ─────────────────────────────────────────────────────────── */
 @keyframes slashIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -442,8 +407,7 @@ select option{background:#111114}
   #gameProblem{font-size:2.6rem}
   #gameTimer{font-size:1.25rem}
   #gameAnswer{font-size:26px;width:min(280px,86vw);height:56px}
-  .shop-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
-}
+ }
 @media(max-width:480px){
   #nav{padding:0 1rem}
   .nav-brand{font-size:1rem}
@@ -525,7 +489,6 @@ body.quake{animation:quakeAnim .42s linear}
     <div class="nav-links">
       <button class="nav-btn active" id="navHome" onclick="showHome()">Dojo</button>
       <button class="nav-btn" id="navStats" onclick="showStats()">Records</button>
-      <button class="nav-btn" id="navShop" onclick="showShop()">Armory</button>
     </div>
     <div class="nav-player-chip" id="navPlayerChip" style="display:none">
       <span id="navPlayerAvatar"></span>
@@ -552,7 +515,6 @@ body.quake{animation:quakeAnim .42s linear}
       <div class="hero-subtitle" id="heroSubtitle"></div>
       <div class="hero-chips">
         <span class="hchip crimson" id="heroRank"></span>
-        <span class="hchip gold" id="heroGold"></span>
         <span class="hchip" id="heroXP"></span>
       </div>
     </div>
@@ -593,6 +555,7 @@ body.quake{animation:quakeAnim .42s linear}
       </select>
     </div>
     <label style="margin-top:.7rem;align-items:flex-start"><input type="checkbox" id="chaosMode"> <span><span style="color:var(--gold);font-weight:700;letter-spacing:.08em">CHAOS MODE</span><br><span style="color:var(--muted);font-size:.8rem">Screen shake + confetti on every solve — very intense.</span></span></label>
+    <div id="focusChip" style="display:none;margin-top:.6rem;font-size:.8rem;color:var(--gold)">Focus armed: <span id="focusLabel" style="font-weight:700"></span> · <button class="btn btn-sm" onclick="clearFocus()">Clear</button></div>
     </div>
     <div class="row-end">
       <button class="btn btn-gold" id="startBtn" onclick="startGame()">Enter Dojo</button>
@@ -604,7 +567,7 @@ body.quake{animation:quakeAnim .42s linear}
 <div id="game" class="page">
   <div id="gameHeader">
     <span id="gameRankBadge"></span>
-    <span id="gameHudRight"><span id="gameTimer">2:00</span><span class="hud-sep">·</span><span id="gameGold">◆ 0</span></span>
+    <span id="gameHudRight"><span id="gameTimer">2:00</span></span>
   </div>
   <div id="timerBar"><div id="timerFill"></div></div>
   <div id="gameScore">Score: 0 &nbsp;·&nbsp; Attempted: 0</div>
@@ -621,7 +584,6 @@ body.quake{animation:quakeAnim .42s linear}
   <div style="font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.3em;color:var(--crimson);margin-bottom:.3rem;text-transform:uppercase">Battle Complete</div>
   <h1 style="margin-bottom:.8rem">Results</h1>
   <div id="rankUpBanner" style="display:none" class="rankup-banner"></div>
-  <div id="goldEarned" class="gold-earned"></div>
   <div class="stat-grid" id="resultCards"></div>
   <div class="glass">
     <div class="panel-label">By Technique</div>
@@ -629,6 +591,10 @@ body.quake{animation:quakeAnim .42s linear}
       <thead><tr><th>Op</th><th>Correct</th><th>Attempted</th><th>Accuracy</th></tr></thead>
       <tbody></tbody>
     </table>
+  </div>
+  <div class="glass" id="coachPanel">
+    <div class="panel-label">Coach</div>
+    <div id="coachReport"><p>No data yet.</p></div>
   </div>
   <div class="glass">
     <div class="panel-label">Score Progression</div>
@@ -683,24 +649,7 @@ body.quake{animation:quakeAnim .42s linear}
   </div>
 </div>
 
-<!-- ══ SHOP ══ -->
-<div id="shop" class="page">
-  <div style="font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.3em;color:var(--crimson);margin-bottom:.3rem;text-transform:uppercase">Armory</div>
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem">
-    <h1>Armory</h1>
-    <span class="shop-gold" id="shopGoldDisplay">◆ 0</span>
-  </div>
-  <p style="margin-bottom:1rem">Spend your gold to unlock new avatars, titles, and visual themes.</p>
-
-  <div class="shop-tabs">
-    <button class="shop-tab active" onclick="switchShopTab('avatars',this)">Avatars</button>
-    <button class="shop-tab" onclick="switchShopTab('titles',this)">Titles</button>
-    <button class="shop-tab" onclick="switchShopTab('themes',this)">Themes</button>
-  </div>
-  <div id="shopAvatars" class="shop-grid"></div>
-  <div id="shopTitles"  class="shop-grid" style="display:none"></div>
-  <div id="shopThemes"  class="shop-grid" style="display:none"></div>
-</div>
+<!-- ══ SHOP removed ══ -->
 
 </div><!-- /#app -->
 
@@ -714,27 +663,6 @@ body.quake{animation:quakeAnim .42s linear}
 
 <script>
 // ── Catalogue ──────────────────────────────────────────────────────────────
-const AVATARS=[
-  {id:'sword', icon:'剣', name:'Ashigaru',  cost:0   },
-  {id:'ninja', icon:'忍', name:'Shinobi',   cost:100 },
-  {id:'dragon',icon:'龍', name:'Ryū',       cost:250 },
-  {id:'oni',   icon:'鬼', name:'Oni',       cost:400 },
-  {id:'eagle', icon:'鴉', name:'Karasu',    cost:700 },
-  {id:'crown', icon:'冠', name:'Shogun',    cost:1000},
-];
-const TITLES=[
-  {id:'swift',      name:'Hayate no Ken',   sub:'Gale Blade',         cost:150},
-  {id:'iron',       name:'Tetsu no Kokoro', sub:'Iron Mind',          cost:150},
-  {id:'storm',      name:'Arashi',          sub:'Silent Storm',       cost:300},
-  {id:'musashi',    name:'Musashi no Michi',sub:'Way of the Sword',   cost:500},
-  {id:'mutenichi',  name:'Mutenichi-ryū',   sub:'Peerless Style',     cost:800},
-];
-const THEMES=[
-  {id:'dojo',   name:'Dojo',           cost:0,   desc:'Crimson & gold. The classic.'},
-  {id:'cherry', name:'Deep Blue',      cost:400, desc:'Michigan blue hour. Cool & calm.'},
-  {id:'blood',  name:'Signal',         cost:600, desc:'Clearance green. Market open.'},
-  {id:'scroll', name:'Terminal',       cost:500, desc:'Monochrome. Pure quant mode.'},
-];
 const RANKS=[
   {name:'Ashigaru', icon:'足', sub:'足軽 · Foot Soldier',    min:0   },
   {name:'Samurai',  icon:'侍', sub:'侍 · Warrior',           min:100 },
@@ -753,22 +681,15 @@ function loadSettings(){try{return JSON.parse(localStorage.getItem(SK))||{}}catc
 function saveSettings(s){localStorage.setItem(SK,JSON.stringify(s))}
 
 function migratePlayer(p){
-  if(p.gold===undefined)p.gold=0;
-  if(p.totalGoldEarned===undefined)p.totalGoldEarned=0;
   if(p.xp===undefined)p.xp=p.sessions?p.sessions.reduce((a,s)=>a+s.score,0):0;
-  if(!p.avatar)p.avatar='sword';
-  if(!p.title)p.title=null;
-  if(!p.activeTheme)p.activeTheme='dojo';
-  if(!p.unlockedAvatars)p.unlockedAvatars=['sword'];
-  if(!p.unlockedTitles)p.unlockedTitles=[];
-  if(!p.unlockedThemes)p.unlockedThemes=['dojo'];
   if(!p.sessions)p.sessions=[];
   return p;
 }
 
 // ── State ──────────────────────────────────────────────────────────────────
 let gameInterval=null,timeLeft=120,totalTime=120;
-let score=0,attempted=0,streak=0,goldThisGame=0;
+let score=0,attempted=0,streak=0;
+let poolStats={},problemShownAt=0,coachFocus=null,coachRows=[];
 let opStats={};let currentProblem=null;
 let currentPeriod='1W',historySort={key:'date',asc:false},historyPage=0;
 const PAGE_SIZE=10;
@@ -810,22 +731,20 @@ const COLORS=['#FFCB05','#4c8fe0','#003B72','#8a8f98','#f2f2f2','#E6B705'];
 function showPage(id){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById(id).classList.add('active');
-  ['navHome','navStats','navShop'].forEach(n=>document.getElementById(n).classList.remove('active'));
-  const map={home:'navHome',stats:'navStats',shop:'navShop'};
+  ['navHome','navStats'].forEach(n=>document.getElementById(n).classList.remove('active'));
+  const map={home:'navHome',stats:'navStats'};
   if(map[id])document.getElementById(map[id]).classList.add('active');
   window.scrollTo(0,0);
 }
 function showHome(){loadSettingsUI();renderPlayerHero();showPage('home')}
 function showStats(){renderStats();showPage('stats')}
-function showShop(){renderShop();showPage('shop')}
 
 function applyTheme(t){document.body.dataset.theme=(t==='dojo')?'':t}
 
 function updateNavChip(){
   const chip=document.getElementById('navPlayerChip');
   const p=getMe();
-  const av=AVATARS.find(a=>a.id===p.avatar)||AVATARS[0];
-  document.getElementById('navPlayerAvatar').textContent=av.icon;
+  document.getElementById('navPlayerAvatar').textContent=getRank(p.xp).icon;
   document.getElementById('navPlayerName').textContent=getMemberName();
   chip.style.display='flex';
 }
@@ -834,14 +753,11 @@ function updateNavChip(){
 function renderPlayerHero(){
   const hero=document.getElementById('playerHero');
   const p=getMe();
-  const av=AVATARS.find(a=>a.id===p.avatar)||AVATARS[0];
   const rank=getRank(p.xp);
-  document.getElementById('heroAvatar').textContent=av.icon;
+  document.getElementById('heroAvatar').textContent=rank.icon;
   document.getElementById('heroName').textContent=getMemberName();
-  const titleObj=TITLES.find(t=>t.id===p.title);
-  document.getElementById('heroSubtitle').textContent=titleObj?`${titleObj.name} · ${titleObj.sub}`:rank.sub;
+  document.getElementById('heroSubtitle').textContent=rank.sub;
   document.getElementById('heroRank').textContent=rank.icon+' '+rank.name;
-  document.getElementById('heroGold').textContent='◆ '+p.gold;
   document.getElementById('heroXP').textContent=p.xp+' XP';
   hero.style.display='flex';
   updateNavChip();
@@ -918,14 +834,14 @@ function startGame(){
   const ops=[s.opAdd&&'+',s.opSub&&'-',s.opMul&&'×',s.opDiv&&'÷'].filter(Boolean);
   if(!ops.length)return alert('Enable at least one operation.');
   if(currentMode==='training')saveSettings(s);
-  score=0;attempted=0;streak=0;goldThisGame=0;lastStreakMilestone=0;
+  score=0;attempted=0;streak=0;lastStreakMilestone=0;
+  poolStats={};
   opStats={'+':{ c:0,a:0},'-':{c:0,a:0},'×':{c:0,a:0},'÷':{c:0,a:0}};
   timeLeft=totalTime=s.duration;
 
   const p=getMe();
   const rank=getRank(p.xp);
   document.getElementById('gameRankBadge').textContent=rank.icon+' '+rank.name+'  '+rank.sub;
-  document.getElementById('gameGold').textContent='◆ '+p.gold;
   updateTimerDisplay();updateScoreDisplay();
   document.getElementById('streakDisplay').textContent='';
   showPage('game');
@@ -943,13 +859,14 @@ function startGame(){
 function ri(min,max){return Math.floor(Math.random()*(max-min+1))+min}
 
 function generateProblem(s,ops){
+  if(coachFocus&&Math.random()<0.7){const f=genFocused(coachFocus,s);if(f)return{op:f.op,display:f.display,answer:f.answer,pa:f.pa,pb:f.pb,focused:true}}
   const op=ops[Math.floor(Math.random()*ops.length)];
-  let a,b,answer,display;
-  if(op==='+'){a=ri(s.addA1,s.addA2);b=ri(s.addB1,s.addB2);answer=a+b;display=`${a} + ${b}`}
-  else if(op==='-'){a=ri(s.addA1,s.addA2);b=ri(s.addB1,s.addB2);const c=a+b;answer=b;display=`${c} − ${a}`}
-  else if(op==='×'){a=ri(s.mulA1,s.mulA2);b=ri(s.mulB1,s.mulB2);answer=a*b;display=`${a} × ${b}`}
-  else{a=ri(s.mulA1,s.mulA2);b=ri(s.mulB1,s.mulB2);answer=b;display=`${a*b} ÷ ${a}`}
-  return{op,display,answer};
+  let a,b,answer,display,pa,pb;
+  if(op==='+'){a=ri(s.addA1,s.addA2);b=ri(s.addB1,s.addB2);answer=a+b;display=`${a} + ${b}`;pa=a;pb=b}
+  else if(op==='-'){a=ri(s.addA1,s.addA2);b=ri(s.addB1,s.addB2);const c=a+b;answer=b;display=`${c} − ${a}`;pa=c;pb=a}
+  else if(op==='×'){a=ri(s.mulA1,s.mulA2);b=ri(s.mulB1,s.mulB2);answer=a*b;display=`${a} × ${b}`;pa=a;pb=b}
+  else{a=ri(s.mulA1,s.mulA2);b=ri(s.mulB1,s.mulB2);answer=b;display=`${a*b} ÷ ${a}`;pa=a*b;pb=a}
+  return{op,display,answer,pa,pb};
 }
 
 function nextProblem(s,ops){
@@ -957,18 +874,22 @@ function nextProblem(s,ops){
   ansEl.classList.remove('wrong');ansEl.value='';
   currentProblem=generateProblem(s,ops);
   document.getElementById('gameProblem').textContent=currentProblem.display;
+  problemShownAt=performance.now();
 }
 
 function checkAnswer(s,ops){
   const ansEl=document.getElementById('gameAnswer');
   const val=parseInt(ansEl.value,10);if(isNaN(val))return;
   const op=currentProblem.op;attempted++;opStats[op].a++;
+  const pk=problemPool(op,currentProblem.pa,currentProblem.pb);
+  const st=pk?(poolStats[pk]||(poolStats[pk]={lats:[],c:0,w:0})):null;
   if(val===currentProblem.answer){
     score++;opStats[op].c++;streak++;
-    goldThisGame+=1+(streak>=3?0.5:0);
+    if(st){st.c++;st.lats.push(performance.now()-problemShownAt)}
     if(s.chaos)chaosFx();
     updateScoreDisplay();updateStreakDisplay();nextProblem(s,ops);
   }else if(ansEl.value.length>=String(currentProblem.answer).length){
+    if(st)st.w++;
     ansEl.classList.add('wrong');void ansEl.offsetWidth;
     if(streak>0){streak=0;updateStreakDisplay()}
   }
@@ -1008,7 +929,7 @@ function updateTimerDisplay(){
   fill.classList.toggle('safe',safe);
 }
 function updateScoreDisplay(){
-  document.getElementById('gameScore').textContent=`Score: ${score}  ·  Attempted: ${attempted}  ·  ◆ ${Math.floor(goldThisGame)}`;
+  document.getElementById('gameScore').textContent=`Score: ${score}  ·  Attempted: ${attempted}`;
 }
 
 let lastStreakMilestone=0;
@@ -1029,14 +950,15 @@ function updateStreakDisplay(){
 function endGame(s){
   clearInterval(gameInterval);gameInterval=null;
   document.getElementById('gameAnswer').oninput=null;
-  const goldEarned=Math.round(goldThisGame);
   const p=getMe();
   const oldRank=getRank(p.xp);
-  p.xp+=score;p.gold+=goldEarned;p.totalGoldEarned+=goldEarned;
+  p.xp+=score;
   const newRank=getRank(p.xp);
   const rankUp=(newRank.name!==oldRank.name)?newRank:null;
   const session={
     date:new Date().toISOString(),duration:s.duration,score,attempted,
+    mode:currentMode,
+    pools:Object.fromEntries(Object.entries(poolStats).map(([k,st])=>[k,{med:medianLatency(st.lats),n:st.lats.length,acc:Math.round(100*st.c/Math.max(1,st.c+st.w))}])),
     ops:{
       '+':{correct:opStats['+'].c,attempted:opStats['+'].a},
       '-':{correct:opStats['-'].c,attempted:opStats['-'].a},
@@ -1044,16 +966,15 @@ function endGame(s){
       '÷':{correct:opStats['÷'].c,attempted:opStats['÷'].a},
     }
   };
-  p.sessions.push(session);session.mode=currentMode;saveMe(p);
-  showResults(session,p.sessions,goldEarned,rankUp);
+  p.sessions.push(session);saveMe(p);
+  showResults(session,p.sessions,rankUp);
 }
 
 // ── Results ───────────────────────────────────────────────────────────────
-function showResults(session,allSessions,goldEarned,rankUp){
+function showResults(session,allSessions,rankUp){
   const acc=session.attempted?Math.round(100*session.score/session.attempted):0;
   const best=Math.max(...allSessions.map(s=>s.score));
   const avg=Math.round(allSessions.reduce((a,s)=>a+s.score,0)/allSessions.length);
-  document.getElementById('goldEarned').textContent=`+${goldEarned} ◆ Gold Earned`;
   const rb=document.getElementById('rankUpBanner');
   if(rankUp){rb.style.display='block';rb.textContent=`${rankUp.icon} RANK UP — ${rankUp.name}  ·  ${rankUp.sub}`}
   else rb.style.display='none';
@@ -1066,6 +987,7 @@ function showResults(session,allSessions,goldEarned,rankUp){
       return`<tr><td>${sym}</td><td>${o.correct}</td><td>${o.attempted}</td><td>${Math.round(100*o.correct/o.attempted)}%</td></tr>`}).join('');
   showPage('results');
   renderResultChart(allSessions);
+  renderCoachReport();
   if(rankUp)setTimeout(()=>{
     document.getElementById('rankUpName').textContent=rankUp.name;
     document.getElementById('rankUpSub').textContent=rankUp.icon+' · '+rankUp.sub;
@@ -1191,92 +1113,93 @@ function sortHistory(key){
 }
 function changePage(dir){historyPage+=dir;renderStats()}
 
-// ── Shop ──────────────────────────────────────────────────────────────────
-function switchShopTab(tab,btn){
-  document.querySelectorAll('.shop-tab').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  ['shopAvatars','shopTitles','shopThemes'].forEach(id=>document.getElementById(id).style.display='none');
-  document.getElementById('shop'+tab.charAt(0).toUpperCase()+tab.slice(1)).style.display='grid';
+
+// ── Coach engine (ported from ZetaCoach analytics) ─────────────────────────
+// Cognitive pools: bucket problems by the KIND of mental work they need, so
+// weak-point detection settles fast and drills are pedagogically meaningful.
+function problemPool(op,pa,pb){
+  if(op==='×')return 'muldiv_'+Math.min(pa,pb);
+  if(op==='÷')return 'muldiv_'+pb;
+  const lo=Math.min(pa,pb),hi=Math.max(pa,pb);
+  const span=(lo<10&&hi<100)?'sd':(lo>=10&&hi<1000)?'dd':'mx';
+  // carry: addition units digits sum ≥10; borrow: minuend units < subtrahend units
+  const carry=(op==='+')?((pa%10)+(pb%10)>=10):(pa%10<pb%10);
+  return 'as_'+(op==='+'?'add':'sub')+'_'+span+(carry?'_c':'_n');
 }
-function renderShop(){
-  const p=getMe();
-  document.getElementById('shopGoldDisplay').textContent='◆ '+p.gold;
-  document.getElementById('shopAvatars').innerHTML=AVATARS.map(av=>{
-    const owned=p.unlockedAvatars.includes(av.id),equipped=p.avatar===av.id;
-    return`<div class="shop-item ${equipped?'equipped':owned?'owned':''}">
-      <div class="si-icon">${av.icon}</div><div class="si-name">${av.name}</div>
-      <div class="si-cost">${av.cost===0?'Free':'◆ '+av.cost}</div>
-      ${equipped?`<div class="si-badge">Equipped</div>`
-      :owned?`<button class="btn btn-sm" onclick="equipAvatar('${av.id}')">Equip</button>`
-      :`<button class="btn btn-sm btn-gold" onclick="buyAvatar('${av.id}',${av.cost})" ${p.gold<av.cost?'disabled':''}>Buy</button>`}
-    </div>`;
-  }).join('');
-  document.getElementById('shopTitles').innerHTML=TITLES.map(t=>{
-    const owned=p.unlockedTitles.includes(t.id),equipped=p.title===t.id;
-    return`<div class="shop-item ${equipped?'equipped':owned?'owned':''}">
-      <div class="si-icon">巻</div><div class="si-name">${t.name}</div>
-      <div class="si-desc">${t.sub}</div><div class="si-cost">◆ ${t.cost}</div>
-      ${equipped?`<div class="si-badge">Active</div>`
-      :owned?`<button class="btn btn-sm" onclick="equipTitle('${t.id}')">Use</button>`
-      :`<button class="btn btn-sm btn-gold" onclick="buyTitle('${t.id}',${t.cost})" ${p.gold<t.cost?'disabled':''}>Buy</button>`}
-    </div>`;
-  }).join('');
-  document.getElementById('shopThemes').innerHTML=THEMES.map(th=>{
-    const owned=p.unlockedThemes.includes(th.id),equipped=p.activeTheme===th.id;
-    return`<div class="shop-item ${equipped?'equipped':owned?'owned':''}">
-      <div class="si-icon">色</div><div class="si-name">${th.name}</div>
-      <div class="si-desc">${th.desc}</div><div class="si-cost">${th.cost===0?'Free':'◆ '+th.cost}</div>
-      ${equipped?`<div class="si-badge">Active</div>`
-      :owned?`<button class="btn btn-sm" onclick="equipTheme('${th.id}')">Apply</button>`
-      :`<button class="btn btn-sm btn-gold" onclick="buyTheme('${th.id}',${th.cost})" ${p.gold<th.cost?'disabled':''}>Buy</button>`}
-    </div>`;
-  }).join('');
+function poolLabel(k){
+  let m=k.match(/^muldiv_(\d+)$/);if(m)return `×${m[1]} / ÷${m[1]} fact family`;
+  m=k.match(/^as_(add|sub)_(sd|dd|mx)_(c|n)$/);
+  if(m){const span={sd:'Single + double-digit',dd:'Double-digit',mx:'Mixed'}[m[2]];
+    return `${span} ${m[3]==='c'?'with carry/borrow':'no carry/borrow'} (${m[1]==='add'?'addition':'subtraction'})`}
+  return k;
 }
-function spendGold(cost){
-  const p=getMe();
-  if(p.gold<cost){alert('Not enough gold!');return null}
-  p.gold-=cost;saveMe(p);
-  const el=document.getElementById('shopGoldDisplay');
-  el.classList.remove('tick');void el.offsetWidth;el.classList.add('tick');
-  setTimeout(()=>el.classList.remove('tick'),400);
-  return p;
+function poolFocus(k){
+  let m=k.match(/^muldiv_(\d+)$/);if(m)return{type:'muldiv',n:+m[1]};
+  m=k.match(/^as_add_.*_c$/);if(m)return{type:'carry'};
+  m=k.match(/^as_sub_.*_c$/);if(m)return{type:'borrow'};
+  return null;
 }
-function buyAvatar(id,cost){
-  const p=spendGold(cost);if(!p)return;
-  p.unlockedAvatars.push(id);p.avatar=id;
-  saveMe(p);
-  document.getElementById('shopGoldDisplay').textContent='◆ '+p.gold;
-  renderShop();renderPlayerHero();
+function medianLatency(lats){
+  const v=lats.slice().sort((a,b)=>a-b),mid=v.length>>1;
+  return v.length?Math.round(v.length%2?v[mid]:(v[mid-1]+v[mid])/2):0;
 }
-function equipAvatar(id){
-  const p=getMe();
-  p.avatar=id;saveMe(p);renderShop();renderPlayerHero();
+function loadCoachFocus(){try{coachFocus=JSON.parse(localStorage.getItem('matdojo_focus'))||null}catch{coachFocus=null}}
+function saveCoachFocus(){try{localStorage.setItem('matdojo_focus',JSON.stringify(coachFocus))}catch{}}
+function updateFocusChip(){
+  const chip=document.getElementById('focusChip');
+  if(!chip)return;
+  if(coachFocus){chip.style.display='block';document.getElementById('focusLabel').textContent=coachFocus.label}
+  else chip.style.display='none';
 }
-function buyTitle(id,cost){
-  const p=spendGold(cost);if(!p)return;
-  p.unlockedTitles.push(id);p.title=id;
-  saveMe(p);
-  document.getElementById('shopGoldDisplay').textContent='◆ '+p.gold;
-  renderShop();renderPlayerHero();
+function clearFocus(){coachFocus=null;saveCoachFocus();updateFocusChip()}
+function coachDrill(i){
+  const row=coachRows[i];if(!row)return;
+  coachFocus={...row.focus,label:row.label};saveCoachFocus();updateFocusChip();
+  // steer the visible training config toward the weakness
+  const chk=(id,v)=>{const el=document.getElementById(id);if(el)el.checked=v};
+  const set=(id,v)=>{const el=document.getElementById(id);if(el)el.value=v};
+  if(row.focus.type==='muldiv'){chk('opAdd',false);chk('opSub',false);chk('opMul',true);chk('opDiv',true);
+    set('mulA1',row.focus.n);set('mulA2',row.focus.n);set('mulB1',2);set('mulB2',100)}
+  else if(row.focus.type==='carry'){chk('opAdd',true);chk('opSub',false);chk('opMul',false);chk('opDiv',false)}
+  else if(row.focus.type==='borrow'){chk('opAdd',false);chk('opSub',true);chk('opMul',false);chk('opDiv',false)}
+  setMode('training');showHome();
 }
-function equipTitle(id){
-  const p=getMe();
-  p.title=id;saveMe(p);renderShop();renderPlayerHero();
+// ~70% of training problems target the armed weakness (ZetaCoach weakPointFrequency)
+function genFocused(f,s){
+  const ri2=(lo,hi)=>Math.floor(Math.random()*(hi-lo+1))+lo;
+  if(f.type==='muldiv'){const n=f.n,b=ri2(Math.max(2,s.mulB1),Math.min(s.mulB2,100));
+    if(Math.random()<.5)return{op:'×',display:`${n} × ${b}`,answer:n*b,pa:n,pb:b};
+    return{op:'÷',display:`${n*b} ÷ ${n}`,answer:b,pa:n*b,pb:n}}
+  if(f.type==='carry'){let a=ri2(Math.max(11,s.addA1),s.addA2),b,t=0;
+    do{b=ri2(Math.max(2,s.addB1),s.addB2);t++}while((a%10)+(b%10)<10&&t<25);
+    return{op:'+',display:`${a} + ${b}`,answer:a+b,pa:a,pb:b}}
+  if(f.type==='borrow'){let a=ri2(Math.max(12,s.addA1),s.addA2),b,t=0;
+    do{b=ri2(Math.max(2,s.addB1),s.addB2);t++}while((a%10)+(b%10)>=10&&t<25);
+    const c=a+b;return{op:'-',display:`${c} − ${a}`,answer:b,pa:c,pb:a}}
+  return null;
 }
-function buyTheme(id,cost){
-  const p=spendGold(cost);if(!p)return;
-  p.unlockedThemes.push(id);p.activeTheme=id;
-  saveMe(p);
-  document.getElementById('shopGoldDisplay').textContent='◆ '+p.gold;
-  applyTheme(id);renderShop();
-}
-function equipTheme(id){
-  const p=getMe();
-  p.activeTheme=id;saveMe(p);applyTheme(id);renderShop();
+function renderCoachReport(){
+  const el=document.getElementById('coachReport');
+  const rows=Object.entries(poolStats)
+    .filter(([k,st])=>st.lats.length>=2)
+    .map(([k,st])=>({k,label:poolLabel(k),med:medianLatency(st.lats),n:st.lats.length,
+      acc:Math.round(100*st.c/Math.max(1,st.c+st.w)),focus:poolFocus(k)}))
+    .filter(r=>r.med>0)
+    .sort((a,b)=>b.med-a.med).slice(0,3);
+  coachRows=rows;
+  if(!rows.length){el.innerHTML='<p>Solve a few more problems and the coach will spot your slow patterns.</p>';return}
+  el.innerHTML=rows.map((r,i)=>
+    `<div style="display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.45rem 0;border-bottom:1px solid rgba(255,255,255,.06)">
+      <div><div style="color:var(--ink);font-weight:700;font-size:.85rem">${r.label}</div>
+      <div style="color:var(--muted);font-size:.72rem">${r.med}ms median · ${r.n} solved · ${r.acc}% acc</div></div>
+      <button class="btn btn-sm btn-gold" onclick="coachDrill(${i})">Drill</button>
+    </div>`).join('')
+    +'<p style="margin:.6rem 0 0;font-size:.72rem;color:var(--muted)">"Drill" arms a focus in Training mode — ~70% of problems will target that weakness.</p>';
 }
 
 // ── Init ──────────────────────────────────────────────────────────────────
 loadSettingsUI();
+loadCoachFocus();updateFocusChip();
 setMode('training');
 renderPlayerHero();updateNavChip();
 </script>
