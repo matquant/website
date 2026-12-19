@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>zetamat — MAT Quant Training</title>
+<title>MAT Dojo — Quant Training</title>
 <link rel="icon" type="image/png" href="/Favicon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -456,7 +456,7 @@ select option{background:#111114}
 #home>div:first-child{text-align:center}
 #home .player-hero{justify-content:center}
 
-/* ── zetamat letter-drop ───────────────────────────────────────────────── */
+/* ── letter-drop ───────────────────────────────────────────────────────── */
 .nav-brand .drop{color:var(--ink);text-shadow:none}
 .nav-brand .zm-mat{color:var(--gold);text-shadow:var(--gold-glow)}
 .drop{display:inline-block;animation:dropIn .6s cubic-bezier(.2,1.4,.45,1) both;animation-delay:calc(var(--i)*80ms)}
@@ -520,7 +520,7 @@ body.quake{animation:quakeAnim .42s linear}
 
 <!-- ── Nav ── -->
 <nav id="nav">
-  <div class="nav-brand" aria-label="zetamat"><span class="drop" style="--i:0">z</span><span class="drop" style="--i:1">e</span><span class="drop" style="--i:2">t</span><span class="drop" style="--i:3">a</span><span class="drop zm-mat" style="--i:4">m</span><span class="drop zm-mat" style="--i:5">a</span><span class="drop zm-mat" style="--i:6">t</span></div>
+  <div class="nav-brand" aria-label="MAT Dojo"><span class="drop zm-mat" style="--i:0">M</span><span class="drop zm-mat" style="--i:1">A</span><span class="drop zm-mat" style="--i:2">T</span><span class="drop" style="--i:3">&nbsp;</span><span class="drop" style="--i:4">D</span><span class="drop" style="--i:5">O</span><span class="drop" style="--i:6">J</span><span class="drop" style="--i:7">O</span></div>
   <div style="display:flex;align-items:center;gap:.1rem">
     <div class="nav-links">
       <button class="nav-btn active" id="navHome" onclick="showHome()">Dojo</button>
@@ -541,8 +541,8 @@ body.quake{animation:quakeAnim .42s linear}
 <div id="home" class="page active">
   <div style="margin-bottom:.4rem">
     <div style="font-family:'IBM Plex Mono',monospace;font-size:.65rem;letter-spacing:.3em;color:var(--crimson);text-transform:uppercase;margin-bottom:.3rem">Practice Arena</div>
-    <h1 class="drop-title" aria-label="zetamat"><span class="drop" style="--i:0">z</span><span class="drop" style="--i:1">e</span><span class="drop" style="--i:2">t</span><span class="drop" style="--i:3">a</span><span class="drop zm-mat" style="--i:4">m</span><span class="drop zm-mat" style="--i:5">a</span><span class="drop zm-mat" style="--i:6">t</span></h1>
-    <p style="margin-bottom:1.2rem">A training arena where quant instincts are forged through arithmetic. Solve as many problems as possible before time runs out.</p>
+    <h1 class="drop-title" aria-label="MAT Dojo"><span class="drop zm-mat" style="--i:0">M</span><span class="drop zm-mat" style="--i:1">A</span><span class="drop zm-mat" style="--i:2">T</span><span class="drop" style="--i:3">&nbsp;</span><span class="drop" style="--i:4">D</span><span class="drop" style="--i:5">O</span><span class="drop" style="--i:6">J</span><span class="drop" style="--i:7">O</span></h1>
+    <p style="margin-bottom:1.2rem">The MAT member training arena. Sharpen your arithmetic — then compete on the leaderboard.</p>
   </div>
 
   <div id="playerHero" class="player-hero" style="display:none">
@@ -559,18 +559,12 @@ body.quake{animation:quakeAnim .42s linear}
   </div>
 
   <div class="glass">
-    <div class="panel-label">Callsign</div>
-    <input type="text" id="callsign" placeholder="Your display name…" maxlength="24" style="width:100%">
-    <p style="margin:.5rem 0 0;font-size:.75rem">Shown on the competition leaderboard. Stored on this device only — no account needed.</p>
-  </div>
-
-  <div class="glass">
     <div class="panel-label">Mode</div>
     <div class="mode-row">
       <button class="mode-btn active" id="modeTraining" onclick="setMode('training')">Training</button>
       <button class="mode-btn" id="modeComp" onclick="setMode('comp')">Competition</button>
     </div>
-    <p id="compNote" style="display:none;margin:.1rem 0 .8rem;font-size:.8rem;color:var(--muted)">Locked for fair play — <b style="color:var(--gold)">120s · all four ops · 2–100 · 2–12 × 100</b>. Same drill for everyone; only your score differs.</p>
+    <p id="compNote" style="display:none;margin:.1rem 0 .8rem;font-size:.8rem;color:var(--muted)">Locked for fair play — <b style="color:var(--gold)">120s · all four ops · 2–100 · 2–12 × 100</b>. Scores post to the leaderboard under your MAT member name.</p>
     <div id="trainingConfig">
     <label><input type="checkbox" id="opAdd" checked> Addition</label>
     <div class="range-row">
@@ -832,7 +826,7 @@ function updateNavChip(){
   const p=getMe();
   const av=AVATARS.find(a=>a.id===p.avatar)||AVATARS[0];
   document.getElementById('navPlayerAvatar').textContent=av.icon;
-  document.getElementById('navPlayerName').textContent=getHandle()||'Anon';
+  document.getElementById('navPlayerName').textContent=getMemberName();
   chip.style.display='flex';
 }
 
@@ -843,7 +837,7 @@ function renderPlayerHero(){
   const av=AVATARS.find(a=>a.id===p.avatar)||AVATARS[0];
   const rank=getRank(p.xp);
   document.getElementById('heroAvatar').textContent=av.icon;
-  document.getElementById('heroName').textContent=getHandle()||'Anon';
+  document.getElementById('heroName').textContent=getMemberName();
   const titleObj=TITLES.find(t=>t.id===p.title);
   document.getElementById('heroSubtitle').textContent=titleObj?`${titleObj.name} · ${titleObj.sub}`:rank.sub;
   document.getElementById('heroRank').textContent=rank.icon+' '+rank.name;
@@ -853,8 +847,8 @@ function renderPlayerHero(){
   updateNavChip();
 }
 
-// ── Profile (single, per device) + callsign ────────────────────────────────
-const ME='@me',HK='zetamat_handle';
+// ── Profile (single, per device) ───────────────────────────────────────────
+const ME='@me';
 function getMe(){
   const p=loadPlayers();
   if(!p[ME]){
@@ -869,8 +863,13 @@ function getMe(){
   return migratePlayer(p[ME]);
 }
 function saveMe(me){const p=loadPlayers();p[ME]=me;savePlayers(p)}
-function getHandle(){try{return (localStorage.getItem(HK)||'').trim()}catch{return ''}}
-function saveHandle(h){try{localStorage.setItem(HK,h)}catch{}}
+// Member identity: the Supabase members DB owns real names. Once wired, the
+// auth session sets window.MATDOJO_IDENTITY = {name, memberId}; until then
+// everyone shows as 'Member'. No name input — by design.
+function getMemberName(){
+  if(window.MATDOJO_IDENTITY&&window.MATDOJO_IDENTITY.name)return String(window.MATDOJO_IDENTITY.name);
+  try{return (localStorage.getItem('matdojo_member_name')||'').trim()||'Member'}catch{return 'Member'}
+}
 // Competition mode: locked settings so everyone competes on the same drill
 const COMP_SETTINGS={opAdd:true,opSub:true,opMul:true,opDiv:true,addA1:2,addA2:100,addB1:2,addB2:100,mulA1:2,mulA2:12,mulB1:2,mulB2:100,duration:120};
 let currentMode='training';
@@ -912,14 +911,6 @@ function readSettingsUI(){
 function startGame(){
   let s;
   if(currentMode==='comp'){
-    const handle=getHandle();
-    if(!handle){
-      showHome();setMode('comp');
-      const cs=document.getElementById('callsign');
-      cs.focus();cs.style.borderColor='rgba(255,203,5,.7)';
-      setTimeout(()=>cs.style.borderColor='',1600);
-      return alert('Set your callsign first — it identifies you on the leaderboard.');
-    }
     s={...COMP_SETTINGS,chaos:loadSettings().chaos||false};
   }else{
     s=readSettingsUI();
@@ -1090,7 +1081,7 @@ function renderResultChart(sessions){
   resultChartInstance=new Chart(ctx,{
     type:'line',
     data:{datasets:[{
-      label:getHandle()||'You',
+      label:getMemberName(),
       data:sorted.map(s=>({x:s.date,y:s.score})),
       borderColor:'#FFCB05',borderWidth:2,backgroundColor:'rgba(255,203,5,0.08)',
       tension:.35,
@@ -1153,7 +1144,7 @@ function setPeriod(p,btn){
 function renderChart(sessions){
   const sorted=filterByPeriod(sessions,currentPeriod).slice().sort((a,b)=>new Date(a.date)-new Date(b.date));
   const datasets=[{
-    label:getHandle()||'You',data:sorted.map(s=>({x:s.date,y:s.score})),
+    label:getMemberName(),data:sorted.map(s=>({x:s.date,y:s.score})),
     borderColor:COLORS[0],backgroundColor:COLORS[0]+'14',
     tension:.3,pointRadius:3,fill:false,
   }];
@@ -1286,9 +1277,6 @@ function equipTheme(id){
 
 // ── Init ──────────────────────────────────────────────────────────────────
 loadSettingsUI();
-const csEl=document.getElementById('callsign');
-csEl.value=getHandle();
-csEl.oninput=()=>saveHandle(csEl.value.trim());
 setMode('training');
 renderPlayerHero();updateNavChip();
 </script>
