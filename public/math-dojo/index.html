@@ -483,6 +483,12 @@ body.quake{animation:quakeAnim .42s linear}
   to{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}
 }
 
+/* ── Mode switch ─────────────────────────────────────────────────────── */
+.mode-row{display:flex;gap:0;margin-bottom:.9rem;border:1px solid var(--glass-border);border-radius:var(--radius);overflow:hidden}
+.mode-btn{flex:1;padding:.55rem;text-align:center;cursor:pointer;background:rgba(255,255,255,.02);color:var(--muted);font-family:'IBM Plex Mono',monospace;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border:none;transition:all .15s}
+.mode-btn:not(:last-child){border-right:1px solid var(--glass-border)}
+.mode-btn.active{background:transparent;color:var(--gold);box-shadow:inset 0 -2px 0 var(--gold)}
+
 /* ── Theme: Cherry Blossom ──────────────────────────────────────────────── */
 [data-theme="cherry"]{
   --bg:#0a0a14;--crimson:#7fc4ff;--gold:#E6B705;
@@ -553,26 +559,19 @@ body.quake{animation:quakeAnim .42s linear}
   </div>
 
   <div class="glass">
-    <div class="panel-label">Select Warrior</div>
-    <select id="playerList" style="width:100%;margin-bottom:.6rem" onchange="onPlayerSelect()">
-      <option value="">— choose warrior —</option>
-    </select>
-    <div class="new-player-row">
-      <input type="text" id="newPlayerName" placeholder="New warrior name…" maxlength="30">
-      <button class="btn btn-sm" onclick="createPlayer()">Enlist</button>
-    </div>
-    <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem">
-      <button class="btn btn-sm btn-danger" id="deleteBtn" style="display:none" onclick="deletePlayer()">Delete</button>
-      <button class="btn btn-sm" onclick="exportProfile()">Export</button>
-      <label class="btn btn-sm" style="cursor:pointer">Import
-        <input type="file" accept=".json" style="display:none" onchange="importProfile(event)">
-      </label>
-    </div>
+    <div class="panel-label">Callsign</div>
+    <input type="text" id="callsign" placeholder="Your display name…" maxlength="24" style="width:100%">
+    <p style="margin:.5rem 0 0;font-size:.75rem">Shown on the competition leaderboard. Stored on this device only — no account needed.</p>
   </div>
 
   <div class="glass">
-    <div class="panel-label">Training Configuration</div>
-
+    <div class="panel-label">Mode</div>
+    <div class="mode-row">
+      <button class="mode-btn active" id="modeTraining" onclick="setMode('training')">Training</button>
+      <button class="mode-btn" id="modeComp" onclick="setMode('comp')">Competition</button>
+    </div>
+    <p id="compNote" style="display:none;margin:.1rem 0 .8rem;font-size:.8rem;color:var(--muted)">Locked for fair play — <b style="color:var(--gold)">120s · all four ops · 2–100 · 2–12 × 100</b>. Same drill for everyone; only your score differs.</p>
+    <div id="trainingConfig">
     <label><input type="checkbox" id="opAdd" checked> Addition</label>
     <div class="range-row">
       (<input type="number" id="addA1" value="2" min="1"> to <input type="number" id="addA2" value="100" min="1">)
@@ -600,8 +599,9 @@ body.quake{animation:quakeAnim .42s linear}
       </select>
     </div>
     <label style="margin-top:.7rem;align-items:flex-start"><input type="checkbox" id="chaosMode"> <span><span style="color:var(--gold);font-weight:700;letter-spacing:.08em">CHAOS MODE</span><br><span style="color:var(--muted);font-size:.8rem">Screen shake + confetti on every solve — very intense.</span></span></label>
+    </div>
     <div class="row-end">
-      <button class="btn btn-gold" id="startBtn" onclick="startGame()" disabled>Enter Dojo</button>
+      <button class="btn btn-gold" id="startBtn" onclick="startGame()">Enter Dojo</button>
     </div>
   </div>
 </div>
@@ -652,16 +652,6 @@ body.quake{animation:quakeAnim .42s linear}
   <h1 style="margin-bottom:1.1rem">Hall of Records</h1>
 
   <div class="glass">
-    <div class="panel-label">Warriors</div>
-    <div class="player-toggle" id="playerToggle"></div>
-    <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem">
-      <button class="btn btn-sm" onclick="exportProfile()">Export</button>
-      <label class="btn btn-sm" style="cursor:pointer">Import
-        <input type="file" accept=".json" style="display:none" onchange="importProfile(event)">
-      </label>
-    </div>
-  </div>
-  <div class="glass">
     <div class="panel-label">All-Time Summary</div>
     <div class="stat-grid" id="summaryCards"></div>
   </div>
@@ -691,7 +681,7 @@ body.quake{animation:quakeAnim .42s linear}
         <th onclick="sortHistory('score')">Score</th>
         <th onclick="sortHistory('accuracy')">Accuracy</th>
         <th>Duration</th>
-        <th>Warrior</th>
+        <th>Mode</th>
       </tr></thead>
       <tbody id="historyBody"></tbody>
     </table>
@@ -783,12 +773,11 @@ function migratePlayer(p){
 }
 
 // ── State ──────────────────────────────────────────────────────────────────
-let activePlayer=null;
 let gameInterval=null,timeLeft=120,totalTime=120;
 let score=0,attempted=0,streak=0,goldThisGame=0;
 let opStats={};let currentProblem=null;
 let currentPeriod='1W',historySort={key:'date',asc:false},historyPage=0;
-const PAGE_SIZE=10;let statsFilter=new Set();
+const PAGE_SIZE=10;
 let chartInstance=null,resultChartInstance=null;
 const COLORS=['#FFCB05','#4c8fe0','#003B72','#8a8f98','#f2f2f2','#E6B705'];
 
@@ -832,31 +821,29 @@ function showPage(id){
   if(map[id])document.getElementById(map[id]).classList.add('active');
   window.scrollTo(0,0);
 }
-function showHome(){populatePlayerList();loadSettingsUI();renderPlayerHero();showPage('home')}
+function showHome(){loadSettingsUI();renderPlayerHero();showPage('home')}
 function showStats(){renderStats();showPage('stats')}
-function showShop(){if(!activePlayer)return alert('Select a warrior first.');renderShop();showPage('shop')}
+function showShop(){renderShop();showPage('shop')}
 
 function applyTheme(t){document.body.dataset.theme=(t==='dojo')?'':t}
 
 function updateNavChip(){
   const chip=document.getElementById('navPlayerChip');
-  if(!activePlayer){chip.style.display='none';return}
-  const players=loadPlayers();const p=migratePlayer(players[activePlayer]||{});
+  const p=getMe();
   const av=AVATARS.find(a=>a.id===p.avatar)||AVATARS[0];
   document.getElementById('navPlayerAvatar').textContent=av.icon;
-  document.getElementById('navPlayerName').textContent=activePlayer;
+  document.getElementById('navPlayerName').textContent=getHandle()||'Anon';
   chip.style.display='flex';
 }
 
 // ── Player Hero ─────────────────────────────────────────────────────────
 function renderPlayerHero(){
   const hero=document.getElementById('playerHero');
-  if(!activePlayer){hero.style.display='none';return}
-  const players=loadPlayers();const p=migratePlayer(players[activePlayer]||{});
+  const p=getMe();
   const av=AVATARS.find(a=>a.id===p.avatar)||AVATARS[0];
   const rank=getRank(p.xp);
   document.getElementById('heroAvatar').textContent=av.icon;
-  document.getElementById('heroName').textContent=activePlayer;
+  document.getElementById('heroName').textContent=getHandle()||'Anon';
   const titleObj=TITLES.find(t=>t.id===p.title);
   document.getElementById('heroSubtitle').textContent=titleObj?`${titleObj.name} · ${titleObj.sub}`:rank.sub;
   document.getElementById('heroRank').textContent=rank.icon+' '+rank.name;
@@ -866,69 +853,34 @@ function renderPlayerHero(){
   updateNavChip();
 }
 
-// ── Home ──────────────────────────────────────────────────────────────────
-function populatePlayerList(){
-  const players=loadPlayers();const sel=document.getElementById('playerList');
-  sel.innerHTML='<option value="">— choose warrior —</option>';
-  Object.keys(players).sort().forEach(name=>{
-    const opt=document.createElement('option');
-    opt.value=name;opt.textContent=name;
-    if(name===activePlayer)opt.selected=true;
-    sel.appendChild(opt);
-  });
-  updateStartBtn();
+// ── Profile (single, per device) + callsign ────────────────────────────────
+const ME='@me',HK='zetamat_handle';
+function getMe(){
+  const p=loadPlayers();
+  if(!p[ME]){
+    // migrate: fold any legacy multi-warrior data into the strongest profile
+    const names=Object.keys(p).filter(n=>n!==ME);
+    let src=names[0];
+    for(const n of names)if((p[n]?.xp||0)>(p[src]?.xp||0))src=n;
+    p[ME]=p[src]?migratePlayer(p[src]):migratePlayer({sessions:[]});
+    names.forEach(n=>{delete p[n]});
+    savePlayers(p);
+  }
+  return migratePlayer(p[ME]);
 }
-function onPlayerSelect(){
-  const val=document.getElementById('playerList').value;
-  activePlayer=val||null;
-  renderPlayerHero();
-  if(activePlayer){const players=loadPlayers();const p=migratePlayer(players[activePlayer]);applyTheme(p.activeTheme||'dojo')}
-  updateStartBtn();
-}
-function updateStartBtn(){
-  document.getElementById('startBtn').disabled=!activePlayer;
-  document.getElementById('deleteBtn').style.display=activePlayer?'inline-flex':'none';
-}
-function createPlayer(){
-  const name=document.getElementById('newPlayerName').value.trim();
-  if(!name)return alert('Enter a name.');
-  const players=loadPlayers();
-  if(players[name])return alert('Warrior already exists.');
-  players[name]=migratePlayer({sessions:[]});
-  savePlayers(players);activePlayer=name;
-  document.getElementById('newPlayerName').value='';
-  populatePlayerList();renderPlayerHero();
-}
-function deletePlayer(){
-  if(!activePlayer)return;
-  if(!confirm(`Delete "${activePlayer}" and all records?`))return;
-  const players=loadPlayers();delete players[activePlayer];savePlayers(players);
-  activePlayer=null;applyTheme('dojo');populatePlayerList();renderPlayerHero();updateNavChip();
-}
-function exportProfile(){
-  if(!activePlayer)return alert('Select a warrior first.');
-  const players=loadPlayers();
-  const blob=new Blob([JSON.stringify({player:activePlayer,...players[activePlayer]},null,2)],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-  a.download=`zetamat_${activePlayer}.json`;a.click();
-}
-function importProfile(event){
-  const file=event.target.files[0];if(!file)return;
-  const reader=new FileReader();
-  reader.onload=e=>{
-    try{
-      const data=JSON.parse(e.target.result);
-      if(!data.player||!Array.isArray(data.sessions))throw new Error();
-      const players=loadPlayers();
-      if(!players[data.player])players[data.player]=migratePlayer({});
-      const existing=new Set(players[data.player].sessions.map(s=>s.date));
-      data.sessions.forEach(s=>{if(!existing.has(s.date))players[data.player].sessions.push(s)});
-      ['gold','totalGoldEarned','xp','avatar','title','activeTheme','unlockedAvatars','unlockedTitles','unlockedThemes']
-        .forEach(k=>{if(data[k]!==undefined&&players[data.player][k]===undefined)players[data.player][k]=data[k]});
-      savePlayers(players);alert(`Imported "${data.player}".`);populatePlayerList();
-    }catch{alert('Invalid file.')}
-  };
-  reader.readAsText(file);event.target.value='';
+function saveMe(me){const p=loadPlayers();p[ME]=me;savePlayers(p)}
+function getHandle(){try{return (localStorage.getItem(HK)||'').trim()}catch{return ''}}
+function saveHandle(h){try{localStorage.setItem(HK,h)}catch{}}
+// Competition mode: locked settings so everyone competes on the same drill
+const COMP_SETTINGS={opAdd:true,opSub:true,opMul:true,opDiv:true,addA1:2,addA2:100,addB1:2,addB2:100,mulA1:2,mulA2:12,mulB1:2,mulB2:100,duration:120};
+let currentMode='training';
+function setMode(m){
+  currentMode=m;
+  document.getElementById('modeTraining').classList.toggle('active',m==='training');
+  document.getElementById('modeComp').classList.toggle('active',m==='comp');
+  document.getElementById('compNote').style.display=m==='comp'?'block':'none';
+  document.getElementById('trainingConfig').style.display=m==='comp'?'none':'block';
+  document.getElementById('startBtn').textContent=m==='comp'?'Enter Competition':'Enter Dojo';
 }
 
 // ── Settings ──────────────────────────────────────────────────────────────
@@ -958,16 +910,28 @@ function readSettingsUI(){
 
 // ── Game ──────────────────────────────────────────────────────────────────
 function startGame(){
-  if(!activePlayer)return;
-  const s=readSettingsUI();
+  let s;
+  if(currentMode==='comp'){
+    const handle=getHandle();
+    if(!handle){
+      showHome();setMode('comp');
+      const cs=document.getElementById('callsign');
+      cs.focus();cs.style.borderColor='rgba(255,203,5,.7)';
+      setTimeout(()=>cs.style.borderColor='',1600);
+      return alert('Set your callsign first — it identifies you on the leaderboard.');
+    }
+    s={...COMP_SETTINGS,chaos:loadSettings().chaos||false};
+  }else{
+    s=readSettingsUI();
+  }
   const ops=[s.opAdd&&'+',s.opSub&&'-',s.opMul&&'×',s.opDiv&&'÷'].filter(Boolean);
   if(!ops.length)return alert('Enable at least one operation.');
-  saveSettings(s);
+  if(currentMode==='training')saveSettings(s);
   score=0;attempted=0;streak=0;goldThisGame=0;lastStreakMilestone=0;
   opStats={'+':{ c:0,a:0},'-':{c:0,a:0},'×':{c:0,a:0},'÷':{c:0,a:0}};
   timeLeft=totalTime=s.duration;
 
-  const players=loadPlayers();const p=migratePlayer(players[activePlayer]);
+  const p=getMe();
   const rank=getRank(p.xp);
   document.getElementById('gameRankBadge').textContent=rank.icon+' '+rank.name+'  '+rank.sub;
   document.getElementById('gameGold').textContent='◆ '+p.gold;
@@ -1075,7 +1039,7 @@ function endGame(s){
   clearInterval(gameInterval);gameInterval=null;
   document.getElementById('gameAnswer').oninput=null;
   const goldEarned=Math.round(goldThisGame);
-  const players=loadPlayers();const p=migratePlayer(players[activePlayer]);
+  const p=getMe();
   const oldRank=getRank(p.xp);
   p.xp+=score;p.gold+=goldEarned;p.totalGoldEarned+=goldEarned;
   const newRank=getRank(p.xp);
@@ -1089,7 +1053,7 @@ function endGame(s){
       '÷':{correct:opStats['÷'].c,attempted:opStats['÷'].a},
     }
   };
-  p.sessions.push(session);players[activePlayer]=p;savePlayers(players);
+  p.sessions.push(session);session.mode=currentMode;saveMe(p);
   showResults(session,p.sessions,goldEarned,rankUp);
 }
 
@@ -1126,7 +1090,7 @@ function renderResultChart(sessions){
   resultChartInstance=new Chart(ctx,{
     type:'line',
     data:{datasets:[{
-      label:activePlayer,
+      label:getHandle()||'You',
       data:sorted.map(s=>({x:s.date,y:s.score})),
       borderColor:'#FFCB05',borderWidth:2,backgroundColor:'rgba(255,203,5,0.08)',
       tension:.35,
@@ -1148,22 +1112,8 @@ function renderResultChart(sessions){
 
 // ── Stats ─────────────────────────────────────────────────────────────────
 function renderStats(){
-  const players=loadPlayers();const names=Object.keys(players).sort();
-  if(statsFilter.size===0)names.forEach(n=>statsFilter.add(n));
-  statsFilter.forEach(n=>{if(!players[n])statsFilter.delete(n)});
-  document.getElementById('playerToggle').innerHTML=names.map((n,i)=>{
-    const active=statsFilter.has(n);const p=migratePlayer(players[n]);
-    const av=AVATARS.find(a=>a.id===p.avatar)||AVATARS[0];
-    return`<span class="player-chip ${active?'active':''}" onclick="toggleStatsPlayer('${n.replace(/'/g,"\\'")}',this,${i})">${av.icon} ${n}</span>`;
-  }).join('');
-  const filtered=[];
-  statsFilter.forEach(n=>{(players[n]?.sessions||[]).forEach(s=>filtered.push({...s,player:n}))});
-  renderSummaryCards(filtered);renderAllOpsTable(filtered);renderChart(players,names);renderHistory(filtered);
-}
-function toggleStatsPlayer(name,el){
-  if(statsFilter.has(name)){if(statsFilter.size===1)return;statsFilter.delete(name);el.classList.remove('active')}
-  else{statsFilter.add(name);el.classList.add('active')}
-  renderStats();
+  const sessions=(getMe().sessions||[]).slice();
+  renderSummaryCards(sessions);renderAllOpsTable(sessions);renderChart(sessions);renderHistory(sessions);
 }
 function renderSummaryCards(sessions){
   if(!sessions.length){document.getElementById('summaryCards').innerHTML='<p>No sessions yet.</p>';return}
@@ -1198,19 +1148,15 @@ function setPeriod(p,btn){
   currentPeriod=p;
   document.querySelectorAll('.period-btn').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
-  renderChart(loadPlayers(),Object.keys(loadPlayers()).sort());
+  renderChart((getMe().sessions||[]).slice());
 }
-function renderChart(players,names){
-  const datasets=[];
-  names.forEach((name,i)=>{
-    if(!statsFilter.has(name))return;
-    const sorted=filterByPeriod(players[name]?.sessions||[],currentPeriod).slice().sort((a,b)=>new Date(a.date)-new Date(b.date));
-    datasets.push({
-      label:name,data:sorted.map(s=>({x:s.date,y:s.score})),
-      borderColor:COLORS[i%COLORS.length],backgroundColor:COLORS[i%COLORS.length]+'14',
-      tension:.3,pointRadius:3,fill:false,
-    });
-  });
+function renderChart(sessions){
+  const sorted=filterByPeriod(sessions,currentPeriod).slice().sort((a,b)=>new Date(a.date)-new Date(b.date));
+  const datasets=[{
+    label:getHandle()||'You',data:sorted.map(s=>({x:s.date,y:s.score})),
+    borderColor:COLORS[0],backgroundColor:COLORS[0]+'14',
+    tension:.3,pointRadius:3,fill:false,
+  }];
   const ctx=document.getElementById('chartCanvas').getContext('2d');
   if(chartInstance)chartInstance.destroy();
   chartInstance=new Chart(ctx,{
@@ -1240,7 +1186,7 @@ function renderHistory(sessions){
   const slice=sorted.slice(historyPage*PAGE_SIZE,(historyPage+1)*PAGE_SIZE);
   document.getElementById('historyBody').innerHTML=slice.map(s=>{
     const d=new Date(s.date);
-    return`<tr><td>${d.toLocaleDateString()} ${d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</td><td>${s.score}</td><td>${s.attempted?Math.round(100*s.score/s.attempted)+'%':'N/A'}</td><td>${s.duration}s</td><td>${s.player||''}</td></tr>`;
+    return`<tr><td>${d.toLocaleDateString()} ${d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</td><td>${s.score}</td><td>${s.attempted?Math.round(100*s.score/s.attempted)+'%':'N/A'}</td><td>${s.duration}s</td><td>${s.mode==='comp'?'<span style="color:var(--gold)">COMP</span>':'training'}</td></tr>`;
   }).join('')||'<tr><td colspan="5" style="color:var(--muted)">No sessions yet.</td></tr>';
   const pages=Math.ceil(total/PAGE_SIZE)||1;
   document.getElementById('pagination').innerHTML=`
@@ -1262,8 +1208,7 @@ function switchShopTab(tab,btn){
   document.getElementById('shop'+tab.charAt(0).toUpperCase()+tab.slice(1)).style.display='grid';
 }
 function renderShop(){
-  if(!activePlayer)return;
-  const players=loadPlayers();const p=migratePlayer(players[activePlayer]);
+  const p=getMe();
   document.getElementById('shopGoldDisplay').textContent='◆ '+p.gold;
   document.getElementById('shopAvatars').innerHTML=AVATARS.map(av=>{
     const owned=p.unlockedAvatars.includes(av.id),equipped=p.avatar===av.id;
@@ -1297,9 +1242,9 @@ function renderShop(){
   }).join('');
 }
 function spendGold(cost){
-  const players=loadPlayers();const p=migratePlayer(players[activePlayer]);
+  const p=getMe();
   if(p.gold<cost){alert('Not enough gold!');return null}
-  p.gold-=cost;players[activePlayer]=p;savePlayers(players);
+  p.gold-=cost;saveMe(p);
   const el=document.getElementById('shopGoldDisplay');
   el.classList.remove('tick');void el.offsetWidth;el.classList.add('tick');
   setTimeout(()=>el.classList.remove('tick'),400);
@@ -1308,39 +1253,44 @@ function spendGold(cost){
 function buyAvatar(id,cost){
   const p=spendGold(cost);if(!p)return;
   p.unlockedAvatars.push(id);p.avatar=id;
-  const players=loadPlayers();players[activePlayer]=p;savePlayers(players);
+  saveMe(p);
   document.getElementById('shopGoldDisplay').textContent='◆ '+p.gold;
   renderShop();renderPlayerHero();
 }
 function equipAvatar(id){
-  const players=loadPlayers();const p=migratePlayer(players[activePlayer]);
-  p.avatar=id;players[activePlayer]=p;savePlayers(players);renderShop();renderPlayerHero();
+  const p=getMe();
+  p.avatar=id;saveMe(p);renderShop();renderPlayerHero();
 }
 function buyTitle(id,cost){
   const p=spendGold(cost);if(!p)return;
   p.unlockedTitles.push(id);p.title=id;
-  const players=loadPlayers();players[activePlayer]=p;savePlayers(players);
+  saveMe(p);
   document.getElementById('shopGoldDisplay').textContent='◆ '+p.gold;
   renderShop();renderPlayerHero();
 }
 function equipTitle(id){
-  const players=loadPlayers();const p=migratePlayer(players[activePlayer]);
-  p.title=id;players[activePlayer]=p;savePlayers(players);renderShop();renderPlayerHero();
+  const p=getMe();
+  p.title=id;saveMe(p);renderShop();renderPlayerHero();
 }
 function buyTheme(id,cost){
   const p=spendGold(cost);if(!p)return;
   p.unlockedThemes.push(id);p.activeTheme=id;
-  const players=loadPlayers();players[activePlayer]=p;savePlayers(players);
+  saveMe(p);
   document.getElementById('shopGoldDisplay').textContent='◆ '+p.gold;
   applyTheme(id);renderShop();
 }
 function equipTheme(id){
-  const players=loadPlayers();const p=migratePlayer(players[activePlayer]);
-  p.activeTheme=id;players[activePlayer]=p;savePlayers(players);applyTheme(id);renderShop();
+  const p=getMe();
+  p.activeTheme=id;saveMe(p);applyTheme(id);renderShop();
 }
 
 // ── Init ──────────────────────────────────────────────────────────────────
-populatePlayerList();loadSettingsUI();
+loadSettingsUI();
+const csEl=document.getElementById('callsign');
+csEl.value=getHandle();
+csEl.oninput=()=>saveHandle(csEl.value.trim());
+setMode('training');
+renderPlayerHero();updateNavChip();
 </script>
 </body>
 </html>
