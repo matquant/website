@@ -92,7 +92,6 @@ body::after{
   font-size:.85rem;color:var(--muted);margin-left:.5rem;padding-left:.75rem;
   border-left:1px solid rgba(255,255,255,.08);
 }
-#navPlayerAvatar{font-size:1.1rem}
 #navPlayerName{color:var(--ink);font-weight:600}
 
 /* ── Pages ─────────────────────────────────────────────────────────────── */
@@ -199,29 +198,6 @@ select option{background:#111114}
 /* ── HOME ──────────────────────────────────────────────────────────────── */
 #home{max-width:520px}
 
-.player-hero{
-  display:flex;align-items:center;gap:1rem;
-  padding:.9rem 1.1rem;
-  background:rgba(255,203,5,.04);
-  border:1px solid var(--glass-border-gold);
-  border-radius:var(--radius);margin-bottom:1.1rem;
-  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
-}
-.hero-avatar{
-  font-family:'IBM Plex Mono',monospace;font-size:1.6rem;line-height:1;
-  border:1px solid var(--glass-border-gold);border-radius:6px;padding:.45rem .6rem;
-  color:var(--gold);background:rgba(255,203,5,.04);
-}
-.hero-info .hero-name{font-family:'IBM Plex Mono',monospace;font-size:1rem;font-weight:700;color:var(--gold);text-shadow:none}
-.hero-info .hero-subtitle{font-size:.78rem;color:var(--muted);margin-top:.15rem}
-.hero-chips{display:flex;gap:.5rem;margin-top:.4rem;flex-wrap:wrap}
-.hchip{
-  font-size:.72rem;font-weight:600;letter-spacing:.05em;
-  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
-  border-radius:2px;padding:.12rem .45rem;color:var(--ink);
-}
-.hchip.crimson{background:rgba(76,143,224,.1);border-color:rgba(76,143,224,.3);color:var(--crimson)}
-.hchip.gold{background:rgba(255,203,5,.1);border-color:rgba(255,203,5,.35);color:var(--gold)}
 
 .new-player-row{display:flex;gap:.5rem;margin-top:.5rem}
 #newPlayerName{flex:1}
@@ -236,7 +212,6 @@ select option{background:#111114}
 #gameHeader{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem}
 #gameHudRight{display:flex;gap:.6rem;align-items:center;font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
 .hud-sep{color:var(--muted)}
-#gameRankBadge{font-size:.78rem;color:var(--muted);letter-spacing:.05em}
 
 #gameTimer{
   font-family:'IBM Plex Mono',monospace;font-size:1.5rem;font-weight:700;
@@ -289,24 +264,10 @@ select option{background:#111114}
 #streakDisplay.pop{animation:streakPop .3s ease}
 
 /* ── RANK-UP overlay ───────────────────────────────────────────────────── */
-#rankUpOverlay{
-  display:none;position:fixed;inset:0;z-index:900;
-  flex-direction:column;align-items:center;justify-content:center;
-  background:rgba(0,0,0,.88);text-align:center;
-}
-#rankUpOverlay.show{display:flex;animation:goldFlash .7s ease}
-.ru-label{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
-.ru-rank{font-family:'Fraunces',serif;font-size:3rem;font-weight:900;color:var(--gold);text-shadow:none;animation:rankBounce .7s .3s both}
-.ru-sub{font-size:1rem;color:var(--muted);margin:.4rem 0 1.5rem;animation:rankBounce .7s .5s both}
 
 /* ── RESULTS ───────────────────────────────────────────────────────────── */
 #results{max-width:600px}
 
-.rankup-banner{
-  font-family:'IBM Plex Mono',monospace;font-size:.88rem;font-weight:700;
-  color:var(--crimson);text-shadow:none;
-  text-align:left;letter-spacing:.1em;margin-bottom:.6rem;
-}
 
 .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:1rem}
 .stat-box{
@@ -368,15 +329,6 @@ select option{background:#111114}
   60%{transform:scale(1.15)}
   100%{transform:scale(1);opacity:1}
 }
-@keyframes rankBounce{
-  0%{transform:scale(0) rotate(-8deg);opacity:0}
-  60%{transform:scale(1.18) rotate(2deg)}
-  100%{transform:scale(1) rotate(0);opacity:1}
-}
-@keyframes goldFlash{
-  0%,100%{background:rgba(0,0,0,.88)}
-  35%{background:rgba(60,40,0,.82)}
-}
 @keyframes goldTick{
   0%,100%{transform:scale(1)}
   50%{transform:scale(1.22);text-shadow:0 0 20px rgba(255,203,5,1)}
@@ -418,7 +370,6 @@ select option{background:#111114}
 .page{margin-inline:auto}
 #game{margin-inline:auto}
 #home>div:first-child{text-align:center}
-#home .player-hero{justify-content:center}
 
 /* ── letter-drop ───────────────────────────────────────────────────────── */
 .nav-brand .drop{color:var(--ink);text-shadow:none}
@@ -491,7 +442,6 @@ body.quake{animation:quakeAnim .42s linear}
       <button class="nav-btn" id="navStats" onclick="showStats()">Records</button>
     </div>
     <div class="nav-player-chip" id="navPlayerChip" style="display:none">
-      <span id="navPlayerAvatar"></span>
       <span id="navPlayerName"></span>
     </div>
   </div>
@@ -508,17 +458,6 @@ body.quake{animation:quakeAnim .42s linear}
     <p style="margin-bottom:1.2rem">The MAT member training arena. Sharpen your arithmetic — then compete on the leaderboard.</p>
   </div>
 
-  <div id="playerHero" class="player-hero" style="display:none">
-    <div class="hero-avatar" id="heroAvatar">剣</div>
-    <div class="hero-info">
-      <div class="hero-name" id="heroName"></div>
-      <div class="hero-subtitle" id="heroSubtitle"></div>
-      <div class="hero-chips">
-        <span class="hchip crimson" id="heroRank"></span>
-        <span class="hchip" id="heroXP"></span>
-      </div>
-    </div>
-  </div>
 
   <div class="glass">
     <div class="panel-label">Mode</div>
@@ -566,7 +505,6 @@ body.quake{animation:quakeAnim .42s linear}
 <!-- ══ GAME ══ -->
 <div id="game" class="page">
   <div id="gameHeader">
-    <span id="gameRankBadge"></span>
     <span id="gameHudRight"><span id="gameTimer">2:00</span></span>
   </div>
   <div id="timerBar"><div id="timerFill"></div></div>
@@ -583,7 +521,6 @@ body.quake{animation:quakeAnim .42s linear}
 <div id="results" class="page">
   <div style="font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.3em;color:var(--crimson);margin-bottom:.3rem;text-transform:uppercase">Battle Complete</div>
   <h1 style="margin-bottom:.8rem">Results</h1>
-  <div id="rankUpBanner" style="display:none" class="rankup-banner"></div>
   <div class="stat-grid" id="resultCards"></div>
   <div class="glass">
     <div class="panel-label">By Technique</div>
@@ -653,25 +590,9 @@ body.quake{animation:quakeAnim .42s linear}
 
 </div><!-- /#app -->
 
-<!-- ── Rank-up overlay ── -->
-<div id="rankUpOverlay">
-  <div class="ru-label">Rank Achieved</div>
-  <div class="ru-rank" id="rankUpName"></div>
-  <div class="ru-sub" id="rankUpSub"></div>
-  <button class="btn btn-gold" onclick="closeRankUp()">Continue ⚔</button>
-</div>
 
 <script>
 // ── Catalogue ──────────────────────────────────────────────────────────────
-const RANKS=[
-  {name:'Ashigaru', icon:'足', sub:'足軽 · Foot Soldier',    min:0   },
-  {name:'Samurai',  icon:'侍', sub:'侍 · Warrior',           min:100 },
-  {name:'Hatamoto', icon:'旗', sub:'旗本 · Bannerman',        min:300 },
-  {name:'Kengo',    icon:'剣', sub:'剣豪 · Sword Saint',      min:600 },
-  {name:'Daimyo',   icon:'大', sub:'大名 · Feudal Lord',      min:1100},
-  {name:'Shogun',   icon:'将', sub:'将軍 · Supreme Commander',min:2000},
-];
-function getRank(xp){return[...RANKS].reverse().find(r=>xp>=r.min)||RANKS[0]}
 
 // ── Storage ────────────────────────────────────────────────────────────────
 const PK='zetamac_players',SK='zetamac_settings';
@@ -681,7 +602,6 @@ function loadSettings(){try{return JSON.parse(localStorage.getItem(SK))||{}}catc
 function saveSettings(s){localStorage.setItem(SK,JSON.stringify(s))}
 
 function migratePlayer(p){
-  if(p.xp===undefined)p.xp=p.sessions?p.sessions.reduce((a,s)=>a+s.score,0):0;
   if(!p.sessions)p.sessions=[];
   return p;
 }
@@ -736,7 +656,7 @@ function showPage(id){
   if(map[id])document.getElementById(map[id]).classList.add('active');
   window.scrollTo(0,0);
 }
-function showHome(){loadSettingsUI();renderPlayerHero();showPage('home')}
+
 function showStats(){renderStats();showPage('stats')}
 
 function applyTheme(t){document.body.dataset.theme=(t==='dojo')?'':t}
@@ -744,23 +664,8 @@ function applyTheme(t){document.body.dataset.theme=(t==='dojo')?'':t}
 function updateNavChip(){
   const chip=document.getElementById('navPlayerChip');
   const p=getMe();
-  document.getElementById('navPlayerAvatar').textContent=getRank(p.xp).icon;
   document.getElementById('navPlayerName').textContent=getMemberName();
   chip.style.display='flex';
-}
-
-// ── Player Hero ─────────────────────────────────────────────────────────
-function renderPlayerHero(){
-  const hero=document.getElementById('playerHero');
-  const p=getMe();
-  const rank=getRank(p.xp);
-  document.getElementById('heroAvatar').textContent=rank.icon;
-  document.getElementById('heroName').textContent=getMemberName();
-  document.getElementById('heroSubtitle').textContent=rank.sub;
-  document.getElementById('heroRank').textContent=rank.icon+' '+rank.name;
-  document.getElementById('heroXP').textContent=p.xp+' XP';
-  hero.style.display='flex';
-  updateNavChip();
 }
 
 // ── Profile (single, per device) ───────────────────────────────────────────
@@ -771,7 +676,7 @@ function getMe(){
     // migrate: fold any legacy multi-warrior data into the strongest profile
     const names=Object.keys(p).filter(n=>n!==ME);
     let src=names[0];
-    for(const n of names)if((p[n]?.xp||0)>(p[src]?.xp||0))src=n;
+
     p[ME]=p[src]?migratePlayer(p[src]):migratePlayer({sessions:[]});
     names.forEach(n=>{delete p[n]});
     savePlayers(p);
@@ -840,8 +745,6 @@ function startGame(){
   timeLeft=totalTime=s.duration;
 
   const p=getMe();
-  const rank=getRank(p.xp);
-  document.getElementById('gameRankBadge').textContent=rank.icon+' '+rank.name+'  '+rank.sub;
   updateTimerDisplay();updateScoreDisplay();
   document.getElementById('streakDisplay').textContent='';
   showPage('game');
@@ -951,10 +854,6 @@ function endGame(s){
   clearInterval(gameInterval);gameInterval=null;
   document.getElementById('gameAnswer').oninput=null;
   const p=getMe();
-  const oldRank=getRank(p.xp);
-  p.xp+=score;
-  const newRank=getRank(p.xp);
-  const rankUp=(newRank.name!==oldRank.name)?newRank:null;
   const session={
     date:new Date().toISOString(),duration:s.duration,score,attempted,
     mode:currentMode,
@@ -967,17 +866,14 @@ function endGame(s){
     }
   };
   p.sessions.push(session);saveMe(p);
-  showResults(session,p.sessions,rankUp);
+  showResults(session,p.sessions);
 }
 
 // ── Results ───────────────────────────────────────────────────────────────
-function showResults(session,allSessions,rankUp){
+function showResults(session,allSessions){
   const acc=session.attempted?Math.round(100*session.score/session.attempted):0;
   const best=Math.max(...allSessions.map(s=>s.score));
   const avg=Math.round(allSessions.reduce((a,s)=>a+s.score,0)/allSessions.length);
-  const rb=document.getElementById('rankUpBanner');
-  if(rankUp){rb.style.display='block';rb.textContent=`${rankUp.icon} RANK UP — ${rankUp.name}  ·  ${rankUp.sub}`}
-  else rb.style.display='none';
   document.getElementById('resultCards').innerHTML=[
     {val:session.score,lbl:'Score'},{val:acc+'%',lbl:'Accuracy'},
     {val:best,lbl:'Best Ever'},{val:avg,lbl:'Avg Score'},{val:allSessions.length,lbl:'Games'}
@@ -988,13 +884,7 @@ function showResults(session,allSessions,rankUp){
   showPage('results');
   renderResultChart(allSessions);
   renderCoachReport();
-  if(rankUp)setTimeout(()=>{
-    document.getElementById('rankUpName').textContent=rankUp.name;
-    document.getElementById('rankUpSub').textContent=rankUp.icon+' · '+rankUp.sub;
-    document.getElementById('rankUpOverlay').classList.add('show');
-  },700);
 }
-function closeRankUp(){document.getElementById('rankUpOverlay').classList.remove('show')}
 
 function renderResultChart(sessions){
   const sorted=sessions.slice().sort((a,b)=>new Date(a.date)-new Date(b.date));
@@ -1201,7 +1091,8 @@ function renderCoachReport(){
 loadSettingsUI();
 loadCoachFocus();updateFocusChip();
 setMode('training');
-renderPlayerHero();updateNavChip();
+updateNavChip();
+
 </script>
 </body>
 </html>
