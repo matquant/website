@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math Dojo — MAT Quant Training</title>
+<link rel="icon" type="image/png" href="/Favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#0a0a0c;
+  --crimson:#4c8fe0;
+  --crimson-dim:rgba(76,143,224,0.15);
+  --crimson-glow:0 0 16px rgba(76,143,224,0.5),0 0 36px rgba(0,59,114,0.35);
+  --gold:#FFCB05;
+  --gold-dim:rgba(255,203,5,0.12);
+  --gold-glow:0 0 12px rgba(255,203,5,0.45),0 0 30px rgba(255,203,5,0.18);
+  --ink:#f2f2f2;
+  --muted:#8a8f98;
+  --glass:rgba(17,17,20,0.82);
+  --glass-border:rgba(0,59,114,0.5);
+  --glass-border-gold:rgba(255,203,5,0.3);
+  --blur:blur(22px);
+  --radius:6px;
+}
+
+html,body{width:100%;min-height:100%;overflow-x:hidden}
+
+body{
+  font-family:'Instrument Sans',sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  font-size:1rem;
+  font-weight:500;
+}
+
+/* scanline overlay */
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:999;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.06) 2px,rgba(0,0,0,.06) 4px);
+}
+
+/* ── Background layers ─────────────────────────────────────────────────── */
+#rain{position:fixed;inset:0;z-index:0;opacity:.55}
+
+
+/* Left edge fade so panels blend in */
+
+/* Vignette */
+#vignette{
+  position:fixed;inset:0;z-index:2;pointer-events:none;
+  background:radial-gradient(ellipse 75% 80% at 18% 50%,transparent 35%,rgba(10,10,12,.88) 100%);
+}
+
+/* ── App shell ─────────────────────────────────────────────────────────── */
+#app{position:relative;z-index:10;min-height:100vh;padding-top:62px}
+
+/* ── Nav ───────────────────────────────────────────────────────────────── */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;height:62px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2rem;
+  background:rgba(10,10,12,0.85);
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  border-bottom:1px solid var(--glass-border);
+}
+.nav-brand{
+  font-family:'Fraunces',serif;font-weight:900;font-size:1.25rem;
+  letter-spacing:.18em;color:var(--crimson);
+  text-shadow:var(--crimson-glow);
+}
+.nav-brand span{color:var(--gold);text-shadow:var(--gold-glow)}
+.nav-links{display:flex;gap:.25rem;align-items:center}
+.nav-btn{
+  background:none;border:1px solid transparent;
+  color:var(--muted);padding:.35rem .9rem;border-radius:3px;
+  cursor:pointer;font-family:'Instrument Sans',sans-serif;font-size:.9rem;font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;
+  transition:color .2s,border-color .2s,text-shadow .2s;
+}
+.nav-btn:hover,.nav-btn.active{
+  color:var(--gold);border-color:rgba(255,203,5,.35);
+  text-shadow:var(--gold-glow);
+}
+.nav-player-chip{
+  display:flex;align-items:center;gap:.5rem;
+  font-size:.85rem;color:var(--muted);margin-left:.5rem;padding-left:.75rem;
+  border-left:1px solid rgba(255,255,255,.08);
+}
+#navPlayerAvatar{font-size:1.1rem}
+#navPlayerName{color:var(--ink);font-weight:600}
+
+/* ── Pages ─────────────────────────────────────────────────────────────── */
+.page{display:none;padding:2rem 2rem 4rem;max-width:720px}
+.page.active{display:block}
+
+/* ── Glass panel ───────────────────────────────────────────────────────── */
+.glass{
+  background:var(--glass);
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius);
+  box-shadow:0 4px 32px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.04);
+  margin-bottom:1.1rem;
+  padding:1.25rem 1.4rem;
+}
+.glass.gold-border{border-color:var(--glass-border-gold)}
+
+.panel-label{
+  font-family:'IBM Plex Mono',monospace;font-size:.62rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.18em;
+  color:var(--crimson);margin-bottom:.9rem;
+  padding-bottom:.55rem;
+  border-bottom:1px solid var(--glass-border);
+}
+
+/* ── Typography ────────────────────────────────────────────────────────── */
+h1{
+  font-family:'Fraunces',serif;font-weight:900;font-size:2rem;
+  letter-spacing:.1em;color:var(--gold);
+  text-shadow:var(--gold-glow);
+  margin-bottom:.4rem;
+}
+h2{font-family:'IBM Plex Mono',monospace;font-size:1.1rem;font-weight:700;color:var(--gold);letter-spacing:.08em;margin-bottom:.8rem}
+h3{font-size:.85rem;font-weight:700;color:var(--crimson);text-transform:uppercase;letter-spacing:.12em;margin-bottom:.5rem}
+p{color:var(--muted);font-size:.9rem;line-height:1.55;margin-bottom:.75rem}
+
+/* ── Buttons ───────────────────────────────────────────────────────────── */
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.5rem 1.2rem;border-radius:3px;
+  font-family:'Instrument Sans',sans-serif;font-size:.9rem;font-weight:700;
+  letter-spacing:.07em;text-transform:uppercase;cursor:pointer;
+  transition:all .18s;border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.04);color:var(--ink);
+}
+.btn:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.22)}
+.btn:active{transform:scale(.97)}
+
+.btn-crimson{
+  background:rgba(76,143,224,.12);border-color:rgba(76,143,224,.5);
+  color:var(--crimson);
+}
+.btn-crimson:hover{background:rgba(76,143,224,.22);box-shadow:var(--crimson-glow)}
+
+.btn-gold{
+  background:linear-gradient(135deg,rgba(230,183,5,.4),rgba(255,203,5,.22));
+  border-color:rgba(255,203,5,.6);color:var(--gold);font-family:'IBM Plex Mono',monospace;
+  font-size:.8rem;letter-spacing:.1em;
+}
+.btn-gold:hover{background:linear-gradient(135deg,rgba(255,203,5,.32),rgba(230,183,5,.2));box-shadow:var(--gold-glow)}
+
+.btn-sm{padding:.28rem .65rem;font-size:.78rem}
+.btn-danger{border-color:rgba(255,69,58,.3);color:#ff6666}
+.btn-danger:hover{background:rgba(255,69,58,.15)}
+
+.row-end{display:flex;justify-content:flex-end;gap:.6rem;margin-top:1rem;flex-wrap:wrap}
+.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+
+/* ── Forms ─────────────────────────────────────────────────────────────── */
+label{display:flex;align-items:center;gap:.5rem;font-size:.9rem;font-weight:500;margin-bottom:.4rem;cursor:pointer;color:var(--ink)}
+input[type="checkbox"]{width:1rem;height:1rem;accent-color:var(--crimson);cursor:pointer}
+input[type="number"],input[type="text"],select{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:3px;color:var(--ink);
+  padding:.3rem .55rem;font-family:'Instrument Sans',sans-serif;font-size:.88rem;font-weight:500;
+}
+input[type="number"]:focus,input[type="text"]:focus,select:focus{
+  outline:none;border-color:rgba(255,203,5,.4);box-shadow:0 0 0 2px rgba(255,203,5,.08);
+}
+select option{background:#0d0d1a}
+
+.range-row{
+  display:flex;align-items:center;gap:.3rem;flex-wrap:wrap;
+  font-size:.82rem;color:var(--muted);margin-left:1.5rem;margin-bottom:.5rem;
+}
+.range-row input[type="number"]{width:3.5rem;text-align:center;padding:.18rem .3rem}
+
+/* ── HOME ──────────────────────────────────────────────────────────────── */
+#home{max-width:520px}
+
+.player-hero{
+  display:flex;align-items:center;gap:1rem;
+  padding:.9rem 1.1rem;
+  background:rgba(255,203,5,.04);
+  border:1px solid var(--glass-border-gold);
+  border-radius:var(--radius);margin-bottom:1.1rem;
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+}
+.hero-avatar{font-size:2.4rem;line-height:1;filter:drop-shadow(0 0 8px rgba(255,203,5,.5))}
+.hero-info .hero-name{font-family:'IBM Plex Mono',monospace;font-size:1rem;font-weight:700;color:var(--gold);text-shadow:var(--gold-glow)}
+.hero-info .hero-subtitle{font-size:.78rem;color:var(--muted);margin-top:.15rem}
+.hero-chips{display:flex;gap:.5rem;margin-top:.4rem;flex-wrap:wrap}
+.hchip{
+  font-size:.72rem;font-weight:600;letter-spacing:.05em;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  border-radius:2px;padding:.12rem .45rem;color:var(--ink);
+}
+.hchip.crimson{background:rgba(76,143,224,.1);border-color:rgba(76,143,224,.3);color:var(--crimson)}
+.hchip.gold{background:rgba(255,203,5,.1);border-color:rgba(255,203,5,.35);color:var(--gold)}
+
+.new-player-row{display:flex;gap:.5rem;margin-top:.5rem}
+#newPlayerName{flex:1}
+
+/* ── GAME ──────────────────────────────────────────────────────────────── */
+#game{
+  display:none;width:100%;max-width:540px;padding:1.5rem 2rem 4rem;
+  position:relative;z-index:10;
+}
+#game.active{display:block}
+
+#gameHeader{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem}
+#gameGold{font-size:.9rem;color:var(--gold);font-weight:700}
+#gameRankBadge{font-size:.78rem;color:var(--muted);letter-spacing:.05em}
+
+.timer-wrap{text-align:center;margin-bottom:.4rem}
+#gameTimer{
+  font-family:'IBM Plex Mono',monospace;font-size:4rem;font-weight:900;
+  color:var(--crimson);text-shadow:var(--crimson-glow);
+  font-variant-numeric:tabular-nums;line-height:1;
+  transition:color .3s,text-shadow .3s;
+}
+#gameTimer.safe{color:var(--gold);text-shadow:var(--gold-glow)}
+
+#timerBar{height:3px;background:rgba(255,255,255,.07);border-radius:2px;margin:.5rem 0 .7rem;overflow:hidden}
+#timerFill{height:100%;background:var(--crimson);border-radius:2px;box-shadow:0 0 8px var(--crimson);transition:width 1s linear,background .5s}
+#timerFill.safe{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+
+#gameScore{
+  text-align:center;font-size:.88rem;color:var(--muted);margin-bottom:2rem;
+  font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+}
+
+#gameProblem{
+  font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:2.8rem;
+  color:var(--ink);text-align:center;margin-bottom:1.4rem;min-height:3.5rem;
+  transition:opacity .1s,transform .1s;
+  text-shadow:0 0 30px rgba(255,255,255,.1);
+}
+#gameProblem.slash-out{opacity:0;transform:translateY(-16px) skewX(-6deg)}
+#gameProblem.slash-in{animation:slashIn .14s ease-out both}
+
+#gameAnswer{
+  display:block;margin:0 auto;
+  font-family:'IBM Plex Mono',monospace;font-size:2rem;font-weight:700;
+  width:10rem;text-align:center;
+  background:rgba(255,255,255,.04);
+  border:2px solid rgba(255,255,255,.12);
+  border-radius:4px;color:var(--ink);padding:.5rem;outline:none;
+  transition:border-color .15s,box-shadow .15s;
+}
+#gameAnswer:focus{border-color:rgba(255,203,5,.55);box-shadow:0 0 0 3px rgba(255,203,5,.08),var(--gold-glow)}
+#gameAnswer.wrong{border-color:var(--crimson);background:rgba(76,143,224,.1);animation:shake .35s ease}
+
+#streakDisplay{
+  text-align:center;min-height:2rem;margin-top:.7rem;
+  font-family:'IBM Plex Mono',monospace;font-size:.85rem;font-weight:700;
+  color:var(--gold);letter-spacing:.08em;text-shadow:var(--gold-glow);
+}
+#streakDisplay.pop{animation:streakPop .3s ease}
+
+/* ── RANK-UP overlay ───────────────────────────────────────────────────── */
+#rankUpOverlay{
+  display:none;position:fixed;inset:0;z-index:900;
+  flex-direction:column;align-items:center;justify-content:center;
+  background:rgba(0,0,0,.88);text-align:center;
+}
+#rankUpOverlay.show{display:flex;animation:goldFlash .7s ease}
+.ru-label{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
+.ru-rank{font-family:'Fraunces',serif;font-size:3rem;font-weight:900;color:var(--gold);text-shadow:var(--gold-glow);animation:rankBounce .7s .3s both}
+.ru-sub{font-size:1rem;color:var(--muted);margin:.4rem 0 1.5rem;animation:rankBounce .7s .5s both}
+
+/* ── RESULTS ───────────────────────────────────────────────────────────── */
+#results{max-width:600px}
+
+.gold-earned{
+  font-family:'IBM Plex Mono',monospace;font-size:1.5rem;font-weight:900;
+  color:var(--gold);text-shadow:var(--gold-glow);
+  text-align:center;margin-bottom:.6rem;animation:streakPop .5s ease;
+}
+.rankup-banner{
+  font-family:'IBM Plex Mono',monospace;font-size:.88rem;font-weight:700;
+  color:var(--crimson);text-shadow:var(--crimson-glow);
+  text-align:center;letter-spacing:.1em;margin-bottom:.6rem;
+}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:.55rem;margin-bottom:1rem}
+.stat-box{
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);
+  border-radius:var(--radius);padding:.7rem .5rem;text-align:center;
+}
+.stat-box .val{font-family:'IBM Plex Mono',monospace;font-size:1.6rem;font-weight:700;color:var(--gold)}
+.stat-box .lbl{font-size:.66rem;color:var(--muted);margin-top:.2rem;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+
+/* ── STATS ─────────────────────────────────────────────────────────────── */
+#stats{max-width:680px}
+
+.period-btns{display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:.8rem}
+.period-btn{
+  padding:.26rem .7rem;border:1px solid rgba(255,255,255,.1);border-radius:3px;
+  font-size:.78rem;font-family:'Instrument Sans',sans-serif;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;cursor:pointer;background:rgba(255,255,255,.03);color:var(--muted);
+  transition:all .15s;
+}
+.period-btn:hover,.period-btn.active{color:var(--gold);border-color:rgba(255,203,5,.4);background:rgba(255,203,5,.07)}
+
+.ops-table,.history-table{width:100%;border-collapse:collapse;font-size:.82rem}
+.ops-table th,.ops-table td,.history-table th,.history-table td{
+  border:1px solid rgba(255,255,255,.07);padding:.38rem .5rem;text-align:center;
+}
+.ops-table th,.history-table th{
+  background:rgba(76,143,224,.08);color:var(--crimson);font-family:'IBM Plex Mono',monospace;
+  font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;
+}
+.ops-table td,.history-table td{color:var(--ink)}
+.history-table th:hover{background:rgba(76,143,224,.15)}
+
+.player-toggle{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.6rem}
+.player-chip{
+  padding:.22rem .65rem;border:1px solid rgba(255,255,255,.1);border-radius:999px;
+  font-size:.78rem;cursor:pointer;background:rgba(255,255,255,.03);color:var(--muted);
+  transition:all .15s;font-weight:600;
+}
+.player-chip.active{color:var(--gold);border-color:rgba(255,203,5,.4);background:rgba(255,203,5,.07)}
+
+.pagination{display:flex;gap:.4rem;align-items:center;margin-top:.6rem;flex-wrap:wrap}
+.page-info{font-size:.8rem;color:var(--muted)}
+
+/* ── SHOP ──────────────────────────────────────────────────────────────── */
+#shop{max-width:680px}
+
+.shop-tabs{display:flex;gap:0;margin-bottom:1.1rem;border:1px solid var(--glass-border);border-radius:var(--radius);overflow:hidden}
+.shop-tab{
+  flex:1;padding:.55rem;text-align:center;cursor:pointer;
+  background:rgba(255,255,255,.02);color:var(--muted);
+  font-family:'IBM Plex Mono',monospace;font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  border:none;transition:all .15s;
+}
+.shop-tab:not(:last-child){border-right:1px solid var(--glass-border)}
+.shop-tab.active{background:rgba(76,143,224,.12);color:var(--crimson)}
+
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:.7rem}
+.shop-item{
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);
+  border-radius:var(--radius);padding:.9rem .7rem;text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:.35rem;
+  transition:border-color .2s,background .2s;
+}
+.shop-item:hover{border-color:rgba(255,203,5,.28);background:rgba(255,203,5,.03)}
+.shop-item.owned{border-color:rgba(255,203,5,.22)}
+.shop-item.equipped{border-color:rgba(255,203,5,.5);background:rgba(255,203,5,.05);box-shadow:0 0 16px rgba(255,203,5,.1)}
+.si-icon{font-size:2rem;line-height:1;filter:drop-shadow(0 0 6px rgba(255,203,5,.3))}
+.si-name{font-family:'IBM Plex Mono',monospace;font-size:.68rem;font-weight:700;color:var(--ink);letter-spacing:.05em}
+.si-cost{font-size:.75rem;color:var(--gold);font-weight:700}
+.si-desc{font-size:.7rem;color:var(--muted);line-height:1.3}
+.si-badge{font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+
+.shop-gold{
+  font-family:'IBM Plex Mono',monospace;font-size:1rem;font-weight:700;
+  color:var(--gold);text-shadow:var(--gold-glow);
+}
+.shop-gold.tick{animation:goldTick .3s ease}
+
+/* ── Keyframes ─────────────────────────────────────────────────────────── */
+@keyframes slashIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-10px)}40%{transform:translateX(9px)}
+  60%{transform:translateX(-6px)}80%{transform:translateX(6px)}
+}
+@keyframes streakPop{
+  0%{transform:scale(.65);opacity:0}
+  60%{transform:scale(1.15)}
+  100%{transform:scale(1);opacity:1}
+}
+@keyframes rankBounce{
+  0%{transform:scale(0) rotate(-8deg);opacity:0}
+  60%{transform:scale(1.18) rotate(2deg)}
+  100%{transform:scale(1) rotate(0);opacity:1}
+}
+@keyframes goldFlash{
+  0%,100%{background:rgba(0,0,0,.88)}
+  35%{background:rgba(60,40,0,.82)}
+}
+@keyframes goldTick{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.22);text-shadow:0 0 20px rgba(255,203,5,1)}
+}
+@keyframes visorglow{
+  0%,100%{opacity:.9}
+  50%{opacity:.6}
+}
+@keyframes bladepulse{
+  0%,100%{filter:drop-shadow(0 0 6px #4c8fe0) drop-shadow(0 0 18px rgba(76,143,224,.6))}
+  50%{filter:drop-shadow(0 0 10px #4c8fe0) drop-shadow(0 0 30px rgba(76,143,224,.9))}
+}
+@keyframes floatMath{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+@keyframes particleDrift{
+  0%{transform:translate(0,0);opacity:.5}
+  100%{transform:translate(var(--dx),var(--dy));opacity:0}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}
+@media(max-width:768px){
+  .page,#game{padding:1.2rem 1rem 4rem}
+  h1{font-size:1.5rem}
+  #gameProblem{font-size:2rem}
+  #gameTimer{font-size:3rem}
+  #gameAnswer{font-size:1.5rem;width:8rem}
+  .shop-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+}
+@media(max-width:480px){
+  #nav{padding:0 1rem}
+  .nav-brand{font-size:1rem}
+  .nav-btn{padding:.28rem .55rem;font-size:.78rem}
+}
+
+/* ── Theme: Cherry Blossom ──────────────────────────────────────────────── */
+[data-theme="cherry"]{
+  --bg:#0a0a14;--crimson:#7fc4ff;--gold:#E6B705;
+  --glass:rgba(13,13,22,0.82);
+  --glass-border:rgba(127,196,255,0.22);--glass-border-gold:rgba(230,183,5,0.28);
+}
+/* ── Theme: Blood Moon ──────────────────────────────────────────────────── */
+[data-theme="blood"]{
+  --bg:#0a0f0b;--crimson:#30D158;--gold:#8ce99a;
+  --glass:rgba(10,15,11,0.85);
+  --glass-border:rgba(48,209,88,0.25);--glass-border-gold:rgba(140,233,154,0.25);
+}
+/* ── Theme: Ancient Scroll ──────────────────────────────────────────────── */
+[data-theme="scroll"]{
+  --bg:#0c0c0e;--crimson:#f2f2f2;--gold:#d4d7de;
+  --glass:rgba(16,16,18,0.84);
+  --glass-border:rgba(242,242,242,0.18);--glass-border-gold:rgba(212,215,222,0.25);
+}
+</style>
+</head>
+<body>
+
+<!-- ── Background: Math Rain ── -->
+<canvas id="rain"></canvas>
+
+
+<!-- Vignette -->
+<div id="vignette"></div>
+
+<!-- ── Nav ── -->
+<nav id="nav">
+  <div class="nav-brand">MATH<span> DOJO</span></div>
+  <div style="display:flex;align-items:center;gap:.1rem">
+    <div class="nav-links">
+      <button class="nav-btn active" id="navHome" onclick="showHome()">Dojo</button>
+      <button class="nav-btn" id="navStats" onclick="showStats()">Records</button>
+      <button class="nav-btn" id="navShop" onclick="showShop()">Armory</button>
+    </div>
+    <div class="nav-player-chip" id="navPlayerChip" style="display:none">
+      <span id="navPlayerAvatar"></span>
+      <span id="navPlayerName"></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ── App ── -->
+<div id="app">
+
+<!-- ══ HOME ══ -->
+<div id="home" class="page active">
+  <div style="margin-bottom:.4rem">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:.65rem;letter-spacing:.3em;color:var(--crimson);text-transform:uppercase;margin-bottom:.3rem">Practice Arena</div>
+    <h1>Math Dojo</h1>
+    <p style="margin-bottom:1.2rem">A training arena where quant instincts are forged through arithmetic. Solve as many problems as possible before time runs out.</p>
+  </div>
+
+  <div id="playerHero" class="player-hero" style="display:none">
+    <div class="hero-avatar" id="heroAvatar">⚔️</div>
+    <div class="hero-info">
+      <div class="hero-name" id="heroName"></div>
+      <div class="hero-subtitle" id="heroSubtitle"></div>
+      <div class="hero-chips">
+        <span class="hchip crimson" id="heroRank"></span>
+        <span class="hchip gold" id="heroGold"></span>
+        <span class="hchip" id="heroXP"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="glass">
+    <div class="panel-label">Select Warrior</div>
+    <select id="playerList" style="width:100%;margin-bottom:.6rem" onchange="onPlayerSelect()">
+      <option value="">— choose warrior —</option>
+    </select>
+    <div class="new-player-row">
+      <input type="text" id="newPlayerName" placeholder="New warrior name…" maxlength="30">
+      <button class="btn btn-sm" onclick="createPlayer()">Enlist</button>
+    </div>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem">
+      <button class="btn btn-sm btn-danger" id="deleteBtn" style="display:none" onclick="deletePlayer()">Delete</button>
+      <button class="btn btn-sm" onclick="exportProfile()">Export</button>
+      <label class="btn btn-sm" style="cursor:pointer">Import
+        <input type="file" accept=".json" style="display:none" onchange="importProfile(event)">
+      </label>
+    </div>
+  </div>
+
+  <div class="glass">
+    <div class="panel-label">Training Configuration</div>
+
+    <label><input type="checkbox" id="opAdd" checked> Addition</label>
+    <div class="range-row">
+      (<input type="number" id="addA1" value="2" min="1"> to <input type="number" id="addA2" value="100" min="1">)
+      + (<input type="number" id="addB1" value="2" min="1"> to <input type="number" id="addB2" value="100" min="1">)
+    </div>
+    <label><input type="checkbox" id="opSub" checked> Subtraction</label>
+    <p style="margin-left:1.5rem;font-size:.78rem;margin-bottom:.5rem">Addition in reverse — result always positive.</p>
+    <label><input type="checkbox" id="opMul" checked> Multiplication</label>
+    <div class="range-row">
+      (<input type="number" id="mulA1" value="2" min="1"> to <input type="number" id="mulA2" value="12" min="1">)
+      × (<input type="number" id="mulB1" value="2" min="1"> to <input type="number" id="mulB2" value="100" min="1">)
+    </div>
+    <label><input type="checkbox" id="opDiv" checked> Division</label>
+    <p style="margin-left:1.5rem;font-size:.78rem;margin-bottom:.5rem">Multiplication in reverse — whole-number answers only.</p>
+
+    <div class="row" style="margin-top:.5rem">
+      <span style="color:var(--muted);font-size:.88rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em">Duration</span>
+      <select id="duration">
+        <option value="30">30 sec</option>
+        <option value="60">60 sec</option>
+        <option value="120" selected>120 sec</option>
+        <option value="180">180 sec</option>
+        <option value="300">300 sec</option>
+        <option value="600">600 sec</option>
+      </select>
+    </div>
+    <div class="row-end">
+      <button class="btn btn-gold" id="startBtn" onclick="startGame()" disabled>Enter Dojo ⚔</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ GAME ══ -->
+<div id="game" class="page">
+  <div id="gameHeader">
+    <span id="gameRankBadge"></span>
+    <span id="gameGold">🪙 0</span>
+  </div>
+  <div class="timer-wrap">
+    <div id="gameTimer">2:00</div>
+  </div>
+  <div id="timerBar"><div id="timerFill"></div></div>
+  <div id="gameScore">Score: 0 &nbsp;·&nbsp; Attempted: 0</div>
+  <div id="gameProblem"></div>
+  <input type="number" inputmode="numeric" id="gameAnswer"
+    autocomplete="off" autocorrect="off" spellcheck="false" placeholder="?">
+  <div id="streakDisplay"></div>
+</div>
+
+<!-- ══ RESULTS ══ -->
+<div id="results" class="page">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.3em;color:var(--crimson);margin-bottom:.3rem;text-transform:uppercase">Battle Complete</div>
+  <h1 style="margin-bottom:.8rem">Results</h1>
+  <div id="rankUpBanner" style="display:none" class="rankup-banner"></div>
+  <div id="goldEarned" class="gold-earned"></div>
+  <div class="stat-grid" id="resultCards"></div>
+  <div class="glass">
+    <div class="panel-label">By Technique</div>
+    <table class="ops-table" id="opsTable">
+      <thead><tr><th>Op</th><th>Correct</th><th>Attempted</th><th>Accuracy</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="glass">
+    <div class="panel-label">Score Progression</div>
+    <canvas id="resultChartCanvas" height="200"></canvas>
+  </div>
+  <div class="row-end">
+    <button class="btn" onclick="showHome()">← Dojo</button>
+    <button class="btn btn-gold" onclick="showStats()">Hall of Records</button>
+  </div>
+</div>
+
+<!-- ══ STATS ══ -->
+<div id="stats" class="page">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.3em;color:var(--crimson);margin-bottom:.3rem;text-transform:uppercase">Hall of Records</div>
+  <h1 style="margin-bottom:1.1rem">Hall of Records</h1>
+
+  <div class="glass">
+    <div class="panel-label">Warriors</div>
+    <div class="player-toggle" id="playerToggle"></div>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem">
+      <button class="btn btn-sm" onclick="exportProfile()">Export</button>
+      <label class="btn btn-sm" style="cursor:pointer">Import
+        <input type="file" accept=".json" style="display:none" onchange="importProfile(event)">
+      </label>
+    </div>
+  </div>
+  <div class="glass">
+    <div class="panel-label">All-Time Summary</div>
+    <div class="stat-grid" id="summaryCards"></div>
+  </div>
+  <div class="glass">
+    <div class="panel-label">By Technique</div>
+    <table class="ops-table" id="allOpsTable">
+      <thead><tr><th>Op</th><th>Games</th><th>Avg</th><th>Best</th><th>Accuracy</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="glass">
+    <div class="panel-label">Score Progression</div>
+    <div class="period-btns">
+      <button class="period-btn active" onclick="setPeriod('1W',this)">1W</button>
+      <button class="period-btn" onclick="setPeriod('1M',this)">1M</button>
+      <button class="period-btn" onclick="setPeriod('3M',this)">3M</button>
+      <button class="period-btn" onclick="setPeriod('1Y',this)">1Y</button>
+      <button class="period-btn" onclick="setPeriod('All',this)">All</button>
+    </div>
+    <canvas id="chartCanvas" height="220"></canvas>
+  </div>
+  <div class="glass">
+    <div class="panel-label">Session History</div>
+    <table class="history-table">
+      <thead><tr>
+        <th onclick="sortHistory('date')">Date</th>
+        <th onclick="sortHistory('score')">Score</th>
+        <th onclick="sortHistory('accuracy')">Accuracy</th>
+        <th>Duration</th>
+        <th>Warrior</th>
+      </tr></thead>
+      <tbody id="historyBody"></tbody>
+    </table>
+    <div class="pagination" id="pagination"></div>
+  </div>
+</div>
+
+<!-- ══ SHOP ══ -->
+<div id="shop" class="page">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.3em;color:var(--crimson);margin-bottom:.3rem;text-transform:uppercase">Armory</div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem">
+    <h1>Armory</h1>
+    <span class="shop-gold" id="shopGoldDisplay">🪙 0</span>
+  </div>
+  <p style="margin-bottom:1rem">Spend your gold to unlock new avatars, titles, and visual themes.</p>
+
+  <div class="shop-tabs">
+    <button class="shop-tab active" onclick="switchShopTab('avatars',this)">Avatars</button>
+    <button class="shop-tab" onclick="switchShopTab('titles',this)">Titles</button>
+    <button class="shop-tab" onclick="switchShopTab('themes',this)">Themes</button>
+  </div>
+  <div id="shopAvatars" class="shop-grid"></div>
+  <div id="shopTitles"  class="shop-grid" style="display:none"></div>
+  <div id="shopThemes"  class="shop-grid" style="display:none"></div>
+</div>
+
+</div><!-- /#app -->
+
+<!-- ── Rank-up overlay ── -->
+<div id="rankUpOverlay">
+  <div class="ru-label">Rank Achieved</div>
+  <div class="ru-rank" id="rankUpName"></div>
+  <div class="ru-sub" id="rankUpSub"></div>
+  <button class="btn btn-gold" onclick="closeRankUp()">Continue ⚔</button>
+</div>
+
+<script>
+// ── Catalogue ──────────────────────────────────────────────────────────────
+const AVATARS=[
+  {id:'sword', icon:'⚔️', name:'Ashigaru',  cost:0   },
+  {id:'ninja', icon:'🥷', name:'Shinobi',   cost:100 },
+  {id:'dragon',icon:'🐉', name:'Ryū',       cost:250 },
+  {id:'oni',   icon:'👹', name:'Oni',       cost:400 },
+  {id:'eagle', icon:'🦅', name:'Karasu',    cost:700 },
+  {id:'crown', icon:'👑', name:'Shogun',    cost:1000},
+];
+const TITLES=[
+  {id:'swift',      name:'Hayate no Ken',   sub:'Gale Blade',         cost:150},
+  {id:'iron',       name:'Tetsu no Kokoro', sub:'Iron Mind',          cost:150},
+  {id:'storm',      name:'Arashi',          sub:'Silent Storm',       cost:300},
+  {id:'musashi',    name:'Musashi no Michi',sub:'Way of the Sword',   cost:500},
+  {id:'mutenichi',  name:'Mutenichi-ryū',   sub:'Peerless Style',     cost:800},
+];
+const THEMES=[
+  {id:'dojo',   name:'Dojo',           cost:0,   desc:'Crimson & gold. The classic.'},
+  {id:'cherry', name:'Deep Blue',      cost:400, desc:'Michigan blue hour. Cool & calm.'},
+  {id:'blood',  name:'Signal',         cost:600, desc:'Clearance green. Market open.'},
+  {id:'scroll', name:'Terminal',       cost:500, desc:'Monochrome. Pure quant mode.'},
+];
+const RANKS=[
+  {name:'Ashigaru', icon:'⚔️', sub:'足軽 · Foot Soldier',    min:0   },
+  {name:'Samurai',  icon:'🗡️', sub:'侍 · Warrior',           min:100 },
+  {name:'Hatamoto', icon:'🏹', sub:'旗本 · Bannerman',        min:300 },
+  {name:'Kengo',    icon:'🔱', sub:'剣豪 · Sword Saint',      min:600 },
+  {name:'Daimyo',   icon:'🛡️', sub:'大名 · Feudal Lord',      min:1100},
+  {name:'Shogun',   icon:'👑', sub:'将軍 · Supreme Commander',min:2000},
+];
+function getRank(xp){return[...RANKS].reverse().find(r=>xp>=r.min)||RANKS[0]}
+
+// ── Storage ────────────────────────────────────────────────────────────────
+const PK='zetamac_players',SK='zetamac_settings';
+function loadPlayers(){try{return JSON.parse(localStorage.getItem(PK))||{}}catch{return{}}}
+function savePlayers(p){localStorage.setItem(PK,JSON.stringify(p))}
+function loadSettings(){try{return JSON.parse(localStorage.getItem(SK))||{}}catch{return{}}}
+function saveSettings(s){localStorage.setItem(SK,JSON.stringify(s))}
+
+function migratePlayer(p){
+  if(p.gold===undefined)p.gold=0;
+  if(p.totalGoldEarned===undefined)p.totalGoldEarned=0;
+  if(p.xp===undefined)p.xp=p.sessions?p.sessions.reduce((a,s)=>a+s.score,0):0;
+  if(!p.avatar)p.avatar='sword';
+  if(!p.title)p.title=null;
+  if(!p.activeTheme)p.activeTheme='dojo';
+  if(!p.unlockedAvatars)p.unlockedAvatars=['sword'];
+  if(!p.unlockedTitles)p.unlockedTitles=[];
+  if(!p.unlockedThemes)p.unlockedThemes=['dojo'];
+  if(!p.sessions)p.sessions=[];
+  return p;
+}
+
+// ── State ──────────────────────────────────────────────────────────────────
+let activePlayer=null;
+let gameInterval=null,timeLeft=120,totalTime=120;
+let score=0,attempted=0,streak=0,goldThisGame=0;
+let opStats={};let currentProblem=null;
+let currentPeriod='1W',historySort={key:'date',asc:false},historyPage=0;
+const PAGE_SIZE=10;let statsFilter=new Set();
+let chartInstance=null,resultChartInstance=null;
+const COLORS=['#FFCB05','#4c8fe0','#003B72','#8a8f98','#f2f2f2','#E6B705'];
+
+// ── Math Rain ─────────────────────────────────────────────────────────────
+(function initRain(){
+  const c=document.getElementById('rain');
+  const ctx=c.getContext('2d');
+  const chars='∫∑πΔ√∞∂∇×÷≠≈±αβγλμσφψω0123456789+-=[]{}アイウサムライ数学道力';
+  const cols=[];const W=()=>c.width,H=()=>c.height;
+  function resize(){c.width=innerWidth;c.height=innerHeight;cols.length=0;const n=Math.floor(W()/18);for(let i=0;i<n;i++)cols.push({y:Math.random()*H(),speed:1.5+Math.random()*3,gold:Math.random()>.7})}
+  resize();window.addEventListener('resize',resize);
+  function draw(){
+    ctx.fillStyle='rgba(10,10,12,0.2)';ctx.fillRect(0,0,W(),H());
+    cols.forEach((col,i)=>{
+      const ch=chars[Math.floor(Math.random()*chars.length)];
+      const x=i*18;
+      ctx.font='13px monospace';
+      // head char bright
+      ctx.fillStyle=col.gold?'rgba(255,203,5,0.85)':'rgba(76,143,224,0.7)';
+      ctx.fillText(ch,x,col.y);
+      // trail
+      ctx.fillStyle=col.gold?'rgba(255,203,5,0.18)':'rgba(76,143,224,0.14)';
+      ctx.fillText(chars[Math.floor(Math.random()*chars.length)],x,col.y-18);
+      col.y+=col.speed;
+      if(col.y>H()){col.y=0;col.gold=Math.random()>.7;col.speed=1.5+Math.random()*3}
+    });
+  }
+  setInterval(draw,50);
+})();
+
+// ── Nav & Pages ────────────────────────────────────────────────────────────
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  ['navHome','navStats','navShop'].forEach(n=>document.getElementById(n).classList.remove('active'));
+  const map={home:'navHome',stats:'navStats',shop:'navShop'};
+  if(map[id])document.getElementById(map[id]).classList.add('active');
+  window.scrollTo(0,0);
+}
+function showHome(){populatePlayerList();loadSettingsUI();renderPlayerHero();showPage('home')}
+function showStats(){renderStats();showPage('stats')}
+function showShop(){if(!activePlayer)return alert('Select a warrior first.');renderShop();showPage('shop')}
+
+function applyTheme(t){document.body.dataset.theme=(t==='dojo')?'':t}
+
+function updateNavChip(){
+  const chip=document.getElementById('navPlayerChip');
+  if(!activePlayer){chip.style.display='none';return}
+  const players=loadPlayers();const p=migratePlayer(players[activePlayer]||{});
+  const av=AVATARS.find(a=>a.id===p.avatar)||AVATARS[0];
+  document.getElementById('navPlayerAvatar').textContent=av.icon;
+  document.getElementById('navPlayerName').textContent=activePlayer;
+  chip.style.display='flex';
+}
+
+// ── Player Hero ─────────────────────────────────────────────────────────
+function renderPlayerHero(){
+  const hero=document.getElementById('playerHero');
+  if(!activePlayer){hero.style.display='none';return}
+  const players=loadPlayers();const p=migratePlayer(players[activePlayer]||{});
+  const av=AVATARS.find(a=>a.id===p.avatar)||AVATARS[0];
+  const rank=getRank(p.xp);
+  document.getElementById('heroAvatar').textContent=av.icon;
+  document.getElementById('heroName').textContent=activePlayer;
+  const titleObj=TITLES.find(t=>t.id===p.title);
+  document.getElementById('heroSubtitle').textContent=titleObj?`${titleObj.name} · ${titleObj.sub}`:rank.sub;
+  document.getElementById('heroRank').textContent=rank.icon+' '+rank.name;
+  document.getElementById('heroGold').textContent='🪙 '+p.gold;
+  document.getElementById('heroXP').textContent=p.xp+' XP';
+  hero.style.display='flex';
+  updateNavChip();
+}
+
+// ── Home ──────────────────────────────────────────────────────────────────
+function populatePlayerList(){
+  const players=loadPlayers();const sel=document.getElementById('playerList');
+  sel.innerHTML='<option value="">— choose warrior —</option>';
+  Object.keys(players).sort().forEach(name=>{
+    const opt=document.createElement('option');
+    opt.value=name;opt.textContent=name;
+    if(name===activePlayer)opt.selected=true;
+    sel.appendChild(opt);
+  });
+  updateStartBtn();
+}
+function onPlayerSelect(){
+  const val=document.getElementById('playerList').value;
+  activePlayer=val||null;
+  renderPlayerHero();
+  if(activePlayer){const players=loadPlayers();const p=migratePlayer(players[activePlayer]);applyTheme(p.activeTheme||'dojo')}
+  updateStartBtn();
+}
+function updateStartBtn(){
+  document.getElementById('startBtn').disabled=!activePlayer;
+  document.getElementById('deleteBtn').style.display=activePlayer?'inline-flex':'none';
+}
+function createPlayer(){
+  const name=document.getElementById('newPlayerName').value.trim();
+  if(!name)return alert('Enter a name.');
+  const players=loadPlayers();
+  if(players[name])return alert('Warrior already exists.');
+  players[name]=migratePlayer({sessions:[]});
+  savePlayers(players);activePlayer=name;
+  document.getElementById('newPlayerName').value='';
+  populatePlayerList();renderPlayerHero();
+}
+function deletePlayer(){
+  if(!activePlayer)return;
+  if(!confirm(`Delete "${activePlayer}" and all records?`))return;
+  const players=loadPlayers();delete players[activePlayer];savePlayers(players);
+  activePlayer=null;applyTheme('dojo');populatePlayerList();renderPlayerHero();updateNavChip();
+}
+function exportProfile(){
+  if(!activePlayer)return alert('Select a warrior first.');
+  const players=loadPlayers();
+  const blob=new Blob([JSON.stringify({player:activePlayer,...players[activePlayer]},null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=`mathdojo_${activePlayer}.json`;a.click();
+}
+function importProfile(event){
+  const file=event.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try{
+      const data=JSON.parse(e.target.result);
+      if(!data.player||!Array.isArray(data.sessions))throw new Error();
+      const players=loadPlayers();
+      if(!players[data.player])players[data.player]=migratePlayer({});
+      const existing=new Set(players[data.player].sessions.map(s=>s.date));
+      data.sessions.forEach(s=>{if(!existing.has(s.date))players[data.player].sessions.push(s)});
+      ['gold','totalGoldEarned','xp','avatar','title','activeTheme','unlockedAvatars','unlockedTitles','unlockedThemes']
+        .forEach(k=>{if(data[k]!==undefined&&players[data.player][k]===undefined)players[data.player][k]=data[k]});
+      savePlayers(players);alert(`Imported "${data.player}".`);populatePlayerList();
+    }catch{alert('Invalid file.')}
+  };
+  reader.readAsText(file);event.target.value='';
+}
+
+// ── Settings ──────────────────────────────────────────────────────────────
+function loadSettingsUI(){
+  const s=loadSettings();if(!Object.keys(s).length)return;
+  const set=(id,v)=>{const el=document.getElementById(id);if(el)el.value=v};
+  const chk=(id,v)=>{const el=document.getElementById(id);if(el)el.checked=v};
+  if(s.opAdd!==undefined)chk('opAdd',s.opAdd);if(s.opSub!==undefined)chk('opSub',s.opSub);
+  if(s.opMul!==undefined)chk('opMul',s.opMul);if(s.opDiv!==undefined)chk('opDiv',s.opDiv);
+  ['addA1','addA2','addB1','addB2','mulA1','mulA2','mulB1','mulB2','duration']
+    .forEach(id=>{if(s[id])set(id,s[id])});
+}
+function readSettingsUI(){
+  const g=id=>document.getElementById(id);
+  return{
+    opAdd:g('opAdd').checked,opSub:g('opSub').checked,
+    opMul:g('opMul').checked,opDiv:g('opDiv').checked,
+    addA1:+g('addA1').value,addA2:+g('addA2').value,
+    addB1:+g('addB1').value,addB2:+g('addB2').value,
+    mulA1:+g('mulA1').value,mulA2:+g('mulA2').value,
+    mulB1:+g('mulB1').value,mulB2:+g('mulB2').value,
+    duration:+g('duration').value,
+  };
+}
+
+// ── Game ──────────────────────────────────────────────────────────────────
+function startGame(){
+  if(!activePlayer)return;
+  const s=readSettingsUI();
+  const ops=[s.opAdd&&'+',s.opSub&&'-',s.opMul&&'×',s.opDiv&&'÷'].filter(Boolean);
+  if(!ops.length)return alert('Enable at least one operation.');
+  saveSettings(s);
+  score=0;attempted=0;streak=0;goldThisGame=0;lastStreakMilestone=0;
+  opStats={'+':{ c:0,a:0},'-':{c:0,a:0},'×':{c:0,a:0},'÷':{c:0,a:0}};
+  timeLeft=totalTime=s.duration;
+
+  const players=loadPlayers();const p=migratePlayer(players[activePlayer]);
+  const rank=getRank(p.xp);
+  document.getElementById('gameRankBadge').textContent=rank.icon+' '+rank.name+'  '+rank.sub;
+  document.getElementById('gameGold').textContent='🪙 '+p.gold;
+  updateTimerDisplay();updateScoreDisplay();
+  document.getElementById('streakDisplay').textContent='';
+  showPage('game');
+
+  const ansEl=document.getElementById('gameAnswer');
+  ansEl.classList.remove('wrong');ansEl.value='';
+  // small delay so page render completes before focus
+  setTimeout(()=>ansEl.focus(),80);
+  nextProblem(s,ops);
+  ansEl.oninput=()=>checkAnswer(s,ops);
+
+  gameInterval=setInterval(()=>{timeLeft--;updateTimerDisplay();if(timeLeft<=0)endGame(s)},1000);
+}
+
+function ri(min,max){return Math.floor(Math.random()*(max-min+1))+min}
+
+function generateProblem(s,ops){
+  const op=ops[Math.floor(Math.random()*ops.length)];
+  let a,b,answer,display;
+  if(op==='+'){a=ri(s.addA1,s.addA2);b=ri(s.addB1,s.addB2);answer=a+b;display=`${a} + ${b}`}
+  else if(op==='-'){a=ri(s.addA1,s.addA2);b=ri(s.addB1,s.addB2);const c=a+b;answer=b;display=`${c} − ${a}`}
+  else if(op==='×'){a=ri(s.mulA1,s.mulA2);b=ri(s.mulB1,s.mulB2);answer=a*b;display=`${a} × ${b}`}
+  else{a=ri(s.mulA1,s.mulA2);b=ri(s.mulB1,s.mulB2);answer=b;display=`${a*b} ÷ ${a}`}
+  return{op,display,answer};
+}
+
+function nextProblem(s,ops){
+  const ansEl=document.getElementById('gameAnswer');
+  ansEl.classList.remove('wrong');ansEl.value='';
+  currentProblem=generateProblem(s,ops);
+  document.getElementById('gameProblem').textContent=currentProblem.display;
+}
+
+function checkAnswer(s,ops){
+  const ansEl=document.getElementById('gameAnswer');
+  const val=parseInt(ansEl.value,10);if(isNaN(val))return;
+  const op=currentProblem.op;attempted++;opStats[op].a++;
+  if(val===currentProblem.answer){
+    score++;opStats[op].c++;streak++;
+    goldThisGame+=1+(streak>=3?0.5:0);
+    updateScoreDisplay();updateStreakDisplay();nextProblem(s,ops);
+  }else if(ansEl.value.length>=String(currentProblem.answer).length){
+    ansEl.classList.add('wrong');void ansEl.offsetWidth;
+    if(streak>0){streak=0;updateStreakDisplay()}
+  }
+}
+
+function updateTimerDisplay(){
+  const m=Math.floor(timeLeft/60),sc=String(timeLeft%60).padStart(2,'0');
+  const el=document.getElementById('gameTimer');el.textContent=`${m}:${sc}`;
+  const safe=timeLeft>totalTime*.5;
+  el.classList.toggle('safe',safe);
+  const fill=document.getElementById('timerFill');
+  fill.style.width=(timeLeft/totalTime*100)+'%';
+  fill.classList.toggle('safe',safe);
+}
+function updateScoreDisplay(){
+  document.getElementById('gameScore').textContent=`Score: ${score}  ·  Attempted: ${attempted}  ·  🪙 ${Math.floor(goldThisGame)}`;
+}
+
+let lastStreakMilestone=0;
+const STREAK_MILESTONES=[3,5,10,15,20,25,30,40,50];
+function updateStreakDisplay(){
+  const el=document.getElementById('streakDisplay');
+  if(streak===0){el.textContent='';lastStreakMilestone=0;return}
+  const stars=streak>=20?'✦✦✦✦✦':streak>=10?'✦✦✦✦':streak>=5?'✦✦✦':streak>=3?'✦✦':'✦';
+  el.textContent=`${stars} ${streak} STREAK${streak>=3?'  ·  +1.5x gold':''}`;
+  const ms=STREAK_MILESTONES.find(m=>streak===m);
+  if(ms&&ms!==lastStreakMilestone){
+    lastStreakMilestone=ms;
+    el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');
+    setTimeout(()=>el.classList.remove('pop'),400);
+  }
+}
+
+function endGame(s){
+  clearInterval(gameInterval);gameInterval=null;
+  document.getElementById('gameAnswer').oninput=null;
+  const goldEarned=Math.round(goldThisGame);
+  const players=loadPlayers();const p=migratePlayer(players[activePlayer]);
+  const oldRank=getRank(p.xp);
+  p.xp+=score;p.gold+=goldEarned;p.totalGoldEarned+=goldEarned;
+  const newRank=getRank(p.xp);
+  const rankUp=(newRank.name!==oldRank.name)?newRank:null;
+  const session={
+    date:new Date().toISOString(),duration:s.duration,score,attempted,
+    ops:{
+      '+':{correct:opStats['+'].c,attempted:opStats['+'].a},
+      '-':{correct:opStats['-'].c,attempted:opStats['-'].a},
+      '×':{correct:opStats['×'].c,attempted:opStats['×'].a},
+      '÷':{correct:opStats['÷'].c,attempted:opStats['÷'].a},
+    }
+  };
+  p.sessions.push(session);players[activePlayer]=p;savePlayers(players);
+  showResults(session,p.sessions,goldEarned,rankUp);
+}
+
+// ── Results ───────────────────────────────────────────────────────────────
+function showResults(session,allSessions,goldEarned,rankUp){
+  const acc=session.attempted?Math.round(100*session.score/session.attempted):0;
+  const best=Math.max(...allSessions.map(s=>s.score));
+  const avg=Math.round(allSessions.reduce((a,s)=>a+s.score,0)/allSessions.length);
+  document.getElementById('goldEarned').textContent=`+${goldEarned} 🪙 Gold Earned`;
+  const rb=document.getElementById('rankUpBanner');
+  if(rankUp){rb.style.display='block';rb.textContent=`${rankUp.icon} RANK UP — ${rankUp.name}  ·  ${rankUp.sub}`}
+  else rb.style.display='none';
+  document.getElementById('resultCards').innerHTML=[
+    {val:session.score,lbl:'Score'},{val:acc+'%',lbl:'Accuracy'},
+    {val:best,lbl:'Best Ever'},{val:avg,lbl:'Avg Score'},{val:allSessions.length,lbl:'Games'}
+  ].map(c=>`<div class="stat-box"><div class="val">${c.val}</div><div class="lbl">${c.lbl}</div></div>`).join('');
+  document.querySelector('#opsTable tbody').innerHTML=[['+','Addition'],['-','Subtraction'],['×','Multiplication'],['÷','Division']]
+    .map(([sym])=>{const o=session.ops[sym];if(!o||!o.attempted)return '';
+      return`<tr><td>${sym}</td><td>${o.correct}</td><td>${o.attempted}</td><td>${Math.round(100*o.correct/o.attempted)}%</td></tr>`}).join('');
+  showPage('results');
+  renderResultChart(allSessions);
+  if(rankUp)setTimeout(()=>{
+    document.getElementById('rankUpName').textContent=rankUp.name;
+    document.getElementById('rankUpSub').textContent=rankUp.icon+' · '+rankUp.sub;
+    document.getElementById('rankUpOverlay').classList.add('show');
+  },700);
+}
+function closeRankUp(){document.getElementById('rankUpOverlay').classList.remove('show')}
+
+function renderResultChart(sessions){
+  const sorted=sessions.slice().sort((a,b)=>new Date(a.date)-new Date(b.date));
+  const ctx=document.getElementById('resultChartCanvas').getContext('2d');
+  if(resultChartInstance)resultChartInstance.destroy();
+  resultChartInstance=new Chart(ctx,{
+    type:'line',
+    data:{datasets:[{
+      label:activePlayer,
+      data:sorted.map(s=>({x:s.date,y:s.score})),
+      borderColor:'#FFCB05',backgroundColor:'rgba(255,203,5,0.08)',
+      tension:.35,
+      pointRadius:sorted.map((_,i)=>i===sorted.length-1?7:3),
+      pointBackgroundColor:sorted.map((_,i)=>i===sorted.length-1?'#4c8fe0':'#FFCB05'),
+      fill:true,
+    }]},
+    options:{
+      responsive:true,
+      scales:{
+        x:{type:'time',time:{tooltipFormat:'MMM d HH:mm'},ticks:{color:'#8a8f98'},grid:{color:'rgba(255,255,255,0.04)'}},
+        y:{beginAtZero:true,ticks:{color:'#8a8f98'},grid:{color:'rgba(255,255,255,0.04)'}}
+      },
+      plugins:{legend:{display:false}}
+    }
+  });
+}
+
+// ── Stats ─────────────────────────────────────────────────────────────────
+function renderStats(){
+  const players=loadPlayers();const names=Object.keys(players).sort();
+  if(statsFilter.size===0)names.forEach(n=>statsFilter.add(n));
+  statsFilter.forEach(n=>{if(!players[n])statsFilter.delete(n)});
+  document.getElementById('playerToggle').innerHTML=names.map((n,i)=>{
+    const active=statsFilter.has(n);const p=migratePlayer(players[n]);
+    const av=AVATARS.find(a=>a.id===p.avatar)||AVATARS[0];
+    return`<span class="player-chip ${active?'active':''}" onclick="toggleStatsPlayer('${n.replace(/'/g,"\\'")}',this,${i})">${av.icon} ${n}</span>`;
+  }).join('');
+  const filtered=[];
+  statsFilter.forEach(n=>{(players[n]?.sessions||[]).forEach(s=>filtered.push({...s,player:n}))});
+  renderSummaryCards(filtered);renderAllOpsTable(filtered);renderChart(players,names);renderHistory(filtered);
+}
+function toggleStatsPlayer(name,el){
+  if(statsFilter.has(name)){if(statsFilter.size===1)return;statsFilter.delete(name);el.classList.remove('active')}
+  else{statsFilter.add(name);el.classList.add('active')}
+  renderStats();
+}
+function renderSummaryCards(sessions){
+  if(!sessions.length){document.getElementById('summaryCards').innerHTML='<p>No sessions yet.</p>';return}
+  const best=Math.max(...sessions.map(s=>s.score));
+  const avg=Math.round(sessions.reduce((a,s)=>a+s.score,0)/sessions.length);
+  const last10=sessions.slice().sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,10);
+  const avg10=last10.length?Math.round(last10.reduce((a,s)=>a+s.score,0)/last10.length):0;
+  const totalAtt=sessions.reduce((a,s)=>a+(s.attempted||0),0);
+  const acc=totalAtt?Math.round(100*sessions.reduce((a,s)=>a+s.score,0)/totalAtt):0;
+  document.getElementById('summaryCards').innerHTML=[
+    {val:best,lbl:'Best Score'},{val:avg,lbl:'Avg (All)'},{val:avg10,lbl:'Avg (Last 10)'},
+    {val:sessions.length,lbl:'Games'},{val:acc+'%',lbl:'Accuracy'},
+  ].map(c=>`<div class="stat-box"><div class="val">${c.val}</div><div class="lbl">${c.lbl}</div></div>`).join('');
+}
+function renderAllOpsTable(sessions){
+  const tbody=document.querySelector('#allOpsTable tbody');
+  tbody.innerHTML=['+','-','×','÷'].map(sym=>{
+    const rows=sessions.filter(s=>s.ops&&s.ops[sym]&&s.ops[sym].attempted>0);
+    if(!rows.length)return '';
+    const correct=rows.reduce((a,s)=>a+s.ops[sym].correct,0);
+    const att=rows.reduce((a,s)=>a+s.ops[sym].attempted,0);
+    return`<tr><td>${sym}</td><td>${rows.length}</td><td>${Math.round(correct/rows.length)}</td><td>${Math.max(...rows.map(s=>s.ops[sym].correct))}</td><td>${att?Math.round(100*correct/att):0}%</td></tr>`;
+  }).join('')||'<tr><td colspan="5" style="color:var(--muted)">No data</td></tr>';
+}
+function filterByPeriod(sessions,period){
+  if(period==='All')return sessions;
+  const days={'1W':7,'1M':30,'3M':90,'1Y':365}[period]||7;
+  const cutoff=new Date(Date.now()-days*86400000);
+  return sessions.filter(s=>new Date(s.date)>=cutoff);
+}
+function setPeriod(p,btn){
+  currentPeriod=p;
+  document.querySelectorAll('.period-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderChart(loadPlayers(),Object.keys(loadPlayers()).sort());
+}
+function renderChart(players,names){
+  const datasets=[];
+  names.forEach((name,i)=>{
+    if(!statsFilter.has(name))return;
+    const sorted=filterByPeriod(players[name]?.sessions||[],currentPeriod).slice().sort((a,b)=>new Date(a.date)-new Date(b.date));
+    datasets.push({
+      label:name,data:sorted.map(s=>({x:s.date,y:s.score})),
+      borderColor:COLORS[i%COLORS.length],backgroundColor:COLORS[i%COLORS.length]+'14',
+      tension:.3,pointRadius:3,fill:false,
+    });
+  });
+  const ctx=document.getElementById('chartCanvas').getContext('2d');
+  if(chartInstance)chartInstance.destroy();
+  chartInstance=new Chart(ctx,{
+    type:'line',data:{datasets},
+    options:{
+      responsive:true,interaction:{mode:'nearest',axis:'x',intersect:false},
+      scales:{
+        x:{type:'time',time:{tooltipFormat:'MMM d HH:mm',unit:currentPeriod==='1W'?'day':currentPeriod==='1M'?'week':'month'},ticks:{color:'#8a8f98'},grid:{color:'rgba(255,255,255,0.04)'}},
+        y:{beginAtZero:true,ticks:{color:'#8a8f98'},grid:{color:'rgba(255,255,255,0.04)'}}
+      },
+      plugins:{legend:{position:'top',labels:{color:'#f2f2f2',font:{family:'Instrument Sans',size:13}}}}
+    }
+  });
+}
+function renderHistory(sessions){
+  let sorted=sessions.slice();const{key,asc}=historySort;
+  sorted.sort((a,b)=>{
+    let va,vb;
+    if(key==='date'){va=new Date(a.date);vb=new Date(b.date)}
+    else if(key==='score'){va=a.score;vb=b.score}
+    else{va=a.attempted?a.score/a.attempted:0;vb=b.attempted?b.score/b.attempted:0}
+    return asc?(va>vb?1:-1):(va<vb?1:-1);
+  });
+  const total=sorted.length,maxPage=Math.max(0,Math.ceil(total/PAGE_SIZE)-1);
+  historyPage=Math.min(historyPage,maxPage);
+  const slice=sorted.slice(historyPage*PAGE_SIZE,(historyPage+1)*PAGE_SIZE);
+  document.getElementById('historyBody').innerHTML=slice.map(s=>{
+    const d=new Date(s.date);
+    return`<tr><td>${d.toLocaleDateString()} ${d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</td><td>${s.score}</td><td>${s.attempted?Math.round(100*s.score/s.attempted)+'%':'N/A'}</td><td>${s.duration}s</td><td>${s.player||''}</td></tr>`;
+  }).join('')||'<tr><td colspan="5" style="color:var(--muted)">No sessions yet.</td></tr>';
+  const pages=Math.ceil(total/PAGE_SIZE)||1;
+  document.getElementById('pagination').innerHTML=`
+    <button class="btn btn-sm" onclick="changePage(-1)" ${historyPage===0?'disabled':''}>← Prev</button>
+    <span class="page-info">Page ${historyPage+1} / ${pages}</span>
+    <button class="btn btn-sm" onclick="changePage(1)" ${historyPage>=pages-1?'disabled':''}>Next →</button>`;
+}
+function sortHistory(key){
+  if(historySort.key===key)historySort.asc=!historySort.asc;else{historySort.key=key;historySort.asc=false}
+  historyPage=0;renderStats();
+}
+function changePage(dir){historyPage+=dir;renderStats()}
+
+// ── Shop ──────────────────────────────────────────────────────────────────
+function switchShopTab(tab,btn){
+  document.querySelectorAll('.shop-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  ['shopAvatars','shopTitles','shopThemes'].forEach(id=>document.getElementById(id).style.display='none');
+  document.getElementById('shop'+tab.charAt(0).toUpperCase()+tab.slice(1)).style.display='grid';
+}
+function renderShop(){
+  if(!activePlayer)return;
+  const players=loadPlayers();const p=migratePlayer(players[activePlayer]);
+  document.getElementById('shopGoldDisplay').textContent='🪙 '+p.gold;
+  document.getElementById('shopAvatars').innerHTML=AVATARS.map(av=>{
+    const owned=p.unlockedAvatars.includes(av.id),equipped=p.avatar===av.id;
+    return`<div class="shop-item ${equipped?'equipped':owned?'owned':''}">
+      <div class="si-icon">${av.icon}</div><div class="si-name">${av.name}</div>
+      <div class="si-cost">${av.cost===0?'Free':'🪙 '+av.cost}</div>
+      ${equipped?`<div class="si-badge">Equipped</div>`
+      :owned?`<button class="btn btn-sm" onclick="equipAvatar('${av.id}')">Equip</button>`
+      :`<button class="btn btn-sm btn-gold" onclick="buyAvatar('${av.id}',${av.cost})" ${p.gold<av.cost?'disabled':''}>Buy</button>`}
+    </div>`;
+  }).join('');
+  document.getElementById('shopTitles').innerHTML=TITLES.map(t=>{
+    const owned=p.unlockedTitles.includes(t.id),equipped=p.title===t.id;
+    return`<div class="shop-item ${equipped?'equipped':owned?'owned':''}">
+      <div class="si-icon">📜</div><div class="si-name">${t.name}</div>
+      <div class="si-desc">${t.sub}</div><div class="si-cost">🪙 ${t.cost}</div>
+      ${equipped?`<div class="si-badge">Active</div>`
+      :owned?`<button class="btn btn-sm" onclick="equipTitle('${t.id}')">Use</button>`
+      :`<button class="btn btn-sm btn-gold" onclick="buyTitle('${t.id}',${t.cost})" ${p.gold<t.cost?'disabled':''}>Buy</button>`}
+    </div>`;
+  }).join('');
+  document.getElementById('shopThemes').innerHTML=THEMES.map(th=>{
+    const owned=p.unlockedThemes.includes(th.id),equipped=p.activeTheme===th.id;
+    return`<div class="shop-item ${equipped?'equipped':owned?'owned':''}">
+      <div class="si-icon">🎨</div><div class="si-name">${th.name}</div>
+      <div class="si-desc">${th.desc}</div><div class="si-cost">${th.cost===0?'Free':'🪙 '+th.cost}</div>
+      ${equipped?`<div class="si-badge">Active</div>`
+      :owned?`<button class="btn btn-sm" onclick="equipTheme('${th.id}')">Apply</button>`
+      :`<button class="btn btn-sm btn-gold" onclick="buyTheme('${th.id}',${th.cost})" ${p.gold<th.cost?'disabled':''}>Buy</button>`}
+    </div>`;
+  }).join('');
+}
+function spendGold(cost){
+  const players=loadPlayers();const p=migratePlayer(players[activePlayer]);
+  if(p.gold<cost){alert('Not enough gold!');return null}
+  p.gold-=cost;players[activePlayer]=p;savePlayers(players);
+  const el=document.getElementById('shopGoldDisplay');
+  el.classList.remove('tick');void el.offsetWidth;el.classList.add('tick');
+  setTimeout(()=>el.classList.remove('tick'),400);
+  return p;
+}
+function buyAvatar(id,cost){
+  const p=spendGold(cost);if(!p)return;
+  p.unlockedAvatars.push(id);p.avatar=id;
+  const players=loadPlayers();players[activePlayer]=p;savePlayers(players);
+  document.getElementById('shopGoldDisplay').textContent='🪙 '+p.gold;
+  renderShop();renderPlayerHero();
+}
+function equipAvatar(id){
+  const players=loadPlayers();const p=migratePlayer(players[activePlayer]);
+  p.avatar=id;players[activePlayer]=p;savePlayers(players);renderShop();renderPlayerHero();
+}
+function buyTitle(id,cost){
+  const p=spendGold(cost);if(!p)return;
+  p.unlockedTitles.push(id);p.title=id;
+  const players=loadPlayers();players[activePlayer]=p;savePlayers(players);
+  document.getElementById('shopGoldDisplay').textContent='🪙 '+p.gold;
+  renderShop();renderPlayerHero();
+}
+function equipTitle(id){
+  const players=loadPlayers();const p=migratePlayer(players[activePlayer]);
+  p.title=id;players[activePlayer]=p;savePlayers(players);renderShop();renderPlayerHero();
+}
+function buyTheme(id,cost){
+  const p=spendGold(cost);if(!p)return;
+  p.unlockedThemes.push(id);p.activeTheme=id;
+  const players=loadPlayers();players[activePlayer]=p;savePlayers(players);
+  document.getElementById('shopGoldDisplay').textContent='🪙 '+p.gold;
+  applyTheme(id);renderShop();
+}
+function equipTheme(id){
+  const players=loadPlayers();const p=migratePlayer(players[activePlayer]);
+  p.activeTheme=id;players[activePlayer]=p;savePlayers(players);applyTheme(id);renderShop();
+}
+
+// ── Init ──────────────────────────────────────────────────────────────────
+populatePlayerList();loadSettingsUI();
+</script>
+</body>
+</html>
