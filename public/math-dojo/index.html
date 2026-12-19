@@ -6,7 +6,7 @@
 <title>MAT Dojo — Quant Training</title>
 <link rel="icon" type="image/png" href="/Favicon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
 <style>
@@ -70,22 +70,22 @@ body::after{
   border-bottom:1px solid var(--glass-border);
 }
 .nav-brand{
-  font-family:'Fraunces',serif;font-weight:900;font-size:1.25rem;
+  font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.25rem;
   letter-spacing:.18em;color:var(--crimson);
   text-shadow:none;
 }
-.nav-brand span{color:var(--gold);text-shadow:var(--gold-glow)}
+.nav-brand span{color:var(--gold);text-shadow:none}
 .nav-links{display:flex;gap:.25rem;align-items:center}
 .nav-btn{
   background:none;border:1px solid transparent;
   color:var(--muted);padding:.35rem .9rem;border-radius:3px;
   cursor:pointer;font-family:'Instrument Sans',sans-serif;font-size:.9rem;font-weight:600;
   letter-spacing:.06em;text-transform:uppercase;
-  transition:color .2s,border-color .2s,text-shadow .2s;
+  transition:color .2s,border-color .2s;
 }
 .nav-btn:hover,.nav-btn.active{
   color:var(--gold);border-color:rgba(255,203,5,.35);
-  text-shadow:var(--gold-glow);
+  text-shadow:none;
 }
 .nav-player-chip{
   display:flex;align-items:center;gap:.5rem;
@@ -120,7 +120,7 @@ body::after{
 
 /* ── Typography ────────────────────────────────────────────────────────── */
 h1{
-  font-family:'Fraunces',serif;font-weight:900;font-size:2rem;
+  font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:2rem;
   letter-spacing:.1em;color:var(--gold);
   text-shadow:none;
   margin-bottom:.4rem;
@@ -325,7 +325,7 @@ select option{background:#111114}
 }
 @keyframes goldTick{
   0%,100%{transform:scale(1)}
-  50%{transform:scale(1.22);text-shadow:0 0 20px rgba(255,203,5,1)}
+  50%{transform:scale(1.22)}
 }
 @keyframes visorglow{
   0%,100%{opacity:.9}
@@ -367,11 +367,11 @@ select option{background:#111114}
 
 /* ── letter-drop ───────────────────────────────────────────────────────── */
 .nav-brand .drop{color:var(--ink);text-shadow:none}
-.nav-brand .zm-mat{color:var(--gold);text-shadow:var(--gold-glow)}
+.nav-brand .zm-mat{color:var(--gold);text-shadow:none}
 .drop{display:inline-block;animation:dropIn .6s cubic-bezier(.2,1.4,.45,1) both;animation-delay:calc(var(--i)*80ms)}
 @keyframes dropIn{from{transform:translateY(-70vh) rotate(9deg);opacity:0}60%{transform:translateY(6px)}to{transform:none;opacity:1}}
 .drop-title .drop{font-size:2.6rem;line-height:1.05;color:var(--ink)}
-.drop-title .zm-mat{color:var(--gold);text-shadow:var(--gold-glow)}
+.drop-title .zm-mat{color:var(--gold);text-shadow:none}
 
 /* ── CHAOS MODE (opt-in) ───────────────────────────────────────────────── */
 body.quake{animation:quakeAnim .42s linear}
