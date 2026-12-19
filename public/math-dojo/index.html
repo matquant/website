@@ -3,11 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Math Dojo — MAT Quant Training</title>
+<title>zetamat — MAT Quant Training</title>
 <link rel="icon" type="image/png" href="/Favicon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
@@ -18,7 +19,7 @@
   --crimson-glow:0 0 16px rgba(76,143,224,0.5),0 0 36px rgba(0,59,114,0.35);
   --gold:#FFCB05;
   --gold-dim:rgba(255,203,5,0.12);
-  --gold-glow:0 0 12px rgba(255,203,5,0.45),0 0 30px rgba(255,203,5,0.18);
+  --gold-glow:0 0 28px rgba(255,203,5,.35);
   --ink:#f2f2f2;
   --muted:#8a8f98;
   --glass:rgba(17,17,20,0.82);
@@ -53,7 +54,7 @@ body::after{
 /* Vignette */
 #vignette{
   position:fixed;inset:0;z-index:2;pointer-events:none;
-  background:radial-gradient(ellipse 75% 80% at 18% 50%,transparent 35%,rgba(10,10,12,.88) 100%);
+  background:radial-gradient(ellipse 640px 440px at 50% 46%,rgba(10,10,12,.92) 0%,rgba(10,10,12,.5) 55%,transparent 100%);
 }
 
 /* ── App shell ─────────────────────────────────────────────────────────── */
@@ -71,7 +72,7 @@ body::after{
 .nav-brand{
   font-family:'Fraunces',serif;font-weight:900;font-size:1.25rem;
   letter-spacing:.18em;color:var(--crimson);
-  text-shadow:var(--crimson-glow);
+  text-shadow:none;
 }
 .nav-brand span{color:var(--gold);text-shadow:var(--gold-glow)}
 .nav-links{display:flex;gap:.25rem;align-items:center}
@@ -122,7 +123,7 @@ body::after{
 h1{
   font-family:'Fraunces',serif;font-weight:900;font-size:2rem;
   letter-spacing:.1em;color:var(--gold);
-  text-shadow:var(--gold-glow);
+  text-shadow:none;
   margin-bottom:.4rem;
 }
 h2{font-family:'IBM Plex Mono',monospace;font-size:1.1rem;font-weight:700;color:var(--gold);letter-spacing:.08em;margin-bottom:.8rem}
@@ -163,23 +164,37 @@ p{color:var(--muted);font-size:.9rem;line-height:1.55;margin-bottom:.75rem}
 
 /* ── Forms ─────────────────────────────────────────────────────────────── */
 label{display:flex;align-items:center;gap:.5rem;font-size:.9rem;font-weight:500;margin-bottom:.4rem;cursor:pointer;color:var(--ink)}
-input[type="checkbox"]{width:1rem;height:1rem;accent-color:var(--crimson);cursor:pointer}
+input[type="checkbox"]{
+  appearance:none;-webkit-appearance:none;width:18px;height:18px;flex:none;
+  border:2px solid #8a8f98;border-radius:4px;background:transparent;cursor:pointer;
+  display:inline-grid;place-content:center;accent-color:var(--gold);
+}
+input[type="checkbox"]:checked{border-color:var(--gold);background:var(--gold)}
+input[type="checkbox"]:checked::before{content:"";width:10px;height:10px;background:#0a0a0c;clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0,43% 62%)}
+input[type="number"]{-moz-appearance:textfield}
+input[type="number"]::-webkit-inner-spin-button,input[type="number"]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 input[type="number"],input[type="text"],select{
   background:rgba(255,255,255,.04);
   border:1px solid rgba(255,255,255,.1);
   border-radius:3px;color:var(--ink);
   padding:.3rem .55rem;font-family:'Instrument Sans',sans-serif;font-size:.88rem;font-weight:500;
 }
+select{
+  appearance:none;-webkit-appearance:none;padding-right:1.7rem;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238a8f98' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right .5rem center;
+}
+select option{background:#111114}
 input[type="number"]:focus,input[type="text"]:focus,select:focus{
   outline:none;border-color:rgba(255,203,5,.4);box-shadow:0 0 0 2px rgba(255,203,5,.08);
 }
-select option{background:#0d0d1a}
+select option{background:#111114}
 
 .range-row{
-  display:flex;align-items:center;gap:.3rem;flex-wrap:wrap;
+  display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;
   font-size:.82rem;color:var(--muted);margin-left:1.5rem;margin-bottom:.5rem;
 }
-.range-row input[type="number"]{width:3.5rem;text-align:center;padding:.18rem .3rem}
+.range-row input[type="number"]{width:4rem;text-align:center;padding:.18rem .3rem}
 
 /* ── HOME ──────────────────────────────────────────────────────────────── */
 #home{max-width:520px}
@@ -192,8 +207,12 @@ select option{background:#0d0d1a}
   border-radius:var(--radius);margin-bottom:1.1rem;
   backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
 }
-.hero-avatar{font-size:2.4rem;line-height:1;filter:drop-shadow(0 0 8px rgba(255,203,5,.5))}
-.hero-info .hero-name{font-family:'IBM Plex Mono',monospace;font-size:1rem;font-weight:700;color:var(--gold);text-shadow:var(--gold-glow)}
+.hero-avatar{
+  font-family:'IBM Plex Mono',monospace;font-size:1.6rem;line-height:1;
+  border:1px solid var(--glass-border-gold);border-radius:6px;padding:.45rem .6rem;
+  color:var(--gold);background:rgba(255,203,5,.04);
+}
+.hero-info .hero-name{font-family:'IBM Plex Mono',monospace;font-size:1rem;font-weight:700;color:var(--gold);text-shadow:none}
 .hero-info .hero-subtitle{font-size:.78rem;color:var(--muted);margin-top:.15rem}
 .hero-chips{display:flex;gap:.5rem;margin-top:.4rem;flex-wrap:wrap}
 .hchip{
@@ -214,53 +233,59 @@ select option{background:#0d0d1a}
 }
 #game.active{display:block}
 
-#gameHeader{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem}
+#gameHeader{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem}
+#gameHudRight{display:flex;gap:.6rem;align-items:center;font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+.hud-sep{color:var(--muted)}
 #gameGold{font-size:.9rem;color:var(--gold);font-weight:700}
 #gameRankBadge{font-size:.78rem;color:var(--muted);letter-spacing:.05em}
 
-.timer-wrap{text-align:center;margin-bottom:.4rem}
 #gameTimer{
-  font-family:'IBM Plex Mono',monospace;font-size:4rem;font-weight:900;
-  color:var(--crimson);text-shadow:var(--crimson-glow);
-  font-variant-numeric:tabular-nums;line-height:1;
-  transition:color .3s,text-shadow .3s;
+  font-family:'IBM Plex Mono',monospace;font-size:1.5rem;font-weight:700;
+  color:var(--muted);font-variant-numeric:tabular-nums;line-height:1;
+  transition:color .3s;
 }
-#gameTimer.safe{color:var(--gold);text-shadow:var(--gold-glow)}
+#gameTimer.safe{color:var(--gold)}
 
-#timerBar{height:3px;background:rgba(255,255,255,.07);border-radius:2px;margin:.5rem 0 .7rem;overflow:hidden}
-#timerFill{height:100%;background:var(--crimson);border-radius:2px;box-shadow:0 0 8px var(--crimson);transition:width 1s linear,background .5s}
-#timerFill.safe{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+#timerBar{height:4px;background:rgba(255,255,255,.07);border-radius:2px;margin:.3rem 0 .5rem;overflow:hidden}
+#timerFill{height:100%;background:var(--crimson);border-radius:2px;box-shadow:none;transition:width 1s linear,background .5s}
+#timerFill.safe{background:var(--gold);box-shadow:none}
 
 #gameScore{
-  text-align:center;font-size:.88rem;color:var(--muted);margin-bottom:2rem;
+  text-align:center;font-size:.85rem;color:var(--muted);margin-bottom:0;
   font-weight:600;letter-spacing:.04em;text-transform:uppercase;
 }
 
+#game.active{display:flex;flex-direction:column}
+#gameCenter{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center}
+
 #gameProblem{
-  font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:2.8rem;
-  color:var(--ink);text-align:center;margin-bottom:1.4rem;min-height:3.5rem;
+  font-family:'IBM Plex Mono',monospace;font-weight:700;
+  font-size:clamp(52px,9vw,88px);
+  color:var(--ink);text-align:center;margin-bottom:2.4rem;min-height:1.2em;
   transition:opacity .1s,transform .1s;
-  text-shadow:0 0 30px rgba(255,255,255,.1);
+  text-shadow:none;
 }
 #gameProblem.slash-out{opacity:0;transform:translateY(-16px) skewX(-6deg)}
 #gameProblem.slash-in{animation:slashIn .14s ease-out both}
 
 #gameAnswer{
   display:block;margin:0 auto;
-  font-family:'IBM Plex Mono',monospace;font-size:2rem;font-weight:700;
-  width:10rem;text-align:center;
+  font-family:'IBM Plex Mono',monospace;font-size:32px;font-weight:700;
+  width:min(320px,86vw);min-width:220px;height:64px;text-align:center;
   background:rgba(255,255,255,.04);
   border:2px solid rgba(255,255,255,.12);
   border-radius:4px;color:var(--ink);padding:.5rem;outline:none;
+  caret-color:#FFCB05;
   transition:border-color .15s,box-shadow .15s;
 }
+#gameAnswer::placeholder{color:#8a8f98}
 #gameAnswer:focus{border-color:rgba(255,203,5,.55);box-shadow:0 0 0 3px rgba(255,203,5,.08),var(--gold-glow)}
 #gameAnswer.wrong{border-color:var(--crimson);background:rgba(76,143,224,.1);animation:shake .35s ease}
 
 #streakDisplay{
-  text-align:center;min-height:2rem;margin-top:.7rem;
+  text-align:center;min-height:2rem;margin-top:1rem;
   font-family:'IBM Plex Mono',monospace;font-size:.85rem;font-weight:700;
-  color:var(--gold);letter-spacing:.08em;text-shadow:var(--gold-glow);
+  color:var(--gold);letter-spacing:.08em;text-shadow:none;
 }
 #streakDisplay.pop{animation:streakPop .3s ease}
 
@@ -272,7 +297,7 @@ select option{background:#0d0d1a}
 }
 #rankUpOverlay.show{display:flex;animation:goldFlash .7s ease}
 .ru-label{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
-.ru-rank{font-family:'Fraunces',serif;font-size:3rem;font-weight:900;color:var(--gold);text-shadow:var(--gold-glow);animation:rankBounce .7s .3s both}
+.ru-rank{font-family:'Fraunces',serif;font-size:3rem;font-weight:900;color:var(--gold);text-shadow:none;animation:rankBounce .7s .3s both}
 .ru-sub{font-size:1rem;color:var(--muted);margin:.4rem 0 1.5rem;animation:rankBounce .7s .5s both}
 
 /* ── RESULTS ───────────────────────────────────────────────────────────── */
@@ -280,16 +305,16 @@ select option{background:#0d0d1a}
 
 .gold-earned{
   font-family:'IBM Plex Mono',monospace;font-size:1.5rem;font-weight:900;
-  color:var(--gold);text-shadow:var(--gold-glow);
-  text-align:center;margin-bottom:.6rem;animation:streakPop .5s ease;
+  color:var(--gold);text-shadow:none;
+  text-align:left;margin-bottom:.6rem;animation:streakPop .5s ease;
 }
 .rankup-banner{
   font-family:'IBM Plex Mono',monospace;font-size:.88rem;font-weight:700;
-  color:var(--crimson);text-shadow:var(--crimson-glow);
-  text-align:center;letter-spacing:.1em;margin-bottom:.6rem;
+  color:var(--crimson);text-shadow:none;
+  text-align:left;letter-spacing:.1em;margin-bottom:.6rem;
 }
 
-.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:.55rem;margin-bottom:1rem}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:1rem}
 .stat-box{
   background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);
   border-radius:var(--radius);padding:.7rem .5rem;text-align:center;
@@ -342,7 +367,7 @@ select option{background:#0d0d1a}
   border:none;transition:all .15s;
 }
 .shop-tab:not(:last-child){border-right:1px solid var(--glass-border)}
-.shop-tab.active{background:rgba(76,143,224,.12);color:var(--crimson)}
+.shop-tab.active{background:transparent;color:var(--gold);box-shadow:inset 0 -2px 0 var(--gold)}
 
 .shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:.7rem}
 .shop-item{
@@ -362,7 +387,7 @@ select option{background:#0d0d1a}
 
 .shop-gold{
   font-family:'IBM Plex Mono',monospace;font-size:1rem;font-weight:700;
-  color:var(--gold);text-shadow:var(--gold-glow);
+  color:var(--gold);text-shadow:none;
 }
 .shop-gold.tick{animation:goldTick .3s ease}
 
@@ -414,15 +439,48 @@ select option{background:#0d0d1a}
 @media(max-width:768px){
   .page,#game{padding:1.2rem 1rem 4rem}
   h1{font-size:1.5rem}
-  #gameProblem{font-size:2rem}
-  #gameTimer{font-size:3rem}
-  #gameAnswer{font-size:1.5rem;width:8rem}
+  #gameProblem{font-size:2.6rem}
+  #gameTimer{font-size:1.25rem}
+  #gameAnswer{font-size:26px;width:min(280px,86vw);height:56px}
   .shop-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
 }
 @media(max-width:480px){
   #nav{padding:0 1rem}
   .nav-brand{font-size:1rem}
   .nav-btn{padding:.28rem .55rem;font-size:.78rem}
+}
+
+/* ── Page centering ────────────────────────────────────────────────────── */
+.page{margin-inline:auto}
+#game{margin-inline:auto}
+#home>div:first-child{text-align:center}
+#home .player-hero{justify-content:center}
+
+/* ── zetamat letter-drop ───────────────────────────────────────────────── */
+.nav-brand .drop{color:var(--ink);text-shadow:none}
+.nav-brand .zm-mat{color:var(--gold);text-shadow:var(--gold-glow)}
+.drop{display:inline-block;animation:dropIn .6s cubic-bezier(.2,1.4,.45,1) both;animation-delay:calc(var(--i)*80ms)}
+@keyframes dropIn{from{transform:translateY(-70vh) rotate(9deg);opacity:0}60%{transform:translateY(6px)}to{transform:none;opacity:1}}
+.drop-title .drop{font-size:2.6rem;line-height:1.05;color:var(--ink)}
+.drop-title .zm-mat{color:var(--gold);text-shadow:var(--gold-glow)}
+
+/* ── CHAOS MODE (opt-in) ───────────────────────────────────────────────── */
+body.quake{animation:quakeAnim .42s linear}
+@keyframes quakeAnim{
+  10%{transform:translate(-9px,4px) rotate(-.7deg)}
+  25%{transform:translate(8px,-5px) rotate(.6deg)}
+  40%{transform:translate(-7px,-3px) rotate(-.5deg)}
+  55%{transform:translate(6px,4px) rotate(.4deg)}
+  70%{transform:translate(-5px,2px)}
+  85%{transform:translate(4px,-2px)}
+  100%{transform:none}
+}
+.chaos-flash{position:fixed;inset:0;z-index:998;pointer-events:none;background:radial-gradient(circle at 50% 55%,rgba(255,203,5,.16),transparent 60%);animation:flashFade .3s ease-out forwards}
+@keyframes flashFade{from{opacity:1}to{opacity:0}}
+.confetti{position:fixed;z-index:1000;width:9px;height:15px;pointer-events:none;animation:confettiFly .85s ease-out forwards}
+@keyframes confettiFly{
+  from{transform:translate(0,0) rotate(0);opacity:1}
+  to{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}
 }
 
 /* ── Theme: Cherry Blossom ──────────────────────────────────────────────── */
@@ -456,7 +514,7 @@ select option{background:#0d0d1a}
 
 <!-- ── Nav ── -->
 <nav id="nav">
-  <div class="nav-brand">MATH<span> DOJO</span></div>
+  <div class="nav-brand" aria-label="zetamat"><span class="drop" style="--i:0">z</span><span class="drop" style="--i:1">e</span><span class="drop" style="--i:2">t</span><span class="drop" style="--i:3">a</span><span class="drop zm-mat" style="--i:4">m</span><span class="drop zm-mat" style="--i:5">a</span><span class="drop zm-mat" style="--i:6">t</span></div>
   <div style="display:flex;align-items:center;gap:.1rem">
     <div class="nav-links">
       <button class="nav-btn active" id="navHome" onclick="showHome()">Dojo</button>
@@ -477,12 +535,12 @@ select option{background:#0d0d1a}
 <div id="home" class="page active">
   <div style="margin-bottom:.4rem">
     <div style="font-family:'IBM Plex Mono',monospace;font-size:.65rem;letter-spacing:.3em;color:var(--crimson);text-transform:uppercase;margin-bottom:.3rem">Practice Arena</div>
-    <h1>Math Dojo</h1>
+    <h1 class="drop-title" aria-label="zetamat"><span class="drop" style="--i:0">z</span><span class="drop" style="--i:1">e</span><span class="drop" style="--i:2">t</span><span class="drop" style="--i:3">a</span><span class="drop zm-mat" style="--i:4">m</span><span class="drop zm-mat" style="--i:5">a</span><span class="drop zm-mat" style="--i:6">t</span></h1>
     <p style="margin-bottom:1.2rem">A training arena where quant instincts are forged through arithmetic. Solve as many problems as possible before time runs out.</p>
   </div>
 
   <div id="playerHero" class="player-hero" style="display:none">
-    <div class="hero-avatar" id="heroAvatar">⚔️</div>
+    <div class="hero-avatar" id="heroAvatar">剣</div>
     <div class="hero-info">
       <div class="hero-name" id="heroName"></div>
       <div class="hero-subtitle" id="heroSubtitle"></div>
@@ -541,8 +599,9 @@ select option{background:#0d0d1a}
         <option value="600">600 sec</option>
       </select>
     </div>
+    <label style="margin-top:.7rem;align-items:flex-start"><input type="checkbox" id="chaosMode"> <span><span style="color:var(--gold);font-weight:700;letter-spacing:.08em">CHAOS MODE</span><br><span style="color:var(--muted);font-size:.8rem">Screen shake + confetti on every solve — very intense.</span></span></label>
     <div class="row-end">
-      <button class="btn btn-gold" id="startBtn" onclick="startGame()" disabled>Enter Dojo ⚔</button>
+      <button class="btn btn-gold" id="startBtn" onclick="startGame()" disabled>Enter Dojo</button>
     </div>
   </div>
 </div>
@@ -551,17 +610,16 @@ select option{background:#0d0d1a}
 <div id="game" class="page">
   <div id="gameHeader">
     <span id="gameRankBadge"></span>
-    <span id="gameGold">🪙 0</span>
-  </div>
-  <div class="timer-wrap">
-    <div id="gameTimer">2:00</div>
+    <span id="gameHudRight"><span id="gameTimer">2:00</span><span class="hud-sep">·</span><span id="gameGold">◆ 0</span></span>
   </div>
   <div id="timerBar"><div id="timerFill"></div></div>
   <div id="gameScore">Score: 0 &nbsp;·&nbsp; Attempted: 0</div>
-  <div id="gameProblem"></div>
-  <input type="number" inputmode="numeric" id="gameAnswer"
-    autocomplete="off" autocorrect="off" spellcheck="false" placeholder="?">
-  <div id="streakDisplay"></div>
+  <div id="gameCenter">
+    <div id="gameProblem"></div>
+    <input type="number" inputmode="numeric" id="gameAnswer"
+      autocomplete="off" autocorrect="off" spellcheck="false" placeholder="?">
+    <div id="streakDisplay"></div>
+  </div>
 </div>
 
 <!-- ══ RESULTS ══ -->
@@ -646,7 +704,7 @@ select option{background:#0d0d1a}
   <div style="font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.3em;color:var(--crimson);margin-bottom:.3rem;text-transform:uppercase">Armory</div>
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem">
     <h1>Armory</h1>
-    <span class="shop-gold" id="shopGoldDisplay">🪙 0</span>
+    <span class="shop-gold" id="shopGoldDisplay">◆ 0</span>
   </div>
   <p style="margin-bottom:1rem">Spend your gold to unlock new avatars, titles, and visual themes.</p>
 
@@ -673,12 +731,12 @@ select option{background:#0d0d1a}
 <script>
 // ── Catalogue ──────────────────────────────────────────────────────────────
 const AVATARS=[
-  {id:'sword', icon:'⚔️', name:'Ashigaru',  cost:0   },
-  {id:'ninja', icon:'🥷', name:'Shinobi',   cost:100 },
-  {id:'dragon',icon:'🐉', name:'Ryū',       cost:250 },
-  {id:'oni',   icon:'👹', name:'Oni',       cost:400 },
-  {id:'eagle', icon:'🦅', name:'Karasu',    cost:700 },
-  {id:'crown', icon:'👑', name:'Shogun',    cost:1000},
+  {id:'sword', icon:'剣', name:'Ashigaru',  cost:0   },
+  {id:'ninja', icon:'忍', name:'Shinobi',   cost:100 },
+  {id:'dragon',icon:'龍', name:'Ryū',       cost:250 },
+  {id:'oni',   icon:'鬼', name:'Oni',       cost:400 },
+  {id:'eagle', icon:'鴉', name:'Karasu',    cost:700 },
+  {id:'crown', icon:'冠', name:'Shogun',    cost:1000},
 ];
 const TITLES=[
   {id:'swift',      name:'Hayate no Ken',   sub:'Gale Blade',         cost:150},
@@ -694,12 +752,12 @@ const THEMES=[
   {id:'scroll', name:'Terminal',       cost:500, desc:'Monochrome. Pure quant mode.'},
 ];
 const RANKS=[
-  {name:'Ashigaru', icon:'⚔️', sub:'足軽 · Foot Soldier',    min:0   },
-  {name:'Samurai',  icon:'🗡️', sub:'侍 · Warrior',           min:100 },
-  {name:'Hatamoto', icon:'🏹', sub:'旗本 · Bannerman',        min:300 },
-  {name:'Kengo',    icon:'🔱', sub:'剣豪 · Sword Saint',      min:600 },
-  {name:'Daimyo',   icon:'🛡️', sub:'大名 · Feudal Lord',      min:1100},
-  {name:'Shogun',   icon:'👑', sub:'将軍 · Supreme Commander',min:2000},
+  {name:'Ashigaru', icon:'足', sub:'足軽 · Foot Soldier',    min:0   },
+  {name:'Samurai',  icon:'侍', sub:'侍 · Warrior',           min:100 },
+  {name:'Hatamoto', icon:'旗', sub:'旗本 · Bannerman',        min:300 },
+  {name:'Kengo',    icon:'剣', sub:'剣豪 · Sword Saint',      min:600 },
+  {name:'Daimyo',   icon:'大', sub:'大名 · Feudal Lord',      min:1100},
+  {name:'Shogun',   icon:'将', sub:'将軍 · Supreme Commander',min:2000},
 ];
 function getRank(xp){return[...RANKS].reverse().find(r=>xp>=r.min)||RANKS[0]}
 
@@ -738,6 +796,10 @@ const COLORS=['#FFCB05','#4c8fe0','#003B72','#8a8f98','#f2f2f2','#E6B705'];
 (function initRain(){
   const c=document.getElementById('rain');
   const ctx=c.getContext('2d');
+  // reduced motion: one dim static frame, no loop
+  if(!matchMedia('(prefers-reduced-motion: no-preference)').matches){
+    resize();ctx.fillStyle='rgba(10,10,12,0.2)';ctx.fillRect(0,0,W(),H());return;
+  }
   const chars='∫∑πΔ√∞∂∇×÷≠≈±αβγλμσφψω0123456789+-=[]{}アイウサムライ数学道力';
   const cols=[];const W=()=>c.width,H=()=>c.height;
   function resize(){c.width=innerWidth;c.height=innerHeight;cols.length=0;const n=Math.floor(W()/18);for(let i=0;i<n;i++)cols.push({y:Math.random()*H(),speed:1.5+Math.random()*3,gold:Math.random()>.7})}
@@ -749,10 +811,10 @@ const COLORS=['#FFCB05','#4c8fe0','#003B72','#8a8f98','#f2f2f2','#E6B705'];
       const x=i*18;
       ctx.font='13px monospace';
       // head char bright
-      ctx.fillStyle=col.gold?'rgba(255,203,5,0.85)':'rgba(76,143,224,0.7)';
+      ctx.fillStyle=col.gold?'rgba(255,203,5,0.35)':'rgba(76,143,224,0.45)';
       ctx.fillText(ch,x,col.y);
       // trail
-      ctx.fillStyle=col.gold?'rgba(255,203,5,0.18)':'rgba(76,143,224,0.14)';
+      ctx.fillStyle=col.gold?'rgba(255,203,5,0.08)':'rgba(76,143,224,0.08)';
       ctx.fillText(chars[Math.floor(Math.random()*chars.length)],x,col.y-18);
       col.y+=col.speed;
       if(col.y>H()){col.y=0;col.gold=Math.random()>.7;col.speed=1.5+Math.random()*3}
@@ -798,7 +860,7 @@ function renderPlayerHero(){
   const titleObj=TITLES.find(t=>t.id===p.title);
   document.getElementById('heroSubtitle').textContent=titleObj?`${titleObj.name} · ${titleObj.sub}`:rank.sub;
   document.getElementById('heroRank').textContent=rank.icon+' '+rank.name;
-  document.getElementById('heroGold').textContent='🪙 '+p.gold;
+  document.getElementById('heroGold').textContent='◆ '+p.gold;
   document.getElementById('heroXP').textContent=p.xp+' XP';
   hero.style.display='flex';
   updateNavChip();
@@ -848,7 +910,7 @@ function exportProfile(){
   const players=loadPlayers();
   const blob=new Blob([JSON.stringify({player:activePlayer,...players[activePlayer]},null,2)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-  a.download=`mathdojo_${activePlayer}.json`;a.click();
+  a.download=`zetamat_${activePlayer}.json`;a.click();
 }
 function importProfile(event){
   const file=event.target.files[0];if(!file)return;
@@ -876,6 +938,7 @@ function loadSettingsUI(){
   const chk=(id,v)=>{const el=document.getElementById(id);if(el)el.checked=v};
   if(s.opAdd!==undefined)chk('opAdd',s.opAdd);if(s.opSub!==undefined)chk('opSub',s.opSub);
   if(s.opMul!==undefined)chk('opMul',s.opMul);if(s.opDiv!==undefined)chk('opDiv',s.opDiv);
+  if(s.chaos!==undefined)chk('chaosMode',s.chaos);
   ['addA1','addA2','addB1','addB2','mulA1','mulA2','mulB1','mulB2','duration']
     .forEach(id=>{if(s[id])set(id,s[id])});
 }
@@ -884,6 +947,7 @@ function readSettingsUI(){
   return{
     opAdd:g('opAdd').checked,opSub:g('opSub').checked,
     opMul:g('opMul').checked,opDiv:g('opDiv').checked,
+    chaos:g('chaosMode').checked,
     addA1:+g('addA1').value,addA2:+g('addA2').value,
     addB1:+g('addB1').value,addB2:+g('addB2').value,
     mulA1:+g('mulA1').value,mulA2:+g('mulA2').value,
@@ -906,7 +970,7 @@ function startGame(){
   const players=loadPlayers();const p=migratePlayer(players[activePlayer]);
   const rank=getRank(p.xp);
   document.getElementById('gameRankBadge').textContent=rank.icon+' '+rank.name+'  '+rank.sub;
-  document.getElementById('gameGold').textContent='🪙 '+p.gold;
+  document.getElementById('gameGold').textContent='◆ '+p.gold;
   updateTimerDisplay();updateScoreDisplay();
   document.getElementById('streakDisplay').textContent='';
   showPage('game');
@@ -947,10 +1011,35 @@ function checkAnswer(s,ops){
   if(val===currentProblem.answer){
     score++;opStats[op].c++;streak++;
     goldThisGame+=1+(streak>=3?0.5:0);
+    if(s.chaos)chaosFx();
     updateScoreDisplay();updateStreakDisplay();nextProblem(s,ops);
   }else if(ansEl.value.length>=String(currentProblem.answer).length){
     ansEl.classList.add('wrong');void ansEl.offsetWidth;
     if(streak>0){streak=0;updateStreakDisplay()}
+  }
+}
+
+// ── CHAOS MODE effects (opt-in; skipped entirely under prefers-reduced-motion) ──
+function chaosFx(){
+  if(!matchMedia('(prefers-reduced-motion: no-preference)').matches)return;
+  const body=document.body;
+  body.classList.remove('quake');void body.offsetWidth;body.classList.add('quake');
+  setTimeout(()=>body.classList.remove('quake'),480);
+  const flash=document.createElement('div');flash.className='chaos-flash';
+  document.body.appendChild(flash);setTimeout(()=>flash.remove(),320);
+  const colors=['#FFCB05','#4c8fe0','#f2f2f2','#E6B705'];
+  const cx=innerWidth/2,cy=innerHeight*0.55;
+  for(let i=0;i<30;i++){
+    const p=document.createElement('div');p.className='confetti';
+    p.style.left=(cx-5+(Math.random()*40-20))+'px';
+    p.style.top=(cy-8)+'px';
+    p.style.background=colors[i%colors.length];
+    const ang=Math.random()*Math.PI*2,dist=90+Math.random()*180;
+    p.style.setProperty('--dx',Math.cos(ang)*dist+'px');
+    p.style.setProperty('--dy',(Math.sin(ang)*dist-110)+'px');
+    p.style.setProperty('--rot',(Math.random()*720-360)+'deg');
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),900);
   }
 }
 
@@ -964,7 +1053,7 @@ function updateTimerDisplay(){
   fill.classList.toggle('safe',safe);
 }
 function updateScoreDisplay(){
-  document.getElementById('gameScore').textContent=`Score: ${score}  ·  Attempted: ${attempted}  ·  🪙 ${Math.floor(goldThisGame)}`;
+  document.getElementById('gameScore').textContent=`Score: ${score}  ·  Attempted: ${attempted}  ·  ◆ ${Math.floor(goldThisGame)}`;
 }
 
 let lastStreakMilestone=0;
@@ -1009,7 +1098,7 @@ function showResults(session,allSessions,goldEarned,rankUp){
   const acc=session.attempted?Math.round(100*session.score/session.attempted):0;
   const best=Math.max(...allSessions.map(s=>s.score));
   const avg=Math.round(allSessions.reduce((a,s)=>a+s.score,0)/allSessions.length);
-  document.getElementById('goldEarned').textContent=`+${goldEarned} 🪙 Gold Earned`;
+  document.getElementById('goldEarned').textContent=`+${goldEarned} ◆ Gold Earned`;
   const rb=document.getElementById('rankUpBanner');
   if(rankUp){rb.style.display='block';rb.textContent=`${rankUp.icon} RANK UP — ${rankUp.name}  ·  ${rankUp.sub}`}
   else rb.style.display='none';
@@ -1039,7 +1128,7 @@ function renderResultChart(sessions){
     data:{datasets:[{
       label:activePlayer,
       data:sorted.map(s=>({x:s.date,y:s.score})),
-      borderColor:'#FFCB05',backgroundColor:'rgba(255,203,5,0.08)',
+      borderColor:'#FFCB05',borderWidth:2,backgroundColor:'rgba(255,203,5,0.08)',
       tension:.35,
       pointRadius:sorted.map((_,i)=>i===sorted.length-1?7:3),
       pointBackgroundColor:sorted.map((_,i)=>i===sorted.length-1?'#4c8fe0':'#FFCB05'),
@@ -1047,9 +1136,10 @@ function renderResultChart(sessions){
     }]},
     options:{
       responsive:true,
+      layout:{padding:{right:24}},
       scales:{
-        x:{type:'time',time:{tooltipFormat:'MMM d HH:mm'},ticks:{color:'#8a8f98'},grid:{color:'rgba(255,255,255,0.04)'}},
-        y:{beginAtZero:true,ticks:{color:'#8a8f98'},grid:{color:'rgba(255,255,255,0.04)'}}
+        x:{type:'time',time:{tooltipFormat:'MMM d HH:mm'},ticks:{color:'#8a8f98'},grid:{color:'rgba(242,242,242,0.06)'}},
+        y:{beginAtZero:true,ticks:{color:'#8a8f98'},grid:{color:'rgba(242,242,242,0.06)'}}
       },
       plugins:{legend:{display:false}}
     }
@@ -1127,9 +1217,10 @@ function renderChart(players,names){
     type:'line',data:{datasets},
     options:{
       responsive:true,interaction:{mode:'nearest',axis:'x',intersect:false},
+      layout:{padding:{right:24}},
       scales:{
-        x:{type:'time',time:{tooltipFormat:'MMM d HH:mm',unit:currentPeriod==='1W'?'day':currentPeriod==='1M'?'week':'month'},ticks:{color:'#8a8f98'},grid:{color:'rgba(255,255,255,0.04)'}},
-        y:{beginAtZero:true,ticks:{color:'#8a8f98'},grid:{color:'rgba(255,255,255,0.04)'}}
+        x:{type:'time',time:{tooltipFormat:'MMM d HH:mm',unit:currentPeriod==='1W'?'day':currentPeriod==='1M'?'week':'month'},ticks:{color:'#8a8f98'},grid:{color:'rgba(242,242,242,0.06)'}},
+        y:{beginAtZero:true,ticks:{color:'#8a8f98'},grid:{color:'rgba(242,242,242,0.06)'}}
       },
       plugins:{legend:{position:'top',labels:{color:'#f2f2f2',font:{family:'Instrument Sans',size:13}}}}
     }
@@ -1173,12 +1264,12 @@ function switchShopTab(tab,btn){
 function renderShop(){
   if(!activePlayer)return;
   const players=loadPlayers();const p=migratePlayer(players[activePlayer]);
-  document.getElementById('shopGoldDisplay').textContent='🪙 '+p.gold;
+  document.getElementById('shopGoldDisplay').textContent='◆ '+p.gold;
   document.getElementById('shopAvatars').innerHTML=AVATARS.map(av=>{
     const owned=p.unlockedAvatars.includes(av.id),equipped=p.avatar===av.id;
     return`<div class="shop-item ${equipped?'equipped':owned?'owned':''}">
       <div class="si-icon">${av.icon}</div><div class="si-name">${av.name}</div>
-      <div class="si-cost">${av.cost===0?'Free':'🪙 '+av.cost}</div>
+      <div class="si-cost">${av.cost===0?'Free':'◆ '+av.cost}</div>
       ${equipped?`<div class="si-badge">Equipped</div>`
       :owned?`<button class="btn btn-sm" onclick="equipAvatar('${av.id}')">Equip</button>`
       :`<button class="btn btn-sm btn-gold" onclick="buyAvatar('${av.id}',${av.cost})" ${p.gold<av.cost?'disabled':''}>Buy</button>`}
@@ -1187,8 +1278,8 @@ function renderShop(){
   document.getElementById('shopTitles').innerHTML=TITLES.map(t=>{
     const owned=p.unlockedTitles.includes(t.id),equipped=p.title===t.id;
     return`<div class="shop-item ${equipped?'equipped':owned?'owned':''}">
-      <div class="si-icon">📜</div><div class="si-name">${t.name}</div>
-      <div class="si-desc">${t.sub}</div><div class="si-cost">🪙 ${t.cost}</div>
+      <div class="si-icon">巻</div><div class="si-name">${t.name}</div>
+      <div class="si-desc">${t.sub}</div><div class="si-cost">◆ ${t.cost}</div>
       ${equipped?`<div class="si-badge">Active</div>`
       :owned?`<button class="btn btn-sm" onclick="equipTitle('${t.id}')">Use</button>`
       :`<button class="btn btn-sm btn-gold" onclick="buyTitle('${t.id}',${t.cost})" ${p.gold<t.cost?'disabled':''}>Buy</button>`}
@@ -1197,8 +1288,8 @@ function renderShop(){
   document.getElementById('shopThemes').innerHTML=THEMES.map(th=>{
     const owned=p.unlockedThemes.includes(th.id),equipped=p.activeTheme===th.id;
     return`<div class="shop-item ${equipped?'equipped':owned?'owned':''}">
-      <div class="si-icon">🎨</div><div class="si-name">${th.name}</div>
-      <div class="si-desc">${th.desc}</div><div class="si-cost">${th.cost===0?'Free':'🪙 '+th.cost}</div>
+      <div class="si-icon">色</div><div class="si-name">${th.name}</div>
+      <div class="si-desc">${th.desc}</div><div class="si-cost">${th.cost===0?'Free':'◆ '+th.cost}</div>
       ${equipped?`<div class="si-badge">Active</div>`
       :owned?`<button class="btn btn-sm" onclick="equipTheme('${th.id}')">Apply</button>`
       :`<button class="btn btn-sm btn-gold" onclick="buyTheme('${th.id}',${th.cost})" ${p.gold<th.cost?'disabled':''}>Buy</button>`}
@@ -1218,7 +1309,7 @@ function buyAvatar(id,cost){
   const p=spendGold(cost);if(!p)return;
   p.unlockedAvatars.push(id);p.avatar=id;
   const players=loadPlayers();players[activePlayer]=p;savePlayers(players);
-  document.getElementById('shopGoldDisplay').textContent='🪙 '+p.gold;
+  document.getElementById('shopGoldDisplay').textContent='◆ '+p.gold;
   renderShop();renderPlayerHero();
 }
 function equipAvatar(id){
@@ -1229,7 +1320,7 @@ function buyTitle(id,cost){
   const p=spendGold(cost);if(!p)return;
   p.unlockedTitles.push(id);p.title=id;
   const players=loadPlayers();players[activePlayer]=p;savePlayers(players);
-  document.getElementById('shopGoldDisplay').textContent='🪙 '+p.gold;
+  document.getElementById('shopGoldDisplay').textContent='◆ '+p.gold;
   renderShop();renderPlayerHero();
 }
 function equipTitle(id){
@@ -1240,7 +1331,7 @@ function buyTheme(id,cost){
   const p=spendGold(cost);if(!p)return;
   p.unlockedThemes.push(id);p.activeTheme=id;
   const players=loadPlayers();players[activePlayer]=p;savePlayers(players);
-  document.getElementById('shopGoldDisplay').textContent='🪙 '+p.gold;
+  document.getElementById('shopGoldDisplay').textContent='◆ '+p.gold;
   applyTheme(id);renderShop();
 }
 function equipTheme(id){
