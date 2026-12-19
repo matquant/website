@@ -254,7 +254,6 @@ select option{background:#111114}
 }
 #gameAnswer::placeholder{color:#8a8f98}
 #gameAnswer:focus{border-color:rgba(255,203,5,.55);box-shadow:0 0 0 3px rgba(255,203,5,.08),var(--gold-glow)}
-#gameAnswer.wrong{border-color:var(--crimson);background:rgba(76,143,224,.1);animation:shake .35s ease}
 
 #streakDisplay{
   text-align:center;min-height:2rem;margin-top:1rem;
@@ -319,11 +318,6 @@ select option{background:#111114}
 
 /* ── Keyframes ─────────────────────────────────────────────────────────── */
 @keyframes slashIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes shake{
-  0%,100%{transform:translateX(0)}
-  20%{transform:translateX(-10px)}40%{transform:translateX(9px)}
-  60%{transform:translateX(-6px)}80%{transform:translateX(6px)}
-}
 @keyframes streakPop{
   0%{transform:scale(.65);opacity:0}
   60%{transform:scale(1.15)}
@@ -657,6 +651,8 @@ function showPage(id){
   window.scrollTo(0,0);
 }
 
+function showHome(){loadSettingsUI();showPage('home')}
+
 function showStats(){renderStats();showPage('stats')}
 
 function applyTheme(t){document.body.dataset.theme=(t==='dojo')?'':t}
@@ -750,7 +746,7 @@ function startGame(){
   showPage('game');
 
   const ansEl=document.getElementById('gameAnswer');
-  ansEl.classList.remove('wrong');ansEl.value='';
+  ansEl.value='';
   // small delay so page render completes before focus
   setTimeout(()=>ansEl.focus(),80);
   nextProblem(s,ops);
@@ -774,7 +770,7 @@ function generateProblem(s,ops){
 
 function nextProblem(s,ops){
   const ansEl=document.getElementById('gameAnswer');
-  ansEl.classList.remove('wrong');ansEl.value='';
+  ansEl.value='';
   currentProblem=generateProblem(s,ops);
   document.getElementById('gameProblem').textContent=currentProblem.display;
   problemShownAt=performance.now();
@@ -793,7 +789,7 @@ function checkAnswer(s,ops){
     updateScoreDisplay();updateStreakDisplay();nextProblem(s,ops);
   }else if(ansEl.value.length>=String(currentProblem.answer).length){
     if(st)st.w++;
-    ansEl.classList.add('wrong');void ansEl.offsetWidth;
+    // wrong answers are silent in every mode (Zetamac behavior)
     if(streak>0){streak=0;updateStreakDisplay()}
   }
 }
