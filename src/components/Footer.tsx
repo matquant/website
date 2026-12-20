@@ -27,13 +27,13 @@ export const Footer = () => {
                 className="h-12 w-12 object-contain" 
               />
             </div>
-            <p className="text-muted text-xs font-mono max-w-xs text-center md:text-left uppercase tracking-widest">
-              Michigan Algorithmic Traders // Quant Research
+            <p className="text-muted text-sm max-w-xs text-center md:text-left">
+              Michigan Algorithmic Traders
             </p>
           </div>
           
           <div className="flex flex-col items-center md:items-end gap-2">
-            <span className="text-[10px] font-mono text-muted uppercase tracking-[0.3em] mb-2">Supported By</span>
+            <span className="text-sm text-muted mb-2">Supported by</span>
             <a href="https://www.quantconnect.com" target="_blank" rel="noopener noreferrer" className="opacity-60 hover:opacity-100 transition-opacity">
               <img 
                 src="https://cdn.quantconnect.com/web/i/about/our-purpose/cta-section/cta-logo.svg" 
@@ -43,8 +43,8 @@ export const Footer = () => {
             </a>
           </div>
 
-          <div className="text-muted text-xs text-center md:text-right font-mono">
-            <p>&copy; {new Date().getFullYear()} MAT // U-M</p>
+          <div className="text-muted text-sm text-center md:text-right">
+            <p>&copy; {new Date().getFullYear()} MAT, U-M</p>
           </div>
         </div>
       </div>

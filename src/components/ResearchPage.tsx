@@ -1,33 +1,20 @@
 import { useState, useEffect } from 'react';
-import { Card } from './ui/Card';
-import {
-  ArrowRight,
-  ArrowLeft,
-  FileText,
-  Lock,
-  Unlock
-} from 'lucide-react';
+import { Lock, Unlock } from 'lucide-react';
 import { RESEARCH_PAPERS, PROPRIETARY_PAPERS } from '../data/papers';
 import { ProprietaryAuthModal } from './ProprietaryAuthModal';
 
-export const ResearchPage = ({ onSelectPaper }: { onSelectPaper: (id: string) => void }) => {
+export const ResearchPage = () => {
   const [activeTab, setActiveTab] = useState<'public' | 'proprietary'>('public');
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-
-  useEffect(() => {
-    // Check existing session auth
+  const [isAuthenticated, setIsAuthenticated] = useState(() => {
     try {
-      const auth = sessionStorage.getItem('mat_proprietary_auth');
-      if (auth === 'true') {
-        setIsAuthenticated(true);
-      }
-    } catch (e) {
-      console.warn('Session storage read error', e);
+      return sessionStorage.getItem('mat_proprietary_auth') === 'true';
+    } catch {
+      return false;
     }
-  }, []);
+  });
 
-  const allPublicPapers = [...RESEARCH_PAPERS];
+  useEffect(() => { window.scrollTo(0, 0); }, []);
 
   const handleProprietaryClick = () => {
     if (isAuthenticated) {
@@ -42,26 +29,21 @@ export const ResearchPage = ({ onSelectPaper }: { onSelectPaper: (id: string) =>
     setActiveTab('proprietary');
   };
 
-
-
   return (
-    <div className="min-h-screen bg-background pt-32 pb-20 px-4 md:px-8">
+    <div className="min-h-screen bg-background pt-6 pb-20 px-4 md:px-8">
       <div className="max-w-7xl mx-auto">
         {/* Top Header & Navigation */}
         <div className="mb-12">
           <button 
             onClick={() => window.location.hash = ''}
-            className="flex items-center gap-2 text-muted hover:text-white transition-colors mb-8 font-mono text-xs uppercase tracking-widest"
+            className="flex items-center gap-2 text-muted hover:text-white transition-colors min-h-11 mb-5 text-sm"
           >
-            <ArrowLeft size={14} /> Back to Hub
+            Home
           </button>
           
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-8 border-b border-white/10">
             <div>
-              <div className="text-[10px] font-mono font-bold tracking-[0.3em] text-primary uppercase mb-3">
-                Michigan Algorithmic Traders // Quant Repository
-              </div>
-              <h1 className="text-5xl md:text-7xl font-bold tracking-tighter text-white uppercase">
+              <h1 className="text-5xl md:text-7xl font-bold tracking-tighter text-white">
                 Research
               </h1>
             </div>
@@ -69,19 +51,21 @@ export const ResearchPage = ({ onSelectPaper }: { onSelectPaper: (id: string) =>
             {/* Segmented View Switcher Buttons */}
             <div className="flex flex-wrap items-center gap-3">
               <button
+                aria-pressed={activeTab === 'public'}
                 onClick={() => setActiveTab('public')}
-                className={`px-5 py-3 text-xs font-mono font-bold tracking-widest uppercase transition-all flex items-center gap-2 ${
+                className={`px-5 py-3 text-sm font-bold transition-colors flex items-center gap-2 ${
                   activeTab === 'public'
                     ? 'bg-white text-black shadow-lg'
                     : 'bg-surface text-muted hover:text-white border border-white/10'
                 }`}
               >
-                Public Archive
+                Public archive
               </button>
 
               <button
+                aria-pressed={activeTab === 'proprietary'}
                 onClick={handleProprietaryClick}
-                className={`px-5 py-3 text-xs font-mono font-bold tracking-widest uppercase transition-all flex items-center gap-2 ${
+                className={`px-5 py-3 text-sm font-bold transition-colors flex items-center gap-2 ${
                   activeTab === 'proprietary'
                     ? 'bg-primary text-black shadow-lg'
                     : 'bg-primary/10 text-primary border border-primary/30 hover:bg-primary/20'
@@ -89,13 +73,13 @@ export const ResearchPage = ({ onSelectPaper }: { onSelectPaper: (id: string) =>
               >
                 {isAuthenticated ? (
                   <>
-                    <Unlock size={14} className="text-black" />
-                    Proprietary Research
+                    <Unlock size={14} />
+                    Proprietary research
                   </>
                 ) : (
                   <>
                     <Lock size={14} />
-                    Proprietary Research
+                    Proprietary research
                   </>
                 )}
               </button>
@@ -103,138 +87,57 @@ export const ResearchPage = ({ onSelectPaper }: { onSelectPaper: (id: string) =>
           </div>
         </div>
 
-        {/* Tab 1: Public Archive */}
+        {/* Tab 1: Public archive */}
         {activeTab === 'public' && (
-          <div className="space-y-12">
-            <div className="grid md:grid-cols-2 gap-px bg-white/5 border border-white/5">
-              {allPublicPapers.length > 0 ? (
-                allPublicPapers.map((paper) => (
-                  <Card 
-                    key={paper.id} 
-                    className="group p-10 flex flex-col h-full cursor-pointer bg-background hover:bg-surface transition-colors duration-200 border-none"
-                    onClick={() => onSelectPaper(paper.id)}
-                  >
-                    <div className="mb-8 overflow-hidden border border-white/5 aspect-[8.5/11] bg-surface flex items-center justify-center relative">
-                      {paper.thumbnail ? (
-                        <img
-                          src={paper.thumbnail}
-                          alt={`${paper.title} - first page`}
-                          className="w-full h-full object-cover object-top opacity-80 group-hover:opacity-100 group-hover:scale-[1.02] transition-all duration-500"
-                          loading="lazy"
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center">
-                          <FileText className="text-white/10" size={48} />
-                        </div>
-                      )}
-                    </div>
-                    
-                    <h3 className="text-2xl font-bold mb-4 group-hover:text-primary transition-colors tracking-tight text-white">{paper.title}</h3>
-                    {paper.description ? (
-                      <p className="text-muted mb-10 flex-grow leading-relaxed font-sans">{paper.description}</p>
-                    ) : <div className="mb-10 flex-grow" />}
-
-                    <div className="mt-auto flex items-center gap-3 text-[10px] font-mono font-bold text-primary uppercase tracking-[0.2em]">
-                      Read Publication <ArrowRight size={12} />
-                    </div>
-                  </Card>
-                ))
-              ) : (
-                <div className="col-span-2 py-32 text-center bg-background">
-                  <p className="text-muted font-mono text-xs uppercase tracking-widest">No publications indexed at this time.</p>
+          <div className="divide-y divide-white/10">
+            {RESEARCH_PAPERS.map((paper, index) => (
+              <a key={paper.id} href={'#research/' + paper.id}
+                className="group grid sm:grid-cols-[10rem_minmax(0,1fr)] gap-6 md:gap-12 items-center py-8 hover:bg-surface">
+                {paper.thumbnail && (
+                  <img src={paper.thumbnail} alt="" loading={index === 0 ? 'eager' : 'lazy'}
+                    className="w-28 sm:w-full" />
+                )}
+                <div className="sm:col-start-2 max-w-3xl">
+                  <h2 className="text-3xl lg:text-4xl leading-tight group-hover:text-primary transition-colors">
+                    {paper.title}
+                  </h2>
+                  <p className="mt-3 text-muted">{paper.author}{paper.date && ', ' + paper.date}</p>
+                  {paper.description && <p className="mt-4 max-w-prose">{paper.description}</p>}
+                  <p className="mt-5 text-primary font-semibold">
+                    {paper.inProgress ? 'View work in progress' : 'Read paper'}
+                  </p>
                 </div>
-              )}
-
-              {/* Proprietary Access Prompt Card in Grid */}
-              <div 
-                onClick={handleProprietaryClick}
-                className="bg-surface/50 hover:bg-surface border border-primary/20 hover:border-primary/50 transition-all p-10 flex flex-col justify-between cursor-pointer group min-h-[400px]"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-primary/10 border border-primary/30 text-primary text-[10px] font-mono font-bold uppercase tracking-widest">
-                      <Lock size={12} /> Proprietary Alpha Repository
-                    </span>
-                  </div>
-
-                  <h3 className="text-2xl font-bold text-white mb-8 group-hover:text-primary transition-colors tracking-tight uppercase">
-                    Proprietary Research
-                  </h3>
-
-                  <div className="grid grid-cols-2 gap-3 mb-6 font-mono text-[11px]">
-                    <div className="p-3 bg-black/40 border border-white/5">
-                      <div className="text-muted/60 text-[9px] uppercase">Alpha Focus</div>
-                      <div className="text-white font-bold">HFT & Stat-Arb</div>
-                    </div>
-                    <div className="p-3 bg-black/40 border border-white/5">
-                      <div className="text-muted/60 text-[9px] uppercase">Access Status</div>
-                      <div className="text-primary font-bold">Password Required</div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono font-bold text-primary tracking-widest uppercase">
-                  <span>{isAuthenticated ? 'Enter Proprietary Research' : 'Authenticate & Unlock'}</span>
-                  <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                </div>
-              </div>
+              </a>
+            ))}
+            <div className="py-10">
+              <h2 className="text-3xl">Proprietary research</h2>
+              <p className="my-4 text-muted">High-frequency trading and statistical arbitrage. Member access only.</p>
+              <button onClick={handleProprietaryClick} className="min-h-12 font-semibold text-primary hover:text-text">
+                {isAuthenticated ? 'Open repository' : 'Unlock with password'}
+              </button>
             </div>
           </div>
         )}
-
-        {/* Tab 2: Proprietary Research */}
         {activeTab === 'proprietary' && (
-          <div className="space-y-10">
-
-
-            {/* Proprietary Grid */}
-            <div className="grid md:grid-cols-2 gap-6">
-              {PROPRIETARY_PAPERS.map((paper) => {
-                const isHtmlApp = paper.pdfUrl && paper.pdfUrl.endsWith('.html');
-                const CardWrapper = isHtmlApp ? 'a' : 'div';
-                const wrapperProps = isHtmlApp 
-                  ? { href: paper.pdfUrl } 
-                  : { onClick: () => onSelectPaper(paper.id) };
-
-                return (
-                  <CardWrapper
-                    key={paper.id}
-                    {...wrapperProps}
-                    className="group bg-surface hover:bg-surfaceHighlight border border-white/10 hover:border-primary/40 transition-all p-8 flex flex-col justify-between cursor-pointer block"
-                  >
-                    <div>
-                      {/* Header tags */}
-                      <div className="flex items-center justify-between gap-2 mb-6">
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-primary/10 border border-primary/30 text-primary text-[10px] font-mono font-bold uppercase tracking-wider">
-                          <Lock size={11} /> PROPRIETARY
-                        </span>
-                      </div>
-
-                      <h3 className="text-xl md:text-2xl font-bold text-white mb-4 group-hover:text-primary transition-colors tracking-tight leading-snug">
-                        {paper.title}
-                      </h3>
-                    </div>
-
-                    <div>
-                      <div className="flex items-center justify-between text-xs font-mono font-bold text-primary tracking-widest uppercase mt-6 pt-4 border-t border-white/5">
-                        <span>Access Dashboard</span>
-                        <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
-                      </div>
-                    </div>
-                  </CardWrapper>
-                );
-              })}
-            </div>
+          <div className="divide-y divide-white/10">
+            {PROPRIETARY_PAPERS.map(paper => (
+              <a key={paper.id} href={paper.pdfUrl?.endsWith('.html') ? paper.pdfUrl : '#research/' + paper.id}
+                className="block py-8 hover:text-primary">
+                <h2 className="text-3xl">{paper.title}</h2>
+                <p className="mt-4 text-primary">Access dashboard</p>
+              </a>
+            ))}
           </div>
         )}
       </div>
 
       {/* Proprietary Password Modal */}
-      <ProprietaryAuthModal
-        isOpen={isAuthModalOpen}
-        onClose={() => setIsAuthModalOpen(false)}
-        onSuccess={handleAuthSuccess}
-      />
+      {isAuthModalOpen && (
+        <ProprietaryAuthModal
+          onClose={() => setIsAuthModalOpen(false)}
+          onSuccess={handleAuthSuccess}
+        />
+      )}
     </div>
   );
 };

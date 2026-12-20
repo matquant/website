@@ -1,8 +1,22 @@
+/* Hallmark v2.0.0 | editorial | Michigan Algorithmic Traders | redesign: polish | built: the project */
+/* Critique: Keep the research link visible and let the published paper lead the archive. */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  html, body { overflow-x: clip; }
+  html { scroll-padding-top: 8rem; }
+  :focus-visible, iframe:focus {
+    outline: 3px solid theme('colors.primary');
+    outline-offset: 3px;
+  }
+  :has(> iframe:focus) {
+    outline: 3px solid theme('colors.primary');
+    outline-offset: -3px;
+  }
+  p { text-wrap: pretty; }
+
   body {
     @apply bg-background text-text antialiased font-sans;
     letter-spacing: -0.011em;
@@ -10,6 +24,9 @@
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-display;
+    min-width: 0;
+    overflow-wrap: break-word;
+    text-wrap: balance;
     letter-spacing: -0.01em;
   }
 }

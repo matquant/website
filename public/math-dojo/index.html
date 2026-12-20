@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MAT Dojo — Quant Training</title>
+<title>MAT Dojo | Quant Training</title>
 <link rel="icon" type="image/png" href="/Favicon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-
+/* Hallmark v2.0.0 | MAT | scope: app | redesign: polish */
+/* Critique: Prioritize keyboard visibility and keep controls readable on narrow screens. */
 :root{
-  --bg:#0a0a0c;
+--bg:#0a0a0c;
   --crimson:#4c8fe0;
   --crimson-dim:rgba(76,143,224,0.15);
   --crimson-glow:0 0 16px rgba(76,143,224,0.5),0 0 36px rgba(0,59,114,0.35);
@@ -27,12 +27,77 @@
   --glass-border-gold:rgba(255,203,5,0.3);
   --blur:blur(22px);
   --radius:6px;
+  --font-body:'Instrument Sans',sans-serif;
+  --font-display:'Fraunces',serif;
+  --font-mono:'IBM Plex Mono',monospace;
+  --black-alpha-6:rgba(0,0,0,.06);
+  --rgb-10-10-12-alpha-92:rgba(10,10,12,.92);
+  --rgb-10-10-12-alpha-50:rgba(10,10,12,.5);
+  --rgb-10-10-12-alpha-85:rgba(10,10,12,0.85);
+  --maize-alpha-35:rgba(255,203,5,.35);
+  --white-alpha-8:rgba(255,255,255,.08);
+  --black-alpha-50:rgba(0,0,0,.5);
+  --white-alpha-4:rgba(255,255,255,.04);
+  --white-alpha-12:rgba(255,255,255,.12);
+  --white-alpha-9:rgba(255,255,255,.09);
+  --white-alpha-22:rgba(255,255,255,.22);
+  --blue-alpha-12:rgba(76,143,224,.12);
+  --blue-alpha-50:rgba(76,143,224,.5);
+  --blue-alpha-22:rgba(76,143,224,.22);
+  --rgb-230-183-5-alpha-40:rgba(230,183,5,.4);
+  --maize-alpha-22:rgba(255,203,5,.22);
+  --maize-alpha-60:rgba(255,203,5,.6);
+  --maize-alpha-32:rgba(255,203,5,.32);
+  --rgb-230-183-5-alpha-20:rgba(230,183,5,.2);
+  --rgb-255-69-58-alpha-30:rgba(255,69,58,.3);
+  --tone-ff6666:#ff6666;
+  --rgb-255-69-58-alpha-15:rgba(255,69,58,.15);
+  --tone-8a8f98:#8a8f98;
+  --tone-0a0a0c:#0a0a0c;
+  --white-alpha-10:rgba(255,255,255,.1);
+  --tone-111114:#111114;
+  --maize-alpha-40:rgba(255,203,5,.4);
+  --maize-alpha-8:rgba(255,203,5,.08);
+  --white-alpha-7:rgba(255,255,255,.07);
+  --tone-FFCB05:#FFCB05;
+  --maize-alpha-55:rgba(255,203,5,.55);
+  --white-alpha-3:rgba(255,255,255,.03);
+  --maize-alpha-7:rgba(255,203,5,.07);
+  --blue-alpha-8:rgba(76,143,224,.08);
+  --blue-alpha-15:rgba(76,143,224,.15);
+  --maize-alpha-100:rgba(255,203,5,1);
+  --tone-4c8fe0:#4c8fe0;
+  --blue-alpha-60:rgba(76,143,224,.6);
+  --blue-alpha-90:rgba(76,143,224,.9);
+  --maize-alpha-16:rgba(255,203,5,.16);
+  --white-alpha-2:rgba(255,255,255,.02);
+  --tone-0a0a14:#0a0a14;
+  --tone-7fc4ff:#7fc4ff;
+  --tone-E6B705:#E6B705;
+  --rgb-13-13-22-alpha-82:rgba(13,13,22,0.82);
+  --rgb-127-196-255-alpha-22:rgba(127,196,255,0.22);
+  --rgb-230-183-5-alpha-28:rgba(230,183,5,0.28);
+  --tone-0a0f0b:#0a0f0b;
+  --tone-30D158:#30D158;
+  --tone-8ce99a:#8ce99a;
+  --rgb-10-15-11-alpha-85:rgba(10,15,11,0.85);
+  --rgb-48-209-88-alpha-25:rgba(48,209,88,0.25);
+  --rgb-140-233-154-alpha-25:rgba(140,233,154,0.25);
+  --tone-0c0c0e:#0c0c0e;
+  --tone-f2f2f2:#f2f2f2;
+  --tone-d4d7de:#d4d7de;
+  --rgb-16-16-18-alpha-84:rgba(16,16,18,0.84);
+  --rgb-242-242-242-alpha-18:rgba(242,242,242,0.18);
+  --rgb-212-215-222-alpha-25:rgba(212,215,222,0.25);
 }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
-html,body{width:100%;min-height:100%;overflow-x:hidden}
+
+
+html,body{width:100%;min-height:100%;overflow-x:clip}
 
 body{
-  font-family:'Instrument Sans',sans-serif;
+  font-family:var(--font-body);
   background:var(--bg);
   color:var(--ink);
   font-size:1rem;
@@ -42,7 +107,7 @@ body{
 /* scanline overlay */
 body::after{
   content:'';position:fixed;inset:0;pointer-events:none;z-index:999;
-  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.06) 2px,rgba(0,0,0,.06) 4px);
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,var(--black-alpha-6) 2px,var(--black-alpha-6) 4px);
 }
 
 /* ── Background layers ─────────────────────────────────────────────────── */
@@ -54,7 +119,7 @@ body::after{
 /* Vignette */
 #vignette{
   position:fixed;inset:0;z-index:2;pointer-events:none;
-  background:radial-gradient(ellipse 640px 440px at 50% 46%,rgba(10,10,12,.92) 0%,rgba(10,10,12,.5) 55%,transparent 100%);
+  background:radial-gradient(ellipse 640px 440px at 50% 46%,var(--rgb-10-10-12-alpha-92) 0%,var(--rgb-10-10-12-alpha-50) 55%,transparent 100%);
 }
 
 /* ── App shell ─────────────────────────────────────────────────────────── */
@@ -65,13 +130,18 @@ body::after{
   position:fixed;top:0;left:0;right:0;z-index:50;height:62px;
   display:flex;align-items:center;justify-content:space-between;
   padding:0 2rem;
-  background:rgba(10,10,12,0.85);
+  background:var(--rgb-10-10-12-alpha-85);
   backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
   border-bottom:1px solid var(--glass-border);
 }
 .nav-brand{
+<<<<<<< Updated upstream
   font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.25rem;
   letter-spacing:.18em;color:var(--crimson);
+=======
+  font-family:var(--font-display);font-weight:900;font-size:1.25rem;
+  color:var(--crimson);
+>>>>>>> Stashed changes
   text-shadow:none;
 }
 .nav-brand span{color:var(--gold);text-shadow:none}
@@ -79,6 +149,7 @@ body::after{
 .nav-btn{
   background:none;border:1px solid transparent;
   color:var(--muted);padding:.35rem .9rem;border-radius:3px;
+<<<<<<< Updated upstream
   cursor:pointer;font-family:'Instrument Sans',sans-serif;font-size:.9rem;font-weight:600;
   letter-spacing:.06em;text-transform:uppercase;
   transition:color .2s,border-color .2s;
@@ -86,11 +157,20 @@ body::after{
 .nav-btn:hover,.nav-btn.active{
   color:var(--gold);border-color:rgba(255,203,5,.35);
   text-shadow:none;
+=======
+  cursor:pointer;font-family:var(--font-body);font-size:.9rem;font-weight:600;
+
+  transition:color .2s,border-color .2s,text-shadow .2s;
+}
+.nav-btn:hover,.nav-btn.active{
+  color:var(--gold);border-color:var(--maize-alpha-35);
+  text-shadow:var(--gold-glow);
+>>>>>>> Stashed changes
 }
 .nav-player-chip{
   display:flex;align-items:center;gap:.5rem;
   font-size:.85rem;color:var(--muted);margin-left:.5rem;padding-left:.75rem;
-  border-left:1px solid rgba(255,255,255,.08);
+  border-left:1px solid var(--white-alpha-8);
 }
 #navPlayerName{color:var(--ink);font-weight:600}
 
@@ -104,15 +184,15 @@ body::after{
   backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
   border:1px solid var(--glass-border);
   border-radius:var(--radius);
-  box-shadow:0 4px 32px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.04);
+  box-shadow:0 4px 32px var(--black-alpha-50),inset 0 1px 0 var(--white-alpha-4);
   margin-bottom:1.1rem;
   padding:1.25rem 1.4rem;
 }
 .glass.gold-border{border-color:var(--glass-border-gold)}
 
 .panel-label{
-  font-family:'IBM Plex Mono',monospace;font-size:.62rem;font-weight:700;
-  text-transform:uppercase;letter-spacing:.18em;
+  font-family:var(--font-mono);font-size:.62rem;font-weight:700;
+
   color:var(--crimson);margin-bottom:.9rem;
   padding-bottom:.55rem;
   border-bottom:1px solid var(--glass-border);
@@ -120,43 +200,48 @@ body::after{
 
 /* ── Typography ────────────────────────────────────────────────────────── */
 h1{
+<<<<<<< Updated upstream
   font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:2rem;
   letter-spacing:.1em;color:var(--gold);
+=======
+  font-family:var(--font-display);font-weight:900;font-size:2rem;
+  color:var(--gold);
+>>>>>>> Stashed changes
   text-shadow:none;
   margin-bottom:.4rem;
 }
-h2{font-family:'IBM Plex Mono',monospace;font-size:1.1rem;font-weight:700;color:var(--gold);letter-spacing:.08em;margin-bottom:.8rem}
-h3{font-size:.85rem;font-weight:700;color:var(--crimson);text-transform:uppercase;letter-spacing:.12em;margin-bottom:.5rem}
+h2{font-family:var(--font-mono);font-size:1.1rem;font-weight:700;color:var(--gold);margin-bottom:.8rem}
+h3{font-size:.85rem;font-weight:700;color:var(--crimson);margin-bottom:.5rem}
 p{color:var(--muted);font-size:.9rem;line-height:1.55;margin-bottom:.75rem}
 
 /* ── Buttons ───────────────────────────────────────────────────────────── */
 .btn{
   display:inline-flex;align-items:center;gap:.4rem;
   padding:.5rem 1.2rem;border-radius:3px;
-  font-family:'Instrument Sans',sans-serif;font-size:.9rem;font-weight:700;
-  letter-spacing:.07em;text-transform:uppercase;cursor:pointer;
-  transition:all .18s;border:1px solid rgba(255,255,255,.12);
-  background:rgba(255,255,255,.04);color:var(--ink);
+  font-family:var(--font-body);font-size:.9rem;font-weight:700;
+  cursor:pointer;
+  transition:color .18s,background-color .18s,border-color .18s;border:1px solid var(--white-alpha-12);
+  background:var(--white-alpha-4);color:var(--ink);
 }
-.btn:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.22)}
+.btn:hover{background:var(--white-alpha-9);border-color:var(--white-alpha-22)}
 .btn:active{transform:scale(.97)}
 
 .btn-crimson{
-  background:rgba(76,143,224,.12);border-color:rgba(76,143,224,.5);
+  background:var(--blue-alpha-12);border-color:var(--blue-alpha-50);
   color:var(--crimson);
 }
-.btn-crimson:hover{background:rgba(76,143,224,.22);box-shadow:var(--crimson-glow)}
+.btn-crimson:hover{background:var(--blue-alpha-22);box-shadow:var(--crimson-glow)}
 
 .btn-gold{
-  background:linear-gradient(135deg,rgba(230,183,5,.4),rgba(255,203,5,.22));
-  border-color:rgba(255,203,5,.6);color:var(--gold);font-family:'IBM Plex Mono',monospace;
-  font-size:.8rem;letter-spacing:.1em;
+  background:linear-gradient(135deg,var(--rgb-230-183-5-alpha-40),var(--maize-alpha-22));
+  border-color:var(--maize-alpha-60);color:var(--gold);font-family:var(--font-mono);
+  font-size:.8rem;
 }
-.btn-gold:hover{background:linear-gradient(135deg,rgba(255,203,5,.32),rgba(230,183,5,.2));box-shadow:var(--gold-glow)}
+.btn-gold:hover{background:linear-gradient(135deg,var(--maize-alpha-32),var(--rgb-230-183-5-alpha-20));box-shadow:var(--gold-glow)}
 
 .btn-sm{padding:.28rem .65rem;font-size:.78rem}
-.btn-danger{border-color:rgba(255,69,58,.3);color:#ff6666}
-.btn-danger:hover{background:rgba(255,69,58,.15)}
+.btn-danger{border-color:var(--rgb-255-69-58-alpha-30);color:var(--tone-ff6666)}
+.btn-danger:hover{background:var(--rgb-255-69-58-alpha-15)}
 
 .row-end{display:flex;justify-content:flex-end;gap:.6rem;margin-top:1rem;flex-wrap:wrap}
 .row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
@@ -165,29 +250,29 @@ p{color:var(--muted);font-size:.9rem;line-height:1.55;margin-bottom:.75rem}
 label{display:flex;align-items:center;gap:.5rem;font-size:.9rem;font-weight:500;margin-bottom:.4rem;cursor:pointer;color:var(--ink)}
 input[type="checkbox"]{
   appearance:none;-webkit-appearance:none;width:18px;height:18px;flex:none;
-  border:2px solid #8a8f98;border-radius:4px;background:transparent;cursor:pointer;
+  border:2px solid var(--tone-8a8f98);border-radius:4px;background:transparent;cursor:pointer;
   display:inline-grid;place-content:center;accent-color:var(--gold);
 }
 input[type="checkbox"]:checked{border-color:var(--gold);background:var(--gold)}
-input[type="checkbox"]:checked::before{content:"";width:10px;height:10px;background:#0a0a0c;clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0,43% 62%)}
+input[type="checkbox"]:checked::before{content:"";width:10px;height:10px;background:var(--tone-0a0a0c);clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0,43% 62%)}
 input[type="number"]{-moz-appearance:textfield}
 input[type="number"]::-webkit-inner-spin-button,input[type="number"]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 input[type="number"],input[type="text"],select{
-  background:rgba(255,255,255,.04);
-  border:1px solid rgba(255,255,255,.1);
+  background:var(--white-alpha-4);
+  border:1px solid var(--white-alpha-10);
   border-radius:3px;color:var(--ink);
-  padding:.3rem .55rem;font-family:'Instrument Sans',sans-serif;font-size:.88rem;font-weight:500;
+  padding:.3rem .55rem;font-family:var(--font-body);font-size:.88rem;font-weight:500;
 }
 select{
   appearance:none;-webkit-appearance:none;padding-right:1.7rem;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238a8f98' stroke-width='1.5'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:right .5rem center;
 }
-select option{background:#111114}
+select option{background:var(--tone-111114)}
 input[type="number"]:focus,input[type="text"]:focus,select:focus{
-  outline:none;border-color:rgba(255,203,5,.4);box-shadow:0 0 0 2px rgba(255,203,5,.08);
+  outline:none;border-color:var(--maize-alpha-40);box-shadow:0 0 0 2px var(--maize-alpha-8);
 }
-select option{background:#111114}
+select option{background:var(--tone-111114)}
 
 .range-row{
   display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;
@@ -210,55 +295,54 @@ select option{background:#111114}
 #game.active{display:block}
 
 #gameHeader{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem}
-#gameHudRight{display:flex;gap:.6rem;align-items:center;font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+#gameHudRight{display:flex;gap:.6rem;align-items:center;font-family:var(--font-mono);font-variant-numeric:tabular-nums}
 .hud-sep{color:var(--muted)}
 
 #gameTimer{
-  font-family:'IBM Plex Mono',monospace;font-size:1.5rem;font-weight:700;
+  font-family:var(--font-mono);font-size:1.5rem;font-weight:700;
   color:var(--muted);font-variant-numeric:tabular-nums;line-height:1;
   transition:color .3s;
 }
 #gameTimer.safe{color:var(--gold)}
 
-#timerBar{height:4px;background:rgba(255,255,255,.07);border-radius:2px;margin:.3rem 0 .5rem;overflow:hidden}
-#timerFill{height:100%;background:var(--crimson);border-radius:2px;box-shadow:none;transition:width 1s linear,background .5s}
+#timerBar{height:4px;background:var(--white-alpha-7);border-radius:2px;margin:.3rem 0 .5rem;overflow:hidden}
+#timerFill{height:100%;background:var(--crimson);border-radius:2px;box-shadow:none;transform-origin:left;transition:transform 1s linear,background-color .5s}
 #timerFill.safe{background:var(--gold);box-shadow:none}
 
 #gameScore{
   text-align:center;font-size:.85rem;color:var(--muted);margin-bottom:0;
-  font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+  font-weight:600;
 }
 
 #game.active{display:flex;flex-direction:column}
 #gameCenter{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center}
 
 #gameProblem{
-  font-family:'IBM Plex Mono',monospace;font-weight:700;
+  font-family:var(--font-mono);font-weight:700;
   font-size:clamp(52px,9vw,88px);
   color:var(--ink);text-align:center;margin-bottom:2.4rem;min-height:1.2em;
   transition:opacity .1s,transform .1s;
   text-shadow:none;
 }
-#gameProblem.slash-out{opacity:0;transform:translateY(-16px) skewX(-6deg)}
 #gameProblem.slash-in{animation:slashIn .14s ease-out both}
 
 #gameAnswer{
   display:block;margin:0 auto;
-  font-family:'IBM Plex Mono',monospace;font-size:32px;font-weight:700;
+  font-family:var(--font-mono);font-size:32px;font-weight:700;
   width:min(320px,86vw);min-width:220px;height:64px;text-align:center;
-  background:rgba(255,255,255,.04);
-  border:2px solid rgba(255,255,255,.12);
+  background:var(--white-alpha-4);
+  border:2px solid var(--white-alpha-12);
   border-radius:4px;color:var(--ink);padding:.5rem;outline:none;
-  caret-color:#FFCB05;
+  caret-color:var(--tone-FFCB05);
   transition:border-color .15s,box-shadow .15s;
 }
-#gameAnswer::placeholder{color:#8a8f98}
-#gameAnswer:focus{border-color:rgba(255,203,5,.55);box-shadow:0 0 0 3px rgba(255,203,5,.08),var(--gold-glow)}
+#gameAnswer::placeholder{color:var(--tone-8a8f98)}
+#gameAnswer:focus{border-color:var(--maize-alpha-55);box-shadow:0 0 0 3px var(--maize-alpha-8),var(--gold-glow)}
 
 #streakDisplay{
   text-align:center;min-height:2rem;margin-top:1rem;
-  font-family:'IBM Plex Mono',monospace;font-size:.85rem;font-weight:700;
-  color:var(--gold);letter-spacing:.08em;text-shadow:none;
+  font-family:var(--font-mono);font-size:.85rem;font-weight:700;
+  color:var(--gold);text-shadow:none;
 }
 #streakDisplay.pop{animation:streakPop .3s ease}
 
@@ -270,42 +354,42 @@ select option{background:#111114}
 
 .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:1rem}
 .stat-box{
-  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);
+  background:var(--white-alpha-3);border:1px solid var(--white-alpha-7);
   border-radius:var(--radius);padding:.7rem .5rem;text-align:center;
 }
-.stat-box .val{font-family:'IBM Plex Mono',monospace;font-size:1.6rem;font-weight:700;color:var(--gold)}
-.stat-box .lbl{font-size:.66rem;color:var(--muted);margin-top:.2rem;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.stat-box .val{font-family:var(--font-mono);font-size:1.6rem;font-weight:700;color:var(--gold)}
+.stat-box .lbl{font-size:.66rem;color:var(--muted);margin-top:.2rem;font-weight:600}
 
 /* ── STATS ─────────────────────────────────────────────────────────────── */
 #stats{max-width:680px}
 
 .period-btns{display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:.8rem}
 .period-btn{
-  padding:.26rem .7rem;border:1px solid rgba(255,255,255,.1);border-radius:3px;
-  font-size:.78rem;font-family:'Instrument Sans',sans-serif;font-weight:700;letter-spacing:.06em;
-  text-transform:uppercase;cursor:pointer;background:rgba(255,255,255,.03);color:var(--muted);
-  transition:all .15s;
+  padding:.26rem .7rem;border:1px solid var(--white-alpha-10);border-radius:3px;
+  font-size:.78rem;font-family:var(--font-body);font-weight:700;
+  cursor:pointer;background:var(--white-alpha-3);color:var(--muted);
+  transition:color .15s,background-color .15s,border-color .15s;
 }
-.period-btn:hover,.period-btn.active{color:var(--gold);border-color:rgba(255,203,5,.4);background:rgba(255,203,5,.07)}
+.period-btn:hover,.period-btn.active{color:var(--gold);border-color:var(--maize-alpha-40);background:var(--maize-alpha-7)}
 
 .ops-table,.history-table{width:100%;border-collapse:collapse;font-size:.82rem}
 .ops-table th,.ops-table td,.history-table th,.history-table td{
-  border:1px solid rgba(255,255,255,.07);padding:.38rem .5rem;text-align:center;
+  border:1px solid var(--white-alpha-7);padding:.38rem .5rem;text-align:center;
 }
 .ops-table th,.history-table th{
-  background:rgba(76,143,224,.08);color:var(--crimson);font-family:'IBM Plex Mono',monospace;
-  font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;
+  background:var(--blue-alpha-8);color:var(--crimson);font-family:var(--font-mono);
+  font-size:.65rem;cursor:pointer;
 }
 .ops-table td,.history-table td{color:var(--ink)}
-.history-table th:hover{background:rgba(76,143,224,.15)}
+.history-table th:hover{background:var(--blue-alpha-15)}
 
 .player-toggle{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.6rem}
 .player-chip{
-  padding:.22rem .65rem;border:1px solid rgba(255,255,255,.1);border-radius:999px;
-  font-size:.78rem;cursor:pointer;background:rgba(255,255,255,.03);color:var(--muted);
-  transition:all .15s;font-weight:600;
+  padding:.22rem .65rem;border:1px solid var(--white-alpha-10);border-radius:999px;
+  font-size:.78rem;cursor:pointer;background:var(--white-alpha-3);color:var(--muted);
+  transition:color .15s,background-color .15s,border-color .15s;font-weight:600;
 }
-.player-chip.active{color:var(--gold);border-color:rgba(255,203,5,.4);background:rgba(255,203,5,.07)}
+.player-chip.active{color:var(--gold);border-color:var(--maize-alpha-40);background:var(--maize-alpha-7)}
 
 .pagination{display:flex;gap:.4rem;align-items:center;margin-top:.6rem;flex-wrap:wrap}
 .page-info{font-size:.8rem;color:var(--muted)}
@@ -325,15 +409,19 @@ select option{background:#111114}
 }
 @keyframes goldTick{
   0%,100%{transform:scale(1)}
+<<<<<<< Updated upstream
   50%{transform:scale(1.22)}
+=======
+  50%{transform:scale(1.22);text-shadow:0 0 20px var(--maize-alpha-100)}
+>>>>>>> Stashed changes
 }
 @keyframes visorglow{
   0%,100%{opacity:.9}
   50%{opacity:.6}
 }
 @keyframes bladepulse{
-  0%,100%{filter:drop-shadow(0 0 6px #4c8fe0) drop-shadow(0 0 18px rgba(76,143,224,.6))}
-  50%{filter:drop-shadow(0 0 10px #4c8fe0) drop-shadow(0 0 30px rgba(76,143,224,.9))}
+  0%,100%{filter:drop-shadow(0 0 6px var(--tone-4c8fe0)) drop-shadow(0 0 18px var(--blue-alpha-60))}
+  50%{filter:drop-shadow(0 0 10px var(--tone-4c8fe0)) drop-shadow(0 0 30px var(--blue-alpha-90))}
 }
 @keyframes floatMath{
   0%,100%{transform:translateY(0)}
@@ -373,7 +461,7 @@ select option{background:#111114}
 .drop-title .drop{font-size:2.6rem;line-height:1.05;color:var(--ink)}
 .drop-title .zm-mat{color:var(--gold);text-shadow:none}
 
-/* ── CHAOS MODE (opt-in) ───────────────────────────────────────────────── */
+/* ── Chaos mode (opt-in) ───────────────────────────────────────────────── */
 body.quake{animation:quakeAnim .42s linear}
 @keyframes quakeAnim{
   10%{transform:translate(-9px,4px) rotate(-.7deg)}
@@ -384,7 +472,7 @@ body.quake{animation:quakeAnim .42s linear}
   85%{transform:translate(4px,-2px)}
   100%{transform:none}
 }
-.chaos-flash{position:fixed;inset:0;z-index:998;pointer-events:none;background:radial-gradient(circle at 50% 55%,rgba(255,203,5,.16),transparent 60%);animation:flashFade .3s ease-out forwards}
+.chaos-flash{position:fixed;inset:0;z-index:998;pointer-events:none;background:radial-gradient(circle at 50% 55%,var(--maize-alpha-16),transparent 60%);animation:flashFade .3s ease-out forwards}
 @keyframes flashFade{from{opacity:1}to{opacity:0}}
 .confetti{position:fixed;z-index:1000;width:9px;height:15px;pointer-events:none;animation:confettiFly .85s ease-out forwards}
 @keyframes confettiFly{
@@ -394,34 +482,41 @@ body.quake{animation:quakeAnim .42s linear}
 
 /* ── Mode switch ─────────────────────────────────────────────────────── */
 .mode-row{display:flex;gap:0;margin-bottom:.9rem;border:1px solid var(--glass-border);border-radius:var(--radius);overflow:hidden}
-.mode-btn{flex:1;padding:.55rem;text-align:center;cursor:pointer;background:rgba(255,255,255,.02);color:var(--muted);font-family:'IBM Plex Mono',monospace;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border:none;transition:all .15s}
+.mode-btn{flex:1;padding:.55rem;text-align:center;cursor:pointer;background:var(--white-alpha-2);color:var(--muted);font-family:var(--font-mono);font-size:.68rem;font-weight:700;border:none;transition:color .15s,background-color .15s,border-color .15s}
 .mode-btn:not(:last-child){border-right:1px solid var(--glass-border)}
 .mode-btn.active{background:transparent;color:var(--gold);box-shadow:inset 0 -2px 0 var(--gold)}
 
 /* ── Theme: Cherry Blossom ──────────────────────────────────────────────── */
 [data-theme="cherry"]{
-  --bg:#0a0a14;--crimson:#7fc4ff;--gold:#E6B705;
-  --glass:rgba(13,13,22,0.82);
-  --glass-border:rgba(127,196,255,0.22);--glass-border-gold:rgba(230,183,5,0.28);
+  --bg:var(--tone-0a0a14);--crimson:var(--tone-7fc4ff);--gold:var(--tone-E6B705);
+  --glass:var(--rgb-13-13-22-alpha-82);
+  --glass-border:var(--rgb-127-196-255-alpha-22);--glass-border-gold:var(--rgb-230-183-5-alpha-28);
 }
 /* ── Theme: Blood Moon ──────────────────────────────────────────────────── */
 [data-theme="blood"]{
-  --bg:#0a0f0b;--crimson:#30D158;--gold:#8ce99a;
-  --glass:rgba(10,15,11,0.85);
-  --glass-border:rgba(48,209,88,0.25);--glass-border-gold:rgba(140,233,154,0.25);
+  --bg:var(--tone-0a0f0b);--crimson:var(--tone-30D158);--gold:var(--tone-8ce99a);
+  --glass:var(--rgb-10-15-11-alpha-85);
+  --glass-border:var(--rgb-48-209-88-alpha-25);--glass-border-gold:var(--rgb-140-233-154-alpha-25);
 }
 /* ── Theme: Ancient Scroll ──────────────────────────────────────────────── */
 [data-theme="scroll"]{
-  --bg:#0c0c0e;--crimson:#f2f2f2;--gold:#d4d7de;
-  --glass:rgba(16,16,18,0.84);
-  --glass-border:rgba(242,242,242,0.18);--glass-border-gold:rgba(212,215,222,0.25);
+  --bg:var(--tone-0c0c0e);--crimson:var(--tone-f2f2f2);--gold:var(--tone-d4d7de);
+  --glass:var(--rgb-16-16-18-alpha-84);
+  --glass-border:var(--rgb-242-242-242-alpha-18);--glass-border-gold:var(--rgb-212-215-222-alpha-25);
 }
+
+.nav-btn,.mode-btn,.btn,.period-btn,.stat-box .lbl{
+  font-family:inherit;font-size:.875rem;letter-spacing:normal;
+}
+.nav-btn,.mode-btn,.btn,.period-btn{min-height:40px}
+input[type="number"],input[type="text"],select,input[type="checkbox"]{border-color:var(--muted)}
+body :is(button,input,select,a,[tabindex]):focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 </style>
 </head>
 <body>
 
 <!-- ── Background: Math Rain ── -->
-<canvas id="rain"></canvas>
+<canvas id="rain" aria-hidden="true"></canvas>
 
 
 <!-- Vignette -->
@@ -447,9 +542,8 @@ body.quake{animation:quakeAnim .42s linear}
 <!-- ══ HOME ══ -->
 <div id="home" class="page active">
   <div style="margin-bottom:.4rem">
-    <div style="font-family:'IBM Plex Mono',monospace;font-size:.65rem;letter-spacing:.3em;color:var(--crimson);text-transform:uppercase;margin-bottom:.3rem">Practice Arena</div>
     <h1 class="drop-title" aria-label="MAT Dojo"><span class="drop zm-mat" style="--i:0">M</span><span class="drop zm-mat" style="--i:1">A</span><span class="drop zm-mat" style="--i:2">T</span><span class="drop" style="--i:3">&nbsp;</span><span class="drop" style="--i:4">D</span><span class="drop" style="--i:5">O</span><span class="drop" style="--i:6">J</span><span class="drop" style="--i:7">O</span></h1>
-    <p style="margin-bottom:1.2rem">The MAT member training arena. Sharpen your arithmetic — then compete on the leaderboard.</p>
+    <p style="margin-bottom:1.2rem">The MAT member training arena. Sharpen your arithmetic, then compete on the leaderboard.</p>
   </div>
 
 
@@ -459,26 +553,26 @@ body.quake{animation:quakeAnim .42s linear}
       <button class="mode-btn active" id="modeTraining" onclick="setMode('training')">Training</button>
       <button class="mode-btn" id="modeComp" onclick="setMode('comp')">Competition</button>
     </div>
-    <p id="compNote" style="display:none;margin:.1rem 0 .8rem;font-size:.8rem;color:var(--muted)">Locked for fair play — <b style="color:var(--gold)">120s · all four ops · 2–100 · 2–12 × 100</b>. Scores post to the leaderboard under your MAT member name.</p>
+    <p id="compNote" style="display:none;margin:.1rem 0 .8rem;font-size:.8rem;color:var(--muted)">Competition settings are fixed at <b style="color:var(--gold)">120 seconds, all four operations, 2–100, 2–12 × 100</b>. Scores post to the leaderboard under your MAT member name.</p>
     <div id="trainingConfig">
     <label><input type="checkbox" id="opAdd" checked> Addition</label>
     <div class="range-row">
-      (<input type="number" id="addA1" value="2" min="1"> to <input type="number" id="addA2" value="100" min="1">)
-      + (<input type="number" id="addB1" value="2" min="1"> to <input type="number" id="addB2" value="100" min="1">)
+      (<input type="number" id="addA1" aria-label="Addition, first operand minimum" value="2" min="1"> to <input type="number" id="addA2" aria-label="Addition, first operand maximum" value="100" min="1">)
+      + (<input type="number" id="addB1" aria-label="Addition, second operand minimum" value="2" min="1"> to <input type="number" id="addB2" aria-label="Addition, second operand maximum" value="100" min="1">)
     </div>
     <label><input type="checkbox" id="opSub" checked> Subtraction</label>
-    <p style="margin-left:1.5rem;font-size:.78rem;margin-bottom:.5rem">Addition in reverse — result always positive.</p>
+    <p style="margin-left:1.5rem;font-size:.78rem;margin-bottom:.5rem">Subtraction always gives a positive result.</p>
     <label><input type="checkbox" id="opMul" checked> Multiplication</label>
     <div class="range-row">
-      (<input type="number" id="mulA1" value="2" min="1"> to <input type="number" id="mulA2" value="12" min="1">)
-      × (<input type="number" id="mulB1" value="2" min="1"> to <input type="number" id="mulB2" value="100" min="1">)
+      (<input type="number" id="mulA1" aria-label="Multiplication, first operand minimum" value="2" min="1"> to <input type="number" id="mulA2" aria-label="Multiplication, first operand maximum" value="12" min="1">)
+      × (<input type="number" id="mulB1" aria-label="Multiplication, second operand minimum" value="2" min="1"> to <input type="number" id="mulB2" aria-label="Multiplication, second operand maximum" value="100" min="1">)
     </div>
     <label><input type="checkbox" id="opDiv" checked> Division</label>
-    <p style="margin-left:1.5rem;font-size:.78rem;margin-bottom:.5rem">Multiplication in reverse — whole-number answers only.</p>
+    <p style="margin-left:1.5rem;font-size:.78rem;margin-bottom:.5rem">Division always gives a whole number.</p>
 
     <div class="row" style="margin-top:.5rem">
-      <span style="color:var(--muted);font-size:.88rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em">Duration</span>
-      <select id="duration">
+      <span style="color:var(--muted);font-size:.88rem;font-weight:600;">Duration</span>
+      <select id="duration" aria-label="Duration">
         <option value="30">30 sec</option>
         <option value="60">60 sec</option>
         <option value="120" selected>120 sec</option>
@@ -487,8 +581,8 @@ body.quake{animation:quakeAnim .42s linear}
         <option value="600">600 sec</option>
       </select>
     </div>
-    <label style="margin-top:.7rem;align-items:flex-start"><input type="checkbox" id="chaosMode"> <span><span style="color:var(--gold);font-weight:700;letter-spacing:.08em">CHAOS MODE</span><br><span style="color:var(--muted);font-size:.8rem">Screen shake + confetti on every solve — very intense.</span></span></label>
-    <div id="focusChip" style="display:none;margin-top:.6rem;font-size:.8rem;color:var(--gold)">Focus armed: <span id="focusLabel" style="font-weight:700"></span> · <button class="btn btn-sm" onclick="clearFocus()">Clear</button></div>
+    <label style="margin-top:.7rem;align-items:flex-start"><input type="checkbox" id="chaosMode"> <span><span style="color:var(--gold);font-weight:700;">CHAOS MODE</span><br><span style="color:var(--muted);font-size:.8rem">Intense screen shake and confetti on every solve.</span></span></label>
+    <div id="focusChip" style="display:none;margin-top:.6rem;font-size:.8rem;color:var(--gold)">Focus armed: <span id="focusLabel" style="font-weight:700"></span> <button class="btn btn-sm" onclick="clearFocus()">Clear</button></div>
     </div>
     <div class="row-end">
       <button class="btn btn-gold" id="startBtn" onclick="startGame()">Enter Dojo</button>
@@ -502,7 +596,7 @@ body.quake{animation:quakeAnim .42s linear}
     <span id="gameHudRight"><span id="gameTimer">2:00</span></span>
   </div>
   <div id="timerBar"><div id="timerFill"></div></div>
-  <div id="gameScore">Score: 0 &nbsp;·&nbsp; Attempted: 0</div>
+  <div id="gameScore">Score: 0, attempted: 0</div>
   <div id="gameCenter">
     <div id="gameProblem"></div>
     <input type="number" inputmode="numeric" id="gameAnswer"
@@ -513,7 +607,7 @@ body.quake{animation:quakeAnim .42s linear}
 
 <!-- ══ RESULTS ══ -->
 <div id="results" class="page">
-  <div style="font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.3em;color:var(--crimson);margin-bottom:.3rem;text-transform:uppercase">Battle Complete</div>
+  <div style="font-family:var(--font-body);font-size:.875rem;color:var(--crimson);margin-bottom:.3rem;">Battle Complete</div>
   <h1 style="margin-bottom:.8rem">Results</h1>
   <div class="stat-grid" id="resultCards"></div>
   <div class="glass">
@@ -529,7 +623,7 @@ body.quake{animation:quakeAnim .42s linear}
   </div>
   <div class="glass">
     <div class="panel-label">Score Progression</div>
-    <canvas id="resultChartCanvas" height="200"></canvas>
+    <canvas id="resultChartCanvas" aria-label="Session results" height="200"></canvas>
   </div>
   <div class="row-end">
     <button class="btn" onclick="showHome()">← Dojo</button>
@@ -539,7 +633,7 @@ body.quake{animation:quakeAnim .42s linear}
 
 <!-- ══ STATS ══ -->
 <div id="stats" class="page">
-  <div style="font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.3em;color:var(--crimson);margin-bottom:.3rem;text-transform:uppercase">Hall of Records</div>
+  <div style="font-family:var(--font-body);font-size:.875rem;color:var(--crimson);margin-bottom:.3rem;">Hall of Records</div>
   <h1 style="margin-bottom:1.1rem">Hall of Records</h1>
 
   <div class="glass">
@@ -562,7 +656,7 @@ body.quake{animation:quakeAnim .42s linear}
       <button class="period-btn" onclick="setPeriod('1Y',this)">1Y</button>
       <button class="period-btn" onclick="setPeriod('All',this)">All</button>
     </div>
-    <canvas id="chartCanvas" height="220"></canvas>
+    <canvas id="chartCanvas" aria-label="Training history" height="220"></canvas>
   </div>
   <div class="glass">
     <div class="panel-label">Session History</div>
@@ -614,10 +708,7 @@ const COLORS=['#FFCB05','#4c8fe0','#003B72','#8a8f98','#f2f2f2','#E6B705'];
 (function initRain(){
   const c=document.getElementById('rain');
   const ctx=c.getContext('2d');
-  // reduced motion: one dim static frame, no loop
-  if(!matchMedia('(prefers-reduced-motion: no-preference)').matches){
-    resize();ctx.fillStyle='rgba(10,10,12,0.2)';ctx.fillRect(0,0,W(),H());return;
-  }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const chars='∫∑πΔ√∞∂∇×÷≠≈±αβγλμσφψω0123456789+-=[]{}アイウサムライ数学道力';
   const cols=[];const W=()=>c.width,H=()=>c.height;
   function resize(){c.width=innerWidth;c.height=innerHeight;cols.length=0;const n=Math.floor(W()/18);for(let i=0;i<n;i++)cols.push({y:Math.random()*H(),speed:1.5+Math.random()*3,gold:Math.random()>.7})}
@@ -824,11 +915,11 @@ function updateTimerDisplay(){
   const safe=timeLeft>totalTime*.5;
   el.classList.toggle('safe',safe);
   const fill=document.getElementById('timerFill');
-  fill.style.width=(timeLeft/totalTime*100)+'%';
+  fill.style.transform='scaleX('+Math.max(0,timeLeft/totalTime)+')';
   fill.classList.toggle('safe',safe);
 }
 function updateScoreDisplay(){
-  document.getElementById('gameScore').textContent=`Score: ${score}  ·  Attempted: ${attempted}`;
+  document.getElementById('gameScore').textContent=`Score: ${score}, attempted: ${attempted}`;
 }
 
 let lastStreakMilestone=0;
@@ -1075,7 +1166,7 @@ function renderCoachReport(){
   coachRows=rows;
   if(!rows.length){el.innerHTML='<p>Solve a few more problems and the coach will spot your slow patterns.</p>';return}
   el.innerHTML=rows.map((r,i)=>
-    `<div style="display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.45rem 0;border-bottom:1px solid rgba(255,255,255,.06)">
+    `<div style="display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.45rem 0;border-bottom:1px solid var(--white-alpha-8)">
       <div><div style="color:var(--ink);font-weight:700;font-size:.85rem">${r.label}</div>
       <div style="color:var(--muted);font-size:.72rem">${r.med}ms median · ${r.n} solved · ${r.acc}% acc</div></div>
       <button class="btn btn-sm btn-gold" onclick="coachDrill(${i})">Drill</button>

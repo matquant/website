@@ -25,6 +25,10 @@ export const Navbar = ({ onViewResearch, onGoHome }: { onViewResearch: () => voi
       // Small timeout to allow the view to switch before scrolling
       setTimeout(() => {
         const element = document.getElementById(href.substring(1));
+        if (href === '#recruitment' && element?.getAttribute('aria-expanded') === 'false') {
+          element.click();
+        }
+        element?.focus({ preventScroll: true });
         if (element) {
           element.scrollIntoView({ behavior: 'auto' }); // Remove smooth scroll for a more direct feel
         }
@@ -34,26 +38,27 @@ export const Navbar = ({ onViewResearch, onGoHome }: { onViewResearch: () => voi
   };
 
   return (
-    <nav className={`fixed w-full top-[40px] z-50 transition-colors duration-200 ${isScrolled ? 'bg-background border-b border-white/10 py-3' : 'bg-transparent py-5'}`}>
+    <nav className={`fixed w-full top-0 md:motion-safe:top-[40px] z-50 transition-colors duration-200 ${isScrolled ? 'bg-background border-b border-white/10 py-3' : 'bg-transparent py-5'}`}>
       <div className="max-w-7xl mx-auto px-4 md:px-8 flex justify-between items-center">
         <a 
           href="#" 
           onClick={(e) => {
             e.preventDefault();
+            setMobileMenuOpen(false);
             onGoHome();
           }}
-          className="flex items-center gap-4 group"
+          className="flex items-center gap-2 md:gap-4 group"
         >
           <img 
             src="/MainLogo.png" 
-            alt="University of Michigan Quant - MAT Logo" 
+            alt=""
             className="h-7 w-7 md:h-8 md:w-8 object-contain" 
           />
-          <span className="text-xs md:text-sm font-mono font-bold tracking-tighter text-white">Michigan Algorithmic Traders</span>
+          <span className="text-sm font-bold tracking-tighter text-white">Michigan Algorithmic Traders</span>
         </a>
 
         {/* Desktop Menu */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex items-center gap-5 lg:gap-8">
           {navLinks.map((link) => (
             <a 
               key={link.name} 
@@ -61,21 +66,23 @@ export const Navbar = ({ onViewResearch, onGoHome }: { onViewResearch: () => voi
               onClick={(e) => handleLinkClick(e, link.name, link.href)}
               target={link.href.startsWith('#') ? undefined : "_blank"}
               rel={link.href.startsWith('#') ? undefined : "noopener noreferrer"}
-              className="text-xs font-mono font-medium text-muted hover:text-white transition-colors uppercase tracking-[0.2em]"
+              className="text-sm font-medium text-muted hover:text-white transition-colors"
             >
               {link.name}
             </a>
           ))}
           <div className="ml-4">
              <Button onClick={onViewResearch} variant="outline" size="sm" className="h-10 px-6">
-               RESEARCH <BookOpen size={12} className="ml-2" />
+               <BookOpen size={16} /> Research
              </Button>
           </div>
         </div>
 
         {/* Mobile Toggle */}
         <button 
-          className="md:hidden text-white hover:text-primary transition-colors p-2"
+          className="md:hidden text-white hover:text-primary transition-colors p-3"
+          aria-expanded={mobileMenuOpen}
+          aria-label={mobileMenuOpen ? "Close navigation" : "Open navigation"}
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
         >
           {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
@@ -89,7 +96,7 @@ export const Navbar = ({ onViewResearch, onGoHome }: { onViewResearch: () => voi
             <a 
               key={link.name} 
               href={link.href}
-              className="text-xs font-mono font-bold text-muted uppercase tracking-[0.3em] py-2 border-b border-white/5"
+              className="text-sm font-bold text-muted py-2 border-b border-white/5"
               onClick={(e) => handleLinkClick(e, link.name, link.href)}
               target={link.href.startsWith('#') ? undefined : "_blank"}
               rel={link.href.startsWith('#') ? undefined : "noopener noreferrer"}
@@ -97,8 +104,8 @@ export const Navbar = ({ onViewResearch, onGoHome }: { onViewResearch: () => voi
               {link.name}
             </a>
           ))}
-          <Button onClick={() => { setMobileMenuOpen(false); onViewResearch(); }} variant="primary" className="h-12 text-xs">
-            VIEW RESEARCH
+          <Button onClick={() => { setMobileMenuOpen(false); onViewResearch(); }} variant="primary" className="h-12 text-sm">
+            View research
           </Button>
         </div>
       )}

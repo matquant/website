@@ -5,7 +5,7 @@ export const Partners = () => {
   return (
     <Section className="py-24 border-y border-white/5 bg-surface/50">
       <div className="flex flex-col md:flex-row items-center justify-between gap-12">
-        <span className="text-sm font-mono text-muted uppercase tracking-[0.3em] font-bold border-l-2 border-primary/40 pl-4">PARTNERS</span>
+        <span className="text-sm text-muted font-bold border-l-2 border-primary/40 pl-4">Partners</span>
         <div className="flex flex-wrap justify-center items-center gap-12 md:gap-24 grayscale opacity-50 contrast-125">
           {partners.map((partner) => (
             <a

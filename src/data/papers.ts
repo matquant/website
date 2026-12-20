@@ -1,6 +1,7 @@
 export interface ResearchPaper {
   id: string;
   title: string;
+  inProgress?: boolean;
   author: string;
   description: string;
   abstract: string;

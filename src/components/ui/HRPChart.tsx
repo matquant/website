@@ -34,13 +34,13 @@ export const HRPChart = () => {
 
   return (
     <div className="w-full h-full bg-surface relative overflow-hidden flex items-center justify-center border border-white/5">
-      <div className="absolute top-4 left-5 font-mono text-[10px] text-muted uppercase tracking-widest z-10 border-l border-primary/40 pl-3">
-        Recursive Structure // HRP
+      <div className="absolute top-4 left-5 text-sm text-muted z-10 border-l border-primary/40 pl-3">
+        Hierarchical risk parity
       </div>
 
-      <svg viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="xMidYMid slice" className="w-full h-full p-12">
+      <svg role="img" aria-label="Hierarchical risk parity chart" viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="xMidYMid meet" className="w-full h-auto pt-12 pb-10">
         {/* Static, high-contrast tree lines */}
-        <g stroke="white" strokeWidth="1.5" fill="none" opacity="0.1">
+        <g stroke="white" strokeWidth="1.5" fill="none" opacity="0.6">
           {treeData.map((line, i) => (
             <line key={i} x1={line.x1} y1={line.y1} x2={line.x2} y2={line.y2} strokeLinecap="square" />
           ))}
@@ -62,8 +62,8 @@ export const HRPChart = () => {
         </g>
       </svg>
 
-      <div className="absolute bottom-4 right-6 font-mono text-[9px] text-muted uppercase tracking-widest opacity-40">
-        Asset Cluster Allocation
+      <div className="absolute bottom-4 right-6 text-sm text-muted">
+        Asset cluster allocation
       </div>
     </div>
   );

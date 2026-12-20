@@ -5,7 +5,8 @@ export const TradingViewSymbolInfo = ({ symbol }: { symbol: string }) => {
 
   useEffect(() => {
     if (container.current) {
-      container.current.innerHTML = '';
+      const target = container.current;
+      target.replaceChildren(Object.assign(document.createElement('div'), { className: 'tradingview-widget-container__widget' }));
       const script = document.createElement("script");
       script.src = "https://s3.tradingview.com/external-embedding/embed-widget-symbol-info.js";
       script.type = "text/javascript";
@@ -17,7 +18,8 @@ export const TradingViewSymbolInfo = ({ symbol }: { symbol: string }) => {
         "colorTheme": "dark",
         "isTransparent": true
       });
-      container.current.appendChild(script);
+      const timer = window.setTimeout(() => target.appendChild(script), 0);
+      return () => window.clearTimeout(timer);
     }
   }, [symbol]);
 
@@ -35,7 +37,8 @@ export const TradingViewTechnicalAnalysis = ({ symbol }: { symbol: string }) => 
 
   useEffect(() => {
     if (container.current) {
-      container.current.innerHTML = '';
+      const target = container.current;
+      target.replaceChildren(Object.assign(document.createElement('div'), { className: 'tradingview-widget-container__widget' }));
       const script = document.createElement("script");
       script.src = "https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js";
       script.type = "text/javascript";
@@ -51,7 +54,8 @@ export const TradingViewTechnicalAnalysis = ({ symbol }: { symbol: string }) => 
         "locale": "en",
         "colorTheme": "dark"
       });
-      container.current.appendChild(script);
+      const timer = window.setTimeout(() => target.appendChild(script), 0);
+      return () => window.clearTimeout(timer);
     }
   }, [symbol]);
 

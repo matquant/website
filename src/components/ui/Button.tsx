@@ -16,12 +16,12 @@ export const Button: React.FC<ButtonProps> = ({
   className = '',
   ...props 
 }) => {
-  const baseStyles = "relative font-mono font-bold tracking-wider uppercase transition-all duration-300 flex items-center justify-center overflow-hidden group";
+  const baseStyles = "relative font-semibold min-h-11 transition-colors disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center overflow-hidden group";
   
   const sizes = {
-    sm: "px-4 py-2 text-xs",
+    sm: "px-4 py-2 text-sm",
     md: "px-6 py-3 text-sm",
-    lg: "px-8 py-4 text-base"
+    lg: "px-8 py-3 text-base"
   };
 
   const variants = {

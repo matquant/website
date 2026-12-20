@@ -11,12 +11,12 @@ export const FAQ = () => {
       <div className="grid md:grid-cols-12 gap-16">
         <div className="md:col-span-4">
           <div className="sticky top-32">
-            <h2 className="text-4xl font-bold mb-8 tracking-tight text-white uppercase">
-              Frequently <br />Asked
+            <h2 className="text-4xl font-bold mb-8 tracking-tight text-white">
+              Frequently asked questions
             </h2>
             <div className="w-12 h-1 bg-primary mb-12"></div>
             <p className="text-muted text-sm leading-relaxed font-sans">
-              Have a question we haven't answered? Email the board at{' '}
+              Have a question we haven’t answered? Email the board at{' '}
               <a
                 href="mailto:MAT--board@umich.edu"
                 className="text-white border-b border-white/20 hover:border-primary hover:text-primary transition-colors"
@@ -35,7 +35,10 @@ export const FAQ = () => {
               className={`border border-white/5 transition-colors duration-200 ${openIndex === index ? 'bg-surface/50 border-primary/20' : 'bg-transparent hover:bg-surface/30'}`}
             >
               <button
-                className="w-full flex justify-between items-center p-8 text-left group"
+                id={index === 0 ? 'recruitment' : undefined}
+                aria-expanded={openIndex === index}
+                aria-controls={'answer-' + index}
+                className="w-full flex justify-between items-center gap-4 p-6 text-left group"
                 onClick={() => setOpenIndex(openIndex === index ? null : index)}
               >
                 <span className={`text-lg font-bold transition-colors ${openIndex === index ? 'text-primary' : 'text-white group-hover:text-primary/80'}`}>
@@ -46,11 +49,7 @@ export const FAQ = () => {
                 </span>
               </button>
               
-              <div 
-                className={`overflow-hidden transition-[max-height,opacity] duration-300 ease-in-out px-8 ${
-                  openIndex === index ? 'max-h-96 opacity-100 pb-8' : 'max-h-0 opacity-0'
-                }`}
-              >
+              <div id={'answer-' + index} hidden={openIndex !== index} className="px-6 pb-6">
                 <p className="text-muted leading-relaxed font-sans max-w-2xl">
                   {faq.answer}
                 </p>

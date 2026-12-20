@@ -15,7 +15,7 @@ export default {
         secondary: '#00274C',  // UMich Blue
         accent: '#003B72',     // Lighter UMich Blue for accents
         text: '#f2f2f2',
-        muted: '#8a8f98',      // neutral gray, less blue than slate
+        muted: '#a7abb4',      // neutral gray, less blue than slate
         border: '#ffffff10',
       },
       fontFamily: {

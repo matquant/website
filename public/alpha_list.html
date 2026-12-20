@@ -3,20 +3,44 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Formulaic Alpha List — 3626 Alphas</title>
+<title>Formulaic Alpha List | 3626 Alphas</title>
 <style>
-:root{--bg:#0d1117;--s:#161b22;--b:#30363d;--t:#c9d1d9;--td:#8b949e;--gold:#ffd700;--g:#3fb950;--r:#f85149;--bl:#58a6ff;--orange:#d29922;--purple:#bc8cff}
+/* Hallmark v2.0.0 | MAT | scope: app | redesign: polish */
+/* Critique: Prioritize keyboard visibility and keep controls readable on narrow screens. */
+:root{
+--bg:#0d1117;--s:#161b22;--b:#30363d;--t:#c9d1d9;--td:#8b949e;--gold:#ffd700;--g:#3fb950;--r:#f85149;--bl:#58a6ff;--orange:#d29922;--purple:#bc8cff;
+  --font-body:system-ui,sans-serif;
+  --font-mono:monospace;
+  --tone-484f58:#484f58;
+  --tone-fff:#fff;
+  --tone-21262d:#21262d;
+  --tone-1c2128:#1c2128;
+  --tone-1a1f0d:#1a1f0d;
+  --tone-252b14:#252b14;
+  --tone-555:#555;
+  --tone-238636:#238636;
+  --tone-3fb950:#3fb950;
+  --tone-1f6feb:#1f6feb;
+  --tone-58a6ff:#58a6ff;
+  --tone-9e6a03:#9e6a03;
+  --tone-d29922:#d29922;
+  --tone-da3633:#da3633;
+  --tone-f85149:#f85149;
+  --tone-0d1117:#0d1117;
+  --black-alpha-40:rgba(0,0,0,0.4);
+}
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--bg);color:var(--t);font-family:'SF Mono','Cascadia Code','Consolas',monospace;font-size:12px;line-height:1.4}
+body{background:var(--bg);color:var(--t);font-family:var(--font-body);font-size:12px;line-height:1.4}
 
 .hdr{background:var(--s);border-bottom:1px solid var(--b);padding:16px 24px}
+.research-link{color:var(--gold);font-weight:600;font-size:14px;padding:10px 0;text-underline-offset:4px}
 .hdr h1{font-size:22px;color:var(--gold);margin-bottom:4px}
 .hdr .st{color:var(--td);font-size:13px}.hdr .st b{color:var(--g)}.hdr .gold{color:var(--gold)}
 
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;padding:14px 24px;background:var(--bg)}
 .card{background:var(--s);border:1px solid var(--b);border-radius:8px;padding:14px 16px}
 .card h3{font-size:13px;margin-bottom:6px;display:flex;align-items:center;gap:6px}
-.card p{font-size:11px;color:var(--td);line-height:1.5}
+.card p{font-size:13px;color:var(--td);line-height:1.5}
 .card .dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex-shrink:0}
 .dot.gold{background:var(--gold)}.dot.pub{background:var(--g)}.dot.ana{background:var(--bl)}.dot.mix{background:var(--orange)}.dot.prop{background:var(--r)}
 .card .big{font-size:24px;font-weight:bold;color:var(--gold)}
@@ -25,117 +49,137 @@ body{background:var(--bg);color:var(--t);font-family:'SF Mono','Cascadia Code','
 .ctrl input{background:var(--bg);border:1px solid var(--b);color:var(--t);padding:5px 10px;border-radius:4px;font-size:12px;width:260px}
 .ctrl select{background:var(--bg);border:1px solid var(--b);color:var(--t);padding:5px 8px;border-radius:4px;font-size:12px}
 .ctrl button{background:var(--b);border:1px solid var(--b);color:var(--t);padding:5px 12px;border-radius:4px;font-size:12px;cursor:pointer}
-.ctrl button:hover{background:#484f58}
+.ctrl button:hover{background:var(--tone-484f58)}
 
 .pg{padding:8px 24px;background:var(--s);border-bottom:1px solid var(--b);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.pg button{background:var(--bg);border:1px solid var(--b);color:var(--t);padding:3px 10px;border-radius:4px;font-size:11px;cursor:pointer}
-.pg button:hover{background:#484f58}.pg button.on{background:var(--bl);color:#fff;border-color:var(--bl)}
-.pg .info{color:var(--td);font-size:11px;margin-left:10px}
+.pg button{background:var(--bg);border:1px solid var(--b);color:var(--t);padding:3px 10px;border-radius:4px;font-size:13px;cursor:pointer}
+.pg button:hover{background:var(--tone-484f58)}.pg button.on{background:var(--bl);color:var(--tone-fff);border-color:var(--bl)}
+.pg .info{color:var(--td);font-size:13px;margin-left:10px}
 
 table{width:100%;border-collapse:collapse}
-th{background:var(--s);color:var(--td);font-size:10px;text-transform:uppercase;letter-spacing:.4px;padding:6px 4px;text-align:left;border-bottom:2px solid var(--b);position:sticky;top:0;z-index:5;cursor:pointer;user-select:none}
+th{background:var(--s);color:var(--td);font-size:12px;padding:6px 4px;text-align:left;border-bottom:2px solid var(--b);cursor:pointer;user-select:none}
+thead{position:sticky;top:0;z-index:5}
 th:hover{color:var(--bl)}th.sa::after{content:' ▲';color:var(--bl)}th.sd::after{content:' ▼';color:var(--bl)}
-td{padding:4px;border-bottom:1px solid #21262d;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-tr.data-row{cursor:pointer}tr.data-row:hover{background:#1c2128}
-tr.ibook{background:#1a1f0d}.ibook:hover{background:#252b14}
+td{padding:4px;border-bottom:1px solid var(--tone-21262d);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+tr.data-row{cursor:pointer}tr.data-row:hover{background:var(--tone-1c2128)}
+tr.ibook{background:var(--tone-1a1f0d)}.ibook:hover{background:var(--tone-252b14)}
 
 .id a{color:var(--bl);text-decoration:none}.id a:hover{text-decoration:underline}
 .status.ib{color:var(--gold);font-weight:bold}.status.inactive{color:var(--td)}
-.grade.sup{color:var(--gold)}.grade.good{color:var(--g)}.grade.avg{color:var(--bl)}.grade.inf{color:var(--td)}.grade.unk{color:#555}
+.grade.sup{color:var(--gold)}.grade.good{color:var(--g)}.grade.avg{color:var(--bl)}.grade.inf{color:var(--td)}.grade.unk{color:var(--tone-555)}
 .num{text-align:right;font-variant-numeric:tabular-nums}
-.dt{text-align:center;font-weight:bold;font-size:11px}.dt.pub{color:var(--g)}.dt.ana{color:var(--bl)}.dt.mix{color:var(--orange)}.dt.prop{color:var(--r)}
-.src{font-size:10px;max-width:180px}
-.expr{max-width:300px}.expr code{font-size:10px;color:var(--td);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.dt{text-align:center;font-weight:bold;font-size:13px}.dt.pub{color:var(--g)}.dt.ana{color:var(--bl)}.dt.mix{color:var(--orange)}.dt.prop{color:var(--r)}
+.src{font-size:12px;max-width:180px}
+.expr{max-width:300px}.expr code{font-size:12px;color:var(--td);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 
 /* Bar charts */
-.bar-cell{padding:2px 4px}.bar-wrap{background:#21262d;border-radius:3px;height:14px;position:relative;min-width:60px}
-.bar-fill{height:100%;border-radius:3px;transition:width 0.3s}
-.bar-fill.green{background:linear-gradient(90deg,#238636,#3fb950)}.bar-fill.blue{background:linear-gradient(90deg,#1f6feb,#58a6ff)}
-.bar-fill.orange{background:linear-gradient(90deg,#9e6a03,#d29922)}.bar-fill.red{background:linear-gradient(90deg,#da3633,#f85149)}
+.bar-cell{padding:2px 4px}.bar-wrap{background:var(--tone-21262d);border-radius:3px;height:14px;position:relative;min-width:60px}
+.bar-fill{height:100%;border-radius:3px}
+.bar-fill.green{background:linear-gradient(90deg,var(--tone-238636),var(--tone-3fb950))}.bar-fill.blue{background:linear-gradient(90deg,var(--tone-1f6feb),var(--tone-58a6ff))}
+.bar-fill.orange{background:linear-gradient(90deg,var(--tone-9e6a03),var(--tone-d29922))}.bar-fill.red{background:linear-gradient(90deg,var(--tone-da3633),var(--tone-f85149))}
 .bar-val{position:absolute;right:4px;top:0;font-size:9px;line-height:14px;color:var(--t);text-shadow:0 0 3px var(--bg)}
 
 /* Expand detail row */
 .expand-row{display:none}.expand-row.open{display:table-row}
-.expand-cell{background:#0d1117;padding:16px 20px;border-bottom:2px solid var(--bl)}
+.expand-cell{background:var(--tone-0d1117);padding:16px 20px;border-bottom:2px solid var(--bl)}
 .expand-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.expand-section h4{color:var(--bl);font-size:11px;text-transform:uppercase;margin-bottom:8px;letter-spacing:.5px}
-.expand-section pre{background:var(--s);border:1px solid var(--b);border-radius:6px;padding:10px 12px;font-size:11px;line-height:1.5;white-space:pre-wrap;word-break:break-all;color:var(--t);max-height:200px;overflow-y:auto}
-.expand-kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:11px}
+.expand-section h4{color:var(--bl);font-size:13px;text-transform:uppercase;margin-bottom:8px;letter-spacing:.5px}
+.expand-section pre{background:var(--s);border:1px solid var(--b);border-radius:6px;padding:10px 12px;font-size:13px;line-height:1.5;white-space:pre-wrap;word-break:break-all;color:var(--t);max-height:200px;overflow-y:auto}
+.expand-kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px}
 .expand-kv .k{color:var(--td)}.expand-kv .v{color:var(--t)}
 .expand-close{float:right;cursor:pointer;color:var(--td);font-size:14px}.expand-close:hover{color:var(--r)}
 
 .tt{position:relative;cursor:help}.tt:hover .ttt{display:block}
-.ttt{display:none;position:absolute;bottom:100%;left:0;background:var(--s);border:1px solid var(--b);border-radius:6px;padding:8px 10px;font-size:10px;line-height:1.6;white-space:normal;min-width:280px;z-index:20;box-shadow:0 4px 12px rgba(0,0,0,0.4)}
-.foot{padding:16px 24px;color:var(--td);font-size:11px;text-align:center;border-top:1px solid var(--b)}
+.ttt{display:none;position:absolute;bottom:100%;left:0;background:var(--s);border:1px solid var(--b);border-radius:6px;padding:8px 10px;font-size:12px;line-height:1.6;white-space:normal;min-width:280px;z-index:20;box-shadow:0 4px 12px var(--black-alpha-40)}
+.foot{padding:16px 24px;color:var(--td);font-size:13px;text-align:center;border-top:1px solid var(--b)}
+
+html,body{overflow-x:clip}
+.hdr>*{min-width:0;overflow-wrap:anywhere}
+.hdr .st{line-height:1.8}
+.ctrl :is(input,select),.pg button{max-width:100%;min-height:40px;border-color:var(--td);font-size:14px}
+.pg button.on{color:var(--bg)}
+@media(max-width: 800px){.table-scroll{overflow:auto;max-height:75dvh}}
+table{min-width:42rem;table-layout:fixed;font-variant-numeric:tabular-nums}
+td.num,code{font-family:var(--font-mono)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.table-scroll:focus-visible,th:focus-visible,tr:focus-visible{outline-offset:-3px}
+@media(max-width:480px){
+  .hdr,.cards,.ctrl,.pg{padding-inline:14px}
+  .ctrl input{width:100%}
+  .cards{grid-template-columns:minmax(0,1fr)}
+  .pg button{min-width:40px}
+}
 </style>
 </head>
 <body>
 <div class="hdr" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
 <div>
-<h1>📊 Formulaic Alpha List</h1>
+<h1>Formulaic Alpha List</h1>
 <div class="st">
 4009 total &nbsp;|&nbsp;
 3626 fetched &nbsp;|&nbsp;
-<span class="gold">⭐ 32 In Book</span> &nbsp;|&nbsp;
-🟢 2662 Public &nbsp;|&nbsp;
-🔵 28 Analyst &nbsp;|&nbsp;
-🟡 834 Mixed &nbsp;|&nbsp;
-🔴 102 Proprietary
+<span class="gold">32 In Book</span> &nbsp;|&nbsp;
+2662 Public &nbsp;|&nbsp;
+28 Analyst &nbsp;|&nbsp;
+834 Mixed &nbsp;|&nbsp;
+102 Proprietary
 </div>
 </div>
-<a href="/#research" style="color:#ffd700;text-decoration:none;font-weight:bold;font-size:12px;border:1px solid rgba(255,215,0,0.3);padding:8px 16px;border-radius:6px;background:rgba(255,215,0,0.08);display:inline-flex;align-items:center;gap:6px;transition:all 0.2s;">
-  ← Back to MAT Research Hub
+<a href="/#research" class="research-link">
+  Back to MAT Research Hub
 </a>
 </div>
 
 <div class="cards">
 <div class="card">
-<h3><span class="dot gold"></span> In Book <span class="big">32</span></h3>
-<p>Alphas that <b>passed all quality gates and self-correlation checks</b>. Live in the book — each is PnL-uncorrelated with the others.</p>
+<h3>In Book <span class="big">32</span></h3>
+<p>Alphas that <b>passed all quality gates and self-correlation checks</b>. Each is live in the book and PnL-uncorrelated with the others.</p>
 </div>
 <div class="card">
-<h3><span class="dot pub"></span> 🟢 PUBLIC</h3>
+<h3>Public</h3>
 <p><b>Freely replicable</b>: price, volume, SEC filings, public options chains. Anyone with a broker API can replicate.</p>
 </div>
 <div class="card">
-<h3><span class="dot ana"></span> 🔵 ANALYST</h3>
+<h3>Analyst</h3>
 <p><b>IBES/Street consensus estimates</b> (analyst revisions, EPS forecasts). Paid data but not proprietary.</p>
 </div>
 <div class="card">
-<h3><span class="dot mix"></span> 🟡 MIXED</h3>
+<h3>Mixed</h3>
 <p>Combines <b>multiple data source types</b> in the same expression (public + analyst, public + proprietary, etc).</p>
 </div>
 <div class="card">
-<h3><span class="dot prop"></span> 🔴 PROPRIETARY</h3>
+<h3>Proprietary</h3>
 <p>Requires <b>platform-internal data</b>: factor model scores, NLP sentiment. Cannot replicate externally.</p>
 </div>
 <div class="card">
-<h3>📐 Key Metrics</h3>
+<h3>Key Metrics</h3>
 <p><b>Sharpe</b> &gt; 1.25 &nbsp;|&nbsp; <b>Fitness</b> &gt; 1.00 &nbsp;|&nbsp; <b>Turnover</b> 1–70% &nbsp;|&nbsp; <b>Drawdown</b> &lt; 10%</p>
 </div>
 </div>
 
 <div class="ctrl">
-<input type="text" id="q" placeholder="Search expressions, IDs..." oninput="page=0;render()">
-<select id="sf" onchange="page=0;render()"><option value="">All Status</option><option value="ACTIVE">⭐ In Book only</option><option value="INACTIVE">Inactive</option></select>
-<select id="gf" onchange="page=0;render()"><option value="">All Grades</option><option value="SUPERIOR">SUPERIOR</option><option value="GOOD">GOOD</option><option value="AVERAGE">AVERAGE</option><option value="INFERIOR">INFERIOR</option><option value="UNKNOWN">UNKNOWN</option></select>
-<select id="df" onchange="page=0;render()"><option value="">All Data</option><option value="PUBLIC">🟢 Public</option><option value="ANALYST">🔵 Analyst</option><option value="MIXED">🟡 Mixed</option><option value="PROPRIETARY">🔴 Proprietary</option></select>
-<select id="ps" onchange="page=0;render()"><option value="100">100/page</option><option value="50">50/page</option><option value="200">200/page</option><option value="500">500/page</option></select>
+<input type="text" id="q" aria-label="Search expressions and IDs" placeholder="Search expressions, IDs..." oninput="page=0;render()">
+<select id="sf" aria-label="Status" onchange="page=0;render()"><option value="">All Status</option><option value="ACTIVE">In Book only</option><option value="INACTIVE">Inactive</option></select>
+<select id="gf" aria-label="Grade" onchange="page=0;render()"><option value="">All Grades</option><option value="SUPERIOR">SUPERIOR</option><option value="GOOD">GOOD</option><option value="AVERAGE">AVERAGE</option><option value="INFERIOR">INFERIOR</option><option value="UNKNOWN">UNKNOWN</option></select>
+<select id="df" aria-label="Data type" onchange="page=0;render()"><option value="">All Data</option><option value="PUBLIC">Public</option><option value="ANALYST">Analyst</option><option value="MIXED">Mixed</option><option value="PROPRIETARY">Proprietary</option></select>
+<select id="ps" aria-label="Rows per page" onchange="page=0;render()"><option value="100">100/page</option><option value="50">50/page</option><option value="200">200/page</option><option value="500">500/page</option></select>
 <span id="ct" style="color:var(--td);margin-left:auto"></span>
 </div>
 <div class="pg" id="pg"></div>
 
+<div class="table-scroll" role="region" aria-label="Alpha results" tabindex="0">
 <table><thead><tr>
 
-<th data-k="status">Status</th>
-<th data-k="grade">Grade</th>
-<th data-k="sharpe" class="num">Sharpe</th>
-<th data-k="fitness" class="num">Fitness</th>
-<th data-k="to" class="num">TO</th>
-<th data-k="dd" class="num">DD</th>
-<th data-k="pnl" class="num">PnL</th>
-<th data-k="os_sharpe" class="num">OS S</th>
+<th tabindex="0" data-k="status">Status</th>
+<th tabindex="0" data-k="grade">Grade</th>
+<th tabindex="0" data-k="sharpe" class="num">Sharpe</th>
+<th tabindex="0" data-k="fitness" class="num">Fitness</th>
+<th tabindex="0" data-k="to" class="num">TO</th>
+<th tabindex="0" data-k="dd" class="num">DD</th>
+<th tabindex="0" data-k="pnl" class="num">PnL</th>
+<th tabindex="0" data-k="os_sharpe" class="num">OS S</th>
 </tr></thead><tbody id="tb"></tbody></table>
+</div>
 
 <div class="foot">
 Generated 2026-08-19 &nbsp;|&nbsp; 3626 alphas &nbsp;|&nbsp; Click any row to expand details
@@ -213,7 +257,7 @@ function render(){
     var isOpen=openRows[a.id];
 
     // Data row
-    html+='<tr class="data-row '+rc+'" onclick="toggleExpand(\''+a.id+'\')">';
+    html+='<tr tabindex="0" class="data-row '+rc+'" onclick="toggleExpand(\''+a.id+'\')">';
     // id removed
     html+='<td class="status '+(a.status==='ACTIVE'?'ib':'inactive')+'">'+(a.status==='ACTIVE'?'⭐ In Book':a.status==='UNSUBMITTED'?'Draft':a.status)+'</td>';
     html+='<td class="grade '+gradeCls(a.grade)+'">'+a.grade+'</td>';
@@ -236,7 +280,7 @@ function render(){
     // Expand row
     html+='<tr class="expand-row'+(isOpen?' open':'')+'" id="exp-'+a.id+'">';
     html+='<td colspan="8" class="expand-cell">';
-    html+='<span class="expand-close" onclick="event.stopPropagation();toggleExpand(\''+a.id+'\')">✕</span>';
+    html+='<span class="expand-close" aria-label="Close details" onclick="event.stopPropagation();toggleExpand(\''+a.id+'\')">✕</span>';
     html+='<div class="expand-grid">';
     // Left: Formula
     html+='<div class="expand-section"><h4>Formula</h4><pre>'+esc(a.expr)+'</pre></div>';
@@ -291,6 +335,12 @@ function setSort(key){
   else{sortKey=key;sortDir=1;}
   page=0;render();
 }
+document.querySelector('table').addEventListener('keydown', function(event){
+  if ((event.key === 'Enter' || event.key === ' ') && event.target.matches('th[data-k],tr.data-row')) {
+    event.preventDefault();
+    event.target.click();
+  }
+});
 document.querySelectorAll('th[data-k]').forEach(function(th){
   th.addEventListener('click',function(){setSort(this.getAttribute('data-k'));});
 });

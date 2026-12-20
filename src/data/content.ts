@@ -1,6 +1,6 @@
 export const navLinks = [
   { name: 'About', href: '#about' },
-  { name: 'Apply', href: 'https://docs.google.com/forms/d/e/1FAIpQLSfWXQSW0IQnvv18RbIe1GWnwhVJx3xix5KUrA34Brrcw4-W5g/viewform?usp=mail_form_link' },
+  { name: 'Recruitment', href: '#recruitment' },
   { name: 'FAQ', href: '#faq' },
 ];
 

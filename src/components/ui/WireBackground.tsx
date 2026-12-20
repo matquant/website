@@ -55,6 +55,7 @@ export const WireBackground = () => {
       y: n.gy + Math.cos(t * 0.8 + n.phase * 1.7) * MAX_DRIFT,
     });
 
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const frame = (now: number) => {
       ctx.clearRect(0, 0, w, h);
 
@@ -83,15 +84,21 @@ export const WireBackground = () => {
         ctx.fillRect(p.x - 1, p.y - 1, 2, 2);
       }
 
-      raf = requestAnimationFrame(frame);
+      if (!motion.matches) raf = requestAnimationFrame(frame);
     };
 
-    resize();
-    raf = requestAnimationFrame(frame);
-    window.addEventListener('resize', resize);
-    return () => {
+    const redraw = () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener('resize', resize);
+      resize();
+      frame(performance.now());
+    };
+    redraw();
+    motion.addEventListener('change', redraw);
+    window.addEventListener('resize', redraw);
+    return () => {
+      motion.removeEventListener('change', redraw);
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', redraw);
     };
   }, []);
 

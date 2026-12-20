@@ -45,18 +45,12 @@ function App() {
   }, []);
 
   const handleViewResearch = () => {
+    window.scrollTo(0, 0);
     window.location.hash = 'research';
   };
 
-  const handleSelectPaper = (id: string) => {
-    if (id === 'alpha-miner') {
-      window.location.href = '/alpha_list.html';
-      return;
-    }
-    window.location.hash = `research/${id}`;
-  };
-
   const handleGoHome = () => {
+    window.scrollTo(0, 0);
     window.location.hash = '';
   };
 
@@ -69,11 +63,11 @@ function App() {
         <Navbar onViewResearch={handleViewResearch} onGoHome={handleGoHome} />
       </div>
       
-      <main className="pt-[120px] md:pt-[140px]"> {/* Offset for ticker + navbar */}
+      <main className="pt-20 md:motion-safe:pt-[120px]"> {/* Offset for ticker + navbar */}
         {view === 'landing' && (
           <>
             <Hero onViewResearch={handleViewResearch} />
-            <AboutUs onViewProjects={handleViewResearch} />
+            <AboutUs />
             <CollegesBanner />
             <Partners />
             <FAQ />
@@ -81,9 +75,7 @@ function App() {
         )}
 
         {view === 'research' && (
-          <ResearchPage 
-            onSelectPaper={handleSelectPaper} 
-          />
+          <ResearchPage />
         )}
 
         {view === 'paper' && selectedPaperId && (

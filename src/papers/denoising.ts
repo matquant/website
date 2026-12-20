@@ -2,7 +2,8 @@ import type { ResearchPaper } from '../data/papers';
 
 export const denoising: ResearchPaper = {
   id: "denoising",
-  title: "[IN PROGRESS] Machine Learning Asset Allocation via Denoised Covariance and Momentum",
+  inProgress: true,
+  title: "Machine Learning Asset Allocation via Denoised Covariance and Momentum",
   author: "MAT Quant Division",
   description: "Machine learning asset allocation using a denoised covariance matrix with momentum asset selection on an index.",
   abstract: "This research presents a machine learning asset allocation framework utilizing a denoised covariance matrix combined with momentum asset selection across index constituents to enhance signal stability and portfolio performance.",
