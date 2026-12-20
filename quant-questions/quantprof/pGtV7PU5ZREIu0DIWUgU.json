@@ -1,0 +1,12 @@
+{
+  "id": "pGtV7PU5ZREIu0DIWUgU",
+  "name": "Ants On A Circle III",
+  "topic": "probability",
+  "difficulty": "10",
+  "order": "54",
+  "type": "question",
+  "askedIn": [],
+  "question": "Ten ants are placed at equal spacing around a circle. Each ant independently chooses clockwise or counterclockwise and then moves at constant speed so that, if uninterrupted, each would make exactly one full revolution in one minute. When two ants meet they instantly reverse direction and continue at the same speed. The ants are distinguishable. What is the probability that after one minute every ant is exactly at its own starting point? Here, since the ants are distinguishable, we require every ant to return to its own original position.\n\nEnter your answer rounded to 5 decimal places.",
+  "answer": "0.24805",
+  "url": "https://quantprof.org/problems/pGtV7PU5ZREIu0DIWUgU"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "KUF1oXX5y4ulgloRcs8c",
+  "name": "Bulbs In A Grid",
+  "topic": "probability",
+  "difficulty": "5",
+  "order": "33",
+  "type": "question",
+  "askedIn": [
+    "Jane Street"
+  ],
+  "question": "Consider a $3 \\times 3$ grid of light bulbs, where each bulb is independently turned on with probability $\\frac{1}{2}$. Calculate the probability that no two adjacent bulbs (sharing a common side) are turned on simultaneously.\n\nEnter your answer rounded to 5 decimal places.",
+  "answer": "0.12305",
+  "url": "https://quantprof.org/problems/KUF1oXX5y4ulgloRcs8c"
+}

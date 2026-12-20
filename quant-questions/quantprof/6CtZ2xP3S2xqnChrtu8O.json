@@ -1,0 +1,15 @@
+{
+  "id": "6CtZ2xP3S2xqnChrtu8O",
+  "name": "Game Of Placing Knights",
+  "topic": "brainteasers",
+  "difficulty": "5",
+  "order": "19",
+  "type": "question",
+  "askedIn": [
+    "Graviton",
+    "Susquehanna International Group"
+  ],
+  "question": "Alice and Bob take turns placing knights on an $8 \\times 8$ chessboard. A knight cannot be placed on a square that is already occupied, nor can it be placed on a square that is attacked by an existing knight. A player loses if they have no legal move left—meaning there are no safe, unoccupied squares available. Alice moves first. Who has a winning strategy? \n\nEnter 1 for Alice and 2 for Bob.",
+  "answer": "2",
+  "url": "https://quantprof.org/problems/6CtZ2xP3S2xqnChrtu8O"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "kZoqS05qoc0HojGf8hIt",
+  "name": "10 Consecutive Heads",
+  "topic": "probability",
+  "difficulty": "5",
+  "order": "12",
+  "type": "question",
+  "askedIn": [
+    "Citadel",
+    "IMC Trading",
+    "Jane Street",
+    "Susquehanna International Group",
+    "Two Sigma"
+  ],
+  "question": "What is the expected number of flips required to obtain 10 consecutive heads when flipping a fair coin?",
+  "answer": "2046",
+  "url": "https://quantprof.org/problems/kZoqS05qoc0HojGf8hIt"
+}

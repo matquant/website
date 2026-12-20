@@ -1,0 +1,12 @@
+{
+  "id": "YK6Lt9yYGlBlo0FjIN1y",
+  "name": "Dice Rolls Product",
+  "topic": "probability",
+  "difficulty": "10",
+  "order": "25",
+  "type": "question",
+  "askedIn": [],
+  "question": "A fair six-sided die is rolled 10 times. For each face $i \\in \\{1, 2, \\dots, 6\\}$, let $N_i$ be the number of times side $i$ appears. Compute the expectation $\\mathbb{E}[N_1 N_2 N_3 N_4 N_5 N_6]$.\n\nEnter your answer rounded to 5 decimal places.",
+  "answer": "3.24074",
+  "url": "https://quantprof.org/problems/YK6Lt9yYGlBlo0FjIN1y"
+}

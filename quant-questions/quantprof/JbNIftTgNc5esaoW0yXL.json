@@ -1,0 +1,16 @@
+{
+  "id": "JbNIftTgNc5esaoW0yXL",
+  "name": "Jumping Frog V",
+  "topic": "combinatorics",
+  "difficulty": "4",
+  "order": "26",
+  "type": "question",
+  "askedIn": [
+    "DRW",
+    "Five Rings",
+    "Optiver"
+  ],
+  "question": "A frog begins at point $0$ and must reach point $10$. The frog can only jump more than $1$ point at a time. How many unique ways can the frog travel from point $0$ to point $10$?",
+  "answer": "34",
+  "url": "https://quantprof.org/problems/JbNIftTgNc5esaoW0yXL"
+}

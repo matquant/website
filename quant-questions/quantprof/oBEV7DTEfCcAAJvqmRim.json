@@ -1,0 +1,12 @@
+{
+  "id": "oBEV7DTEfCcAAJvqmRim",
+  "name": "Fifth Card",
+  "topic": "brainteasers",
+  "difficulty": "10",
+  "order": "47",
+  "type": "question",
+  "askedIn": [],
+  "question": "You and your friend are presented with a challenge. Five cards are drawn from a standard 52-card deck, and you are allowed to see all five cards. You can arrange the cards in any order and reveal the first four cards face up. The challenge is to arrange the cards in such a way that, based on the four revealed cards, your friend can always determine the fifth card. Before the cards are given to you, you and your friend can discuss a strategy. \n\nFind a strategy that achieves this.",
+  "answer": "",
+  "url": "https://quantprof.org/problems/oBEV7DTEfCcAAJvqmRim"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "DZt5ssEtl9xylFhqk1R0",
+  "name": "Matrix Attack III",
+  "topic": "probability",
+  "difficulty": "9",
+  "order": "32",
+  "type": "question",
+  "askedIn": [
+    "Hudson River Trading"
+  ],
+  "question": "Let $A = (a_{ij})$ be a $7 \\times 7$ matrix of integers satisfying:\n\n•   Column-permutation condition: Each column contains the numbers $1, 2, \\dots, 7$ exactly once.\n•   Symmetry condition: $a_{ij} = a_{ji}$ for all $i, j$.\n\nWhat is the probability that the main diagonal entries $a_{11}, a_{22}, \\dots, a_{77}$ also form a permutation of $1, 2, \\dots, 7$; that is, the numbers $1$ through $7$ appear exactly once on the main diagonal?",
+  "answer": "1",
+  "url": "https://quantprof.org/problems/DZt5ssEtl9xylFhqk1R0"
+}

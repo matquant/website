@@ -1,0 +1,14 @@
+{
+  "id": "gMPfjR3OkoHLA13Oqn2L",
+  "name": "Direction Change I",
+  "topic": "probability",
+  "difficulty": "5",
+  "order": "39",
+  "type": "question",
+  "askedIn": [
+    "Citadel"
+  ],
+  "question": "Bob travels from $(0,0)$ to $(16,16)$ in the coordinate plane by moving one unit in the positive $x$ or $y$ direction at a time. Assume all possible paths are equally likely. What is the probability that he changes his direction an odd number of times in the entire journey?\n\nEnter your answer rounded to 5 decimal places.",
+  "answer": "0.51613",
+  "url": "https://quantprof.org/problems/gMPfjR3OkoHLA13Oqn2L"
+}

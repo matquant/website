@@ -1,0 +1,14 @@
+{
+  "id": "jWzbKaVmrVjeX5ynIeM4",
+  "name": "At Least Six I",
+  "topic": "probability",
+  "difficulty": "4",
+  "order": "18",
+  "type": "question",
+  "askedIn": [
+    "Citadel"
+  ],
+  "question": "You roll a fair six-sided die repeatedly, keeping a running total of the rolls. Let $T$ be the number of rolls needed for this running total to reach or exceed 6. What is the expected value $E[T]$?\n\nEnter your answer rounded to 5 decimal places.",
+  "answer": "2.16139",
+  "url": "https://quantprof.org/problems/jWzbKaVmrVjeX5ynIeM4"
+}

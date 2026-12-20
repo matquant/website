@@ -1,0 +1,14 @@
+{
+  "id": "vyBOIEvY5nmpJUwxqfRF",
+  "name": "Grid Frog I",
+  "topic": "combinatorics",
+  "difficulty": "8",
+  "order": "17",
+  "type": "question",
+  "askedIn": [
+    "Citadel"
+  ],
+  "question": "A $2\\times8$ grid has one frog in each of its $16$ cells. Simultaneously, every frog must jump to one of its neighboring cells (only cells sharing a side count; diagonal moves are not allowed). After all jumps, exactly one frog must occupy each cell again. In how many different ways can all the frogs move so that no two frogs land in the same square?",
+  "answer": "1156",
+  "url": "https://quantprof.org/problems/vyBOIEvY5nmpJUwxqfRF"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "oEhBkc828kHy9h0glUG8",
+  "name": "Scary Permutation",
+  "topic": "combinatorics",
+  "difficulty": "8",
+  "order": "16",
+  "type": "question",
+  "askedIn": [
+    "Citadel"
+  ],
+  "question": "How many permutations of the numbers $\\{1, 2, \\dots, 9\\}$ are there such that every number after the first has at least one number to its left with a difference of exactly $1$? \n\nIn other words, for each number from the 2nd position onward, there exists at least one number to its left where the absolute difference is $1$. This preceding number need not be immediately adjacent; it only needs to appear somewhere earlier in the sequence.\n\nFor example, the permutation $4,5,6,7,3,8,2,1,9$ is valid because:\n• $5$ has $4$ to its left ($|5-4|=1$)\n• $6$ has $5$ to its left ($|6-5|=1$)\n• $7$ has $6$ to its left ($|7-6|=1$)\n• $3$ has $4$ to its left ($|3-4|=1$)\n• $8$ has $7$ to its left ($|8-7|=1$)\n• $2$ has $3$ to its left ($|2-3|=1$)\n• $1$ has $2$ to its left ($|1-2|=1$)\n• $9$ has $8$ to its left ($|9-8|=1$)\n\nConversely, the permutation $4,8,1,2,3,5,6,7,9$ is invalid because $8$, which appears in the $2$nd position, does not have any preceding number with a difference of $1$.",
+  "answer": "256",
+  "url": "https://quantprof.org/problems/oEhBkc828kHy9h0glUG8"
+}

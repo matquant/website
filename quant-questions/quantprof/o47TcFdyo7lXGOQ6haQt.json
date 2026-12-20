@@ -1,0 +1,14 @@
+{
+  "id": "o47TcFdyo7lXGOQ6haQt",
+  "name": "Marble Swap II",
+  "topic": "probability",
+  "difficulty": "4",
+  "order": "15",
+  "type": "question",
+  "askedIn": [
+    "Citadel"
+  ],
+  "question": "You have 3 marbles: red, blue, and red, placed in that order. In each move, you randomly select two distinct marbles and swap them. After 10 moves, what is the probability that the marbles are back in their original order (red, blue, red)?\n\nEnter your answer rounded to 5 decimal places.",
+  "answer": "0.33333",
+  "url": "https://quantprof.org/problems/o47TcFdyo7lXGOQ6haQt"
+}

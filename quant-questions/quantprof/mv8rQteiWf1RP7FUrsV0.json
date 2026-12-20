@@ -1,0 +1,14 @@
+{
+  "id": "mv8rQteiWf1RP7FUrsV0",
+  "name": "Count Paths II",
+  "topic": "combinatorics",
+  "difficulty": "4",
+  "order": "35",
+  "type": "question",
+  "askedIn": [
+    "Citadel"
+  ],
+  "question": "How many paths lead from $(0,0)$ to $(8,10)$, given that only moves of one unit right or one unit up are allowed, and it is prohibited to pass through points $(x,y)$ where both $x$ and $y$ are odd?",
+  "answer": "126",
+  "url": "https://quantprof.org/problems/mv8rQteiWf1RP7FUrsV0"
+}

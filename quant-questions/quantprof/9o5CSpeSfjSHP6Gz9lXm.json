@@ -1,0 +1,14 @@
+{
+  "id": "9o5CSpeSfjSHP6Gz9lXm",
+  "name": "3 Dice Minimum",
+  "topic": "probability",
+  "difficulty": "7",
+  "order": "40",
+  "type": "question",
+  "askedIn": [
+    "Jane Street"
+  ],
+  "question": "What is the expected value of the smallest number rolled when three fair 100-sided dice are rolled?\n\nEnter your answer rounded to 5 decimal places.",
+  "answer": "25.50250",
+  "url": "https://quantprof.org/problems/9o5CSpeSfjSHP6Gz9lXm"
+}

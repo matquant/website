@@ -1,0 +1,16 @@
+{
+  "id": "VRbixpKrhiSOLGNJXJAX",
+  "name": "All Odds Before Even",
+  "topic": "probability",
+  "difficulty": "3",
+  "order": "10",
+  "type": "question",
+  "askedIn": [
+    "Citadel",
+    "IMC Trading",
+    "Susquehanna International Group"
+  ],
+  "question": "You are rolling a fair 6-sided die repeatedly. What is the probability that all odd values (1, 3, 5) appear before any even value (2, 4, 6)?\n\nEnter your answer rounded to 5 decimal places.",
+  "answer": "0.05000",
+  "url": "https://quantprof.org/problems/VRbixpKrhiSOLGNJXJAX"
+}

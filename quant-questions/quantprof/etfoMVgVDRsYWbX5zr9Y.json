@@ -1,0 +1,14 @@
+{
+  "id": "etfoMVgVDRsYWbX5zr9Y",
+  "name": "Find The Units Digit",
+  "topic": "brainteasers",
+  "difficulty": "8",
+  "order": "5",
+  "type": "question",
+  "askedIn": [
+    "Citadel"
+  ],
+  "question": "Consider every 100-digit number (including those with leading zeros), i.e. all integers from $0$ to $10^{100} - 1$. For each such number, compute the product of its nonzero digits (and by convention treat the product for the number zero as $1$). Sum these products over all $10^{100}$ numbers. What is the last decimal digit of the sum?\n\nNote: For the numbers 0 to 9, this sum (of product of non-zero digits) is 46 (and not 45), as the number 0 contributes 1 to the total since, by convention, we treat the product for the zero as 1.",
+  "answer": "6",
+  "url": "https://quantprof.org/problems/etfoMVgVDRsYWbX5zr9Y"
+}

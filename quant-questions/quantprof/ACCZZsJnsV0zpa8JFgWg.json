@@ -1,0 +1,16 @@
+{
+  "id": "ACCZZsJnsV0zpa8JFgWg",
+  "name": "Normal Inequality IV",
+  "topic": "probability",
+  "difficulty": "3",
+  "order": "51",
+  "type": "question",
+  "askedIn": [
+    "Akuna Capital",
+    "Five Rings",
+    "Hudson River Trading"
+  ],
+  "question": "Let $X$ and $Y$ be independent random variables, each following a standard normal distribution. Determine the probability $P(Y > 4X)$.\n\nEnter your answer rounded to 5 decimal places.",
+  "answer": "0.50000",
+  "url": "https://quantprof.org/problems/ACCZZsJnsV0zpa8JFgWg"
+}

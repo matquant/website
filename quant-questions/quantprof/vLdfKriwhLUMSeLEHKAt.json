@@ -1,0 +1,15 @@
+{
+  "id": "vLdfKriwhLUMSeLEHKAt",
+  "name": "Non-empty Intersection",
+  "topic": "probability",
+  "difficulty": "7",
+  "order": "1",
+  "type": "question",
+  "askedIn": [
+    "Jane Street",
+    "Jump Trading"
+  ],
+  "question": "Five random intervals are generated within the interval $[0, 1]$. Each interval is formed by independently selecting two points uniformly at random from $[0, 1]$, and taking the smaller as the left endpoint and the larger as the right endpoint. What is the probability that all five intervals share a common (non-empty) intersection?\n\nEnter your answer rounded to 5 decimal places.",
+  "answer": "0.12698",
+  "url": "https://quantprof.org/problems/vLdfKriwhLUMSeLEHKAt"
+}

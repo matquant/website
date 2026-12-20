@@ -1,0 +1,14 @@
+{
+  "id": "7cVbcRx4j4RbuF50absC",
+  "name": "Unequal Neighbors",
+  "topic": "brainteasers",
+  "difficulty": "10",
+  "order": "4",
+  "type": "question",
+  "askedIn": [
+    "Susquehanna International Group"
+  ],
+  "question": "Given an $m \\times n$ grid of random integers, each cell can have its value increased by at most 1. A cell is considered a neighbor of another if they share a side (not diagonally connected). Determine whether it is possible to modify any grid so that no cell has the same value as any of its neighbors. If possible, explain how this can be achieved. If not, provide an example of a grid where this transformation is impossible. \n\nEnter 1 if it is possible and 2 otherwise. ",
+  "answer": "1",
+  "url": "https://quantprof.org/problems/7cVbcRx4j4RbuF50absC"
+}

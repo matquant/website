@@ -1,0 +1,14 @@
+{
+  "id": "2XcBo9tU50BvdNeSLaum",
+  "name": "Dot Product",
+  "topic": "probability",
+  "difficulty": "5",
+  "order": "27",
+  "type": "question",
+  "askedIn": [
+    "Citadel"
+  ],
+  "question": "Suppose you have two 10-dimensional vectors. Each entry in the first vector is randomly chosen to be 0 or 1 with equal probability (i.e., 50% chance of being 0 and 50% chance of being 1). In the second vector, each entry is 1 with probability $\\frac{3}{4}$ and 0 with probability $\\frac{1}{4}$, independently. What is the probability that the dot product of these two vectors is odd?\n\nEnter your answer rounded to 5 decimal places.",
+  "answer": "0.50000",
+  "url": "https://quantprof.org/problems/2XcBo9tU50BvdNeSLaum"
+}

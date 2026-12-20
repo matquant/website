@@ -1,0 +1,12 @@
+{
+  "id": "NpvwCzfvQStXmKQ84ItI",
+  "name": "Difficult Die Constraints",
+  "topic": "probability",
+  "difficulty": "8",
+  "order": "49",
+  "type": "question",
+  "askedIn": [],
+  "question": "You roll a fair six-sided die repeatedly until both a 2 and a 3 have appeared at least once. What is the probability that exactly two 6’s occur during this entire process?\n\nEnter your answer rounded to 5 decimal places.",
+  "answer": "0.17593",
+  "url": "https://quantprof.org/problems/NpvwCzfvQStXmKQ84ItI"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "TEgMMpbVu74PugKzBxci",
+  "name": "Dice Game III",
+  "topic": "probability",
+  "difficulty": "6",
+  "order": "43",
+  "type": "question",
+  "askedIn": [
+    "Citadel"
+  ],
+  "question": "There are 6 players numbered 1 through 6. Player 1 rolls a die. If he rolls a 1, he wins, and the game ends. If he rolls any other number, the die is passed to the player whose number matches the die roll. That player then rolls the die. The game continues with each player passing the die to the player corresponding to the rolled number. If a player rolls his own number, he wins, and the game ends. Calculate the probability that Player 1 wins.\n\nEnter your answer rounded to 5 decimal places.",
+  "answer": "0.28571",
+  "url": "https://quantprof.org/problems/TEgMMpbVu74PugKzBxci"
+}

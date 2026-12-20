@@ -1,0 +1,14 @@
+{
+  "id": "LEz6IssOj9ucRuFEhWTp",
+  "name": "Ship Destroyer",
+  "topic": "probability",
+  "difficulty": "4",
+  "order": "6",
+  "type": "question",
+  "askedIn": [
+    "Citadel"
+  ],
+  "question": "Sixteen ships occupy the cells of a $4 \\times 4$ grid. You have four bombs to drop, each landing independently and uniformly at random in one of the 16 cells (with repetition allowed). Whenever a bomb lands in a particular cell, it destroys every ship in that bomb's row and its column. What is the probability that, after all four bombs have fallen, every ship on the grid has been destroyed?\n\nEnter your answer rounded to 5 decimal places.",
+  "answer": "0.17871",
+  "url": "https://quantprof.org/problems/LEz6IssOj9ucRuFEhWTp"
+}

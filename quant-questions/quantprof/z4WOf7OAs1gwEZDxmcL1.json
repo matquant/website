@@ -1,0 +1,14 @@
+{
+  "id": "z4WOf7OAs1gwEZDxmcL1",
+  "name": "Missing Pairwise Product",
+  "topic": "brainteasers",
+  "difficulty": "3",
+  "order": "45",
+  "type": "question",
+  "askedIn": [
+    "Susquehanna International Group"
+  ],
+  "question": "You have four positive real numbers $a, b, c,$ and $d$. The products of each pair of these numbers form the set $\\{9, 10, 12, 27, 30, x\\}$. Determine the value of $x$.\n\nEnter your answer rounded to 5 decimal places.",
+  "answer": "22.50000",
+  "url": "https://quantprof.org/problems/z4WOf7OAs1gwEZDxmcL1"
+}

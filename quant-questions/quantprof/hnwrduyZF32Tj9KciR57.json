@@ -1,0 +1,14 @@
+{
+  "id": "hnwrduyZF32Tj9KciR57",
+  "name": "105 Pebbles",
+  "topic": "brainteasers",
+  "difficulty": "8",
+  "order": "44",
+  "type": "question",
+  "askedIn": [
+    "Jane Street"
+  ],
+  "question": "You are given three piles containing $5$, $49$, and $51$ pebbles, respectively. You are allowed to perform two types of operations: (a) merge any two piles into one or (b) divide a pile with an even number of pebbles into two equal piles. Is it possible to perform a sequence of these operations to achieve a total of $105$ piles, each containing exactly one pebble? \n\nEnter 1 if it is possible and 2 otherwise.",
+  "answer": "2",
+  "url": "https://quantprof.org/problems/hnwrduyZF32Tj9KciR57"
+}

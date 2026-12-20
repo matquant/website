@@ -1,0 +1,16 @@
+{
+  "id": "HxEr4QbtQKuih65DRQmA",
+  "name": "Odd Heads II",
+  "topic": "probability",
+  "difficulty": "4",
+  "order": "24",
+  "type": "question",
+  "askedIn": [
+    "Akuna Capital",
+    "Citadel",
+    "Jane Street"
+  ],
+  "question": "You toss 100 coins. 99 of them are biased and show heads with a probability $p$, where $0 \\le p \\le 1$. The remaining one coin is fair. What is the probability of getting an odd number of heads in terms of $p$? \n\nEnter the answer for p = 0.10 rounded to 5 decimal places.\n\n",
+  "answer": "0.50000",
+  "url": "https://quantprof.org/problems/HxEr4QbtQKuih65DRQmA"
+}

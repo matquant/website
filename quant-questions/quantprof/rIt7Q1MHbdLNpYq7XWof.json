@@ -1,0 +1,16 @@
+{
+  "id": "rIt7Q1MHbdLNpYq7XWof",
+  "name": "Chords Intersection I",
+  "topic": "probability",
+  "difficulty": "5",
+  "order": "13",
+  "type": "question",
+  "askedIn": [
+    "Five Rings",
+    "Hudson River Trading",
+    "Jump Trading"
+  ],
+  "question": "If 10 chords are drawn on a circle with their endpoints chosen uniformly at random along the circumference, what is the expected number of intersections?",
+  "answer": "15",
+  "url": "https://quantprof.org/problems/rIt7Q1MHbdLNpYq7XWof"
+}

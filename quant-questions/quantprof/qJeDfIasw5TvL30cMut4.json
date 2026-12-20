@@ -1,0 +1,14 @@
+{
+  "id": "qJeDfIasw5TvL30cMut4",
+  "name": "Jumping Frog IV",
+  "topic": "combinatorics",
+  "difficulty": "4",
+  "order": "42",
+  "type": "question",
+  "askedIn": [
+    "Optiver"
+  ],
+  "question": "A frog begins at point 0. The frog is allowed to jump an odd number of points with each move. How many unique ways can the frog reach point 10 from the starting position?",
+  "answer": "55",
+  "url": "https://quantprof.org/problems/qJeDfIasw5TvL30cMut4"
+}

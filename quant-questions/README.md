@@ -1,0 +1,17 @@
+# Quant Interview Questions (scraped)
+
+Scraped interview-question datasets for MAT Dojo practice content.
+
+## Sources
+
+### `openquant/` — OpenQuant (openquant.co/questions)
+- **190 questions**, scraped 2026-12-19.
+- One `<slug>.json` per question + `index.json`.
+- Each file: slug, name, topic, difficulty (1–10), author, preview, upvotes, source URL, and `parts[]` with full question text and full solution (markdown/LaTeX, incl. code where present).
+- Solutions are shown publicly on OpenQuant's site.
+
+### `quantprof/` — QuantProf (quantprof.org/problems)
+- **1,343 problems** listed in `index.json` (public metadata only: id, title, topic, difficulty, order, companies asked-in, premium flag).
+- **60 `<id>.json` files** with full content for the free-tier problems: question (markdown/LaTeX), answer, topic, difficulty, companies, source URL.
+- The remaining ~1,283 problems are **Premium-locked** on QuantProf; only their public metadata is listed here. Their content was not scraped.
+- QuantProf content © QuantProf; OpenQuant content © OpenQuant. For personal study / internal practice use, not for republication.

@@ -1,0 +1,14 @@
+{
+  "id": "fcBjWTOh8G7XWqk6hnPF",
+  "name": "Marble Swap I",
+  "topic": "probability",
+  "difficulty": "6",
+  "order": "28",
+  "type": "question",
+  "askedIn": [
+    "Hudson River Trading"
+  ],
+  "question": "You have 3 marbles: red, blue, and green, placed in that order. In each move, you randomly select two distinct marbles and swap them. After 125 moves, what is the probability that the marbles are back in their original order (red, blue, green)?",
+  "answer": "0",
+  "url": "https://quantprof.org/problems/fcBjWTOh8G7XWqk6hnPF"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "nfD5Mq9YdCoUhyePXGXb",
+  "name": "Standing Table I",
+  "topic": "probability",
+  "difficulty": "7",
+  "order": "2",
+  "type": "question",
+  "askedIn": [
+    "Akuna Capital",
+    "Citadel",
+    "Five Rings",
+    "Jane Street"
+  ],
+  "question": "Three points are chosen independently and uniformly at random on the circumference of a circular table. Legs are attached at those five points. What is the probability that the table stands?\n\nEnter your answer rounded to 5 decimal places.",
+  "answer": "0.25000",
+  "url": "https://quantprof.org/problems/nfD5Mq9YdCoUhyePXGXb"
+}

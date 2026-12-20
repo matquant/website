@@ -1,0 +1,12 @@
+{
+  "id": "tuXWAEze3geTBmp3EWbk",
+  "name": "Duck Escape",
+  "topic": "brainteasers",
+  "difficulty": "5",
+  "order": "58",
+  "type": "question",
+  "askedIn": [],
+  "question": "A duck is sitting at the center of a circular lake. A fox is waiting at the shore, unable to swim, wishing to eat the duck. The fox can move around the whole lake at a speed four times the speed at which the duck can swim. The duck can fly, but only once it reaches the shore of the lake—it can't fly from the water directly. Can the duck always reach the shore without being eaten by the fox? Note that the duck cannot submerge in the water.\n\nEnter 1 if it is possible and 2 otherwise.",
+  "answer": "1",
+  "url": "https://quantprof.org/problems/tuXWAEze3geTBmp3EWbk"
+}
