@@ -1,0 +1,21 @@
+{
+  "slug": "straight-shooter",
+  "name": "Straight Shooter",
+  "id": "00271891-9d50-455d-b872-9841e37856b6",
+  "topic": "Probability",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "If we define a straight to be 5 cards with consecutive rank, not all sharing the same suit...",
+  "youtube": "",
+  "upvotes": 67,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/straight-shooter",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "If we define a straight to be 5 cards with consecutive rank, $not$ all sharing the same suit, what is the probability of being dealt a straight in a 5-card poker hand from a standard deck of cards?",
+      "solution": "Before I begin, here's some basic terminology and card basics:\n\n$\\textbf{Rank}$: the 'number' of a card (Ace, 3, 7, King, etc)\n\n$\\textbf{Suit}$: the 'sign' of a card (club, diamond, heart, spade)\n\n$\\textbf{Standard Deck}$: there are 13 ranks (Ace, 2, 3, 4 ... 10, Jack, Queen, King), and 4 suits for each rank (given above), giving us a total of $13*4=52$ cards per standard deck\n\nThe most approach to solving this problem, in my opinion, is by beginning with the counting approach to probability. More specifically, the $\\mathbb{P}(A) = \\frac{valid}{total}$, where the numerator denotes the number of valid ways event $A$ can occur, and total denotes the total number of possible outcomes.\n\nThe denominator is simply the total number of poker hands, of the number of ways you can be dealt 5 cards from 52. Namely, it's equal to $52 \\choose{5}$.\n\nThe numerator, however, is a little more challenging, and asks us to count the number of valid ways for a straight to occur.\n\nLet's start this calculation by suit. Given that we have cards A, 2, 3, 4, 5, what are the total number of valid suit arrangements?\n\nWell, for each of the 5 ranks, we have 4 suits. This gives us $4^5$ total arrangements of suits. $However,$ we must remember that a condition of a straight is that all 5 cards cannot share the same suit. This means we must subtract $4^5$ by 4, for the 4 invalid ways. The 4 possible invalid suit arrangements are if all card Ace through 5 have suit clubs, or suit diamonds, or suit hearts, or suit spades. We subtract this from $4^5$ to get our final expression, $4^5-4$, for the number of valid suit arrangements, given a correct rank arrangement.\n\nNow, we need to calculate the total number of valid rank arrangements. We can do this with basic enumeration (counting). First, we have Ace, 2, 3, 4, 5. Then, 2, 3, 4, 5, 6. After, 3, 4, 5, 6, 7. So on and so forth until our last enumeration, 10, Jack, Queen, King, Ace (note that ace can serve as low or high card). This gives us 10 total enumerations of rank. \n\nCombining the number of rank enumerations, and the number of valid suit arrangements per rank enumeration, we get $10(4^5-4)$.\n\nDivide this by our denominator, and we get our final solution: $\\boxed{\\frac{10(4^5-4)}{52 \\choose{5}}}$"
+    }
+  ]
+}

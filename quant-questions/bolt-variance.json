@@ -1,0 +1,21 @@
+{
+  "slug": "bolt-variance",
+  "name": "Bolt Variance",
+  "id": "bb7be2a7-7f45-4adb-abd7-d44da3d6ace5",
+  "topic": "Statistics",
+  "difficulty": 2,
+  "author": "",
+  "author_link": "",
+  "preview": "A manufacturer produces nuts and bolts. A random sample of twelve bolts returned a sample variance..",
+  "youtube": "",
+  "upvotes": 17,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/bolt-variance",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "A manufacturer produces nuts and bolts. A random sample of twelve bolts returned a sample variance of .0003, while a random sample of twelve bolts from a competitor returned a sample variance of .0001. We wish to test if there is sufficient data to indicate a smaller variation in bolt diameter from the competitor. What is the value of the relevant test statistic? Assume independence, variance homogeneity, and that diameter variance is approximately normally distributed.",
+      "solution": "To test whether there is sufficient evidence to indicate a smaller variation in bolt diameter from the competitor, we use an F-test for variances. The test statistic for the F-test is given by:\n\n$$\nF = \\frac{s_1^2}{s_2^2} = \\frac{0.0003}{0.0001} = \\boxed{3}\n$$"
+    }
+  ]
+}

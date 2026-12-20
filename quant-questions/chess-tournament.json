@@ -1,0 +1,21 @@
+{
+  "slug": "chess-tournament",
+  "name": "Chess Tournament",
+  "id": "5622367c-32b1-4042-a20c-3c2bb79ff083",
+  "topic": "Brainteaser",
+  "difficulty": 3,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "A chess tournament has 128 players, each with a distinct rating...",
+  "youtube": "",
+  "upvotes": 12,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/chess-tournament",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "A chess tournament has 128 players, each with a distinct rating. The tournament is set up as a single-elimination bracket. Assume that the player with the higher rating always wins against a lower rated opponent and that the winner proceeds to the subsequent round. What is the probability that the highest rated and second-highest rated players will meet in the final?",
+      "solution": "In a single-elimination bracket with 128 players ($2^7$), the highest-rated \nplayer will win every match they play. The second-highest rated player will also \nwin every match until they face the highest-rated player.\n\nThe only way they meet in the final is if they are placed in opposite halves of \nthe bracket. \n\n- Each half has 64 slots.\n- Once the top player is placed, there are 127 remaining slots for the second-highest player.\n- To meet in the final, the second-highest player must be in the opposite half (64 slots).\n\nHence, the probability that the top two meet in the final is\n$$\n\\frac{64}{127}\n$$"
+    }
+  ]
+}

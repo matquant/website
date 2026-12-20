@@ -1,0 +1,21 @@
+{
+  "slug": "filet-mignon",
+  "name": "Filet Mignon",
+  "id": "7f314230-134b-4258-a2e9-aef8651a6290",
+  "topic": "Brainteaser",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Your grill can hold a maximum of 3 pieces of Filet Mignon at a time. It takes one minute to cook...",
+  "youtube": "",
+  "upvotes": 42,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/filet-mignon",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Your grill can hold a maximum of 3 pieces of Filet Mignon at a time. It takes one minute to cook one side of the steak and both sides must be cooked in order for it to be considered ready to eat. How many minutes will it take you to cook 4 pieces of Filet Mignon?",
+      "solution": "Let's denote $A$, $B$, $C$, $D$ to be the four pieces and we will denote $A_1$, $A_2$, $B_1$, $B_2$ ... $D_1$, $D_2$ to be their sides. During the first minute we will toast $A_1$, $B_1$, $C_1$ and then during the second minute we will toast $A_2$, $B_2$, $D_1$. Finally, during the third minute we will toast $C_2$ and $D_2$. Therefore, it will take 3 minutes in total to cook the four pieces of steak."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "favorite-color",
+  "name": "Favorite Color",
+  "id": "cfa840cb-14d1-482b-8a17-fc0024576b58",
+  "topic": "Brainteaser",
+  "difficulty": 2,
+  "author": "",
+  "author_link": "",
+  "preview": "In a group of people, each person's favorite color is either red, blue, yellow, or green. If 15...",
+  "youtube": "",
+  "upvotes": 22,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/favorite-color",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "In a group of people, each person's favorite color is either red, blue, yellow, or green. If 15 people's favorite color isn't red, 23 people's favorite color isn't blue, 20 people's favorite color isn't yellow, and 17 people's favorite color isn't green, how many total people are there?",
+      "solution": "For each color, the number of people who favor that color is the total number of people minus the number of people whose favorite color is not that color. Therefore:\n\n- The number of people who favor red is $N-15$\n- The number of people who favor blue is $N-23$\n- The number of people who favor yellow is $N-20$\n- The number of people who favor green is $N-17$\n\nSince everyone in the group has a favorite color, the sum of these numbers must equal the total number of people, $N$:\n\n$$\nN = (N-15) + (N-23) + (N-20) + (N-17) \\\\\n$$\n\nThis means that:\n\n$$\nN = 4N - (15 + 23 + 20 + 17) \\\\\nN = 4N - 75 \\\\\n\\boxed{N = 25}\n$$\n"
+    }
+  ]
+}

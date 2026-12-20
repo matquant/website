@@ -1,0 +1,21 @@
+{
+  "slug": "diverging-roads",
+  "name": "Diverging Roads",
+  "id": "9023711d-f977-4c42-8ffb-21eee0f4d2bb",
+  "topic": "Brainteaser",
+  "difficulty": 2,
+  "author": "Ali",
+  "author_link": "",
+  "preview": "A lone traveler seeks to visit a sage. Along his journey he arrives at a fork in the road, where...",
+  "youtube": "",
+  "upvotes": 26,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/diverging-roads",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "A lone traveler seeks to visit a sage. Along his journey he arrives at a fork in the road, where one path leads to the jungle and the other leads to the sage. At the fork in the road stand two dwarfs. One of the dwarfs always says the truth, the other always lies (but you don't know who says the truth and who lies). Is it possible to find the path that goes to the sage by asking one yes/no question to either dwarf? If yes, what question? If no, why?",
+      "solution": "One solution to this problem would be to ask either dwarf: \"Would the other dwarf say that the left road leads to the sage?\". In the case that the left road did lead to the sage, there are two possible scenarios:\n\n1. **You ask the dwarf that tells the truth**: In this case the dwarf's answer would be \"no\", because the dwarf that lies would answer no.\n2. **You ask the dwarf that lies**: In this case the dwarf's answer would be \"no\", because the dwarf that speaks the truth would answer yes.\n\nTherefore, if either dwarf answers no, then you know that the road to the sage is indeed on the left. Otherwise, the road to the sage must be on the right."
+    }
+  ]
+}

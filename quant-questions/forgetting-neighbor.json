@@ -1,0 +1,21 @@
+{
+  "slug": "forgetting-neighbor",
+  "name": "Forgetting Neighbor",
+  "id": "989571c7-1060-498e-856d-6fdaf3bdb83b",
+  "topic": "Discrete Math",
+  "difficulty": 3,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Your neighbor has 3 children and you always forget how old they are. However, you know their ages...",
+  "youtube": "",
+  "upvotes": 37,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/forgetting-neighbor",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Your neighbor has $3$ children and you always forget how old they are. However, you know their ages are all different, and the oldest is at most $15$ years old while the youngest is at least $7$. How many possibilities are there for their ages?",
+      "solution": "$$\n\\begin{equation*}\n\nLet \\  𝑆 = {7, 8, 9, 10, 11, 12, 13, 14, 15}\n\n\\end{equation*} \\\\\\\n\n\\\\ \\textrm{From 𝑆 we choose $3$ distinct ages} \\\\\\\n\n\\\\ 𝑛(𝑆)=9 \\\\\\\n\n\\\\ \\textrm{⟹ the number of possibilities are} \\\\\\\n\n\\\\ {9\\choose{3}} = 84\n$$"
+    }
+  ]
+}

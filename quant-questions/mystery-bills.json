@@ -1,0 +1,21 @@
+{
+  "slug": "mystery-bills",
+  "name": "Mystery Bills",
+  "id": "9c9a7b1c-5798-42b9-948f-a08023368696",
+  "topic": "Brainteaser",
+  "difficulty": 5,
+  "author": "Shehruz",
+  "author_link": "",
+  "preview": "You and your friend each have a $100 bill. They could be real or fake with some unknown...",
+  "youtube": "",
+  "upvotes": 67,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/mystery-bills",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "You and your friend each have a \\$100 bill. They could be real or fake with some unknown probability. Your friend will buy your bill for \\$20 or sell his to you for the same price. You can also bet any amount if the bills are real or not in either direction at a 1 to 1 payout. Given this, what is the most amount of money you can guarantee?",
+      "solution": "If we sell our bill and do nothing we've guaranteed a profit of \\$20, but we can do better. Suppose you buy the bill for \\$20. The only way to guarantee a profit in this situation is to take a bet in the opposite direction to ensure your bases are covered. Let's say we bet $b$ dollars both that both bills are fake.\n\nIn the case both bills are real, you have \\$200 worth of bills but spent \\$20 acquiring one of them and a lost bet. Your earnings in this situation are $180 -b$.\n\nIn the case both bills are fake, your bills are worthless and you still spent \\$20 acquiring the one of them, but you made \\$b from your bet. Your earnings here are $b - 20$.\n\nThe risk free situation is when you are making the same amount of money regardless of the outcome. Setting these equations equal to each we can see the bet amount to guarantee a return to be:\n$$\n180 - b = b -20\n$$\n$$\nb = 100\n$$\nSubstituting \\$100 back into either of our earnings formulas we get:\n$$\n180 - 100 = 80\n$$\n$$\n100 - 20 = 80\n$$\nWe see that by purchasing the additional bill and betting \\$100 both bills are fake we can guarantee a profit of $80"
+    }
+  ]
+}

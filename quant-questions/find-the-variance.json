@@ -1,0 +1,21 @@
+{
+  "slug": "find-the-variance",
+  "name": "Find the Variance",
+  "id": "2a03be70-3d4b-4ba6-9e14-0479bb24fb1c",
+  "topic": "Statistics",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "What is the variance of a uniform random variable X with probability density function ...",
+  "youtube": "",
+  "upvotes": 52,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/find-the-variance",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "What is the variance of a uniform random variable $X$ with probability density function $f(x) = 1$ for $0 \\leq x \\leq 1$ and zero elsewhere?",
+      "solution": "The formula for $Var(X)$ is $E(X^2) - E(X)^2$\n\nTo find $E(X^2)$, we can take the sum of all $f(x) \\cdot X^2$. The integral is a useful tool to use when summing quantities over a continuous distribution.\n\n$E(X^2)$ = $\\int_0^1f(x)X^2 dx= \\int_0^1 1\\cdot X^2 dx = \\frac13X^3  \\Big|_0^1 = \\frac13$\n\nWe can compute $E(X)^2$ in a similar way buy summing $f(x)X$ and then squaring that result, but a simpler way would be to realize that the average result of a uniform distribution will just be its midpoint. Hence, $E(X)^2 = (\\frac12)^2 = \\frac14$ \n\n$Var(X) = \\frac13 - \\frac14 = \\frac1{12}$"
+    }
+  ]
+}

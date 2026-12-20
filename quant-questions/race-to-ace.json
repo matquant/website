@@ -1,0 +1,21 @@
+{
+  "slug": "race-to-ace",
+  "name": "Race to Ace",
+  "id": "53bf9d2d-5244-4394-bb16-93a29a182ce0",
+  "topic": "Probability",
+  "difficulty": 5,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "What is the expected number of cards you need to get from a 52-card deck before you see ...",
+  "youtube": "",
+  "upvotes": 401,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/race-to-ace",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "What is the expected number of cards you need to draw from a 52-card deck before you see the first ace?\n",
+      "solution": "Imagine you have the following setup:\n\n$$\n\\begin{equation*}\n\n\\_\\_\\_ A_1 \\_\\_\\_ A_2 \\_\\_\\_ A_3 \\_\\_\\_ A_4 \\_\\_\\_\n\n\\end{equation*}\n$$\n\nWhere $A_n$ represents the $nth$ Ace and the gaps represent the cards in between them.\n\nThere are $48$ cards to place into the $5$ gaps, thus the expected number of cards per gap is $\\frac{48}5$. After picking all the cards from the first gap, the next card you pick would be an ace so the expected number of cards we pick until we get an ace is\n\n$$\n\\begin{equation*}\n\n\\frac{48}5+1 = \\boxed{10.6}\n\n\\end{equation*}\n$$\n\n```python\nimport random\nfrom typing import Tuple\nfrom itertools import product\n\nsuits = ['S', 'C', 'D', 'H']\nranks = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K']\n\nclass Deck:\n    def __init__(self) -> None:\n        \"\"\"Initialize a deck of cards\"\"\"\n        self.cards = [(rank, suit) for rank, suit in product(ranks, suits)]\n\n    def shuffle(self) -> None:\n        \"\"\"Shuffle a deck of cards\"\"\"\n        self.cards = random.sample(self.cards, 52)\n\n    def draw(self) -> Tuple[str, str]:\n        \"\"\"Draw a card from the deck\"\"\"\n        return self.cards.pop()\n\n    def isEmpty(self) -> bool:\n        \"\"\"Check if the deck has cards\"\"\"\n        return self.cards == []\n\ndef simulation() -> int:\n    deck = Deck()\n    deck.shuffle()\n\n    cards_drawn = 0\n\n    # Keep drawing until we find an ace\n    while not deck.isEmpty():\n        suit, rank = deck.draw()\n        cards_drawn += 1\n\n        if suit == \"A\":\n            return cards_drawn\n\n    return cards_drawn\n\ncards_needed = [simulation() for _ in range(10_000)]\n\n# Get the expected number of cards until we draw our first ace\nprint(sum(cards_needed) / len(cards_needed))\n```\n"
+    }
+  ]
+}

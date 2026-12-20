@@ -1,0 +1,21 @@
+{
+  "slug": "17-balls",
+  "name": "17 Balls",
+  "id": "c0c25107-86dc-40c7-8027-747bdaaf7ee6",
+  "topic": "Brainteaser",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "There are 17  balls that weigh the same, and 1 ball that could weigh either heavier or lighter...",
+  "youtube": "",
+  "upvotes": 13,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/17-balls",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "There are 18 beans, 17 of which are identical and one is heavier. What is the minimum number of weighings using a balance scale to guarantee finding the heavier bean?",
+      "solution": "A balance scale has three outcomes:\n1. Left side heavier\n2. Right side heavier\n3. Both sides equal\n\nEach weighing can give us at most 3 outcomes, so in general, if we have n items and k weighings:\n\n$$\n3^k \\geq n\n$$\n\nis the minimum requirement to guarantee identification of one odd item. This is a standard approach from \"coin weighing problems.\"\n\nWe have $n=18$ beans. We want the smallest integer $k$ such that:\n\n$$\n3^k \\geq 18\n$$\n\nSo the minimum number of weighings is $\\boxed{3}$\n"
+    }
+  ]
+}

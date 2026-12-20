@@ -1,0 +1,21 @@
+{
+  "slug": "stamp-collector",
+  "name": "Stamp Collector",
+  "id": "b169693a-7d43-436f-8a07-80373f59035e",
+  "topic": "Probability",
+  "difficulty": 2,
+  "author": "",
+  "author_link": "",
+  "preview": "A stamp collector is attempting to collect 4 different stamp types. If she is equally likely...",
+  "youtube": "",
+  "upvotes": 36,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/stamp-collector",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "A stamp collector is attempting to collect 4 different stamp types. If she is equally likely to find each type of stamp, what is the expected number of stamps that she would have to find in order to find three different unique stamp types?",
+      "solution": "We'll break the process into three phases:\n\n1. Phase 1: The collector finds the first unique stamp.\n2. Phase 2: The collector finds the second unique stamp.\n3. Phase 3: The collector finds the third unique stamp.\n\nWe will calculate the expected number of stamps needed in each phase and then sum them up.\n\nThe first stamp will always be a new type, so the expected number of stamps to find the first unique stamp is: $E_1 = 1$\n\nOnce the collector has one unique stamp, the probability of finding a new unique stamp on the next try is $\\frac{3}{4}$ because 3 out of the 4 stamp types remain undiscovered. The expected number of trials to get a new stamp follows a geometric distribution with success probability $\\frac{3}{4}$ . The expected number of trials to get a new type in this phase is:\n\n$$\nE_2 = \\frac{1}{\\frac{3}{4}} = \\frac{4}{3}\n$$\n\nNow the collector has 2 unique stamps. The probability of finding a third unique stamp is $\\frac{2}{4} = \\frac{1}{2}$, since 2 out of the 4 types remained undiscovered. The expected number of trials to get a new type in this phase is \n\n$$\nE_3 = \\frac{1}{\\frac{1}{2}} = 2\n$$\n\nThe total expected number of stamps to find three different types is the sum of the expectations for each phase:\n\n$E = E_1 + E_2 + E_3 = 1 + \\frac{4}{3} + 2 = \\frac{3}{3} + \\frac{4}{3} + \\frac{6}{3} = \\frac{13}{3}$\n\nThus, the expected number of stamps that the collector would have to find to get three different types is $\\boxed{\\frac{13}{3}}$.\n"
+    }
+  ]
+}

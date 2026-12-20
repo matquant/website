@@ -1,0 +1,21 @@
+{
+  "slug": "philadelphia-zoo",
+  "name": "Philadelphia Zoo",
+  "id": "88c27e51-1083-4ff9-b8e4-b9cf893c0f74",
+  "topic": "Probability",
+  "difficulty": 3,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "At the Philadelphia Zoo, there are 2 types of animals at the Water is Life exhibit: giant otter...",
+  "youtube": "",
+  "upvotes": 11,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/philadelphia-zoo",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "At the Philadelphia Zoo, there are 2 types of animals at the Water is Life exhibit: giant otter, red panda. The animals each perform one of these 5 actions: eating, sleeping, rolling, swimming, resting. I saw two animals at the exhibit and one of them was a red panda swimming. Assuming that it is equally likely for me to have seen any combination of species and actions (including duplicates), what is the probability that both animals were swimming?",
+      "solution": "We'll walk through the solution using the following steps:\n\n**Step #1: Count total ordered outcomes**\n\nEach animal has 2 species × 5 actions = 10 possible (species,action) states. For two animals (ordered), total outcomes:\n$$\n|Ω| = 10 × 10 = 100.\n$$\n\n**Step #2: Event B: “at least one animal is (R, swimming)”**\n\nLet RS denote the specific combination (red panda, swimming).\n\nNumber of ordered pairs with no RS on either animal: 9 × 9 = 81 (each animal must be one of the 9 other combos).\n\nThus number of ordered pairs with at least one RS:\n$$\n|B| = 100 − 81 = 19.\n$$\n\n**Step #3: Event S: “both animals are swimming (action = swimming)”**\n\nFor each animal to be swimming, its species may be either G or R. So each animal has 2 possibilities (G,swim) or (R,swim). For two ordered animals:\n$$\n|S| = 2 × 2 = 4.\n$$\nThese 4 ordered pairs are:\n(G,swim; G,swim), (G,swim; R,swim), (R,swim; G,swim), (R,swim; R,swim).\n\n**Step #4: Intersection S ∩ B: both swimming and at least one is RS.**\n\nFrom the 4 both-swimming ordered pairs, the only one that does not contain RS is (G,swim; G,swim). So:\n$$\n|S ∩ B| = 4 − 1 = 3.\n$$\n\n**Step #5: Conditional probability**\n\nWe want:\n$$\n\\text{P(both swimming | at least one is RS)} = |S ∩ B| / |B| = 3 / 19. \\\\\n\\text{Numeric value:} \\ \\boxed{3/19} \n$$"
+    }
+  ]
+}

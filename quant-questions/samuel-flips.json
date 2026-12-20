@@ -1,0 +1,21 @@
+{
+  "slug": "samuel-flips",
+  "name": "Samuel Flips",
+  "id": "6001b0fc-f1a6-4703-bb31-8c95009f5982",
+  "topic": "Probability",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Samuel flips a fair coin until he lands a tails. By playing this game, Samuel receives a minimum...",
+  "youtube": "",
+  "upvotes": 120,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/samuel-flips",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Samuel flips a fair coin until he lands a tails. By playing this game, Samuel receives $\\min(64, 2^n)$ dollars, where $n$ is the number of times he flipped the coin. What is Samuel's expected payoff?",
+      "solution": "Based on the problem description, we know that the expected payoff that Samuel will receive is dependent upon the number of times he flips a coin before observing a tails. Since he will receive $\\min(64, 2^n)$ dollars, we know that Samuel will receive \\$64 as long as he flips the coin 6 or more times. Anything less than 6 flips, would result in a payoff less than $64.\n\nWith this observation, we split our expected payoff calculation by considering:\n\n1. The payoff if Samuel flips the coin 6 or fewer times along with the probability of this event.\n2. The payoff if Samuel flips the coin 7 or more times along with the probability of this event.\n\n$$\n\\begin{equation*}\n   \\mathbb{E}(P) = P( \\leq 6 \\ \\textrm{flips}) \\times \\textrm{Payoff}(\\leq 6  \\ \\textrm{flips}) + P(\\geq 7 \\ \\textrm{flips}) \\times \\textrm{Payoff}(\\geq 7 \\ \\textrm{flips})\n\\end{equation*}\n$$\n\nThe payoff from flipping the coin 6 or fewer times can be calculated as:\n\n$$\n\\begin{equation*}\n\\sum_{i=1}^6 P(\\textrm{First tails observed on ith flip}) \\times \\textrm{Payoff on ith flip} \n\\end{equation*} \\\\\n\n= \\sum_{i=1}^6 \\frac{1}{2^i} \\times 2^i  = \\frac{1}{2} \\times 2 + \\frac{1}{4} \\times 4 + ... + \\frac{1}{6}  \\times 6 = 6 \\times 1 = 6\n$$\n\nNow we can calculate the the payoff from flipping the coin 7 or more times as:\n\n$$\n\\begin{equation*}\n\\sum_{i=7}^\\infin P(\\textrm{First tails observed on ith flip}) \\times \\textrm{Payoff on ith flip} \n\\end{equation*} \\\\\n\n=  \\sum_{i=7}^\\infin \\frac{1}{2^i} \\times 64 = \\frac{1}{2^7} \\times 2^6 + \\frac{1}{2^8} \\times 2^6  + ... + \\frac{1}{2^\\infin} \\times 2^6 \\\\\n\n= \\frac{1}{2} + \\frac{1}{4} + ...  + \\frac{1}{\\infin}  = 1 \\\\\n$$\n\nPutting these two pieces together, we get that the expected payoff from playing this game is 6 + 1 = $\\boxed{7}$ dollars.\n"
+    }
+  ]
+}

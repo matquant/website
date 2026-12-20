@@ -1,0 +1,21 @@
+{
+  "slug": "how-many-heads",
+  "name": "How Many Heads",
+  "id": "9a46c9db-23a1-4619-b0b7-89c140b921fe",
+  "topic": "Probability",
+  "difficulty": 5,
+  "author": "Shehruz",
+  "author_link": "",
+  "preview": "There are three coins in a hat. One with probability 1/3 of getting heads...",
+  "youtube": "",
+  "upvotes": 144,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/how-many-heads",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "There are three coins in a hat. One with probability $\\frac13$ of getting heads, another with probability $\\frac23$ of heads, and the last coin always landing on heads. I take one out and flip it twice landing on heads both times. If I flip the coin twelve more times, how many heads do you expect among these flips?",
+      "solution": "To find the expected number of heads in the next n flips, we need to have an idea of which coin has been selected. Using the condition that both flips were heads, we can compute the conditional probability of each coin. The probability of two heads is the union of the probabilities of getting two heads for each coin.\n$$\nP(2H) = \\frac13(\\frac13)^2 + \\frac13(\\frac23)^2 + \\frac13(1)^2 = \\frac{14}{27} \n$$\n\nThe probability the $\\frac13$ coin was selected is:\n$$\n\\frac{\\frac13(\\frac13)^2} {\\frac{14}{27}} = \\frac{1}{14}\n$$\nSimilarly the probability the $\\frac23$ coin was picked is:\n$$\n\\frac{\\frac13(\\frac23)^2} {\\frac{14}{27}} = \\frac4{14}\n$$\nLeaving the probability the always heads coin is picked to be $\\frac9{14}$. Now that we know the probability of each coin being selected, we can find the expected number of heads in the next twelve flips. If we have a coin with probability $p$ to land on heads, we can expect $12p$ heads. Thus the expected number of heads is:\n$$\n\\frac1{14}(12\\cdot\\frac13) + \\frac4{14}(12\\cdot\\frac23) + \\frac9{14}(12\\cdot1) = \\boxed{\\frac{72}7}\n$$\n\n"
+    }
+  ]
+}

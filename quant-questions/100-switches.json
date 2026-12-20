@@ -1,0 +1,21 @@
+{
+  "slug": "100-switches",
+  "name": "100 Switches",
+  "id": "55ebaeba-3ef1-4383-8242-6fa88cfd745e",
+  "topic": "Brainteaser",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "There are 100 switches in a room and each of them are initially flipped to the left...",
+  "youtube": "",
+  "upvotes": 39,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/100-switches",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "There are 100 switches in a room and each of them are initially flipped to the left. The first person enters the room and flips every switch. The second person enters the room and flips every other switch. The third person enters and flips every third switch. The process continues until the 100-th person has flipped every 100-th switch. How many switches are turned to the right?",
+      "solution": "The $i$-th switch is flipped by person $x$ if $x$ is a factor of $i$. Therefore, the $i$-th switch will be flipped to the right if it has an odd number of factors. The numbers that have an odd number of factors are called perfect squares. Since there are 10 perfect squares from 1 to 100, there are 10 switches that are flipped to the right."
+    }
+  ]
+}

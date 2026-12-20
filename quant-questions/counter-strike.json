@@ -1,0 +1,21 @@
+{
+  "slug": "counter-strike",
+  "name": "Counter Strike",
+  "id": "6f8ecdc8-a697-48d1-ba70-354b5e52a5ba",
+  "topic": "Brainteaser",
+  "difficulty": 6,
+  "author": "",
+  "author_link": "",
+  "preview": "N undercover agents have been found in don's lair. Less than half of them are terrorists and the...",
+  "youtube": "",
+  "upvotes": 28,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/counter-strike",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "$N$ undercover agents have been found in don's lair. Less than half of them are terrorists and the rest are anti-terrorists. The nature of their job is so secret that there is no proof whatsoever to testify who is who. However, each of them knows who was the actual terrorist and who was the anti-terrorist because they worked in teams. \n\nA query consists of asking person $i$ if person $j$ is anti. Anti will always speak truth but a terrorist may lie to confuse you. What is the fewest number of queries required to find the anti?\n\n",
+      "solution": "$\\text{Problem:}$\n\n- $N$ agents, less than half are terrorists, rest are anti-terrorists (majority).  \n- Query: Ask agent $i$ if agent $j$ is anti. Anti always tells the truth, terrorists may lie.  \n- Goal: Find at least one anti-terrorist with fewest queries.\n\n$\\text{Solution:}$\n\n$\\text{Step 1: Majority property}$\n\n- Anti-terrorists form a strict majority.\n- Any “majority vote” among agents will indicate an anti.\n\n$\\text{Step 2: Candidate strategy (Boyer–Moore analogy)}$\n\n1. Pick an initial candidate agent $C$.  \n2. For each other agent $A_i$, ask: \"Is $C$ anti?\"  \n   - If answer is yes, keep candidate and continue.  \n   - If answer is no, discard candidate, pick $A_i$ as new candidate.  \n3. After querying all $N-1$ other agents, the remaining candidate is guaranteed to be an anti.\n\n$\\text{Step 3: Minimal number of queries}$\n\n- We need to query the candidate against every other agent: $N-1$ queries.  \n- This is optimal because in the worst case each query is necessary due to possible lies from terrorists.\n\n$$\n\\boxed{N-1 \\text{ queries}}\n$$"
+    }
+  ]
+}

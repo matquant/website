@@ -1,0 +1,21 @@
+{
+  "slug": "highest-roll-ev",
+  "name": "Highest Roll EV",
+  "id": "4ce58779-5d74-4a7c-a088-4e26edfd756d",
+  "topic": "Probability",
+  "difficulty": 5,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Jim will roll a fair, six-sided die until he gets a 4. What is the expected value of the highest...",
+  "youtube": "",
+  "upvotes": 372,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/highest-roll-ev",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Jim will roll a fair, six-sided die until he gets a $4$. What is the expected value of the highest number he rolls through this process?",
+      "solution": "Because you know Jim will eventually see a $4$, the possible highest numbers are $4$, $5$, and $6$.\nSuppose k $k$ is the highest:\n\n\\\n$P(k = 4) = \\frac13$ since you see $4, 5, 6$ first with equal probability\n\n$P(k = 6) = \\frac12 $ since you will see $6$ before 4 with probability $\\frac12$\n\n$P(k = 5) = \\frac16$  as only $1$ of the $3!$ arrangements works in $5$'s favor (see $5$ before $4$ and $4$ before $6$)\n\nYou can illustrate this further by writing out all $6$ permuations and evaluating which number would be the greatest in that given scenario.\n\n$$\nE[k] = \\frac13(4) + \\frac16(5) + \\frac12(6) = \\boxed{\\frac{31}6}\n$$\n\n```python\nimport random\n\nroll_dice = lambda: random.randint(1, 6)\n\nresults = []\nnum_iters = 10_000\nfor i in range(num_iters):\n\n    highest = 0\n    while(True):\n\n        roll = roll_dice()\n        highest = max(highest, roll)\n\n        if roll == 4:\n            break\n\n    results.append(highest)\n\nprint(sum(results) / num_iters)\n"
+    }
+  ]
+}

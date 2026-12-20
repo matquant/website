@@ -1,0 +1,31 @@
+{
+  "slug": "the-lucky-door",
+  "name": "The Lucky Door",
+  "id": "08edf335-808a-4267-b56b-3e56606c2711",
+  "topic": "Probability",
+  "difficulty": 3,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "You're on a gameshow and are tasked to choose the lucky door. Behind 1 door is $10,000. The ...",
+  "youtube": "",
+  "upvotes": 64,
+  "num_parts": 3,
+  "url": "https://openquant.co/questions/the-lucky-door",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "You're on a gameshow and are tasked to choose the lucky door. Behind 1 door is $10,000. The remaining four have nothing. How much are you expected to win?",
+      "solution": "The probaility you select the correct door is $\\frac15$. Your prize when you select the door is 10,000.\nThus your expected earnings of this game is $\\frac15 \\cdot 10,000 = 2,000$"
+    },
+    {
+      "name": "Part 2",
+      "question": "You have the opportunity to purchase a pair of x-ray goggles that will allow you to see through exactly 1 door before the battery runs out. How much are you willing to pay for these goggles?",
+      "solution": "If you use the x-ray goggles, there is a $\\frac15$ you look through a door and see the money and a $\\frac45$ chance you know the door you selected has no money. In the latter case, you know to select one of the $4$ remaining doors for the price. Using this information you can compute expected winnings with the goggles:\n\n$\\frac15 \\cdot 10,000 + \\frac45 \\cdot \\frac14 \\cdot10,000 = 4,000$\n\nYour expected winnings has increased by $2,000$ so you should be willing to pay up to $2000 for the x-ray goggles."
+    },
+    {
+      "name": "Part 3",
+      "question": "After using the x-ray goggles you see that there is nothing behind the door you looked through. You select one of the $4$ remaining doors. Here is where the game show host rewards you for your amazing math skills and opens a door which also has nothing behind it. He gives you the option to stick with your current guess or switch to any other door. What is the probability of you winning assuming you use optimal strategy?",
+      "solution": "Using the goggles you were able to eliminate $1$ of the $5$ doors. This means the new door you pick has a $\\frac14$ chance of having the prize. This also means there is a $\\frac34$ chance that the money is in one of the remaining doors. The host shows you a remaining door which does not have the money. The probability the money is behind one of the remaining doors is still $\\frac34$, but is spread between $2$ doors giving either door a $\\frac38$ chance of being the lucky door.  "
+    }
+  ]
+}

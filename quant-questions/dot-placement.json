@@ -1,0 +1,21 @@
+{
+  "slug": "dot-placement",
+  "name": "Dot Placement",
+  "id": "c165f40b-a19a-4a8c-9c56-7e136f807206",
+  "topic": "Probability",
+  "difficulty": 1,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "You place three dots along the edges of a octagon at random. What is the probability that all ...",
+  "youtube": "",
+  "upvotes": 342,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/dot-placement",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "You place three dots along the edges of an octagon at random. What is the probability that all three dots lie on distinct edges of the octagon?",
+      "solution": "Let's consider placing each dot one by one. The first dot will be placed on a distinct edge of the octagon by default. \n\nFor the second dot to be placed on a distinct edge it must be placed on any edge other than the edge upon which the first dot was placed. Since there are a total of 8 edges, this leaves us with 7 choices for edges to place the second dot.  \n\nThe final dot must be placed on any edge other than the first two edges upon which the dots were placed. This leaves us with 6 choices for edges.\n\nCombining these three facts together, we get that the total probability that all three dots lie on distinct edges is $1 \\times \\frac{7}{8} \\times \\frac{6}{8} = \\frac{21}{32}$\n\nHere is a python simulation that validates this result:\n\n```python\nimport random\n\n# Place 3 dots randomly on 1 of 8 sides\nsimulation = lambda: len(set([random.randint(1, 8) for _ in range(3)])) == 3\n\n# Run 10,000 simulations\nsimulations = [simulation() for _ in range(10_000)]\n\n# Find the proportion of simulations in which all three dots are placed on a unique edge\nprint(f\"Answer: {sum(simulations) / len(simulations)}\")\n```"
+    }
+  ]
+}

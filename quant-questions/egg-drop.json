@@ -1,0 +1,21 @@
+{
+  "slug": "egg-drop",
+  "name": "Egg Drop",
+  "id": "40fbddf0-3a1f-400f-8b5e-cfbae21a1b06",
+  "topic": "Brainteaser",
+  "difficulty": 4,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "You have two identical eggs in a 100-story building, you don't know the floor the eggs will break...",
+  "youtube": "",
+  "upvotes": 19,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/egg-drop",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "You have two identical eggs in a 100-story building, you don't know the floor the eggs will break on. If an egg is dropped at an elevation under story $X$, then the egg will survive; else, the egg breaks. What is the minimum number of drops required to determine $X$ in the worse-case scenario?",
+      "solution": "$$\n\\begin{aligned}\n&\\text{Let the unknown critical floor be } X. \\\\\n&\\text{We have two identical eggs and 100 floors.} \\\\[6pt]\n&\\text{Strategy: Drop first egg at floor } k, \\; k+(k-1), \\; k+(k-1)+(k-2), \\; \\dots \\\\ \n&\\;\\;\\;\\;\\text{(increments } k, k-1, k-2, \\dots). \\\\[6pt]\n&\\text{If the first egg breaks on the $i$-th drop, then you need at most $i-1$ drops} \\\\\n&\\text{with the second egg to linearly search the remaining interval.} \\\\[6pt]\n&\\text{Thus, the worst-case number of drops is } k. \\\\[6pt]\n&\\text{To cover all 100 floors: } \\\\\n&k + (k-1) + (k-2) + \\cdots + 1 \\;\\;\\ge 100. \\\\[6pt]\n&\\Rightarrow \\frac{k(k+1)}{2} \\ge 100. \\\\[6pt]\n&\\text{Solve: } \\\\\n&\\frac{13 \\cdot 14}{2} = 91 < 100, \\\\\n&\\frac{14 \\cdot 15}{2} = 105 \\ge 100. \\\\[6pt]\n&\\therefore \\boxed{k = 14}. \n\\end{aligned}\n$$"
+    }
+  ]
+}

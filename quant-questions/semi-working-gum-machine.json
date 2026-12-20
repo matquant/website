@@ -1,0 +1,21 @@
+{
+  "slug": "semi-working-gum-machine",
+  "name": "Semi-Working Gum Machine",
+  "id": "67e074dc-48a8-4dcd-972d-298aa1c20dd6",
+  "topic": "Probability",
+  "difficulty": 3,
+  "author": "Shehruz",
+  "author_link": "",
+  "preview": "You and two other friends get gum from a semi-functioning gum machine. This machine will pop out...",
+  "youtube": "",
+  "upvotes": 38,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/semi-working-gum-machine",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "You and two other friends get gum from a semi-functioning gum machine. This machine will pop out a stick of gum with a length from the interval $[0, 3]$ independently and uniformly. Of the 3 sticks, you will receive the shortest one. What is the probability the length of your gum stick is between 1 and 2?",
+      "solution": "If the minimum length is between 1 and 2, all sticks must be at least 1 long. This occurs with probability $\\frac23^3$. However, this includes the instance where all sticks of gum are longer than 2. Subtracting this case we get our probability to be:\n$$\n\\frac23^3 - \\frac13^3 = \\boxed{\\frac7{27}}\n$$\n\n```python\nimport random\n\ngenerate = lambda: random.uniform(0, 3)\n\nvalid_trial = 0\nnum_iters = 100_000\nfor i in range(num_iters):\n\n    a = generate()\n    b = generate()\n    c = generate()\n\n    smallest = min(a, b, c)\n    if smallest > 1 and smallest < 2:\n        valid_trial += 1\n\n#expecting ~ 0.259\nprint(valid_trial/num_iters)\n"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "defining-correlation",
+  "name": "Defining Correlation",
+  "id": "f5c85b3c-432c-4964-88fc-0f55ba2dfd44",
+  "topic": "Statistics",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "The correlation between X and Y is 0.56. What is the correlation between 8X and Y+7?\"",
+  "youtube": "",
+  "upvotes": 8,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/defining-correlation",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "The correlation between $X$ and $Y$ is 0.56. What is the correlation between $8X$ and $Y+7$?\"",
+      "solution": "The correlation between $X$ and $Y$ is defined as the ratio of their covariance to the product of their standard deviations, none of which are affected by multiplication or addition of constants. The correlation is thus still $0.56$."
+    }
+  ]
+}

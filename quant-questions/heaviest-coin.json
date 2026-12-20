@@ -1,0 +1,21 @@
+{
+  "slug": "heaviest-coin",
+  "name": "Heaviest Coin",
+  "id": "1d19cc23-135b-493c-a8dd-eaad13db9f46",
+  "topic": "Brainteaser",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "You are given 9 coins and one old-fashioned balance scale. All coins weigh the same, except ...",
+  "youtube": "",
+  "upvotes": 56,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/heaviest-coin",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "You are given 9 coins and one old-fashioned balance scale. All coins weigh the same, except one which is heavier than the rest. How would you determine which coin is the heaviest while only being able to use the scale twice?\n",
+      "solution": "First label each coin from 1 to 9. Place coins 1, 2, and 3 on the left balance and coins 4, 5, and 6 on the right balance. If the scale is balanced, we know that the heaviest coin must be coin 7, 8, or 9. If the scale tilts left, we know that the heaviest coin must be 1, 2, or 3 and if the scale tilts right we know that the heaviest coin must be 4, 5 or 6.\n\nNow that we have narrowed down the coins to three choices we will repeat the procedure once again. Lets label the three remaining coins, 1, 2, and 3. Place coin 1 on the left scale and coin 2 on the right scale. If the scales are balanced, we know that the heaviest coin is coin 3, if the scale tilts left we know the heaviest coin is coin 1, and if the scale tilts right we know that the heaviest coin is coin 2.\n"
+    }
+  ]
+}

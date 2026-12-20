@@ -1,0 +1,21 @@
+{
+  "slug": "sly-cat",
+  "name": "Sly Cat",
+  "id": "2be64308-40c4-41f2-beaf-2e28ca2cebb0",
+  "topic": "Probability",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "You have a pet cat that has a sly tendency to leave your house while you are away...",
+  "youtube": "",
+  "upvotes": 29,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/sly-cat",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "You have a pet cat that has a sly tendency to leave your house while you are away. Every day while you are out, you call your neighbor to ask them whether your cat has left your house. Your neighbor always responds with a yes or a no, but sometimes they lie, saying that your cat left when it has not, or vice versa.\n\nLet's say that the probability that your cat leaves the house is 0.001 and the probability that your neighbor lies is 0.1 (independent of whether your cat actually left the house or not).\n\nWhat is the probability that your cat left the house given that your neighbor says it did so?",
+      "solution": "Let's begin by defining a few random variables.\n\n$C = \\text{your cat left the house}\\\\$\n$N = \\text{your neighbor says that your cat left the house}\\\\$\n$L = \\text{your neighbor lies}$\n\nFrom the problem statement we know that $P(C) = 0.001$ and $P(L) = 0.1$. Our objective is to find $P(C | N)$ - the probability that your cat left the house given your neighbor said it did so.\n\nWe can apply Bayes' Theorem here:\n\n$$\nP(C |N) = \\frac{P(N | C) * P(C)}{P(N)} \n$$\n\nThe probability that your neighbor says that the cat left the house when it did, is the same as the probability that your neighbor told the truth, which equals $1 - P(L) = 1 - 0.1 = 0.9$.\n\nNext, using the law of total probability we can decompose $P(N)$ into\n\n$$\nP(N) = P(N | C) * P(C) + P(N | \\neg C) * P(\\neg C) \\\\\n= 0.9 * 0.001 + 0.1 * 0.999 \\\\\n= 0.1008\n$$ \n\nPlugging these values back into the original equation we get:\n\n$$\nP(C | N) = \\frac{0.9 * 0.001}{0.1008} = \\boxed{0.0089}\n$$"
+    }
+  ]
+}

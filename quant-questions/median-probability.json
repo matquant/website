@@ -1,0 +1,21 @@
+{
+  "slug": "median-probability",
+  "name": "Median Probability",
+  "id": "95867a37-4c59-4776-980d-576ad2716214",
+  "topic": "Probability",
+  "difficulty": 3,
+  "author": "",
+  "author_link": "",
+  "preview": "Given three random variables independently and identically distributed from a uniform distribution..",
+  "youtube": "",
+  "upvotes": 32,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/median-probability",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Given three random variables independently and identically distributed from a uniform distribution of 0 to 4, what is the probability that the median of them is greater than 3?",
+      "solution": "We can start by identifying how the median of the three variables could be greater than 3. There are two possible ways:\n\n1. **Event $A$**: All three variables have a value greater than 3.\n2. **Event $B$**: Two variables are greater than 3 and one is smaller than 3.\n\nWith those two events defined, our goal is to now find: \n\n$$\nP(\\text{Median} > 3) = P(A) + P(B)\n$$\n\nIn order for the variable to have a value greater than 3 the value must fall between 3 and 4, which has a probability of 1/4 for a uniform distribution.\n\n$$\nP(A) = (1/4) * (1/4) * (1/4) = 1/64\n$$\n\nFor a uniform distribution, the probability that a variable is less than 3, is simply one minus the probability that it is greater than 3. Given this can occur three times we multiply by 3.\n\n$$\nP(B) = 3 * ((3/4) * (1/4) * (1/4)) = 9/64\n$$\n\nPutting the two together we get:\n\n$$\nP(\\text{Median} > 3) = P(A) + P(B) = 1/64 + 9/64 = \\boxed{5/32}\n$$"
+    }
+  ]
+}

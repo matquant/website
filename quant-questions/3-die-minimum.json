@@ -1,0 +1,21 @@
+{
+  "slug": "3-die-minimum",
+  "name": "3 Die Minimum",
+  "id": "8e5366b4-e80e-4e26-9b0f-fcd99feb062e",
+  "topic": "Statistics",
+  "difficulty": 9,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Suppose you roll three fair 100-sided die. What is the expected value of the lowest roll?",
+  "youtube": "",
+  "upvotes": 142,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/3-die-minimum",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Suppose you roll three fair 100-sided die. What is the expected value of the lowest roll?",
+      "solution": "Let's call the value of the minimum of the three die $X$. Using expectation by summation of survival we get:\n\n$$\nE[X] = \\sum_{k=1}^{100}P(X \\geq k)\n$$\n\nThe probability that $X$ is at least $k$ is $\\frac{(100-k+1)^3}{100^3}$ so,\n\n\n$$\nE[X] = \\frac{100^3}{100^3} + \\frac{99^3}{100^3} + \\frac{98^3}{100^3} + \\dots + \\frac{1^3}{100^3}\n$$\n\n$$\n= \\frac1{100^3}({100^3} + {99^3} + {98^3} + \\dots + {1^3})\n$$\n\nThe sum of cubes can also be written from $1$ to $n$ can be rewritten to the square of the sum from $1$ to $n$ thus,\n\n$$\nE[X] = \\frac{(1 + 2 + 3 + \\dots+ 100)^2}{100^3}\n$$\n\n$$\n\\Longrightarrow \\sum_{k=1}^{100}k = 100\\cdot\\frac{1+100}{2} = 5050\n$$\n\n$$\n\\Longrightarrow E[X] = \\frac{5050^2}{100^3} = \\boxed{25.5025}\n$$\n```python\nimport random\n\nroll_dice = lambda: random.randint(1, 100)\n\nmins = []\nnum_iters = 1_000_000\nfor i in range(num_iters):\n\n    d1 = roll_dice()\n    d2 = roll_dice()\n    d3 = roll_dice()\n\n    mins.append(min(d1, d2, d3))\n\nprint(sum(mins) / num_iters)\n"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "2d-grid-game",
+  "name": "2D Grid Game",
+  "id": "355863ad-6e2f-4d3a-a738-0855f08a8cfb",
+  "topic": "Discrete Math",
+  "difficulty": 4,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "You are playing a 2D game where your character is trapped within a 6×6 grid. Your character starts..",
+  "youtube": "https://youtu.be/K4SI33yZ60o",
+  "upvotes": 33,
+  "num_parts": 2,
+  "url": "https://openquant.co/questions/2d-grid-game",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "You are playing a 2D game where your character is trapped within a 6×6 grid. Your character starts at the top left corner of the grid marked (1, 1) and can only move right and down.\n\n**Part 1**\n\nHow many possible paths can your character take to get to the bottom right of the grid marked (6,6)?\n",
+      "solution": "The key observation to note in this problem is that for every valid path from the top right index (1, 1) to the bottom right (6,6), there are 5 necessary 'right' movements, and 5 necessary 'down' movements, for an exact total of 10 movements. This means that every valid path from start to finish has exactly 10 moves, 5 of which are right, and 5 of which are down. The $\\textit{order}$ in which you choose the right and down moves is what results in different paths.\n\nOf the 10 total steps, there are $\\dbinom{10}{5}$ ways to select 'right' moves, and symmetrically $\\dbinom{10}{5}$ ways to select 'down' moves. The result of this calculation yields the number of ways to arrange 5 of the 10 moves as either down or right. Choosing the number of ways to move right, and the number of ways to move down is symmetrical for this problem, and yields the answer 252.\n"
+    },
+    {
+      "name": "Part 2",
+      "question": "You are playing a 2D game where your character is trapped within a 6×6 grid. Your character starts at the top left corner of the grid marked (1, 1) and can only move right and down.\n\n**Part 2**\n\nCan you write an algorithm to solve this for an arbitrary $N$ by $M$ dimension grid?\n",
+      "solution": "We can apply a similar methodology from the first part to get $\\dbinom{N+M-2}{M-1}$ = $\\dbinom{N+M-2}{N-1}$. The $\\textit{N + M - 2}$ stems from the facts that we are beginning at the [1, 1] index, meaning there are only $\\textit{N-1}$ steps down, and only $\\textit{M-1}$ steps to the right. We then add these two terms together to get our total possible moves, and choose either $\\textit{M-1}$ or $\\textit{N-1}$ directional moves from this total.\n\nBelow is a python implementation of the process we just described\n\n```python\ndef count_ways(n: int, m: int) -> int:\n   \"\"\"\n   Find the number of ways to reach (n, m) starting at (0, 0)\n   \"\"\"\n   grid = [[0] * m for _ in range(n)]\n\n   for row in range(n):\n      for col in range(m):\n         if row == 0 or col == 0:\n            grid[row][col] = 1; continue\n\n         grid[row][col] = grid[row-1][col] + grid[row][col-1]\n\n   return grid[-1][-1]\n```\n"
+    }
+  ]
+}

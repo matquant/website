@@ -1,0 +1,21 @@
+{
+  "slug": "even-flips",
+  "name": "Even Flips",
+  "id": "02e2e0f7-5cf9-46e5-999e-31d089144dd0",
+  "topic": "Probability",
+  "difficulty": 5,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Paul flips a fair coin until he obtains two consecutive heads or tails for the first time. Find...",
+  "youtube": "",
+  "upvotes": 93,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/even-flips",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Paul flips a fair coin until he obtains two consecutive heads or tails for the first time. Find the probability Paul flips the coin an even number of times.",
+      "solution": "Let's call $E$ the event Paul flips the coin an even number of times and $F_n$ the outcome of the $n$th flip. \n\n$$\nP(E) = \\frac12P(E | F_1 = heads) + \\frac12P(E | F_1 = tails)\n$$\n\nBy symmetry, $P(E | F_1 = heads) = P(E | F_1 = tails)$, and since they are the same, they also equal $P(E)$. It does not seem to matter what we get on the first flip. Let's examine $F_2$\n\n$$\nP(E) = \\frac12P(E | F_1 = F_2) + \\frac12P(E | F_1 \\not= F_2)\n$$\n\nIn the case Paul's first and second flip match, he found consecutive flips with $2$ flips so,\n\n$$\nP(E | F_1 = F_2) = 1\n$$\n\nIn the case his first two flips don't match, he is at the same level of progress as $F_1$ but with an additional flip. Therefore,\n\n$$\nP(E | F_1 \\not= F_2) = 1 - P(E)\n$$\n\nWe now have:\n\n$$\nP(E) = \\frac12 + \\frac12(1- P(E)) \\Longrightarrow P(E) = \\boxed{\\frac23}\n$$"
+    }
+  ]
+}

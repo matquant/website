@@ -1,0 +1,21 @@
+{
+  "slug": "variable-swap",
+  "name": "Variable Swap",
+  "id": "44df3c3b-2558-4c51-bfbf-56bffa02f5e9",
+  "topic": "Machine Learning",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Consider a simple univariate linear regression. We have the following X and Y values...",
+  "youtube": "",
+  "upvotes": 13,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/variable-swap",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Consider a simple univariate linear regression. We have the following $X$ and $Y$ values. \n$$\n(5,5), (4,0), (6,10)\n$$ \n\nWe regress $Y$ onto $X$ and obtain some $\\beta$. Now, we regress $X$ onto $Y$. Without doing any calculation, how does $\\beta$ change?",
+      "solution": "In simple linear regression, the slope coefficients satisfy\n$$\n\\beta_{Y \\mid X} = \\frac{\\mathrm{Cov}(X,Y)}{\\mathrm{Var}(X)}, \n\\quad\n\\beta_{X \\mid Y} = \\frac{\\mathrm{Cov}(X,Y)}{\\mathrm{Var}(Y)}.\n$$\n\nThe covariance between $X$ and $Y$ is the same in both regressions.\nFrom the given data, $Y$ varies much more than $X$ (values 0, 5, 10 versus\n4, 5, 6), so\n$$\n\\mathrm{Var}(Y) > \\mathrm{Var}(X).\n$$\n\nSince the denominator is larger when regressing $X$ onto $Y$, the slope\ncoefficient is smaller. Therefore, $\\beta$ decreases when switching the\nregression direction."
+    }
+  ]
+}

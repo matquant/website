@@ -1,0 +1,21 @@
+{
+  "slug": "biased-coin-sequence",
+  "name": "Biased Coin Sequence",
+  "id": "0f2d9116-cd01-458b-a898-77bae814d5ec",
+  "topic": "Probability",
+  "difficulty": 5,
+  "author": "Shehruz",
+  "author_link": "",
+  "preview": "You are given a coin with probability 2/3 to land on heads and 1/3 to land on tails...",
+  "youtube": "",
+  "upvotes": 118,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/biased-coin-sequence",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "You are given a coin with probability $\\frac23$ to land on heads and $\\frac13$ to land on tails. If you flip this coin until you get a tails immediately followed by heads, how many times do you expect to flip the coin?",
+      "solution": "Let's call the number of flips needed to see a tails immediately followed heads $TH$. If our first flip is heads, one flip has been added but no progress has been made so we will now expect $E[TH] + 1$ total flips. If our first flip is tails, we finish on the next heads. The expected number of flips until heads is geometric with $p = \\frac23$ so we expect an additonal $\\frac32$ flips until we get the finishing heads. Given the probabilities these outcomes we can say:\n\n$$\nE(TH) = \\frac23(E(TH) + 1) + \\frac13(\\frac32+ 1)\n$$\n\nWe can now solve for $E(TH)$.\n$$\nE(TH) = \\frac23E(TH) + \\frac96\n$$\n$$\n\\frac13E(TH) = \\frac96\n$$\n$$\n\\Rightarrow E(TH) = \\boxed{\\frac92}\n$$\n\n```python\nimport random\n\nflip_coin = lambda: 'T' if random.randint(1, 3) == 1 else 'H'\n\nsequence_lengths = []\nnum_iters = 100_000\nfor i in range(num_iters):\n\n    sequence = [flip_coin()]\n    while(True):\n\n        sequence.append(flip_coin())\n        if sequence[-2]=='T' and sequence[-1]=='H':\n            sequence_lengths.append(len(sequence))\n            break\n\nprint(sum(sequence_lengths) / num_iters)"
+    }
+  ]
+}

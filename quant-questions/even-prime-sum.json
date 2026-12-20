@@ -1,0 +1,21 @@
+{
+  "slug": "even-prime-sum",
+  "name": "Even Prime Sum",
+  "id": "954f8210-2617-41ff-938d-61c0ba4c421e",
+  "topic": "Probability",
+  "difficulty": 3,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Two distinct prime integers between 1 and 20, inclusive, are selected uniformly at random...",
+  "youtube": "",
+  "upvotes": 45,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/even-prime-sum",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Two distinct prime integers between 1 and 20, inclusive, are selected uniformly at random. Find the probability their sum is even.",
+      "solution": "Let's first enumerate all the prime numbers between 1 and 20, inclusive. We have 2, 3, 5, 7, 11, 13, 17, and 19.\n\nThe main observation to make to solve this problem is that the sum of any two primes, $not$ including 2, is going to be even. This is because each prime, besides 2, is an odd number. And the sum of any two odd numbers is going to be even. \n\nLet's now solve for $\\mathbb{P}(even)$. This is equivalent to $1-\\mathbb{P}(odd)$ since the outcomes sum being even or odd make up the entire outcome space (the sum can only be even or odd). $\\mathbb{P}(odd)$ is equal to the number of ways to get an odd sum, divided by the total number of possible sums. \n\nWe can count the number of ways to get an odd sum by noting that this particular sum must contain 2. Therefore, we can enumerate: (2, 3), (2, 5), (2, 7) ... (2, 19). There are 7 total ways to get an odd sum. Divide this by the total number of possible sums, or combinations of 2 elements, or ways to choose 2 of the 8 elements, $8 \\choose 2$ = 28. Therefore, we get $\\mathbb{P}(odd) = \\frac{7}{28} = \\frac{1}{4}$. Subtract this from the expression above to get $\\mathbb{P}(even) = 1 - \\mathbb{P}(odd) = 1 - \\frac{1}{4} = \\frac{3}{4}$.\n\n```python\nimport random\n\ndef simulate_trial():\n    primes = [2, 3, 4, 5, 11, 13, 17, 19]\n    elts = random.sample(primes, 2)\n    if 2 in elts:\n        return 0\n    return 1\n\nres = []\n\nfor i in range(100000):\n    res.append(simulate_trial())\n\nprint(float(sum(res) / 100000))\n```"
+    }
+  ]
+}

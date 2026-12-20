@@ -1,0 +1,21 @@
+{
+  "slug": "inscribed-circle",
+  "name": "Inscribed Circle",
+  "id": "095dd923-b9be-4205-b493-9be1ec905f68",
+  "topic": "Discrete Math",
+  "difficulty": 4,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "What is the area of the largest circle that can be inscribed inside a triangle with side lengths...",
+  "youtube": "",
+  "upvotes": 0,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/inscribed-circle",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "What is the area of the largest circle that can be inscribed inside a triangle with side lengths of 16, 16, and 24?",
+      "solution": "The triangle has side lengths $16$, $16$, and $24$.\n\nLet $h$ be the altitude to the side of length $24$. By the Pythagorean theorem,\n$$\nh=\\sqrt{16^2-12^2}\n=\\sqrt{256-144}\n=4\\sqrt{7}.\n$$\n\nThe area is\n$$\nA=\\frac{1}{2}(24)(4\\sqrt{7})\n=48\\sqrt{7}.\n$$\n\nThe semiperimeter is\n$$\ns=\\frac{16+16+24}{2}=28.\n$$\n\nUsing the inradius formula $r=\\frac{A}{s}$,\n$$\nr=\\frac{48\\sqrt{7}}{28}\n=\\frac{12\\sqrt{7}}{7}.\n$$\n\nTherefore, the area of the inscribed circle is\n$$\n\\pi r^2\n=\\pi\\left(\\frac{12\\sqrt{7}}{7}\\right)^2\n=\\frac{144\\pi}{7}.\n$$\n\n$$\n\\boxed{\\frac{144\\pi}{7}}\n$$"
+    }
+  ]
+}

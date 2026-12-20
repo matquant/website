@@ -1,0 +1,21 @@
+{
+  "slug": "2d-grid-game-ii",
+  "name": "2D Grid Game II",
+  "id": "430fb8ba-bac7-415f-ba93-6d6695e5becf",
+  "topic": "Discrete Math",
+  "difficulty": 4,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "As an extension of 2D Grid Game, this problem introduces a twist where we have power ups to get",
+  "youtube": "https://www.youtube.com/watch?v=Etep4ZszdW0",
+  "upvotes": 55,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/2d-grid-game-ii",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "You are playing a 2D game where your character is trapped in a 6 × 6 grid. Your character starts at  (1, 1), and can only move down and right. There are two power-ups located at (2, 3) and (4, 6). How many possible paths can your character take to get to (6 ,6), such that it collects at least one power-up?",
+      "solution": "This question is an extension of 2D Grid Game and the answer explanation assumes understanding of that question.\n\nIn this problem, we can partition the total number of ways into two. One method where we ‘hit’ the first powerup at (2, 3), and another method where we ‘hit’ the second powerup at (4, 6). We then count the number of ways to get from (1, 1) to (2, 3), then from (2, 3) to (6, 6). We multiply these two values together to get the total number of ways from (1, 1) to (6, 6) through (2, 3). We repeat the same process, but for (4, 6). We now have two values each corresponding to the number of ways to (6, 6) through one of the two powerups. \n\nHowever, it’s important to note the two events (passing through (2, 3) and passing through (4, 6)) are not mutually exclusive. They can both occur in a valid solution. Therefore, in the calculation of each of these two counts, we overcounted the number of ways to get from (1, 1) to (6, 6) passing through both (2, 3) and (4, 6). This is because this hypothetical path is included in both our two counts. Therefore, counting this way and subtracting it from the two counts above would yield our accurate number of ways.\n\n\nUsing the above logic, we can calculate the solution as:\n\n$$\n\\begin{equation*}\n{3 \\choose 1}  {7 \\choose 3} + {8 \\choose 3} {2 \\choose 2} - {3 \\choose 1}  {5 \\choose 3}  {2 \\choose 2}\n\\end{equation*}\n$$\n\nGiving us a final answer of $131$ total paths."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "painted-cube",
+  "name": "Painted Cube",
+  "id": "6704e253-af42-4797-a70e-ec6ce3e1be9c",
+  "topic": "Brainteaser",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "You have a 10 by 10 by 10 cube made out of individual unpainted unit cubes. If you dip the ...",
+  "youtube": "",
+  "upvotes": 170,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/painted-cube",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "You have a $10$ by $10$ by $10$ cube made out of individual unpainted unit cubes. If you dip the entire cube in paint, how many individual cubes did not touch any paint?",
+      "solution": "If you remove the outer paint covered shell of the cube, you are left with an $8$ by $8$ by $8$ cube that has not touched any paint. This cube is made up of $8^3$ individual unit cubes so $\\boxed{512}$ cubes have not touched any paint."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "shadow-length",
+  "name": "Shadow Length",
+  "id": "958b1a8b-1326-431c-af99-245b0546c56b",
+  "topic": "Discrete Math",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "A person who is 6 feet tall is walking away from a lamp post at the rate of 40 feet per minute...",
+  "youtube": "",
+  "upvotes": 3,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/shadow-length",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "A person who is 6 feet tall is walking away from a lamp post at the rate of 40 feet per minute. When the person is 10 feet from the lamp post, his shadow is 15 feet long. Find the rate at which the shadow's length is increasing (in feet per minute) when he is 40 feet from the lamp post.",
+      "solution": "Let $x$ be the person's distance from the lamp post, $s$ be the shadow's length, and $h$ be the lamp post's height.\n\nBy similar triangles,\n$$\n\\frac{h}{x+s}=\\frac{6}{s}\n$$\n\nWhen $x=10$ and $s=15$,\n$$\n\\frac{h}{25}=\\frac{6}{15}\n$$\n$$\nh=10\n$$\n\nThus,\n$$\n\\frac{10}{x+s}=\\frac{6}{s}\n$$\n$$\n10s=6x+6s\n$$\n$$\n4s=6x\n$$\n$$\ns=\\frac{3}{2}x\n$$\n\nDifferentiate with respect to time:\n$$\n\\frac{ds}{dt}=\\frac{3}{2}\\frac{dx}{dt}\n$$\n\nSince $\\frac{dx}{dt}=40$ feet per minute,\n$$\n\\frac{ds}{dt}=\\frac{3}{2}(40)=60\n$$\n\nTherefore,\n$$\n\\boxed{60\\text{ feet per minute}}\n$$"
+    }
+  ]
+}

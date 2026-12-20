@@ -1,0 +1,26 @@
+{
+  "slug": "three-rings",
+  "name": "Three Rings",
+  "id": "78c572d2-d45b-4dc7-bd17-5b17402706dd",
+  "topic": "Probability",
+  "difficulty": 5,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "You are shooting arrows at a target with three rings: there is a circle with a 4 inch ...",
+  "youtube": "https://youtu.be/_Awv2JdtSAg",
+  "upvotes": 144,
+  "num_parts": 2,
+  "url": "https://openquant.co/questions/three-rings",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "You are shooting arrows at a target with three rings: there is a circle with a 4 inch radius, a ring around it with an 8 inch radius, and a ring around that with a 12 inch radius. Each arrow hits the target somewhere uniformly at random.\n\nWhat’s the probability that you land exactly one arrow in each of the three rings?\n",
+      "solution": "Let’s denote the the event that the shot hits the inner ring as A, hits the middle ring as B, and the outer ring C. There are $3! = 6$ ways to order the 3 shots such that one lands in each of the 3 rings (ABC, ACB, BAC, BCA, CAB, CBA).\n\nWe can calculate the probability of each event A, B, and C using relative areas. The area of the total target space is $12^2\\pi$. The area of A is $4^2\\pi$. Therefore,\n\n$P(A) = \\frac{4^2\\pi}{12^2\\pi} = \\frac{16}{144} = \\frac{1}{9}$.\n\nP(B) can be found by computing the area of only the second ring, and dividing by the area of the whole circle. The area of only the second ring is the area of the second circle minus the area of the inner circle: $8^2\\pi - 4^2\\pi = 48\\pi$. Dividing by the area of the whole target, $12^2\\pi$, we get\n\n$P(C) = \\frac{48}{144} = \\frac{3}{9}$.\n\nLastly, P(C) is the area of the outer ring divided by the total area of the circle. By a similar approach to above, we determine this to be\n\n$P(B) = \\frac{12^2\\pi - 8^2\\pi}{12^2\\pi} = \\frac{80}{144} = \\frac{5}{9}$.\n\nThe probability of a given ordering, say ABC, is\n\n$$P(A) * P(B) * P(C) = \\frac{16}{144} * \\frac{48}{144} * \\frac{80}{144} = \\frac{1}{9} * \\frac{3}{9} * \\frac{5}{9} = \\frac{15}{729}$$\n\nWe multiply across since each of the three shots are independent and successive events.\n\nNotice that regardless of the ordering of events, the product of the respective probabilities will be the same due to the commutative property of multiplication. Therefore, we multiply the number of ways to order the hitting of the three targets (6) by the probability of any ordering occurring:\n\n$$6 * \\frac{15}{729} = \\frac{90}{729} = 0.1234 = 12.34\\%$$\n\n```python\nimport random\nimport numpy as np\n\n# PART 1\n\ndef simulate_trial():\n    lst = []\n    for i in range(3):\n        # randomly choose A, B, or C according to respective probabilities\n        val = np.random.choice([\"A\", \"B\", \"C\"], p=[1/9, 3/9, 5/9])\n        lst.append(val)\n    return lst\n\n# counter number of successes\nnum_successes = 0\n\n# simulate trial 100,000 times\nfor i in range(100000):\n    trial = simulate_trial()\n    # see if there are three unique values -> A, B, C\n    if len(np.unique(trial)) == 3:\n        # if so, increase the number of successes by 1\n        num_successes += 1\n\n# expected proportion around 90/729 or 0.1234\nprint(num_successes/100000)\n```\n"
+    },
+    {
+      "name": "Part 2",
+      "question": "Now you shoot $3n$ arrows. Derive an expression that represents the probability that you land **exactly** $n$ arrows in each of the 3 rings?\n",
+      "solution": "We’re choosing N of the total 3N arrows to land in A, B, or C. N of the remaining 2N arrows to land in the other two categories. And N of the remaining N arrows to land in the last. As a result, we are given the number of valid orderings as\n\n$\\dbinom{3N}{N} * \\dbinom{2N}{N} * \\dbinom{N}{N}$\n\nAnd the probability of such an ordering occurring is\n\n$P(A)^N * P(B)^N * P(C)^N = (P(A) * P(B) * P(C)) ^ N = (15/729)^N$\n\nFor N=1, like in the original example, we have $\\dbinom{3}{1} * \\dbinom{2}{1} * \\dbinom{1}{1} * (15/729)^1$ which is exactly the same value we expected to get based off our calculations from part 1.\n\nFor N=2, we have $\\dbinom{6}{2} * \\dbinom{4}{2} * \\dbinom{2}{2} * (15/729)^2 = 15 * 6 * 1 * 0.0004233 = 0.0381 = 3.81\\%$.\n\nLastly, and the example we’ll verify with code, is for N=3. We’d expect a probability of\n\n$\\dbinom{9}{3} * \\dbinom{6}{3} * \\dbinom{3}{3} * (15/729)^3 = 1680 * 0.000008711 = 0.0146 = 1.46\\%$.\n\nAnswer: $\\dbinom{3N}{N} * \\dbinom{2N}{N} * \\dbinom{N}{N} * (15/729)^N$\n\n```python\nimport random\nimport numpy as np\nfrom collections import Counter\n\n# PART 2\n\nn = 3\n\ndef simulate_trial():\n    lst = []\n    for i in range(3*n):\n        val = np.random.choice([\"A\", \"B\", \"C\"], p=[1/9, 3/9, 5/9])\n        lst.append(val)\n    return lst\n\nnum_successes = 0\n\n# simulate trial 100,000 times\nfor i in range(100000):\n    trial = simulate_trial()\n    dict_ = Counter(trial)\n    # if each A, B, and C show up exactly 3 times\n    if (dict_[\"A\"] == 3 and dict_[\"B\"] == 3 and dict_[\"C\"] == 3):\n        num_successes += 1\n\n# expected proportion around 0.0146 or 1.46%\nprint(num_successes / 100000)\n```\n"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "slug": "disease-incidence",
+  "name": "Disease Incidence",
+  "id": "f7d4fdee-fa11-4035-8bd4-e3da0725c899",
+  "topic": "Statistics",
+  "difficulty": 3,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "A certain disease has an incidence rate of 2%. If the false negative rate is 10% and the false ...",
+  "youtube": "",
+  "upvotes": 40,
+  "num_parts": 3,
+  "url": "https://openquant.co/questions/disease-incidence",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "A certain disease has an incidence rate of 2%. If the false negative rate is 10% and the false positive rate is 1%, what is the probability that a person who tests positive actually has the disease?",
+      "solution": "To solve this question, let's first understand what we are looking to find and what information we are already given.\n\nWe'll define $A$ to be the event that a person has the disease and we'll define $B$ to be the event that the person tests positive for the disease. Our goal is to find:\n\n$P(\\textrm{Person has the disease} \\mid  \\textrm{Person tests positive}) = P(A \\mid B)$\n\nWe already know the following:\n\nBased on the incidence rate:\n- $P(\\textrm{Having the disease}) = P(A) = 0.02$ \n- $P(\\textrm{Not having the disease}) = \\neg P(A) = 1 - 0.02 = 0.98$\n\nBased on the false negative rate: \n- $P(\\textrm{Testing negative} \\mid \\textrm{Have the disease}) = P(\\neg B \\mid A ) = 0.1$\n\nBased on the false positive rate: \n- $P(\\textrm{Testing positive} \\mid \\textrm{Not having the disease}) = P(B \\mid \\neg A) = 0.01$\n\nGiven that we already have this prior knowledge, we can apply Bayes rule to find the solution to this problem. Bayes rule is defined as:\n\n$P(A \\mid B) = \\frac{P(B \\mid A) \\times P(A)}{P(B)} $\n\nPlugging in what we know we get:\n\n$P(A \\mid B) = \\frac{P(B \\mid A) \\times P(A)}{P(B)} = \\frac{(1 - P(\\neg B|A)) \\times P(A)}{(1 - P(\\neg B|A)) \\times P(A)   +  P(B \\mid \\neg A) \\times P(\\neg A))} = \\frac{(1 - 0.1) \\times 0.02}{(1  - 0.1) \\times 0.02 + (0.01) \\times 0.98}$\n\n$P(A \\mid B) \\approx 0.647$\n\n"
+    },
+    {
+      "name": "Part 2",
+      "question": "A medical research lab has concocted a new drug that they claim will cure 80% of people suffering from a novel disease. After examining the drug, the FDA believes that their claims regarding the efficacy of the drug are inflated. To validate their hypothesis, the FDA administers the drug to 20 people with the novel disease and observes, $X$, the number of individuals cured by the drug. More formally, the FDA is conducting the following test:\n\n$H_0: p = 0.8$ and $H_a: p < 0.8$.\n\nAssuming a rejection region of $x \\leq 12$ is used, what is the significance level, $\\alpha$, for this study?",
+      "solution": "Recall, that the significance level refers to the probability that we reject the null hypothesis when it is in fact true. Therefore, we can solve for $\\alpha$ as:\n\n$\\alpha =  P( X \\leq 12 \\mid p = 0.8)$\n\nLet's first consider the probability that there is an 80% cure rate and exactly $X = 12$ people were cured. This can be formulated as\n\n $P(X = 12 \\mid p=0.8) = {20 \\choose 12} \\ 0.8^{12} \\times 0.2^{8} $\n\nNow we can generalize this previous finding for $X \\leq 12$\n\n$\\sum_{i=0}^{12} {20\\choose i} \\  0.8^i * 0.2^{20-i}$"
+    },
+    {
+      "name": "Part 3",
+      "question": "A medical research lab has concocted a new drug that they claim will cure 80% of people suffering from a novel disease. After examining the drug, the FDA believes that their claims regarding the efficacy of the drug are inflated. To validate their hypothesis, the FDA administers the drug to 20 people with the novel disease and observes, $X$, the number of individuals cured by the drug. More formally, the FDA is conducting the following test:\n\nAssuming a rejection region of $X \\leq 12$, what is the power of the test when $p = 0.6$?",
+      "solution": "Power is $1-\\beta$, where $\\beta$ is the probability that the test statistic is not in the rejection region when $H_a$ is true. In order to calculate power, we must solve for $\\beta$.\n\n$\\beta = P(\\textrm{We fail to reject } H_0 \\mid H_a \\textrm{ is true}) = P(x > 12 \\mid p=0.6)$\n\n$=\\sum_{i=13} ^{20} {20 \\choose i} \\times 0.6^{i} \\times 0.4^{20-i} \\approx 0.416$. \n\nThus, the power of this test is: $1-\\beta \\approx 0.584$"
+    }
+  ]
+}

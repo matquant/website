@@ -1,0 +1,21 @@
+{
+  "slug": "free-sundae",
+  "name": "Free Sundae",
+  "id": "a8e24fb0-71af-44cb-bb41-5ddae2fb07a7",
+  "topic": "Probability",
+  "difficulty": 6,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "You are in line at an ice cream shop when the manager announces that...",
+  "youtube": "",
+  "upvotes": 31,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/free-sundae",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "You are in line at an ice cream shop when the manager announces that she will give a free sundae to the first person in line whose birthday is the same as someone who has already bought an ice cream. Assuming that you do not know anyone else's birthday and that all birthdays are uniformly distributed across the 365 days in a normal year, what position in line will you choose to maximize your probability of receiving the free sundae?",
+      "solution": "The probability, $p(n)$, of getting a sundae when you are the $(n$)-th person in line is:\n\n$\np(n)\n= \\left[1 \\cdot \\frac{364}{365} \\cdot \\frac{363}{365} \\cdots \\frac{365-(n-2)}{365}\\right]\n\\cdot \\frac{n-1}{365},\n\\quad 0 < n \\le 365.\n$\n\nWe seek the smallest $n$ such that $p(n) > p(n+1)$, or $\\frac{p(n)}{p(n+1)} > 1$\n\nNow,\n\n$\\frac{p(n)}{p(n+1)} = \\frac{365}{366 - n} \\cdot \\frac{n - 1}{n}$\n\nThus the inequality becomes:\n\n$365n - 365 > 366n - n^2, \\quad\\Longrightarrow\\quad n^2 - n - 365 > 0$\n\nSolving the quadratic:\n\n$n = \\frac{1 \\pm \\sqrt{1 + 4 \\cdot 365}}{2} = \\frac{1 \\pm \\sqrt{1461}}{2}  \\approx 19.6115$\n\nso taking the ceiling gives\n\n$n = 20.$\n\nHence, the $20$-th position maximizes the chances.\n\n\n"
+    }
+  ]
+}

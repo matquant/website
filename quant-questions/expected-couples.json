@@ -1,0 +1,21 @@
+{
+  "slug": "expected-couples",
+  "name": "Expected Couples",
+  "id": "c9407320-30f9-42d6-95cc-f627c4010b67",
+  "topic": "Probability",
+  "difficulty": 3,
+  "author": "Shehruz",
+  "author_link": "",
+  "preview": "Eight people from four married couples are randomly assigned to seats around a round table...",
+  "youtube": "",
+  "upvotes": 76,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/expected-couples",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Eight people from four married couples are randomly assigned to seats around a round table. What is the expected number of couples that are seated next to each other?",
+      "solution": "Let's take a look at a given woman. There are $2$ seats adjacent to this woman and her husband is randomly seated in one of the $7$ remaining seats. Thus the probability the woman sits next to her husband is $\\frac27$. Since seating is assigned at random, no woman has a different likelihood to be seated next to her husband and so the expected number of woman that sit next to their husband (or total couples is):\n$$\n4\\cdot\\frac27 = \\boxed{\\frac87}\n$$\n\n```python\nimport random\n\ncouple_counts = []\nnum_iters = 100_000\nfor i in range(num_iters):\n\n    #where 1/2, 3/4, 5/6, and 7/8 are couples\n    people = [1, 2, 3, 4, 5, 6, 7, 8]\n    random.shuffle(people)\n    people.append(people[0])\n    num_couples = 0\n\n    for p in range(8):\n\n        if people[p] % 2 == 0:\n            if people[p] == people[p+1] + 1:\n                num_couples += 1\n        else:\n            if people[p] == people[p+1] -1:\n                num_couples += 1\n\n    couple_counts.append(num_couples)\n\n#expecting 8/7 ~ 1.1429\nprint(sum(couple_counts) / num_iters)"
+    }
+  ]
+}

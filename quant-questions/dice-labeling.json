@@ -1,0 +1,21 @@
+{
+  "slug": "dice-labeling",
+  "name": "Dice Labeling",
+  "id": "fb1c1a28-f682-438d-ba51-05355a5d983a",
+  "topic": "Probability",
+  "difficulty": 3,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "How many distinct ways can you label a  6 6 sided dice if you wipe off all the numbers?",
+  "youtube": "",
+  "upvotes": 10,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/dice-labeling",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "How many distinct ways can you label a 6 sided dice if you wipe off all the numbers? Arrangements that can be formed by rotating the die around are not considered distinct.",
+      "solution": "First, notice that there are $24$ ways of turning the die. This is because if you consider one particular face of the die, there are exactly $4$ ways of turning it so that this face is always in the same place. Then do the same for the other faces, and get $4 \\times 6=24$\n\n$6!$ is the number of ways to number the die but this also counts the $24$ possible turns of the die. So the answer is $\\frac{6!}{24}=\\boxed{30}$"
+    }
+  ]
+}

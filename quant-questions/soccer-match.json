@@ -1,0 +1,21 @@
+{
+  "slug": "soccer-match",
+  "name": "Soccer Match",
+  "id": "23401e3e-f8de-4f4e-b54c-188a2d0ab93d",
+  "topic": "Probability",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Two teams, A and B, played soccer twice in two independent matches. The average accuracy of...",
+  "youtube": "",
+  "upvotes": 54,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/soccer-match",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Two teams, $A$ and $B$, played soccer twice in two independent matches. The average accuracy of shots taken by team $A$ in match 1 was greater than the average accuracy of shots taken by team $B$ in match 1. \n\nThe average accuracy of team $A$ in match 2 was also greater than the average accuracy of team $B$ in match 2.\n\nBased on this data, can we conclude that the average accuracy of team $A$ is greater than the average accuracy of team $B$ in the two matches together? If yes, explain why. If the answer is no, provide a counter-example.",
+      "solution": "We can not conclude that the average accuracy of the two matches together is greater for team $A$ than for team $B$. The reason for this is due to phenomenon known as Simpson's paradox in which a trend appears in several groups of data but disappears or reverses when the groups are combined.\n\nLet's consider the following example. In match 1, team $A$ goes 1 / 100 giving them an accuracy of 1% and team $B$ goes 0 / 1, giving them an accuracy of 0%. In match 2, team $A$ goes 1 / 1, giving them an accuracy of 100%,  and team $B$ goes 99 / 100 giving them an accuracy of 99%.\n\nIn each individual game, team $A$ has a better accuracy than team $B$, but overall team $A$ has an accuracy of $(1 + 1) / (100 + 1) = 2 / 101 = $ ~1.98% and team $B$ has an overall accuracy of $(0 + 99) / (1 + 100) = 99 / 101 = $ ~98%."
+    }
+  ]
+}

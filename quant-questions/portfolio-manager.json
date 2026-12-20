@@ -1,0 +1,26 @@
+{
+  "slug": "portfolio-manager",
+  "name": "Portfolio Manager",
+  "id": "e70b249f-f00f-4c6b-98bd-d19afbb033df",
+  "topic": "Brainteaser",
+  "difficulty": 3,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "You are the portfolio manager of a fund worth $75 million. Your fund has 5 possible asset classes...",
+  "youtube": "",
+  "upvotes": 197,
+  "num_parts": 2,
+  "url": "https://openquant.co/questions/portfolio-manager",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "You are the portfolio manager of a fund worth $75 million. Your fund has 5 possible asset classes that it can invest in: \n\n1. Equity Options\n2. Commodity Futures\n3. Fixed Income\n4. Event Contracts\n5. Cryptocurrencies\n\nHow many ways can you invest all \\$75 million into these five asset classes in increments of $1 million? As an example, one investment strategy may be: \n\n1. Equity Options - $7 million\n2. Commodity Futures - $35 million\n3. Fixed Income - $20 million\n4. Event Contracts - $12 million\n5. Cryptocurrencies - $1 million",
+      "solution": "To solve this question, we can use the \"Stars and Bars\" approach. This approach is an elegant way to solve many counting problems that follow the pattern, \"how many ways can you place $x$ unique values into $k$ bins\".\n\nFor this question, let each \\$1M investment be a star and let each bar be a delimiter between the amount of money we allocate to each asset class. Since the fund is worth $75M and the manager can invest in 5 asset classes, we have 75 stars and 4 bars (remember that this is a delimiter between asset classes, and therefore is 1 less than the number of asset classes that we have; only 4 dividers are necessary to partition a space into 5 groups).\n\nIn total there are 79 symbols (bars + stars) and the problem is simplified to finding the number of ways we can choose 4 of the 79 symbols to be bars. Therefore our answer is ${79 \\choose 4} = {79 \\choose 75} = \\frac{79!}{75!4!}$."
+    },
+    {
+      "name": "Part 2",
+      "question": "How many ways can you allocate the \\$75M such that each asset class has a minimum of \\$5M?",
+      "solution": "The problem of distributing the \\$75M such that each asset class has a minimum of \\$5M is a slight variation of the previous stars and bars problem. We can't simply choose the bars to be at any of the 79 possible locations now, because placing two bars within 5 of each other would imply an asset class with less than $5M total allocation.\n\nThe way to solve this problem, however, is to automatically assume a \\$5M allocation to each of the 5 asset classes. This leaves \\$50M left to be allocated accordingly, forming our new stars and bars problem: 50 stars, 4 bars. And whatever the resultant combination implies for each asset class (let's say 'Equity Options' - \\$13M, 'Commodity Futures' - \\$18M, 'Fixed Income' - \\$14M, 'Event Contracts' - \\$15M, 'Cryptocurrencies' - \\$0M), we simply add \\$5M to each value to get our true allocation with a minimum of $5M. \n\nUsing stars and bars to solve this gives us ${54 \\choose 4} = {54 \\choose 50} = \\frac{54!}{50!4!}$."
+    }
+  ]
+}

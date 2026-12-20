@@ -1,0 +1,21 @@
+{
+  "slug": "picture-day",
+  "name": "Picture Day",
+  "id": "bda02e8a-a9f2-4763-93c9-7a1eec8fae98",
+  "topic": "Brainteaser",
+  "difficulty": 4,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Ten students of distinct heights are lining up for a picture. The photographer requires that the...",
+  "youtube": "",
+  "upvotes": 18,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/picture-day",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Ten students of distinct heights are lining up for a picture. The photographer requires that the two tallest students stand in the two center positions and that the remaining students line up such that the heights strictly descend outwards. How many ways can the students line up?",
+      "solution": "We can think of the positions as \n\n$$\n1, 2, 3, 4, 5,6, 7, 8, 9, 10\n$$\n\nwith the two center positions $5$ and $6$. Let the students be ordered by height $h_1 > h_2 > h_3 ... > h_{10}$.\n\n1. The two tallest $h_1, h_2$ must occupy positions 5 and 6. They can be arranged in $2!$ ways.\n2. The remaining eight students must fill the four positions on the left (4, 3, 2, 1) and the four on the right (7, 8, 9, 10) so that heights strictly decrease as you move away from the center.\n- Once you choose which four of the eight go to the left side, their order along positions 4→1 is forced: the largest of the chosen four sits at position 4 (nearest the center), the next largest at 3, etc. The same holds for the four chosen for the right side.\n- Hence for each choice of the left-side subset there is exactly one valid ordering of all eight remaining students.\n3. The number of ways to choose which four go to the left is $\\begin{pmatrix}8 \\\\ 4\\end{pmatrix}$\n\nMultiply the choices:\n\n$$\n2! \\times \\begin{pmatrix}8 \\\\ 4\\end{pmatrix} = 2 * 70 = \\boxed{140}\n$$"
+    }
+  ]
+}

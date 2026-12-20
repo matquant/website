@@ -1,0 +1,21 @@
+{
+  "slug": "last-one-standing",
+  "name": "Last One Standing",
+  "id": "bf8cdae8-7f66-461b-954b-425bf9f21151",
+  "topic": "Brainteaser",
+  "difficulty": 5,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Suppose there are 100 people standing in a circle numbered 1-100...",
+  "youtube": "",
+  "upvotes": 17,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/last-one-standing",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Suppose there are 100 people standing in a circle numbered 1-100. Person 1 is given a sword and uses it to slay person 2. Person 3 picks up the sword and uses it to eliminate person 4 and so on. This continues until just one person remains. Which person is the survivor?",
+      "solution": "This is the classic Josephus problem with $n=100$ and step $k=2$. \nWe can write \n$$\nn = 2^m + \\ell\n$$\nwhere $2^m$ is the largest power of $2$ not exceeding $n$. \nThe survivor $J(n,2)$ is given by\n$$\nJ(n,2) = 2\\ell + 1.\n$$\n\nFor $n=100$, we have $2^6 = 64 \\leq 100 < 128 = 2^7$, \nso $m=6$ and $\\ell = 100 - 64 = 36$. \nHence\n$$\nJ(100,2) = 2 \\cdot 36 + 1 = 73.\n$$\n\n$\\text{Another quick method: }$\n$$\n100_{10} = 1100100_2. \\\\\n\\text{Move the leading $1$ to the end to get } 1001001_2, \\\\\n\\text{ which equals } 73.\n$$\n\n$$\n\\text{Answer} = \\boxed{73}\n$$\n"
+    }
+  ]
+}

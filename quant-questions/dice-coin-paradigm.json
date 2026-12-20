@@ -1,0 +1,21 @@
+{
+  "slug": "dice-coin-paradigm",
+  "name": "Dice Coin Paradigm",
+  "id": "5c361e59-16a4-4892-aa25-e1de96e2a6eb",
+  "topic": "Probability",
+  "difficulty": 4,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "We flip a fair coin until we obtain our first heads. Given the first heads occurs on the nth flip...",
+  "youtube": "",
+  "upvotes": 11,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/dice-coin-paradigm",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "We flip a fair coin until we obtain our first heads. Given the first heads occurs on the $n$th flip, we roll a fair $6-$sided die $n$ times. Find the probability that the die value 1 is observed in the rolls.",
+      "solution": "Let N be the flip on which the first heads appears.\n\nStep 1: Distribution of N.\nSince the coin is fair,\n$$\n\\mathbb{P}(N = n) = \\left(\\frac{1}{2}\\right)^n, \\quad n = 1,2,\\dots\n$$\n\nStep 2: Conditional probability given $N = n$.\nIf we roll a fair six-sided die n times, the probability of observing no 1's is\n$$\n\\left(\\frac{5}{6}\\right)^n\n$$\nTherefore, the probability of observing at least one 1 is\n$$\n1 - \\left(\\frac{5}{6}\\right)^n\n$$\n\nStep 3: Unconditional probability.\n$$\n\\mathbb{P}(\\text{at least one 1})\n= \\sum_{n=1}^{\\infty} \\left[1 - \\left(\\frac{5}{6}\\right)^n \\right]\n\\left(\\frac{1}{2}\\right)^n\n$$\n\n$$\n= 1 - \\sum_{n=1}^{\\infty} \\left(\\frac{5}{6} \\cdot \\frac{1}{2}\\right)^n\n= 1 - \\sum_{n=1}^{\\infty} \\left(\\frac{5}{12}\\right)^n\n$$\n\nThe remaining sum is geometric:\n$$\n\\sum_{n=1}^{\\infty} \\left(\\frac{5}{12}\\right)^n\n= \\frac{\\frac{5}{12}}{1 - \\frac{5}{12}} = \\frac{5}{7}\n$$\n\nFinal answer:\n$$\n\\boxed{\\mathbb{P}(\\text{at least one 1}) = 1 - \\frac{5}{7} = \\frac{2}{7}}\n$$\n"
+    }
+  ]
+}

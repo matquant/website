@@ -1,0 +1,21 @@
+{
+  "slug": "the-clumsy-chemist",
+  "name": "The Clumsy Chemist",
+  "id": "9537f21f-2522-4832-b362-7bc02f0f19ef",
+  "topic": "Probability",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "In a laboratory, each of a handful of thin 9-inch glass rods had one tip marked with a blue dot...",
+  "youtube": "",
+  "upvotes": 8,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/the-clumsy-chemist",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "In a laboratory, each of a handful of thin 9-inch glass rods had one tip marked with a blue dot and the other with a red. When the laboratory assistant tripped and dropped them onto the concrete floor, many broke into three pieces. For these, what was the average length of the fragment with the blue dot?",
+      "solution": "Assuming these rods broke at random, the principle of symmetry says that each fragment-blue-dotted, middle, and red-dotted segment-would have the same distribution and the same mean. Since the means have to add to 9 inches, the blue-dotted segments average about 3 inches."
+    }
+  ]
+}

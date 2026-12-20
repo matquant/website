@@ -1,0 +1,21 @@
+{
+  "slug": "last-to-discard",
+  "name": "Last to Discard",
+  "id": "5ba38f3e-836b-4a5c-9bdc-7d188d661b14",
+  "topic": "Brainteaser",
+  "difficulty": 5,
+  "author": "Shehruz",
+  "author_link": "",
+  "preview": "Alice and Bob start a game with a stack of n cards. Let n be chosen by rolling a fair...",
+  "youtube": "",
+  "upvotes": 82,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/last-to-discard",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Alice and Bob start a game with a stack of $n$ cards. Let $n$ be chosen by rolling a fair $1000$ sided die. On their turn, each player will split the current stack of cards into two piles and discard the smaller pile. If both piles are the same size, one pile is still discarded. If a player is unable to split the stack of cards on their turn, they lose. If Alice goes first and both players play optimally, what is the probability that she wins?",
+      "solution": "Let's start from the base case and work our way up to see which deck sizes given to us are winning and which ones are losing. \n\nIf we are given a deck of size $1$, this is clearly a losing number as we can not split this deck. On the other hand, a deck size of $2$ is winning since by splitting this we can give our opponent a deck size of $1$. Note that being able to give a losing number means you have a winning number. The opposite is also true. If we have a deck size of $3$, we see that we can only give a deck size of $2$ which is a winning number. Hence $3$ is a losing number. \n\nThe range of deck sizes you can give your opponent with a deck size of n will be between $\\left\\lceil \\frac{n}{2} \\right\\rceil$ and $n-1$. Therefore, $4$, $5$, and $6$ are all winning numbers because we are able to give our opponent a $3$ from each of these positions.\n\nContinuing this trend we see all numbers that can be represented as $2^k-1$ are losing numbers. The reason for this is all numbers you can give from that position are winning numbers.\n\nThere are $9$ numbers (try $log_2(1000)$) that are $1$ less than a power of $2$ under $1000$, therefore there are $9$ losing numbers. Alice's probability of winning is therefore $\\boxed{\\frac{991}{1000}}$"
+    }
+  ]
+}

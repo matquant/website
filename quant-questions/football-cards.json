@@ -1,0 +1,21 @@
+{
+  "slug": "football-cards",
+  "name": "Football Cards",
+  "id": "ee53d2d4-e088-4afa-8b2d-77c3d441642e",
+  "topic": "Probability",
+  "difficulty": 4,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "James has 6 packs of football cards. Each pack only contains 1 card inside...",
+  "youtube": "",
+  "upvotes": 20,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/football-cards",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "James has 6 packs of football cards. Each pack only contains 1 card inside. There are 10 distinct cards he can get, each of which is equally likely to appear in any pack. Find the expected number of distinct football cards that James obtains in the 6 packs.",
+      "solution": "Let $X_i$ be the indicator that James obtains card $i$ at least once in his 6 packs:\n\n$$\nX_i =\n\\begin{cases}\n1, & \\text{if card $i$ appears in at least one pack}, \\\\\n0, & \\text{otherwise}.\n\\end{cases}\n$$\n\nThen the total number of distinct cards obtained is\n$$\nX = X_1 + X_2 + \\cdots + X_{10}.\n$$\n\nBy linearity of expectation:\n$$\n\\mathbb{E}[X] = \\mathbb{E}[X_1 + \\cdots + X_{10}] \n= \\sum_{i=1}^{10} \\mathbb{E}[X_i].\n$$\n\nEach card appears with probability\n$$\n\\mathbb{E}[X_i] = 1 - \\Pr(\\text{card $i$ never appears}) = 1 - \\left(\\frac{9}{10}\\right)^6\n$$\n\nHence\n$$\n\\mathbb{E}[X] = 10 \\left( 1 - \\left(\\frac{9}{10}\\right)^6 \\right) \n= 10 \\cdot (1 - 0.531441) \\approx 4.686.\n$$\n\n$$\n\\boxed{\\mathbb{E}[X] \\approx 4.69}\n$$\n"
+    }
+  ]
+}

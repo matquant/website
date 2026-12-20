@@ -1,0 +1,21 @@
+{
+  "slug": "deconstructed-rubik's-cube",
+  "name": "Deconstructed Rubik's Cube",
+  "id": "0abd5aae-b505-45bc-af9f-722c6441ea9d",
+  "topic": "Probability",
+  "difficulty": 3,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "You have a standard Rubik's Cube and you break it apart into 27 cubes. You put those 27...",
+  "youtube": "",
+  "upvotes": 59,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/deconstructed-rubik's-cube",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "You have a standard Rubik's Cube and you break it apart into 27 cubes. You put those 27 cubes into a bag and you randomly pull one out and toss it in the air. The cube lands such that you can only see 5 non-painted sides. What is the probability that you pulled a cube with one colored side?",
+      "solution": "This is a conditional probability problem where the condition is the landed cube shows $5$ non-colored sides. There are only two types of cubes that can satisfy this condition, the center cube with no colored sides and the six non-edge cubes on the center of each face with just $1$ colored side. The cubes with $1$ colored side must land face down to show $5$ non-colored sides, thus the probability of the condition is:\n\n$$\n\\frac1{27}+\\frac6{27}\\cdot\\frac16\n$$\n\nWe are looking for the probability the cube that landed is one with $1$ colored side given the condition so the probability of this occuring is:\n\n$$\n\\frac{\\frac6{27}\\cdot\\frac16}{\\frac1{27}+\\frac6{27}\\cdot\\frac16} = \\boxed{\\frac12}\n$$"
+    }
+  ]
+}

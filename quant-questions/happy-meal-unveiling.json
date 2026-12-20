@@ -1,0 +1,21 @@
+{
+  "slug": "happy-meal-unveiling",
+  "name": "Happy Meal Unveiling",
+  "id": "86f3e3e1-3e64-4201-a074-d9ad739e8bb4",
+  "topic": "Probability",
+  "difficulty": 3,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "You and five friends go to McDonald's for the new Pokémon Happy Meal...",
+  "youtube": "",
+  "upvotes": 27,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/happy-meal-unveiling",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "You and five friends go to McDonald's for the new Pokémon Happy Meal. Suppose each Happy Meal comes with one of four unique Pokémon cards. No card is more likely to appear than the other. How many unique cards are you expecting among you and your friends?",
+      "solution": "Let $X_i$ be the indicator that card $i$ appears at least once among the 6 meals:\n\n$$\nX_i =\n\\begin{cases}\n1, & \\text{if card $i$ appears at least once},\\\\\n0, & \\text{otherwise}.\n\\end{cases}\n$$\n\nThe total number of unique cards is\n$$\nX = X_1 + X_2 + X_3 + X_4.\n$$\n\nBy linearity of expectation:\n$$\n\\mathbb{E}[X] = \\mathbb{E}[X_1 + X_2 + X_3 + X_4] \n= \\sum_{i=1}^{4} \\mathbb{E}[X_i].\n$$\n\nEach card appears with probability\n$$\n\\mathbb{E}[X_i] = 1 - \\Pr(\\text{card $i$ never appears}) = 1 - \\left(\\frac{3}{4}\\right)^6.\n$$\n\nHence\n$$\n\\mathbb{E}[X] = 4 \\left(1 - \\left(\\frac{3}{4}\\right)^6\\right) \\approx 4 \\cdot 0.822 = 3.288.\n$$\n\n$$\n\\boxed{\\mathbb{E}[X] \\approx 3.29}\n$$\n"
+    }
+  ]
+}

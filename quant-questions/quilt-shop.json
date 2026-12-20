@@ -1,0 +1,21 @@
+{
+  "slug": "quilt-shop",
+  "name": "Quilt Shop",
+  "id": "cc4572ad-4dbf-4db6-8dda-d6619ce53fce",
+  "topic": "Statistics",
+  "difficulty": 2,
+  "author": "Ali",
+  "author_link": "",
+  "preview": "A quilt shop sells three different colored quilts: blue, red, and green. Of the first 1000 quilts...",
+  "youtube": "",
+  "upvotes": 14,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/quilt-shop",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "A quilt shop sells three different colored quilts: blue, red, and green. Of the first 1000 quilts sold, 400 were green. Calculate the appropriate test statistic to determine if customers have a preference for green quilts. Assume random sampling, variance homogeneity, and that preference is approximately normally distributed.",
+      "solution": "We are testing the following hypotheses:\n\n$$\nH_0 : p = \\frac{1}{3}, \\ \\ H_a : p > \\frac{1}{3}\n$$\n\nThe sample proportion for $n = 1000$ is:\n\n$$\n\\hat{p} = \\frac{400}{1000} = 0.4\n$$\n\nThe Z statistic can be calculated as:\n\n$$\nZ = \\frac{\\hat{p} - p}{\\sqrt{\\frac{p(1-p)}{n}}} = \\frac{0.40 - \\frac{1}{3}}{\\sqrt{\\frac{\\frac{1}{3}(1-\\frac{1}{3})}{1000}}} \\approx 4.47\n$$"
+    }
+  ]
+}

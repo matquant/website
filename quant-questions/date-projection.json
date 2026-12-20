@@ -1,0 +1,21 @@
+{
+  "slug": "date-projection",
+  "name": "Date Projection",
+  "id": "db2c38a9-5b34-4c40-82e2-ddd4b7f8ae8c",
+  "topic": "Brainteaser",
+  "difficulty": 3,
+  "author": "Ali",
+  "author_link": "",
+  "preview": "Let 1, 2, ..., 7 be the days of the week (Sunday, Monday, ..., Saturday). What day of the week... ",
+  "youtube": "",
+  "upvotes": 30,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/date-projection",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Let $1, 2, \\ldots, 7$ be the days of the week (Sunday, Monday, ..., Saturday). What day of the week will it be 100 days after Monday (as an integer)?",
+      "solution": "Every seventh day is a Monday. There will be $\\text{mod}(100,7)=2$ days remaining after the last Monday, and thus 100 days after Monday is a Wednesday (4)."
+    }
+  ]
+}

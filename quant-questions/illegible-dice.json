@@ -1,0 +1,21 @@
+{
+  "slug": "illegible-dice",
+  "name": "Illegible Dice",
+  "id": "13c50099-cf1a-4e9a-9635-e319d7865ef1",
+  "topic": "Brainteaser",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "You are given two fair dice: one is a normal six-sided die and the other is an illegible...",
+  "youtube": "",
+  "upvotes": 15,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/illegible-dice",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "You are given two fair dice: one is a normal six-sided die and the other is an illegible, six-sided die. Whenever you toss the two dice, it is equally likely for the sum of the faces to be any integer between 1 and 12, inclusive. What is the sum of the sides of the illegible die?",
+      "solution": "There are 36 possible face combinations of two six-sided dice rolls. In order for each of the twelve outcomes to be equally likely, each must be able to occur exactly three times. In order for 1 to occur three times, there must be three 0's on the illegible die. Furthermore, in order for 12 to occur three times, there must be three 6's on the illegible die. Hence, we have solved the sides of the illegible die and the sum of its sides is 18."
+    }
+  ]
+}

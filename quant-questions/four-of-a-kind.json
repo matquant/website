@@ -1,0 +1,21 @@
+{
+  "slug": "four-of-a-kind",
+  "name": "Four of a Kind",
+  "id": "619fd53e-258f-45ea-b55d-cd27b1a58cdd",
+  "topic": "Probability",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "What is the probability of drawing a 4 of a kind from a standard 5-card hand?",
+  "youtube": "https://youtu.be/pQecSJwLwuU",
+  "upvotes": 139,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/four-of-a-kind",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "What is the probability of drawing 4 of a kind from a standard 5-card hand?",
+      "solution": "This problem reduces to the number of ways to get a 4 of a kind in a poker hand. When approaching counting problems of such a nature (number of poker hands, number of outfits etc.), I find it’s best to generalize. In this case, whether the 4 of a kind is an Ace, a 2, or a King, the type of hand is unaffected. And the fifth and final card can be any of the remaining 48 cards. We can generalize a valid hand as such: {A A A A B}, where A represents one rank, and B represents a different rank of any suit. There are 13 valid ways to choose A, because there are 13 possible ranks in a standard deck of cards. Once we’ve chosen all 4 cards of rank A, there are 48 remaining cards, and any of them can serve as a valid B. As a result, the number of ways to get a four-of-a-kind hand is $13*48 = 624$.\n\nTo prove the above counting method is valid, here’s an alternative implementation. Another possible arrangement is {A B B B B}, where we first select our single, and then choose the quad. There are 52 ways to first choose our single: it can be any card in the deck. Then, however, when choosing the quad, it can be any rank except rank A. This is because there are only 3 cards of rank A left, making it impossible to form a quad. That leaves us with 12 possible ranks for B. Multiplying across gives us the the number of ways count a valid four-of-a-kind hand: $52 * 12 = 624$.\n\nAs you can see, the number of ways to count valid hands is equivalent regardless of which rank we assign to be the quad or the single. This problem is not yet complete though because we are asked to compute the probability of drawing such a hand. Thus, we must divide the number of valid four-of-a-kinds by the number of possible poker hands. The number of valid poker hands is given by the number of ways to choose 5 cards from 52, namely $\\dbinom{52}{5}$ or 2598960. Thus:\n\n$$\n\\begin{equation}\nP(\\text{4 of a kind}) = \\frac{624}{2598960} = 0.024\\%\n\\end{equation}\n$$\n\n```python\nimport random\nimport collections\n\nsuits = ['S', 'C', 'D', 'H']\nranks = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K']\n\nclass Deck:\n    def __init__(self):\n        self.cards = []\n        for suit in suits:\n            for rank in ranks:\n                self.cards.append([rank, suit])\n\n    def random_hand(self, size):\n        # returns a hand with num cards = size\n        return random.sample(self.cards, size)\n\ndeck = Deck()\nnum_fours = 0\n\n# draw 5 cards from standard deck 1,000,000 times,\n# see how many of them result in a 4 of a kind\nfor i in range(1000000):\n    hand = deck.random_hand(5)\n    ranks = [i[0] for i in hand]\n    # create dictionary with counter of frequency of each suit\n    count = collections.Counter(ranks)\n    max_ = max(count.values())\n    if max_ == 4:\n        num_fours += 1\n\n# should be expecting 0.00024 * 1,000,000 = around 240\nprint(num_fours)\n```\n"
+    }
+  ]
+}

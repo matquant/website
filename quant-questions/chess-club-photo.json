@@ -1,0 +1,21 @@
+{
+  "slug": "chess-club-photo",
+  "name": "Chess Club Photo",
+  "id": "d2c2201c-1374-4651-b437-ffc4b8b33782",
+  "topic": "Discrete Math",
+  "difficulty": 4,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Your school chess club wants to take a picture with a particular arrangement. They want the three...",
+  "youtube": "",
+  "upvotes": 30,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/chess-club-photo",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Your school chess club wants to take a picture with a particular arrangement. They want the three highest rated players in the center and everyone else on the two sides to be in a sequential order (either side could be ascending or descending and they don't have to be the same).\n\nAssuming everyone has a unique ranking, how many ways can we arrange the chess club members for the photo if there are $11$ members?",
+      "solution": "Let's start with arranging the center. There are $3$ members in the center and they can be placed any way among these three spots resulting in a total of $3!$ or $6$ different centers.\n\nNow let's look at a side. Eight total people go on the sides but on one particular side we will have four people. Out of the $11$ total members, $3$ have already been placed in the center so we have $8$ remaining to select from. Of those $8$, we can select any $4$ as there will exist a way to sequentially order any number of unique ratings. This gives us $8\\choose4$ or $70$ ways to pick members for the first side. Once these members have been selected, there are $2$ ways of arranging them: ascending or descending order. Giving us a total of $2\\cdot70$ or $140$ orderings within our first side.\n\nWe put all of our remaining members on the other side so we don't have to worry about how many ways to select them. There will also be $2$ total ways of arranging these last $4$ members.\n\nHence the total number of arrangements is:\n\n$$\n6 \\cdot 2{8\\choose4}\\cdot2 = \\boxed{1680}\n$$\n"
+    }
+  ]
+}

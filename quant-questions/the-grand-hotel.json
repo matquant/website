@@ -1,0 +1,31 @@
+{
+  "slug": "the-grand-hotel",
+  "name": "The Grand Hotel",
+  "id": "ca821811-de7e-48e2-ba79-62747ee488fb",
+  "topic": "Brainteaser",
+  "difficulty": 3,
+  "author": "Ali",
+  "author_link": "",
+  "preview": "Suppose you own a hotel that has 1 floor and an infinite number of rooms that are all occupied...",
+  "youtube": "",
+  "upvotes": 29,
+  "num_parts": 3,
+  "url": "https://openquant.co/questions/the-grand-hotel",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Suppose you own a hotel that has 1 floor and an infinite number of rooms that are all occupied.\n\nA new customer wants to check in. How will you accommodate this customer?",
+      "solution": "Since there are $\\infin$ rooms and $\\infin + 1 = \\infin$, you just need to ask each person in room $i$ to move to room $i+1$ which will make the first room vacant. This procedure can be repeated to accommodate any finite number of new guests. In the general case, when $k$ new guests would like to move in, the hotel can simply move every guest from room $i$ to room $i+k$. "
+    },
+    {
+      "name": "Part 2",
+      "question": "Suppose you own a hotel that has 1 floor and an infinite number of rooms that are all occupied.\n\nAn infinite number of people want to check into the room. How will you accommodate all of them?",
+      "solution": "Since $\\infin + \\infin = \\infin$, we just need to ask each person in room $i$ to move to room $2i$. In this case, the person in room 1 will move to room 2, the person in room 2 will move to room 4, the person in room 3 will move to room 6, etc. This will free up all the odd-numbered rooms for the new guests."
+    },
+    {
+      "name": "Part 3",
+      "question": "Suppose you own a hotel that has 1 floor and an infinite number of rooms that are all occupied.\n\nAn infinite number of buses arrive at the hotel, each having an infinite number of people. How will you accommodate all of them?",
+      "solution": "Since $N \\times N$ is a countable set, we can get a 1 to 1 mapping from $N$ to $N \\times N$. Therefore, we can also accommodate an infinite number of buses each with an infinite number of people."
+    }
+  ]
+}

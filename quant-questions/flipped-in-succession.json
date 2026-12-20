@@ -1,0 +1,21 @@
+{
+  "slug": "flipped-in-succession",
+  "name": "Flipped in Succession",
+  "id": "6ad8ef44-6e23-4d99-9af9-5a63fa224836",
+  "topic": "Probability",
+  "difficulty": 3,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Five fair coins are flipped in succession. What is the probability that the number of heads in...",
+  "youtube": "",
+  "upvotes": 12,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/flipped-in-succession",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Five fair coins are flipped in succession. What is the probability that the number of heads in the first three coin flips is equal to the number of heads in the last two coin flips?",
+      "solution": "We want the # of heads in the first three flips to equal the # of heads in the last 2 flips.\n\nFor $r = 0, 1, 2$ the events can match.\n\nProbability = $\\sum_{r=0}^2{P(\\text{first 3 have} \\ r}) \\cdot P(\\text{last 2 have} \\ r)$\n\n$$\nP(\\text{first 3 have} \\ r) = \\frac{3\\choose r}{2^3}, \\ P(\\text{last 2 have} \\ r) = \\frac{2\\choose r}{2^2}\n$$\n\nSo \n\n$$ \nP = \\sum_{r=0}^2 \\frac{{3}\\choose{r} }{8} \\cdot \\frac{{2}\\choose{r} }{4} = \\frac{1 + 6 + 3}{32} =  \\boxed{\\frac{5}{16}}\n$$"
+    }
+  ]
+}

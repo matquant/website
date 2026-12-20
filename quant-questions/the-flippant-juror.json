@@ -1,0 +1,21 @@
+{
+  "slug": "the-flippant-juror",
+  "name": "The Flippant Juror",
+  "id": "20f5b6d7-9d97-41a0-a82c-2626bc07dc7c",
+  "topic": "Probability",
+  "difficulty": 3,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "A three-man jury has two members each of whom independently has probability p of making the...",
+  "youtube": "",
+  "upvotes": 14,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/the-flippant-juror",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "A three-man jury has two members each of whom independently has probability $p$ of making the correct decision and a third member who flips a coin for each decision (majority rules). A one-man jury has probability $p$ of making the correct decision. Which jury has the better probability of making the correct decision?",
+      "solution": "$\\boxed{\\text{The two juries have the same chance of a correct decision}}$\n\nIn the threeman jury, the two serious jurors agree on the correct decision in the fraction $p \\times p= p^2$ of the cases, and for these cases the vote of the joker with the coin does not matter. \n\nIn the other correct decisions by the three-man jury, the serious jurors vote oppositely, and the joker votes with the \"correct\" juror. The chance that the serious jurors split is $p(1 - p) + (1 - p)p$ or $2p(1- p)$. Halve this because the coin favors the correct side half the time. \n\nFinally, the total probability of a correct decision by the three-man jury is $p^2 + p(1 - p) = p^2 + p - p^2 = p$, which is identical with the probability given for the one-man jury."
+    }
+  ]
+}

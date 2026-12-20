@@ -1,0 +1,21 @@
+{
+  "slug": "same-arc",
+  "name": "Same Arc",
+  "id": "2f259983-5f50-4bbf-ad15-eabf1618f2f4",
+  "topic": "Probability",
+  "difficulty": 6,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "N points are uniformly at random selected from the circumference of the unit circle...",
+  "youtube": "",
+  "upvotes": 16,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/same-arc",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "$N$ points are uniformly at random selected from the circumference of the unit circle. Find the probability that all of them lie within an arc of angular measure $x$ radians. $0 \\leq x \\leq \\pi$. Answer this $x = \\frac{\\pi}{2}$ and $N=4$.",
+      "solution": "#### Step #1: General Formula\n\nFor $N$ points uniformly at random on the circumference, the probability that\nall points lie within an arc of length $x$ radians ($0\\le x \\le \\pi$) is\n\n$$\n\\Pr(\\text{all points in arc of length } x) = N \\left(\\frac{x}{2\\pi}\\right)^{N-1}.\n$$\n\nThis formula comes from the fact that we can \"anchor\" the first point anywhere, and the remaining $N−1$ points must lie within an arc of length $x$ starting from that first point. For $x≤\\pi$, this formula is valid.\n\n#### Step #2: Plug in the numbers\n\nFor $N=4$ and $x=\\frac{\\pi}{2}$:\n\n$$\n\\Pr = 4 \\left( \\frac{\\pi/2}{2\\pi} \\right)^3 \n= 4 \\left( \\frac{1}{4} \\right)^3 \n= 4 \\cdot \\frac{1}{64} \n= \\boxed{\\frac{1}{16}}.\n$$"
+    }
+  ]
+}

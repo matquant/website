@@ -1,0 +1,21 @@
+{
+  "slug": "consecutive-heads",
+  "name": "Consecutive Heads",
+  "id": "bd7dc2f2-af4b-46d9-85e4-748b6d166dc4",
+  "topic": "Probability",
+  "difficulty": 5,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "You have a fair coin. Denote Xi as the number of flips required to see exactly i heads",
+  "youtube": "https://www.youtube.com/watch?v=jYZvMhNBRdc&t=935s",
+  "upvotes": 105,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/consecutive-heads",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "You have a fair coin. Denote $X_i$ as the number of flips required to see exactly $i$ consecutive heads.\n\nCompute $\\mathbb{E}(X_1), \\mathbb{E}(X_2), \\mathbb{E}(X_3)$",
+      "solution": "Let's start by solving for $\\mathbb{E}(X_1)$:\n\n$\\mathbb{E}(X_1)$ is the expected number of flips until we see exactly 1 head. We can use the Law of Total Probability to split the calculation of expectation into a weighted average of two parts: one which corresponds to the number of flips if we first get a head, and the other the number of flips which correspond to a tail. This yields the following sum:\n\n$\\newline$\n$\\mathbb{E}(X_1) = \\mathbb{P}(Tail)*[1+\\mathbb{E}(X_1)] + \\mathbb{P}(Head)*1$\n$\\newline$\n\nAs you can see from the sum above, if we get a tails we essentially 'restart' and, we're left summing the single tails flip (1) and the expected number of flips to get 1 head, $\\mathbb{E}(X_1)$. On the other hand, if we get a heads, we would simply return the value 1 because it took 1 flips for us to witness  the head. This forms a kind of recursive relationship, we can substitute in the values for respective probabilities, and solving for $\\mathbb{E}(X_1)$ we find it equals 2.\n\n$\\newline$\nLet's now solve for $\\mathbb{E}(X_2)$:\nBy the same logic as above, we can compute the expectation as a weighted average, yielding the following sum:\n\n$\\newline$\n$\\mathbb{E}(X_2) = \\mathbb{P}(Tail)*(1+\\mathbb{E}(X_2)) + \\mathbb{P}(Head)*[\\mathbb{P}(Tail)*(2+\\mathbb{E}(X_2)) + \\mathbb{P}(Head)*2]$\n$\\newline$\n\nIn the first expression, we have the same logic where we restart the process with one additional roll if we get a tails. In the second sum, however, we have the nested recursive case where we get a heads. If we get a heads, we can either get a tails and restart with calculation, but with 2 additional rolls. Or, we can get a second consecutive heads and complete the process, with a value of 2. Plugging in the respective probabilities and solving yields an $\\mathbb{E}(X_2)$ value of 6.\n\n$\\newline$\nLet's start by solving for $\\mathbb{E}(X_3)$:\nSolving for this expectation yields the nested expression:\n\n$\\newline$\n$\\mathbb{E}(X_3) = \\mathbb{P}(Tail)*(1+\\mathbb{E}(X_3)) + \\mathbb{P}(Head)*[\\mathbb{P}(Tail)*(2+\\mathbb{E}(X_3)) + \\mathbb{P}(Head)*[\\mathbb{P}(Tail)*(3+\\mathbb{E}(X_3) + \\mathbb{P}(Head)*3]]$\n$\\newline$\n\nPlugging in the respective probabilities and solving for $\\mathbb{E}(X_3)$ yields 14."
+    }
+  ]
+}

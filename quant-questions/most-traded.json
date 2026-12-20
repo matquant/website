@@ -1,0 +1,21 @@
+{
+  "slug": "most-traded",
+  "name": "Most Traded",
+  "id": "8576501b-356a-4f31-8d61-ed2bcd51aa31",
+  "topic": "Algorithmic Programming",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Given a stream of stock data, create a data structure that can efficiently handle the following ...",
+  "youtube": "",
+  "upvotes": 13,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/most-traded",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Given a stream of stock data, create a data structure that can efficiently handle the following functions:\n\n- `execute_trade(ticker, volume)` - store the trade that has occurred\n- `most_traded(k)` - return the $k$ most traded stocks by volume. The return format should be a list of strings with each string being formatted as: `<TICKER> <VOLUME>`\n\nExample:\n\n```python\nst = StockTracker()\nst.execute_trade('TSLA', 1000)\nst.execute_trade('NFLX', 700)\nst.execute_trade('TSLA', 200)\nst.execute_trade('META', 1400)\nst.most_traded(2)\n# This should return the following:\n# META 1400\n# TSLA 1200\n```\n\nComplete the following class for your solution\n\n```python\nfrom typing import List\n\nclass StockTracker:\n    def __init__(self) -> None:\n        pass\n\n    def execute_trade(self, ticker: str, volume: int) -> None:\n        pass\n\n    def most_traded(self, k: int) -> List[str]:\n        pass\n```\n",
+      "solution": "To solve this question we can leverage a hashmap and a min heap. The hashmap will be used to store the ticker and corresponding trade volume for each trade that is executed. The min heap will be used to retrieve the most traded stocks by volume. When the `most_traded` function is called, we will populate the heap with the $n$ most traded stocks from our hashmap.\n\n### Solution:\n\n- `execute_trade`\n   - Time Complexity: $O(1)$ - inserting into a map is constant time\n   - Space Complexity: $O(n)$ - we can have up to $n$ tickers in the map\n-  `most_traded`\n   - Time Complexity: $O(n \\log k)$ - we iterate over the $n$ tickers in the map and each push operation takes $\\log(k)$ time, where $k$ is the number of elements in the heap at any given point in time.\n   - Space Complexity: $O(k)$ - there can be at most $k$ elements in the heap at any point in time.\n\n```python\nimport heapq\nfrom typing import List\n\nclass StockTracker:\n    def __init__(self) -> None:\n        self.trade_volume = {}\n\n    def execute_trade(self, ticker: str, volume: int) -> None:\n        # Set the ticker trade volume to the current volume + new trade volume\n        self.trade_volume[ticker] = self.trade_volume.get(ticker, 0) + volume\n\n    def most_traded(self, k: int) -> List[str]:\n        min_heap = []\n\n        for ticker, volume in self.trade_volume.items():\n            # Add the ticker and volume to the min heap\n            # The heap will sort by the first value in the tuple\n            heapq.heappush(min_heap, (volume, ticker))\n\n            # We only want to top n most traded stocks so we remove any extras\n            if len(max_heap) > k:\n                # Removes the smallest value from the heap\n                heapq.heappop(min_heap)\n\n        # Format the output\n        output = [f\"{ticker} {volume}\" for volume, ticker in max_heap]\n\n        # Reverse the output so that it is by volume in descending order\n        return output[::-1]\n```"
+    }
+  ]
+}

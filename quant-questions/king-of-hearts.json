@@ -1,0 +1,21 @@
+{
+  "slug": "king-of-hearts",
+  "name": "King of Hearts",
+  "id": "faadff5e-7d07-4caf-ac39-ca5e9532be17",
+  "topic": "Probability",
+  "difficulty": 5,
+  "author": "Shehruz Khan",
+  "author_link": "",
+  "preview": "You take a standard shuffled deck of cards and keep flipping them over until the first ...",
+  "youtube": "",
+  "upvotes": 149,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/king-of-hearts",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "You take a standard shuffled deck of cards and keep flipping cards over until the first ace appears, which is card #14. What's the probability the next card is the king of hearts\n",
+      "solution": "We know the 14th card must be an ace and the 13 cards that precede it can not be an ace. Thus we permute 13 of the 48 non-ace cards to be among the first 13, an ace to be in spot 14, and permute the remaining 38 cards to count the total number of possible selections.\n$$\n{48\\choose13}13!\\cdot{4\\choose1}\\cdot38!\n$$\nTo find the probability the 15th card is 8h we need to find the number of selections with Kh being in spot 15 while being a valid selection. We permute 13 of the 47 non-ace non-Kh cards for the first 13 spots, an ace for spot 14, the 8h for spot 15, and permute the remaining 37 cards to get:\n$$\n{47\\choose13}13!\\cdot{4\\choose1}\\cdot{1\\choose1}\\cdot37!\n$$\nPutting this over the total number of possible selections we get:\n$$\n\\frac{{47\\choose13}13!\\cdot{4\\choose1}\\cdot{1\\choose1}\\cdot37!}{{48\\choose13}13!\\cdot{4\\choose1}\\cdot38!} = \\frac{35}{48\\cdot38} = \\boxed{\\frac{35}{1824}}\n$$\n```python\nimport random\n\nsuits = ['S', 'C', 'D', 'H']\nranks = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K']\n\nclass Deck:\n    def __init__(self):\n        self.cards = []\n        for suit in suits:\n            for rank in ranks:\n                self.cards.append([rank, suit])\n\n    def shuffle(self):\n        # shuffles deck of cards\n        return random.sample(self.cards, 52)\n\n# number of decks where the first ace is on the 14th draw\nnum_valid_decks = 0\nnum_15th_is8h = 0\n\n# create 10,000,000 shuffled decks\n# see how many of the decks, where the first ace is on the 14th draw, have 8h as the next card\nfor i in range(1_000_000):\n    deck = Deck().shuffle()\n\n    # excluding all decks with an ace not being on the 14th draw\n    if deck[13][0] != 'A':\n        continue\n\n    # exlcuding all decks with an ace in the first 13 draws\n    for j in range(13):\n        if deck[j][0] == 'A':\n            break\n    else:\n        num_valid_decks += 1\n        #checking if 15th card is 8 of hearts\n        if deck[14]== ['K', 'H']:\n            num_15th_is8h += 1\n\n# should be expecting 35/1824 ~ 0.0191886\nprint(num_15th_is8h / num_valid_decks)\n```\n"
+    }
+  ]
+}

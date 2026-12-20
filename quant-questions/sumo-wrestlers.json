@@ -1,0 +1,21 @@
+{
+  "slug": "sumo-wrestlers",
+  "name": "Sumo Wrestlers",
+  "id": "4f82acb2-e124-4429-a831-a22e4a1a414c",
+  "topic": "Statistics",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Two Sumo wrestlers (A and B) have on wrestling match each day for N days. Let Xi denote the...",
+  "youtube": "",
+  "upvotes": 26,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/sumo-wrestlers",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Two Sumo wrestlers (A and B) have one wrestling match each day for $N$ days. Let $X_i$ denote the outcome of a wrestling match on day $i$ for A (0 if A lost and 1 if A won) and let $\\bar{X}_n$ denote the fraction of matches that A won. \n\nAssume that each match is independent of the other matches and let $p$ denote the probability that sumo A wins the match. If $p = 0.63$, and $\\sigma = 0.025$ how many matches must the sumo wrestlers have in order for $P(0.57 \\leq \\bar{X}_n \\leq 0.69) \\gt 0.88$.",
+      "solution": "#### Step #1: Define the Problem\n\nLet $X_i \\sim \\text{Bernoulli}(p)$, independent, and $\\bar{X}_n = \\frac{1}{n}\\sum_{i=1}^n X_i$. \n\n- We are given $p = 0.63$ and desired $\\text{SD}(\\bar{X}_n) = \\sigma = 0.025$\n- For Bernoulli: $\\text{Var}(\\bar{X}_n) = \\frac{p(1-p)}{n}$\n- We want: $P(0.57 \\leq \\hat{X_n} \\leq 0.69) > 0.88$\n\n#### Step #2: Standard Deviation of Xn\nFor a Bernoulli random variable:\n$$\n\\text{Var}(X_i) = p(1-p) = 0.63 * 0.37 = 0.2331\n$$\n\nStandard deviation of $\\hat{X}_n$:\n$$\n\\text{SD}(\\hat{X_n}) = \\sqrt{\\frac{p(1-p)}{n}} = \\sqrt{\\frac{0.2331}{n}}\n$$\n\nWe are also told $\\sigma = 0.025$. Set $\\text{SD}(\\bar{X}_n) = \\sigma$:\n\n$$\nn = \\frac{p(1-p)}{\\sigma^2} = \\frac{0.63 \\cdot 0.37}{0.025^2} \\approx 373\n$$\n\n#### Step #3: Using Normal Approximation (CLT)\n\nUsing central limit theorem:\n\n$$\n\\bar{X}_n \\approx N(p, \\frac{p(1-p)}{n}) = N(0.63, 0.025^2)\n$$\n\nWe want\n$$\nP(0.57 \\le \\bar{X}_n \\le 0.69) = P\\left(\\frac{0.57-0.63}{0.025} \\le Z \\le \\frac{0.69-0.63}{0.025}\\right)\n= P(-2.4 \\le Z \\le 2.4) \\approx 0.983\n$$\n\nThis exceeds 0.88, so $n \\approx 373$ matches is sufficient.\n\n$$\n\\boxed{n \\approx 373 \\text{ matches}}\n$$\n"
+    }
+  ]
+}

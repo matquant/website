@@ -1,0 +1,21 @@
+{
+  "slug": "optionality",
+  "name": "Optionality",
+  "id": "fff80144-c0c1-42fc-a107-69dae402cdbe",
+  "topic": "Finance",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Please complete the following sentences  If the close price of ABC at expiration is $20, a $19.50...",
+  "youtube": "",
+  "upvotes": 47,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/optionality",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Please complete the following sentences:\n\n**Part A**: If the close price of ABC at expiration is \\$20, a \\$19.50 strike call is worth \\$_____\n\n**Part B**: If the close price of ABV at expiration is \\$20, a \\$22.50 strike call is worth \\$_____\n\n**Part C**: If the close price of ABX at expiration is \\$25, a \\$23.25 strike put is worth \\$_____\n\n**Part D**: If the close price of ABY at expiration is \\$22, a \\$23.25 strike put is worth \\$_____",
+      "solution": "**Part A**: A \\$19.50 strike call would give the option holder the right to buy stock ABC at \\$19.50 on or before the date when the contract expires. Since the close price of the stock at expiration is \\$20 the value of the option is $\\boxed{0.5}$ dollars.\n\n**Part B**: Since the close price of ABV at expiration is \\$20 and the call option was purchased at a strike price of \\$22.5, the option has no intrinsic value and expires worthless for $\\boxed{0}$ dollars.\n\n**Part C**: A \\$23.25 strike put would give the option holder the right to sell stock ABX at \\$23.25 on or before the date when the contract expires. Since the close price of ABX at expiration is \\$25, the right to sell at \\$23.25 is worthless since you can sell on the open market for \\$25. Thus, the value of the option is $\\boxed{0}$ dollars. \n\n**Part D**: Since the close price of ABY at expiration is \\$22, the value of a \\$23.25 strike put option $$does$$ have some inherent value, and can be found as:\n\n$\\textrm{Value of Option at Expiration} = \\textrm{Value of strike put} - \\textrm{Close price of ABY} = 23.25  - 22 = \\boxed{1.25}$ dollars."
+    }
+  ]
+}

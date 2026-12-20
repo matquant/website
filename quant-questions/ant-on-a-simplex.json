@@ -1,0 +1,21 @@
+{
+  "slug": "ant-on-a-simplex",
+  "name": "Ant on a Simplex",
+  "id": "f0e7a385-7020-45f9-861e-a475e8defa43",
+  "topic": "Probability",
+  "difficulty": 6,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "An ant is put on a vertex of a simplex, and at each vertex, it has equal probability to move to...",
+  "youtube": "",
+  "upvotes": 15,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/ant-on-a-simplex",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "An ant is put on a vertex of a simplex, and at each vertex, it has equal probability to move to any other one. Once it goes back to the original start point and also it has visited all the vertices, it stops. What is the expected number of steps for its move?",
+      "solution": "Suppose the ant is moving on an n-simplex. Then the crucial observation is that we can come up with a Markov chain which moves in a single direction:\n$$\n0 \\overset{\\frac{n}{n}}{\\longrightarrow} 1 \\overset{\\frac{n-1}{n}}{\\longrightarrow} 2 \\overset{\\frac{n-2}{n}}{\\longrightarrow} 3 \\overset{\\frac{n-3}{n}}{\\longrightarrow} \\quad\\cdots\\quad \\overset{\\frac{1}{n}}{\\longrightarrow} n \\overset{\\frac{1}{n}}{\\longrightarrow} \\texttt{origin}\n$$\n\nHere are some explanations:\n\n- Each $i=0,1,\\ldots,n$ represents the state at which the ant has visited $i$ vertices, not counting the origin.\n- The state $\\texttt{origin}$ represents the state at which the ant has visited all the stated and is located at the origin. We are interested in the expected hitting time of this state.\n- The arrow $i \\overset{p}{\\longrightarrow} j$ means that the chain jumps from $i$ to $j$ with probability $p$\n- Just at the moment the ant has visited all the $n$ vertices (not counting the origin), the location of the ant cannot be the origin. This explains the last transition $n \\overset{\\frac{1}{n}}{\\longrightarrow} \\texttt{origin}$\n\nFrom this, we find that:\n\n- The transition $0 \\to 1$ takes $T_{0\\to1} = 1$ unit of time\n- The transition $1 \\to 2$ takes $T_{1\\to2} \\sim \\operatorname{Geometric}\\!\\left(\\frac{n-1}{n}\\right)$ unit of time\n- The transition $2 \\to 3$ takes $T_{2\\to3} \\sim \\operatorname{Geometric}\\!\\left(\\frac{n-2}{n}\\right)$ unit of time\n\nand likewise for all the other transitions. So, the expected time from the state $0\\text{ to }\\texttt{origin}$ is:\n$$\n\\mathbb{E}[T_{0\\to1} + T_{1\\to2} + T_{2\\to3} + \\cdots + T_{(n-1)\\to n} + T_{n\\to\\texttt{origin}}] = \\frac{n}{n} + \\frac{n}{n-1} + \\frac{n}{n-2} + \\cdots + \\frac{n}{1} + \\frac{n}{1},\\\\\n= n\\left(\\frac{1}{n} + \\frac{1}{n-1} + \\frac{1}{n-2} + \\cdots + 1 + 1\\right) = \\boxed{n(H_n + 1)}\n$$"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "8-clubs",
+  "name": "8 Clubs",
+  "id": "8ad9f6d6-5d27-4e36-afce-c1415ed8b04b",
+  "topic": "Statistics",
+  "difficulty": 3,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "8 cards are dealt out from a standard deck. Find the variance of the number of clubs in the...",
+  "youtube": "",
+  "upvotes": 9,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/8-clubs",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "8 cards are dealt out from a standard deck. Find the variance of the number of clubs in the 8 cards.",
+      "solution": "Let $X$ be the number of clubs in 8 cards dealt from a standard 52-card deck.\n\n$X$ has a hypergeometric distribution with parameters:\n$$\nN = 52,\\quad K = 13,\\quad n = 8\n$$\n\nThe variance of a hypergeometric random variable is\n$$\n\\operatorname{Var}(X)\n= n \\frac{K}{N}\\left(1 - \\frac{K}{N}\\right)\\frac{N-n}{N-1}.\n$$\n\nSubstitute the values:\n$$\n\\operatorname{Var}(X)\n= 8 \\cdot \\frac{13}{52} \\cdot \\frac{39}{52} \\cdot \\frac{44}{51}.\n$$\n\nSimplify:\n$$\n\\frac{13}{52} = \\frac{1}{4}, \\quad \\frac{39}{52} = \\frac{3}{4}.\n$$\n\nThus,\n$$\n\\operatorname{Var}(X)\n= 8 \\cdot \\frac{1}{4} \\cdot \\frac{3}{4} \\cdot \\frac{44}{51}\n= \\frac{3}{2} \\cdot \\frac{44}{51}\n= \\frac{66}{51}\n= \\frac{22}{17}.\n$$\n\n$$\n\\boxed{\\operatorname{Var}(X) = \\frac{22}{17}}\n$$"
+    }
+  ]
+}

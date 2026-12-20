@@ -1,0 +1,21 @@
+{
+  "slug": "subtree-removal",
+  "name": "Subtree Removal",
+  "id": "3294a6db-a691-4305-a48f-b5f2ff4f758c",
+  "topic": "Probability",
+  "difficulty": 3,
+  "author": "Ali",
+  "author_link": "",
+  "preview": "You are given a rooted tree. On each step, you randomly choose a node and remove the subtree...",
+  "youtube": "",
+  "upvotes": 36,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/subtree-removal",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "You are given a rooted tree. On each step, you randomly choose a node and remove the subtree rooted by that node, and the node itself, until all subtrees have been removed and only the root remains. Find the expected number of steps in this process.",
+      "solution": "Every node in the tree has an equal probability of being selected. If a node is to be removed, we know that either the node itself, or one of the node's ancestors must have been chosen. \n\nThe number of ancestors of a node $i$ is $\\textrm{Depth}[i]$\n\n$$\n\\begin{equation}\nP(i \\ \\textrm{is removed}) = \\textrm{Depth}[i] \\  / \\ \\textrm{Size of Tree} \n\\end{equation}\n$$\n\n$$\n\\begin{equation}\nP(i \\ \\textrm{is chosen}) = 1 \\  / \\ \\textrm{Size of Tree} \n\\end{equation}\n$$\n\n$$\n\\begin{equation}\nP(i \\ \\textrm{is removed} \\ | \\ i \\textrm{ is chosen} ) =1\n\\end{equation}\n$$\n\nWe can use Bayes theorem to solve this problem where: $P(A|B) = \\frac{P(B | A) * P(A)}{P(B)}$ and therefore $P(i\\ \\textrm{is chosen} \\ |\\  i\\ \\textrm{is removed}) = 1 / \\textrm{Depth}[i]$\n\nWe now use Linearity of Expectation to find the expected number of subtree removals.\nDefine indicator variable $X_i = 1$ if $i$ node was chosen.\n\n$$\nX = X_1 + X_2 … X_n\n$$\n\n$$\nE[X] = \\sum_{i=1}^n E[X_i]\n$$\n\n$$\nE[X] = \\sum 1* P(X_i \\text{ was chosen } | i \\text{ was removed}) \n$$\n \n $$\nE[X] = \\sum_{i=1}^n \\frac{1}{\\text{Depth}[i]}\n$$\n\n\n"
+    }
+  ]
+}

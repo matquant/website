@@ -1,0 +1,21 @@
+{
+  "slug": "top-buyer-and-seller",
+  "name": "Top Buyer and Seller",
+  "id": "879cb465-3c8a-47bc-aa10-cfccf32f2b03",
+  "topic": "Data Wrangling",
+  "difficulty": 4,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Find the trader who bought and sold the most META stock in the past 30 days. Allow for ties and...",
+  "youtube": "",
+  "upvotes": 7,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/top-buyer-and-seller",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Write a SQL query to find the trader who bought and sold the most META stock in the past 30 days. Allow for ties and return the answer ordered by total transactions in descending order.\n\nYou are given the following table called `transactions_table`\n\n| Column Name      | Data Type |\n| ----------- | ----------- |\n| transaction_date      | datetime       |\n| stock_symbol   |  text     |\n| buyer_id      | bigint       |\n| seller_id   |  bigint     |\n| transaction_id      | bigint       |\n| purchase_price  |  float    |\n\nHere is an example of how the output should look:\n\n| trader_id      | transactions |\n| ----------- | ----------- |\n| 12345      |  85       |\n\n\n",
+      "solution": "To solve this question we will first create a temporary result set called `trader_transactions` that will find all the purchases and sales of META stock over the past 30 days. This table will store the number of purchases each trader made as well as the number of sales they made. \n\nNext, we will create a temporary result set called `trader_transaction_costs` that will get the total transactions (purchases and sales) made by each trader and will assign a ranking to each trader based on the number of total transactions made.\n\nFinally, we get those traders that have a rank of 1.\n\n```sql\nWITH trader_transactions AS (\n    SELECT\n        buyer_id AS trader_id,\n        COUNT(transaction_id) AS transactions\n    FROM \n        transactions_table tt1 \n    WHERE\n        transaction_date >= CURRENT_DATE - INTERVAL '30' DAY\n        AND stock_symbol = 'META'\n    GROUP BY \n       1\n    UNION ALL\n    SELECT\n        seller_id AS trader_id,\n        COUNT(transaction_id) AS transactions \n    FROM \n        transactions_table tt2 \n    WHERE\n        transaction_date >= CURRENT_DATE - INTERVAL '30' DAY\n        AND stock_symbol = 'META'\n    GROUP BY \n       1\n), trader_transaction_counts AS (\n    SELECT\n        tt.trader_id\n        SUM(tt.transactions) AS transaction_count \n        RANK() OVER(PARTITION BY tt.trader_id ORDER BY SUM(tt.transactions) DESC) AS rnk\n    FROM \n        trader_transactions tt \n    GROUP BY\n        1\n)\n\nSELECT \n    ttc.trader_id,\n    ttc.transactions\nFROM \n    trader_transaction_counts ttc \nWHERE \n    rnk = 1\n```"
+    }
+  ]
+}

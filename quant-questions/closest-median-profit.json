@@ -1,0 +1,21 @@
+{
+  "slug": "closest-median-profit",
+  "name": "Closest Median Profit",
+  "id": "bc0e714a-6c17-47fe-9cef-9697c2a31d45",
+  "topic": "Data Wrangling",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "The performance review cycle has begun and you are responsible for evaluating the traders...",
+  "youtube": "",
+  "upvotes": 13,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/closest-median-profit",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "The performance review cycle has begun and you are responsible for evaluating the traders at your firm. Out of curiosity, you want to find the two traders that had the closest median profit per trade with one another. Write a SQL query to return the two traders with the closest median profit along with the difference in median profit between the traders. Only include traders that had at least one trade.\n\nHere's an example of how the output should look:\n\n| trader1_name | trader2_name | median_profit_diff |\n|--------------|--------------|------------------- |\n| James        | Kendrick     | 17                 |\n\n\nYou are given the following tables:\n\n`traders`\n\n| Column | Type    | \n|--------|---------|\n| id     | INTEGER | \n| name   | VARCHAR |\n\n`trades`\n\n| Column    | Type    |\n|-----------|---------|\n| id        | INTEGER | \n| trader_id | INTEGER | \n| profit    | FLOAT   |",
+      "solution": "To solve this question, we first compute the median profit for each trader at the firm. Next, we perform a cross join to get every trader pair in order to compare the median profit of the two traders. Finally, we get the pair that has the smallest difference in their median profits.\n\n```sql\nWITH median_profit_per_trader AS (\n    SELECT \n        t1.id,\n        t1.name,\n        PERCENTILE_CONT(0.5) WITHIN GROUP(ORDER BY t2.profit) AS \"median_profit\" \n    FROM \n        traders t1 \n    INNER JOIN \n        trades t2 \n        ON t1.id = t2.trader_id \n    GROUP BY \n        1, 2\n)\n\nSELECT \n    mppt1.name AS \"trader1_name\", \n    mppt2.name AS \"trader2_name\",\n    ABS(mppt1.profit - mppt2.profit) AS \"median_profit_diff\"\nFROM \n    median_profit_per_trader mppt1\nCROSS JOIN \n    median_profit_per_trader mppt2 \nWHERE \n    mppt1.id < mppt2.id \nORDER BY \n    3, 1, 2\nLIMIT \n    1\n```"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "king-cake",
+  "name": "King Cake",
+  "id": "5790c7f6-2b57-4b91-8160-891072c0e00a",
+  "topic": "Brainteaser",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "A king wants to hold a festival, for which he has 10 royal cakes. It is brought to his attention ...",
+  "youtube": "",
+  "upvotes": 74,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/king-cake",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "A king wants to hold a festival, for which he is inviting 1000 guests. As a tradition, each guest will bring the king one mini cake. However, news reaches the king that one of the guests has given the king a poisoned cake. Unfortunately, the king has no idea which cake is the poisoned one. \n\nThe king has 10 prisoners he plans to execute and decides to use them to taste test which cake contains the poison. The poison, when consumed, has no effect on the prisoner until 24 hours later when the infected prisoner suddenly dies. The king needs to determine which cake is poisonous by tomorrow, and has time for one round of testing. How can the king administer the cakes so that in 24 hours he is guaranteed to know which cake is poisoned?",
+      "solution": "Label each cake with both its decimal number and binary equivalent, and have the prisoners eat from each cake according to its binary code. For example, if a cake is labeled 0011010101, then have prisoners C, D, F, H, and J eat from it. If the cake is poisoned, then the prisoners who ate from it will die 24 hours later, and the king will know which bottle it was.\n\n\n\n"
+    }
+  ]
+}

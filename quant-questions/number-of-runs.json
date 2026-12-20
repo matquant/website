@@ -1,0 +1,26 @@
+{
+  "slug": "number-of-runs",
+  "name": "Number of Runs",
+  "id": "4445d545-76bb-4f22-92ed-b5ed913d5539",
+  "topic": "Statistics",
+  "difficulty": 5,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Imagine you are given a standard deck of 52 cards (half of the cards are red and the other half...",
+  "youtube": "",
+  "upvotes": 65,
+  "num_parts": 2,
+  "url": "https://openquant.co/questions/number-of-runs",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Imagine you are given a standard deck of 52 cards (half of the cards are red and the other half are black). A run is defined as a block of cards that are drawn consecutively and all have the same color. As an example, BBRRBBB has 3 runs.\n\n**Part 1**\n\nFind the expected number of runs in a shuffled deck of cards.\n",
+      "solution": "Imagine we have a sequence of cards $X_1, X_2 , ..., X_n$ . Each $X_i$ corresponds to either a black card or a red card.\n\nNow, let’s imagine that we have another variable $Y$ which checks whether $X_i$ and $X_{i-1}$ are the same color card. Specifically, if $X_i \\neq X_{i-1}$ then $Y_i=1$ otherwise $Y_i =0$. We mark the case of $X_i \\neq X_{i-1}$ as 1 because it represents the end of a run and our goal is to find the expected number of runs.\n\nNext we want to find $E[Y_1, ..., Y_{n} ]=E[Y_1]+E[Y_2]+ ... +E[Y_n]$. Since $E[Y_i]$ is 1 when $X_i \\neq X_{i-1}$ we can express $E[Y_i] = P(X_i \\neq X_{i-1})$\n\nThe expected number of runs is:\n\n$$\n\\begin{equation}\nE[N] = \\sum_{1}^{51} P(X_i \\neq X_{i-1})+1\n\\end{equation}\n$$\n\nThe +1 in the equation above represents the first card that we draw. This card will always be counted as one run because there are no cards that were drawn before it.\n\n$$\n\\begin{equation}\nE[N] = \\sum_{1}^{51} \\frac{\\text{Number of ways} \\space X_i \\neq X_{i-1}}{\\text{Total number of combinations}} +1 =51(\\frac{26}{51})+1=27\n\\end{equation}\n$$\n"
+    },
+    {
+      "name": "Part 2",
+      "question": "Imagine you are given a standard deck of 52 cards (half of the cards are red and the other half are black). A run is defined as a block of cards that are drawn consecutively and all have the same color. As an example, BBRRBBB has 3 runs.\n\n**Part 2**\n\nWrite a program that calculates the expected number of runs in a deck of $X$ cards with $Y$ colors.\n",
+      "solution": "```python\nimport random\nfrom typing import Callable\n\nrandom.seed(42)\n\nget_color: Callable[[int], int] = lambda x: random.randrange(1, x+1, 1)\n\ndef num_of_runs(cards: int, colors: int) -> int:\n    \"\"\"\n    Finds the expected number of runs for a deck of X cards with K colors\n    \"\"\"\n    runs, prev_color = 1, get_color(colors)\n\n    for _ in range(1, cards+1):\n        new_color = get_color(colors)\n        runs = runs + 1 if prev_color != new_color else runs\n        prev_color = new_color\n\n    return runs\n\ndef simulate(iterations: int, cards: int, colors: int) -> float:\n    \"\"\"\n    Simulate N iterations of the function num_of_runs to find expected value\n    \"\"\"\n    return sum([num_of_runs(cards, colors) for _ in range(iterations)]) / iterations\n\nprint(simulate(1000, 52, 2))\n```\n"
+    }
+  ]
+}

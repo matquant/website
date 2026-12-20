@@ -1,0 +1,26 @@
+{
+  "slug": "30-20-game",
+  "name": "30-20 Game",
+  "id": "8d0a6604-8ac8-490f-9081-151f4f2cb595",
+  "topic": "Probability",
+  "difficulty": 5,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Two players, Philip and Brandon, have a 30-side and 20-side dice, respectively...",
+  "youtube": "",
+  "upvotes": 102,
+  "num_parts": 2,
+  "url": "https://openquant.co/questions/30-20-game",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Two players, Philip and Brandon, have a 30-side and 20-side dice, respectively. Each player rolls their dice and the player with the highest role wins (Brandon also wins in the event of a tie). The loser of the game pays the winner an amount equivalent to the value of the winner's dice roll.\n\n**Part 1**\n\nWhat is the expected value for the payoff of Philip?",
+      "solution": "Philip will roll betweeen 1-20 with probability $\\frac23$. In these instances, Philips expected earnings are negative when he ties and zero elsewhere (as the outcomes that Brandon beats Philip and Philip beats Brandon will average out to zero). Given the role is between 1-20, Phillip and Brandon will tie with probability $\\frac1{20}$. The average of the tie values is $10.5$\n\nIn the $\\frac13$ cases where Philip rolls greater than 20, he will pocket that value every single time which is $25.5$ on average. Therefore,\n\n$$\nE[P] = \\frac23 \\cdot \\frac1{20}(-10.5) +  \\frac13 (25.5) = \\boxed{8.15}\n$$\n\n```python\nimport random\nfrom typing import Callable\n\nearnings = []\nroll_dice: Callable[[int], int] = lambda num_sides: random.randrange(1, num_sides+1)\n\nfor i in range(100000):\n    philip_roll = roll_dice(30)\n    brandon_roll = roll_dice(20)\n\n    if philip_roll > brandon_roll:\n        earnings.append(philip_roll)\n    else:\n        earnings.append(-brandon_roll)\n\n#expecting close to 8.15\nprint(sum(earnings)/len(earnings))"
+    },
+    {
+      "name": "Part 2",
+      "question": "Two players, Philip and Brandon, have a 30-side and 20-side dice, respectively. Each player rolls their dice and the player with the highest roll wins (Brandon also wins in the event of a tie). The loser of the game pays the winner an amount equivalent to the value of the winner's dice roll.\n\n**Part 2**\n\nHow much does the expected value of the game change for Philip when Brandon can re-roll the dice before Philip's dice is unveiled?",
+      "solution": "Suppose Brandon has the option to re-roll. He will only exercise this option if re-rolling will decrease Philip's expected earnings. We know Philip's expected earnings upon Brandon rolling a die is $8.15$, so Brandon will re-roll if Philip's expected earnings are greater than $8.15$ given Brandon's current role. To tackle this problem, let's compute what Philip's expected earnings are given Brandon's initial roll.\n\n```python\nimport random\nfrom typing import Callable, Tuple\n\n\nrandom.seed(42)\n\nroll_dice: Callable[[int], int] = lambda num_sides: random.randrange(1, num_sides + 1)\n\n\ndef simulate_strategy(strat: int, iterations: int = 10_000) -> float:\n    brandon_evs = []\n\n    for _ in range(iterations):\n        philip_roll = roll_dice(30)\n        brandon_roll = roll_dice(20)\n\n        if brandon_roll <= strat:\n            brandon_roll = roll_dice(20)\n\n        brandon_evs.append(\n            brandon_roll if brandon_roll >= philip_roll else -philip_roll\n        )\n\n    return sum(brandon_evs) / len(brandon_evs)\n\n\ndef find_brandon_optimal_strat() -> Tuple[int, float]:\n    strategies = list(range(1, 20))\n    optimal_strategy, optimal_strategy_ev = None, float(\"-inf\")\n\n    for strat in strategies:\n        brandon_ev = simulate_strategy(strat)\n        if brandon_ev > optimal_strategy_ev:\n            optimal_strategy = strat\n            optimal_strategy_ev = brandon_ev\n\n    return (optimal_strategy, optimal_strategy_ev)\n\n\nbrandon_optimal_strat, brandon_optimal_strat_ev = find_brandon_optimal_strat()\nprint(\n    f\"Brandon's strategy is to reroll if he gets <= {brandon_optimal_strat} on first roll.\",\n    f\"Philips's expected earnings when Brandon uses the optimal strategy is {-1 * brandon_optimal_strat_ev}\",\n)\n\n```"
+    }
+  ]
+}

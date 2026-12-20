@@ -1,0 +1,21 @@
+{
+  "slug": "dinner-for-four",
+  "name": "Dinner For Four",
+  "id": "265bab01-506f-4301-81cb-f16ee5d85107",
+  "topic": "Discrete Math",
+  "difficulty": 4,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "How many ways are there to seat four of a group of ten people around...",
+  "youtube": "https://youtu.be/ti0s7h4-l78",
+  "upvotes": 32,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/dinner-for-four",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "How many ways are there to seat four of a group of ten people around a circular table where two seatings are considered the same when everyone has the same immediate left and immediate right neighbor?",
+      "solution": "This question requires we first count the number of distinct ways to select 4 people from our original group of 10, and then, count the number of ways to order these 4 people around our circular dinner table.\n\nThe first expression, the number of ways to choose 4 people from 10, is simple $10 \\choose 4$.\n\nComputing the second expression, however, requires a little more effort. We must first carefully consider the constraints of the problem. It helps us understand what distinct orderings look like. For example, using a traditional clock to help understand positioning, the following two seatings are the same for people A, B, C, and D:\n\n1) 12: A, 3: B, 6: 6, 9: D\n\n2) 12: D, 3: A, 6: B, 9: C\n\nTake a second to illustrate these two orderings. They are the same because the left and right neighbors of each individual is the same in both seatings. As a result, we cannot simply permute the number of people (4!) to get the value of orderings as we would be overcounting such as in the above two identical cases.\n\nWe can solve this subproblem with two methods. \n\n1) We can first fix any of the four people, let's say person A, then permute the remaining 3 people. Since we've assigned or fixed a single person, we are removing the potential for duplicates. As a result, for 4 people, there are 3! total orderings.\n\n2) We could also use the approach of counting total orderings, them removing duplicates. The total orderings would be 4! because for the first person there are 4 total seats, the second person 3, the third person 2, and the last person 1. However, with this method of counting we are also including the above scenario of identical counting. A single ordering is counted 4 times, by the fact that we could rotate the ordering to each of the 4 spots. As a result, to get the number of orderings without duplicates, we could divide out the duplicates as such: $\\frac{4!}{4}=3!$\n\nPutting together the solutions to the two subproblems, we get the final expression: $\\boxed{{10\\choose4} * 3!}$"
+    }
+  ]
+}

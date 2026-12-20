@@ -1,0 +1,21 @@
+{
+  "slug": "forwards-and-futures",
+  "name": "Forwards and Futures",
+  "id": "d5c96ed0-e30a-4c5d-b00d-9246d033d114",
+  "topic": "Finance",
+  "difficulty": 5,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "What's the difference between futures and forwards? If the price of the underlying...",
+  "youtube": "",
+  "upvotes": 6,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/forwards-and-futures",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "What's the difference between futures and forwards? If the price of the underlying asset is strongly positively correlated with interest rates, and the interest rates are stochastic, which one has higher price: future or forwards? Why?",
+      "solution": "Futures contracts are exchange-traded standardized contracts; forward contracts are over-the-counter agreements so they are more flexible. Futures contracts are marked-to-market daily; forwards contacts are settled at the end of the contract term.\n\nIf the interest rate is deterministic, futures and forwards have the same theoretical price: $F = Se^{(r+u-y)\\tau}$, where $u$ represents all the storage costs and $y$ represents dividend yield for investment assets, convenience yield for commodities and foreign risk-free interest rate for foreign currencies.\n\nThe mark-to-market property of future makes their values differ from forwards when interest rates vary unpredictably. As the life of a futures contract increases, the differences between forward and futures contracts may become significant. If the futures price is positively correlated with the interest rate, the increases of the futures price tend to occur the same time when interest rate is high.\n\nBecause of the mark-to-market feature, the investor who longs the futures has an immediate profit that can be reinvested at a higher rate. The loss tends to occur when the interest rate is low so that it can be financed at a low rate. So a futures contract is more valuable than the forward when its value is positively correlated with interest rates and the futures price should be higher."
+    }
+  ]
+}

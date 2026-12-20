@@ -1,0 +1,21 @@
+{
+  "slug": "good-grid",
+  "name": "Good Grid",
+  "id": "719451c3-bb33-410f-b8a5-447a366c262a",
+  "topic": "Probability",
+  "difficulty": 1,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Suppose that two integers a and b are uniformly at random selected from...",
+  "youtube": "",
+  "upvotes": 116,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/good-grid",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Suppose that two integers $a$ and $b$ are uniformly at random selected from $S = \\{ -10, -9, ..., 9, 10\\}$. Find the probability that $\\max(0, a) = \\min(0,b)$",
+      "solution": "Note that $a <= 0$, as $\\min(0,b) <= 0$. Furthermore, we also see that $b >= 0$, as $\\max(0, a) >= 0$. Therefore, the solution to the problem is the probability that $a <= 0$ and $b >= 0$. There are $21^2 = 441$ total ways in which $a$ and $b$ can be selected. Of those, we have 11 choices for each $a$ and $b$, as $a <= 0$ and $b >= 0$, leaving us with a probability of $\\frac{11^2}{21^2} = \\frac{121}{441}$."
+    }
+  ]
+}

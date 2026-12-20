@@ -1,0 +1,21 @@
+{
+  "slug": "complete-sets",
+  "name": "Complete Sets",
+  "id": "a7101405-981e-40ea-8f33-8d215521c368",
+  "topic": "Probability",
+  "difficulty": 4,
+  "author": "Shehruz",
+  "author_link": "",
+  "preview": "There are 5 distinct sets with 3 blocks each. Six blocks are removed at random. Compute the...",
+  "youtube": "",
+  "upvotes": 86,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/complete-sets",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "There are 5 distinct sets with 3 blocks each. Six blocks are removed at random. Compute the expected number of complete sets remaining.",
+      "solution": "Let's take a look at if any given set remains intact. For a set to remain complete, only blocks of different sets can be removed. Thus the probability any given set remains intact is:\n$$\n\\frac{12}{15} \\cdot \\frac{11}{14} \\cdot \\frac{10}{13} \\cdot \\frac{9}{12} \\cdot \\frac{8}{11} \\cdot \\frac{7}{10} = \\frac{12}{65}\n$$\n\nSince blocks are removed at random, no set is more or less likely to remain complete. By linearity of expectation, the expected number of complete sets is:\n$$\n5 \\cdot \\frac{12}{65} = \\boxed{\\frac{12}{13}}\n$$\n\n```python\nimport random\n\ncomplete_set_counts = []\nnum_iters = 100_000\nfor i in range(num_iters):\n\n    sets = ['A', 'A', 'A', 'B', 'B', 'B', 'C', 'C', 'C', 'D', 'D', 'D', 'E', 'E', 'E']\n\n    #removing 6 random elements\n    for j in range(6):\n        sets.pop(random.randrange(0, len(sets)))\n\n    complete_set_count = 0\n    #iterating over ascii values for chars A-E\n    for j in range(65, 70):\n        if sets.count(chr(j)) == 3:\n            complete_set_count += 1\n\n    complete_set_counts.append(complete_set_count)\n\n#expecting ~ 0.923\nprint(sum(complete_set_counts)/num_iters)"
+    }
+  ]
+}

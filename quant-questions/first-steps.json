@@ -1,0 +1,21 @@
+{
+  "slug": "first-steps",
+  "name": "First Steps",
+  "id": "00d16136-80dd-4c63-8576-46c6b801c8d2",
+  "topic": "Probability",
+  "difficulty": 8,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "A baby is learning to walk with the assistance of its living room couch. The baby starts at the...",
+  "youtube": "",
+  "upvotes": 249,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/first-steps",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "A baby is learning to walk with the assistance of its living room couch. The baby starts at the couch and at each given time the baby will make a decision. It will either take a brave step forward, stand in place not knowing what to do, or fearfully take a step back towards the couch with probabilities $0.2$, $0.5$, and $0.3$ respectively. The baby will never go behind the couch (so when at the couch the baby has probability $0.2$ of moving forward and probability $0.8$ of staying at the couch).\n\nIf you were to observe this baby for an extremely long amount of time, what proportion of the time would the baby be at the couch?",
+      "solution": "Suppose we create a state diagram with states $S_0, S_1, ...S_n$ where $S_n$  represents the time a baby spends at the state $n$ steps from the couch. Using our decision matrix $\\tiny{\\begin{bmatrix} 0.2 \\\\ 0.5 \\\\ 0.3 \\end{bmatrix}}$, we can map the state diagram of the baby. The baby will be at the couch, or $S_0$, after being at the $S_0$ in the previous state and standing still or moving back towards the couch from $S_1$. Thus,\n\n$$\nS_0 = 0.8S_0 + 0.3S_1\n$$\n\nSimilarly, we get:\n\n$$\nS_1 = 0.2S_0 + 0.5S_1 + 0.3S_2\n\\newline\nS_2 = 0.2S_1 + 0.5S_2 + 0.3S_3\n\\newline\nS_3 = 0.2S_2 + 0.5S_3 + 0.3S_4\n\\newline\n\\vdots\\\\\nS_n = 0.2S_{n-1} + 0.5S_{n} + 0.3S_{n+1}\n$$\n\nBy simplifying these equations, we can identify a pattern:\n$$\nS_0 = 0.8S_0 + 0.3S_1 \\longrightarrow S_0 = 1.5S_1\n$$\n\nSubstituting in $1.5S_1$ into our $S_1$ equation we get:\n$$\nS_1 = 0.2(1.5S_1) + 0.5S_1 + 0.3S_2 \\longrightarrow S_1 = 1.5S_2\n$$\n\nIt is evident that all subsequent state equations can be re-written as $S_n = 1.5S_{n+1}$ What that tells us is the baby will spend $\\frac23$ as much time in $S_{n+1}$ compared to $S_n$. We know that all these states must sum to one and have common ration $\\frac23$. We can create the infinite geometric sum:\n\n$$\nS_0 + \\frac23S_0 + \\frac49S_0 + \\dots + (\\frac23)^nS_0 = 1\n$$\n\nUpon multiplying the sum by $\\frac32$ we get:\n$$\n\\frac52S_0 + \\frac23S_0 + \\frac49S_0 \\dots + (\\frac23)^{n-1}S_0 = \\frac32\n$$\n\nSubtracting the first equation from the second gets us:\n$$\n\\frac32S_0 = \\frac12 \\longrightarrow S_0 = \\boxed{\\frac13}\n$$\n\nThus, the baby will be at the couch roughly $\\frac13$ of the time.\n\n```python\nimport random\n\n#logs state baby has traveled to\nstate_log = [0]\n\nnum_transitions = 10_000\nfor i in range(num_transitions):\n\n    #modeling random walk using random variable t\n    t = random.randint(1,10)\n\n    if t <= 2:\n        state_log.append(state_log[-1] + 1)\n    elif t <= 7:\n        state_log.append(state_log[-1])\n    else:\n        state_log.append(max(state_log[-1] - 1, 0))\n\n#Expecting value close to 1/3\nprint((state_log.count(0)-1)/len(state_log))"
+    }
+  ]
+}

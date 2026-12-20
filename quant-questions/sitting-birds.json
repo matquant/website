@@ -1,0 +1,21 @@
+{
+  "slug": "sitting-birds",
+  "name": "Sitting Birds",
+  "id": "bae1f427-9f15-4956-bcbc-7cd789107aec",
+  "topic": "Probability",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Two brown and six red birds are flying around the sky and suddenly all land randomly in line on...",
+  "youtube": "",
+  "upvotes": 24,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/sitting-birds",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Two brown and six red birds are flying around the sky and suddenly all land randomly in line on a telephone wire. What is the probability that the two brown birds are side by side?",
+      "solution": "Treat the two brown birds as a single \"block\":\n\n- Total arrangements of 8 distinct birds: $8!$\n- Arrangements with the brown birds adjacent: view the pair as one block => 7! ways to place the 7 items, and 2! ways to order the two browns within the block.\n\nSo favorable $= 2! \\times 7!$, and\n\n$$\n\\text{Pr(brown birds adjacent)} = \\frac{2!7!}{8!} = \\frac{2}{8} = \\boxed{\\frac{1}{4}}\n$$"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "infinite-maturity",
+  "name": "Infinite Maturity",
+  "id": "f7f83a71-184b-4922-8a10-d9e73f41e7d9",
+  "topic": "Finance",
+  "difficulty": 3,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "What's the value of a vanilla European call option of infinite maturity, and a given strike...",
+  "youtube": "",
+  "upvotes": 7,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/infinite-maturity",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "What's the value of a vanilla European call option of infinite maturity, and a given strike, volatility, interest rate, and spot price?",
+      "solution": "If the underlying pays no dividends (continuous dividend yield $q=0$), the Black-Scholes value of a European call with strike $K$, spot $S$, interest rate $r$, and volatility $\\sigma$ tends to:\n\n$$\n\\boxed{C_{T \\to \\infin} = S}\n$$\n\nWith no dividends, owning a very long-dated call is almost as good as owning the stock: over an arbitrarily long horizon the stock will — with high probability — reach levels far above any fixed strike and, importantly, the present value of paying the fixed strike at that very far future time is essentially zero (because $Ke^{-rT} \\to 0$ according to the Black-Scholes model). So the call's price approaches the stock price $S$.\n\n---\n\nIf the underlying pays a continuous dividend yield $q > 0$, the call price instead tends to\n\n$$\n\\boxed{C_{T\\to\\infin} = 0}\n$$\n\nWith positive dividends the stock pays out value over time that the call-holder does not receive, and the present value of those foregone dividends over an infinite horizon wipes out the option's value — the call tends to zero."
+    }
+  ]
+}

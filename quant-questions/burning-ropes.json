@@ -1,0 +1,21 @@
+{
+  "slug": "burning-ropes",
+  "name": "Burning Ropes",
+  "id": "e469b1b9-5a8f-4e6e-837e-d8728933abe6",
+  "topic": "Brainteaser",
+  "difficulty": 4,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "You have two ropes. Each rope will take exactly 1 hour to burn all the way through. The densities...",
+  "youtube": "",
+  "upvotes": 141,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/burning-ropes",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "You have two ropes. Each rope will take exactly 1 hour to burn all the way through. The densities of each rope vary throughout at unknown rates which cause some portions to burn fast and others to burn slow.\n\nUsing nothing but a lighter and the two ropes, how can you measure exactly 45 minutes?",
+      "solution": "The key to answering this question is converting the 1-hour ropes into other timers. For example, if you burn both sides of 1-hour rope, you can turn it into a 30-minute rope.\n\nSuppose at the start, you burn one side of the first rope, and both sides of the second rope. The instant the second rope fully burns, you know 30 minutes has past and your first rope is now a 30-minute rope. You light the unlit side of the first rope turning into a 15-minute rope. Once that has finished burning, 45 minutes has passed.\n"
+    }
+  ]
+}

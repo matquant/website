@@ -1,0 +1,21 @@
+{
+  "slug": "grid-fill",
+  "name": "Grid Fill",
+  "id": "27a2c1b0-fe72-4e7d-817a-cfffca9bdafd",
+  "topic": "Brainteaser",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "You are given a 3 by 3 grid upon which the numbers 1 through 9 are placed. Each number can only...",
+  "youtube": "",
+  "upvotes": 97,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/grid-fill",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "You are given a $3 \\times 3$ grid upon which the numbers 1 through 9 are placed. Each number can only be used once and each grid cell only has one number. How many ways can you place the numbers so that the sum of every row and column is even?",
+      "solution": "It is impossible to place the numbers in such a manner. Since we are restricted to using the numbers $1...9$, we have a total of 5 odd numbers and 4 even numbers to choose from. In order for a row/column to sum to an even number we must have 1 even and 2 odds or just 3 evens (Ex: 1 + 2 + 3 = 6 and 2 + 4 + 6 = 12). This also means that we can't have any rows or columns that only consist of two even numbers.\n\nSince the grid has 3 columns and we can't assign two even numbers to one column, there will have to be one column that has 3 evens, one column that has 1 even, and one column that has 0 evens. However, by placing three even numbers in a column, we will end up having at least one row that has exactly two even numbers (try visualizing this by drawing a grid!). \n\nThis violates the rule we discussed in the first part of this solution and therefore we can conclude that there are no possible ways to fill this grid so that all the rows and all the columns are even."
+    }
+  ]
+}

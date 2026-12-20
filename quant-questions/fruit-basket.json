@@ -1,0 +1,21 @@
+{
+  "slug": "fruit-basket",
+  "name": "Fruit Basket",
+  "id": "faf2d927-cb9e-41fd-b5a1-ae3df0c6b90e",
+  "topic": "Probability",
+  "difficulty": 5,
+  "author": "Shehruz",
+  "author_link": "",
+  "preview": "You have a basket with an assortment of fruits. Inside this basket, there are 10 apples, 20 ...",
+  "youtube": "",
+  "upvotes": 142,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/fruit-basket",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "You have a basket with an assortment of fruits. Inside this basket, there are $10$ apples, $20$ oranges, and $30$ peaches. You take out fruits one by one and at random. What is the probability that there will be at least $1$ orange and $1$ peach in the basket after you've taken out all the apples?",
+      "solution": "Let's call $a$, $o$, and $p$ the number of turns it takes you to finish taking that respective fruit out of the basket. If we finish picking apples before oranges and peaches, we know $a < o$ and $a < p$. There exist two ways where we can satisfy this joint condition. Either $a < o < p$ or $a < p < o$. Let's compute the probability of each.\n\nIn the case where we finish picking apples before oranges and oranges before peaches, peaches are what would be finished last. Because we are picking at random, each individual fruit has an equal probability of being the last fruit. Out of the $60$ total fruits, $30$ of them are peaches. Thus the probability the very last fruit is a peach is $\\frac{30}{60}$ or $\\frac12$. We now need to find the probability that oranges are finished being picked after apples conditioned upon peaches being the last fruit picked from the basket. Between apples and oranges there are a total of $30$ fruits, oranges being $20$ of them, thus our conditional probability is $P(a < o |  p = 60) = \\frac23$. The joint probability of these outcomes is:\n$$\n\\frac12 \\cdot \\frac23 = \\frac13\n$$\n\nDoing something similar for the case where we finish picking apples before peaches and peaches before oranges we get a probability of $\\frac13$ of the last fruit being an orange and a probability of $\\frac34$ of finishing apples before peaches when oranges are last giving us a joint probability of:\n$$\n\\frac13 \\cdot \\frac34 = 1/4\n$$\n\nThe probability that either of these occur is the sum of these probabilities and so our answer is:\n$$\n\\frac13 + \\frac14 = \\boxed{\\frac7{12}}\n$$"
+    }
+  ]
+}

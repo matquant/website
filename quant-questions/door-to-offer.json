@@ -1,0 +1,21 @@
+{
+  "slug": "door-to-offer",
+  "name": "Door to Offer",
+  "id": "b888e02c-ccae-4089-aca4-86e96c709005",
+  "topic": "Brainteaser",
+  "difficulty": 3,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "",
+  "youtube": "",
+  "upvotes": 13,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/door-to-offer",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "You are facing two doors. One leads to your job offer and the other leads to exit. In front of either door is a guard. One guard always tells lies and the other always tells the truth. You can only ask one guard one yes/no question. Assuming you do want to get the job offer, what question will you ask?",
+      "solution": "One popular answer is to ask one guard: \"Would the other guard say that you are guarding the door to the offer?\" If he answers yes, choose the other door; if he answers no, choose the door this guard is standing in front of.\n\nThere are two possible scenarios:\n\n1. Truth teller guards the door to offer; Liar guards the door to exit.\n2. Truth teller guards the door to exit; Liar guards the door to offer.\n\nIf we ask a guard a direct question such as \"Are you guarding the door to the offer?\" For scenario I, both guards will answer yes; for scenario 2, both guards will answer no. So a direct question does not help us solve the problem. \n\nThe key is to involve both guards in the questions as the popular answer does. For scenario 1, if we happen to choose the truth teller, he will answer no since the liar will say no; if we happen to choose the liar guard, he will answer yes since the truth teller will say no. For scenario 2, if we happen to choose the truth teller, he will answer yes since the liar will say yes; if we happen to choose the liar guard, he will answer no since the truth teller with say yes.\n\nSo for both scenarios, if the answer is no, we choose that door; if the answer is yes, we choose the other door."
+    }
+  ]
+}

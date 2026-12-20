@@ -1,0 +1,21 @@
+{
+  "slug": "hourglass-timing",
+  "name": "Hourglass Timing",
+  "id": "d5f10453-8e8f-4d61-8a69-27cadbfc2cc2",
+  "topic": "Brainteaser",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Given a 4-minute and 7-minute hourglass, how would you measure exactly 9 minutes?",
+  "youtube": "",
+  "upvotes": 48,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/hourglass-timing",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Given a 4-minute and 7-minute hourglass, how would you measure exactly 9 minutes?",
+      "solution": "| Step    | Elapsed Time | 4 Min Timer | 7 Min Timer |\n| -------- | ------- | ------- | ------- |\n| 1  | 0 min | FLIP | FLIP |\n| 2  | 4 min | FLIP | 3 min remaining |\n| 3  | 7 min | 1 min remaining | FLIP |\n| 4  | 8 min | &#x2611; | FLIP (1 min timer) |\n| 5  | 9 min | &#x2611; | &#x2611; |\n"
+    }
+  ]
+}

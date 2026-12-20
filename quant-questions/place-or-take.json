@@ -1,0 +1,21 @@
+{
+  "slug": "place-or-take",
+  "name": "Place or Take",
+  "id": "22f563e5-9804-466d-a82a-2cdcdaa9235c",
+  "topic": "Probability",
+  "difficulty": 5,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "You are playing a one-player game with two opaque boxes. At each turn, you can choose to either...",
+  "youtube": "",
+  "upvotes": 15,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/place-or-take",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "You are playing a one-player game with two opaque boxes. At each turn, you can choose to either \"place\" or \"take\". \"Place\" places $1 from a third party into one box randomly. \"Take\" empties out one box randomly and that money is yours. This game consists of 100 turns where you must either place or take. Assuming optimal play, what is the expected payoff of this game?",
+      "solution": "Say you place for $N$ consecutive rounds and then take for the last $100-N$\n\nYou will then collect $N$, unless you are unlucky enough to take from the same box each time. In the latter case, you'd expect to get only $\\frac{N}{2}$\n\nThus, as a function of $N$, your expected gain is:\n\n$$\nN \\times (1 - \\frac{1}{2^{100-N}})\n$$\n\nWe can run a simulation to find the optimal value of N is ~94\n\n```\nfrom scipy.optimize import minimize\n\nfunc = lambda N: N * (1 - (1 / (2 ** (100-N))))\nneg_func = lambda N: -func(N)\n\nresult = minimize(neg_func, 0, method='BFGS')\n\noptimal_x = result.x[0]\n\nprint(f\"Attained at x: {optimal_x}\")\n```\n"
+    }
+  ]
+}

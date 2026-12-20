@@ -1,0 +1,21 @@
+{
+  "slug": "triple-coin",
+  "name": "Triple Coin",
+  "id": "0b70f28b-e2f7-4c23-826e-917a3446d2a0",
+  "topic": "Probability",
+  "difficulty": 3,
+  "author": "",
+  "author_link": "",
+  "preview": "You have 3 coins. One always comes up heads, 1 always comes up tails, and 1 is just a regular...",
+  "youtube": "",
+  "upvotes": 45,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/triple-coin",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "You have 3 coins. One always comes up heads, one always comes up tails, and one is just a regular fair coin. If you pick one coin, flip it twice and get heads twice, what's the probability of flipping the same coin again and getting heads again?",
+      "solution": "Lets call $H_i$ the result of having a heads on the $i$-th throw, and $C$ the random variable corresponding to the choice of the coin, with three possible values: $c_1$ is the coin which always comes up heads, $c_2$ is the the coin which always comes up tails, and $c_3$ is the fair coin.\n\n$$ \n= P(H_3 | H_1H_2) = P(H_1 H_2 H_3 | H_1 H_2)\n= \\frac{P(H_1H_2H_3)}{P(H_1H_2)} = \\frac{\\sum_CP(H_1H_2H_3,C)}{\\sum_CP(H_1H_2,C)}\n$$\n\nLets compute the numerator:\n$$\n\\sum_CP(H_1H_2H_3,C) = P(H_1H_2H_3|c_1)P(c_1) + P(H_1H_2H_3|c_2)P(c_2) + P(H_1H_2H_3|c_3)P(c_3) \\\\\n= 1  \\times 1/3 + 0 \\times 1/3 + 1/8 \\times 1/3 = 9/24\n$$\n\nLets compute the denominator:\n\n$$\n\\sum_CP(H_1H_2,C) = P(H_1H_2|c_1) P(c_1) + P(H_1H_2|c_2)P(c_2) + P(H_1H_2|c_3)P(c_3) \\\\\n= 1 \\times 1/3 + 0 \\times 1/3 + 1/4 \\times 1/3  = 5/12\\\\\n$$\n\nPutting these two together we get:\n\n$P(H_3|H_1H_2) = \\frac{9/24}{5/12} = \\frac{9}{10}$\n"
+    }
+  ]
+}

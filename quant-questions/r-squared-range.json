@@ -1,0 +1,21 @@
+{
+  "slug": "r-squared-range",
+  "name": "R Squared Range",
+  "id": "1f23c5e1-17b0-46f3-bde1-d59c30765a40",
+  "topic": "Machine Learning",
+  "difficulty": 4,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Using OLS, we regress y onto X1 and find that the model has an R2 of 0.15.  We also regress...",
+  "youtube": "",
+  "upvotes": 9,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/r-squared-range",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Using OLS, we regress $y$ onto $X_1$ and find that the model has an $R^2$ of 0.15.  We also regress $y$ onto $X_2$ but this time the model has an $R^2$ of 0.2. Let $[\\text{min}, \\text{max}]$ denote the lower and upper-bound of the $R^2$ of a model which regresses $y$ onto $X_1, X_2$. Express your answer as $\\frac{\\text{max}}{\\text{min}}$.",
+      "solution": "Let $R_1^2 = 0.15$ be the $R^2$ from regressing $y$ on $X_1$ alone, and\n$R_2^2 = 0.20$ be the $R^2$ from regressing $y$ on $X_2$ alone.\n\nLower bound:\nAdding regressors in OLS cannot reduce $R^2$. Therefore, the $R^2$ from\nregressing y on $(X_1, X_2)$ must be at least as large as the larger of the\ntwo individual $R^2$ values:\n$$\n\\min R^2 = \\max\\{R_1^2, R_2^2\\} = 0.20.\n$$\n\nUpper bound:\nThere is no restriction that prevents $X_1$ and $X_2$ together from\nperfectly explaining $y$, even if each variable alone explains little.\nFor example, $y$ could lie in the span of $(X_1, X_2)$ while being poorly\naligned with each variable individually. Hence, the $R^2$ of the joint\nregression can be as high as 1:\n$$\n\\max R^2 = 1.\n$$\n\nTherefore,\n$$\n\\frac{\\max}{\\min} = \\frac{1}{0.20} = 5.\n$$\n"
+    }
+  ]
+}

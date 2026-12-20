@@ -1,0 +1,21 @@
+{
+  "slug": "multiple-of-six",
+  "name": "Multiple of Six",
+  "id": "6df7fbf1-7349-49fb-bbe5-a6cfd819b349",
+  "topic": "Probability",
+  "difficulty": 3,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "\"You roll a fair six-sided and sum the outcomes until you reach a multiple of 6. What is the ...\"",
+  "youtube": "",
+  "upvotes": 201,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/multiple-of-six",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "You roll a fair six-sided and sum the outcomes until you reach a multiple of 6. What is the expected number of times you expect to roll the die.",
+      "solution": "Suppose $$s$$ is the sum of our die after $$n$$ rolls. There are $$6$$ possible values for what $$s \\mod 6$$ can be.  At first glance, that might suggest there are $$6$$ possible cases for $$s$$ after $$n$$ rolls, but notice that regardless of what $$s$$ is, there exists exactly $$1$$ roll that brings the sum to a multiple of 6. (ie. If $$2 \\equiv s\\mod6$$ you must roll a $$4$$ to reach a multiple of $$6$$)\n\nThis means the probability of reaching a multiple of 6 on your next roll will always be $$\\frac16$$, resulting in a geometric distribution with $$p = \\frac16$$. The expectation of such a random variable is given by $$\\mu = \\frac1p= 6$$.\n\nWe can also get $$6$$ without knowing the behavior of a geometric distribution. Suppose our number of expected rolls is $$x$$. We can say $$x = \\frac16(1) + \\frac56(x+1)$$ $$\\\\$$ (there is a $$\\frac16$$ chance we get a multiple of $$6$$ and a $$\\frac56$$ chance we go back to square one after an additional roll). Solving this system we also get $$x = 6$$.\n\n```python\nimport random\nfrom typing import Callable\n\nroll_dice: Callable [[None], int] = lambda: random.randrange(1,7)\n\ntotal_rolls = 0\nnum_iters = 10_000\n#simulates rolling until we get a multiple of 6 num_iters times\nfor i in range(num_iters):\n\n   run_sum = roll_dice()\n   rolls = 1\n\n   #reroll until the sum is a multiple of 6\n   while run_sum % 6 != 0:\n      run_sum += roll_dice()\n      rolls += 1\n\n   total_rolls += rolls\n\n#expecting value close to 6.00\nprint(total_rolls/num_iters)\n```"
+    }
+  ]
+}

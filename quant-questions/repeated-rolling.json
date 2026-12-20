@@ -1,0 +1,31 @@
+{
+  "slug": "repeated-rolling",
+  "name": "Repeated Rolling",
+  "id": "40f813a3-e073-4f97-a00c-7b6602672040",
+  "topic": "Statistics",
+  "difficulty": 3,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Suppose a game has you roll a fair six-sided die repeatedly, until you first encounter a number...",
+  "youtube": "https://youtu.be/RZzZQT30vxE",
+  "upvotes": 50,
+  "num_parts": 3,
+  "url": "https://openquant.co/questions/repeated-rolling",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Suppose a game has you roll a fair six-sided die repeatedly, until you first encounter a number which has previously appeared. Let $r$ denote number of times the die was rolled, and $p_r$ the probability of rolling $r$ times.\n\n**Part 1**\n\nCalculate $p_3$.\n",
+      "solution": "In order for $r$ to equal 1, the first roll would have to be a value that had already been rolled. Since this cannot occur, $p_1 = 0$\n\nFor $r$ to equal 2, the game must terminate on the second roll, meaning the second roll would have to equal the value of the first roll. For a given value $x$ of the first roll, the probability that the second roll also shows $x$, is $\\frac{1}{6}$, seeing as how we’re rolling a fair die.\n\nFor $r$ to equal 3, two conditions must be met. The first and second roll must differ, and the third roll must equal either the value of the first or second roll. Each of these events must happen exactly as described in order for $r$ to equal 3. Since these events occur in succession and the outcome of each roll is an independent event, we can multiply the probability of each:\n\nP(first roll = $x$) $*$ P(second roll = $y \\neq x$) $*$ P(third roll either $x$ or $y$) = $\\frac{6}{6} * \\frac{5}{6} * \\frac{2}{6} = \\frac{10}{36}$\n"
+    },
+    {
+      "name": "Part 2",
+      "question": "Suppose a game has you roll a fair six-sided die repeatedly, until you first encounter a number which has previously appeared. Let $r$ denote number of times the die was rolled, and $p_r$ the probability of rolling $r$ times.\n\n**Part 2**\n\nWhat is the value of $p_1 + p_2 + ... + p_{10}$?\n",
+      "solution": "This sum corresponds to the combined probability of taking 1, 2, 3, … 10 rolls to see a repeated value. But upon inspection, we can see that it will never take 10 rolls to see a repeated value. The maximum number of rolls it could take to see a repeated value is given by the following hypothetical:\n\n$\\def\\arraystretch{1.5}\n   \\begin{array}{c:c}\n   \\text{Roll Number} & \\text{Roll Outcome}\\\\ \\hline\n   1 & 4 \\\\ \\hline 2 & 3 \\\\ \\hline 3 & 1 \\\\ \\hline 4 & 2 \\\\ \\hline 5 & 5 \\\\ \\hline 6 & 6 \\\\ \\hline 7 & ?\n\\end{array}$\n\nAs you can see, after 6 rolls we still have not yet seen a repeated value. However the 7th roll is guaranteed to show one which has already appeared. Therefore, the largest $r$ could be is 7, and $r \\in {1 ... 7}$ spans the entire outcome space. Anything higher, such as $r \\in {8, 9, 10}$ simply cannot occur and therefore $p_8$, $p_9$, or $p_{10}$ all equal 0. As a result, this question reduces to the sum of $p_2 + p_3 + … + p_7$ ($p_1 = 0$ because it's also impossible to observe a repeated outcome on the first roll). Since these six disjoint events span the entire outcome space, the probability of the union of these events is 1.\n"
+    },
+    {
+      "name": "Part 3",
+      "question": "Suppose a game has you roll a fair six-sided die repeatedly, until you first encounter a number which has previously appeared. Let $r$ denote number of times the die was rolled, and $p_r$ the probability of rolling $r$ times.\n\n**Part 3**\n\nWhat is $p_5$ given that this iteration of the game has taken at least 3 rolls?\n",
+      "solution": "This is a fairly straightforward application of Bayes Rule. We are asked to compute the probability of a given game taking exactly 5 rolls, given that it will take at least 3 rolls. We can divide this into two events, $A :=$ 5 rolls, and $B :=$ at least 3 rolls. Bayes’ Rule states:\n\n$$\n\\begin{equation}\nP(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}\n\\end{equation}\n$$\n\nWe can them compute the probability of each term separately. $P(A \\cap B)$ reduces to $P(A)$, simply because A is a proper subset of B. If A happens, B occurs with probability 1. So we are left to compute $$\\frac{P(A)}{P(B)}$$. $P(A)$ can be computed according to a similar process for the previous problem, and results in:\n\n$$\n\\begin{equation}\n\\frac{6}{6} * \\frac{5}{6} * \\frac{4}{6} * \\frac{3}{6} * \\frac{4}{6} = \\frac{240}{6^4}\n\\end{equation}\n$$\n\n$P(B)$ consists of disjoint events $p_3, p_4, p_5, p_6$ and $p_7$. We could sum these all up individually to compute $P(B)$, or could use the complement rule to find the probability of this event not occurring. The complement of ‘at least 3 rolls’ is ‘exactly 2 rolls’. This is because the entire outcome space is partitioned into the events 'at least 3 rolls' and 'exactly 2 rolls'. Therefore:\n\n$$\n\\begin{equation}\nP(B) = 1 - P(\\text{two rolls}) = 1 - p_2 = 1 - (\\frac{6}{6} * \\frac{1}{6}) = \\frac{5}{6}\n\\end{equation}\n$$\n\nAfter computing P(A) and P(B), we can concatenate the two expressions to get our final probability:\n\n$$\n\\begin{equation}\nP(A \\mid B) = \\frac{P(A \\cap B)}{P(B)} = \\frac{\\frac{6}{6} * \\frac{5}{6} * \\frac{4}{6} * \\frac{3}{6}  * \\frac{4}{6}}{\\frac{5}{6}} = \\frac{48}{216} = 0.2\\overline{2}\n\\end{equation}\n$$\n\nHere's a code simulation for the previous solutions:\n\n```python\nimport random\n\n# simulate a single dice roll\ndef roll():\n    return random.randint(1, 6)\n\n# return number of rolls in a single trial of game\ndef simulate_game():\n    seen = []\n    while True:\n        roll_ = roll()\n        if roll_ in seen:\n            return len(seen) + 1\n        else:\n            seen.append(roll_)\n\n\n# simulate game 10,000 times to verify part c\nresults = []\n\nfor i in range(10000):\n    res = simulate_game()\n    if res >= 3: # only add result if at least 3\n        results.append(res)\n\nnum_fives = len([i for i in results if i == 5]) # number of fives\nnum_results = len(results) # number of results >= 3\n\nprint(num_fives / num_results)\n```\n"
+    }
+  ]
+}

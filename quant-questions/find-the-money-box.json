@@ -1,0 +1,21 @@
+{
+  "slug": "find-the-money-box",
+  "name": "Find the Money Box",
+  "id": "0777833c-41c8-4cb4-bf98-e2fe62cc1605",
+  "topic": "Probability",
+  "difficulty": 3,
+  "author": "",
+  "author_link": "",
+  "preview": "There are five boxes: one with $150, the rest are empty. At any time, you may pay X dollars to...",
+  "youtube": "",
+  "upvotes": 43,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/find-the-money-box",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "There are five boxes: one with \\$150, the rest are empty. At any time, you may pay $X$ dollars to open one of the boxes and keep the contents. Assuming you continue paying until you find the box with the money, what is the value $X$ (in dollars) that makes the game fair?",
+      "solution": "Since there is no way to know in advance which box contains the \\$150, each box is equally likely to contain the money. The probability of finding the money in each box is $\\frac{1}{5}$.\n\nThe expected number of boxes opened before finding the \\$150 can be calculated using the concept of expectation for discrete random variables. \n\n- The probability of finding the money in the first box is $\\frac{1}{5}$, and in this case, only 1 box is opened.\n- The probability of finding the money in the second box is $\\frac{1}{5}$, and in this case, 2 boxes are opened.\n- The probability of finding the money in the third box is $\\frac{1}{5}$, and 3 boxes are opened, and so on.\n\nThe expected number of boxes opened, $E[boxes]$, is the weighted sum of these possibilities\n\n$$\nE[boxes] = (1 \\times \\frac{1}{5}) + (2 \\times \\frac{1}{5}) + (3 \\times \\frac{1}{5}) + (4 \\times \\frac{1}{5}) + (5 \\times \\frac{1}{5})\n$$\n\nThis simplifies to:\n\n$$\nE[boxes] = \\frac{1 + 2 + 3 + 4 + 5}{5} = \\frac{15}{5} = 3\n$$\n\nThus, on average, 3 boxes will be opened before finding the one with \\$150.\n\nFor the game to be fair, the expected cost should equal the expected reward. The reward for this game is \\$150, so the fair game condition is: \n\n$$\n\\text{Total expected cost} = \\text{Expected reward} \\\\\n3X = 150 \\\\\n\\boxed{X = 50}\n$$\n\n\n\n"
+    }
+  ]
+}

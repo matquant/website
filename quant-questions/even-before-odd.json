@@ -1,0 +1,21 @@
+{
+  "slug": "even-before-odd",
+  "name": "Even Before Odd",
+  "id": "bda34f60-9dcb-4735-a001-2a762b2237f8",
+  "topic": "Probability",
+  "difficulty": 4,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Suppose you roll a fair 6-sided die until you've seen all 6 faces. What is the probability you...",
+  "youtube": "",
+  "upvotes": 672,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/even-before-odd",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Suppose you roll a fair 6-sided die until you've seen all 6 faces. What is the probability you won't see an odd numbered face until you have seen all even numbered faces?",
+      "solution": "It's important to realize that you should not focus on the number of rolls in this question, but rather the ways to order when a face has been seen. ie) The sequence $2,5,3,1,4,6$ represents your first unique sighting being a $2$, second being a $5$, third being $3$, and so on. This would be an invalid sequence as we have seen an odd numbered face before seeing all the even numbered faces.\n\nThere are $6!$ total orderings. We can use this as our denominator.\n\nFor our numerator, we want to group only even numbers for the first $3$ sightings, and the remaining odd numbers for the last $3$.\n\nThere are $3!$ ways to order the odd numbers as well as $3!$ ways to order the even numbers.\n\n$$\n\\begin{equation*}\n\\frac{3!3!}{6!} = \\frac{6\\cdot6}{720} = \\boxed{\\frac1{20}}\n\\end{equation*}\n$$\n\n\n```python\nimport random\n\nroll_dice = lambda: random.randint(1, 6)\n\nvalid_cases = 0\nnum_iters = 100_000\nfor i in range(num_iters):\n\n    seen_faces = set()\n    while(True):\n\n        roll = roll_dice()\n        seen_faces.add(roll)\n\n        if roll % 2 == 1 and len(seen_faces) < 4:\n            break\n\n        if len(seen_faces) == 6:\n            valid_cases += 1\n            break\n\nprint(valid_cases / num_iters)\n"
+    }
+  ]
+}

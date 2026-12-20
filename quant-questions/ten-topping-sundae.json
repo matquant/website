@@ -1,0 +1,21 @@
+{
+  "slug": "ten-topping-sundae",
+  "name": "Ten Topping Sundae",
+  "id": "771d6759-ba2f-4c1c-a12e-e9969fe8e93f",
+  "topic": "Brainteaser",
+  "difficulty": 1,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "At an ice cream parlor you are presented with 10 toppings to choose from. How many different ...",
+  "youtube": "",
+  "upvotes": 178,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/ten-topping-sundae",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "At an ice cream parlor you are presented with 10 toppings to choose from. How many different combinations of ice cream can you create with those 10 toppings? Assume that you must choose at least 1 topping.",
+      "solution": "The trivial solution to this problem would be to just use the combination formula. We know that we can either create an ice cream with 1 topping, 2 toppings, ..., 10 toppings. Therefore the total number of ice cream variants ($X$) that we could create can be expressed simply as: $$X = \\sum_{i=1}^{10}{10 \\choose i}$$\n\nHowever, a more elegant solution of this problem would be to use the power set. For each topping you have the choice to either include it or not include it. Therefore you have $2^{10}-1$ total choices of ice cream variants (we subtract 1 because we are not allowed to choose the combination in which all 10 toppings are False ie. there must be at least 1 topping).\n"
+    }
+  ]
+}

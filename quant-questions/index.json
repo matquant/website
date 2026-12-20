@@ -1,0 +1,1720 @@
+{
+  "meta": {
+    "source": "https://openquant.co/questions",
+    "scraped": "2026-12-19",
+    "count": 190,
+    "note": "One JSON per question named <slug>.json; this index lists all. Content (c) OpenQuant, for personal study use."
+  },
+  "questions": [
+    {
+      "slug": "100-switches",
+      "name": "100 Switches",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 39,
+      "url": "https://openquant.co/questions/100-switches"
+    },
+    {
+      "slug": "100-yard-dash",
+      "name": "100-Yard Dash",
+      "topic": "Discrete Math",
+      "difficulty": 6,
+      "num_parts": 1,
+      "upvotes": 38,
+      "url": "https://openquant.co/questions/100-yard-dash"
+    },
+    {
+      "slug": "1000-stones",
+      "name": "1000 Stones",
+      "topic": "Brainteaser",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 45,
+      "url": "https://openquant.co/questions/1000-stones"
+    },
+    {
+      "slug": "17-balls",
+      "name": "17 Balls",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 13,
+      "url": "https://openquant.co/questions/17-balls"
+    },
+    {
+      "slug": "2d-grid-game",
+      "name": "2D Grid Game",
+      "topic": "Discrete Math",
+      "difficulty": 4,
+      "num_parts": 2,
+      "upvotes": 33,
+      "url": "https://openquant.co/questions/2d-grid-game"
+    },
+    {
+      "slug": "2d-grid-game-ii",
+      "name": "2D Grid Game II",
+      "topic": "Discrete Math",
+      "difficulty": 4,
+      "num_parts": 1,
+      "upvotes": 55,
+      "url": "https://openquant.co/questions/2d-grid-game-ii"
+    },
+    {
+      "slug": "3-die-minimum",
+      "name": "3 Die Minimum",
+      "topic": "Statistics",
+      "difficulty": 9,
+      "num_parts": 1,
+      "upvotes": 142,
+      "url": "https://openquant.co/questions/3-die-minimum"
+    },
+    {
+      "slug": "30-20-game",
+      "name": "30-20 Game",
+      "topic": "Probability",
+      "difficulty": 5,
+      "num_parts": 2,
+      "upvotes": 102,
+      "url": "https://openquant.co/questions/30-20-game"
+    },
+    {
+      "slug": "8-clubs",
+      "name": "8 Clubs",
+      "topic": "Statistics",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 9,
+      "url": "https://openquant.co/questions/8-clubs"
+    },
+    {
+      "slug": "adjacent-evens",
+      "name": "Adjacent Evens",
+      "topic": "Probability",
+      "difficulty": 4,
+      "num_parts": 1,
+      "upvotes": 9,
+      "url": "https://openquant.co/questions/adjacent-evens"
+    },
+    {
+      "slug": "ant-journey",
+      "name": "Ant Journey",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 45,
+      "url": "https://openquant.co/questions/ant-journey"
+    },
+    {
+      "slug": "ant-on-a-simplex",
+      "name": "Ant on a Simplex",
+      "topic": "Probability",
+      "difficulty": 6,
+      "num_parts": 1,
+      "upvotes": 15,
+      "url": "https://openquant.co/questions/ant-on-a-simplex"
+    },
+    {
+      "slug": "arabian-sultan",
+      "name": "Arabian Sultan",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 40,
+      "url": "https://openquant.co/questions/arabian-sultan"
+    },
+    {
+      "slug": "ascending-dice-rolls",
+      "name": "Ascending Dice Rolls",
+      "topic": "Probability",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 208,
+      "url": "https://openquant.co/questions/ascending-dice-rolls"
+    },
+    {
+      "slug": "assign-the-quants",
+      "name": "Assign The Quants",
+      "topic": "Discrete Math",
+      "difficulty": 4,
+      "num_parts": 1,
+      "upvotes": 31,
+      "url": "https://openquant.co/questions/assign-the-quants"
+    },
+    {
+      "slug": "bank-arbitrage",
+      "name": "Bank Arbitrage",
+      "topic": "Finance",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 8,
+      "url": "https://openquant.co/questions/bank-arbitrage"
+    },
+    {
+      "slug": "biased-coin-sequence",
+      "name": "Biased Coin Sequence",
+      "topic": "Probability",
+      "difficulty": 5,
+      "num_parts": 1,
+      "upvotes": 118,
+      "url": "https://openquant.co/questions/biased-coin-sequence"
+    },
+    {
+      "slug": "bolt-variance",
+      "name": "Bolt Variance",
+      "topic": "Statistics",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 17,
+      "url": "https://openquant.co/questions/bolt-variance"
+    },
+    {
+      "slug": "bon-apetit",
+      "name": "Bon Apetit",
+      "topic": "Statistics",
+      "difficulty": 2,
+      "num_parts": 3,
+      "upvotes": 17,
+      "url": "https://openquant.co/questions/bon-apetit"
+    },
+    {
+      "slug": "brownian-motion",
+      "name": "Brownian Motion",
+      "topic": "Probability",
+      "difficulty": 4,
+      "num_parts": 1,
+      "upvotes": 8,
+      "url": "https://openquant.co/questions/brownian-motion"
+    },
+    {
+      "slug": "burning-ropes",
+      "name": "Burning Ropes",
+      "topic": "Brainteaser",
+      "difficulty": 4,
+      "num_parts": 1,
+      "upvotes": 141,
+      "url": "https://openquant.co/questions/burning-ropes"
+    },
+    {
+      "slug": "buy-and-sell-stock",
+      "name": "Buy and Sell Stock",
+      "topic": "Algorithmic Programming",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 23,
+      "url": "https://openquant.co/questions/buy-and-sell-stock"
+    },
+    {
+      "slug": "cards-reordering",
+      "name": "Cards Reordering",
+      "topic": "Discrete Math",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 24,
+      "url": "https://openquant.co/questions/cards-reordering"
+    },
+    {
+      "slug": "chess-club-photo",
+      "name": "Chess Club Photo",
+      "topic": "Discrete Math",
+      "difficulty": 4,
+      "num_parts": 1,
+      "upvotes": 30,
+      "url": "https://openquant.co/questions/chess-club-photo"
+    },
+    {
+      "slug": "chess-tournament",
+      "name": "Chess Tournament",
+      "topic": "Brainteaser",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 12,
+      "url": "https://openquant.co/questions/chess-tournament"
+    },
+    {
+      "slug": "closest-median-profit",
+      "name": "Closest Median Profit",
+      "topic": "Data Wrangling",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 13,
+      "url": "https://openquant.co/questions/closest-median-profit"
+    },
+    {
+      "slug": "coin-bundle",
+      "name": "Coin Bundle",
+      "topic": "Brainteaser",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 33,
+      "url": "https://openquant.co/questions/coin-bundle"
+    },
+    {
+      "slug": "collecting-coupons",
+      "name": "Collecting Coupons",
+      "topic": "Probability",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 12,
+      "url": "https://openquant.co/questions/collecting-coupons"
+    },
+    {
+      "slug": "color-elimination",
+      "name": "Color Elimination",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 13,
+      "url": "https://openquant.co/questions/color-elimination"
+    },
+    {
+      "slug": "complete-sets",
+      "name": "Complete Sets",
+      "topic": "Probability",
+      "difficulty": 4,
+      "num_parts": 1,
+      "upvotes": 86,
+      "url": "https://openquant.co/questions/complete-sets"
+    },
+    {
+      "slug": "conditional-die-rolls",
+      "name": "Conditional Die Rolls",
+      "topic": "Probability",
+      "difficulty": 4,
+      "num_parts": 3,
+      "upvotes": 274,
+      "url": "https://openquant.co/questions/conditional-die-rolls"
+    },
+    {
+      "slug": "consecutive-heads",
+      "name": "Consecutive Heads",
+      "topic": "Probability",
+      "difficulty": 5,
+      "num_parts": 1,
+      "upvotes": 105,
+      "url": "https://openquant.co/questions/consecutive-heads"
+    },
+    {
+      "slug": "counter-strike",
+      "name": "Counter Strike",
+      "topic": "Brainteaser",
+      "difficulty": 6,
+      "num_parts": 1,
+      "upvotes": 28,
+      "url": "https://openquant.co/questions/counter-strike"
+    },
+    {
+      "slug": "cube-cutting",
+      "name": "Cube Cutting",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 22,
+      "url": "https://openquant.co/questions/cube-cutting"
+    },
+    {
+      "slug": "curing-the-compulsive-gambler",
+      "name": "Curing the Compulsive Gambler",
+      "topic": "Probability",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 10,
+      "url": "https://openquant.co/questions/curing-the-compulsive-gambler"
+    },
+    {
+      "slug": "date-projection",
+      "name": "Date Projection",
+      "topic": "Brainteaser",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 30,
+      "url": "https://openquant.co/questions/date-projection"
+    },
+    {
+      "slug": "deconstructed-rubik's-cube",
+      "name": "Deconstructed Rubik's Cube",
+      "topic": "Probability",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 59,
+      "url": "https://openquant.co/questions/deconstructed-rubik's-cube"
+    },
+    {
+      "slug": "defining-correlation",
+      "name": "Defining Correlation",
+      "topic": "Statistics",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 8,
+      "url": "https://openquant.co/questions/defining-correlation"
+    },
+    {
+      "slug": "deuces-of-four",
+      "name": "Deuces of Four",
+      "topic": "Discrete Math",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 37,
+      "url": "https://openquant.co/questions/deuces-of-four"
+    },
+    {
+      "slug": "dice-coin-paradigm",
+      "name": "Dice Coin Paradigm",
+      "topic": "Probability",
+      "difficulty": 4,
+      "num_parts": 1,
+      "upvotes": 11,
+      "url": "https://openquant.co/questions/dice-coin-paradigm"
+    },
+    {
+      "slug": "dice-game-1",
+      "name": "Dice Game 1",
+      "topic": "Probability",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 241,
+      "url": "https://openquant.co/questions/dice-game-1"
+    },
+    {
+      "slug": "dice-game-2",
+      "name": "Dice Game 2",
+      "topic": "Probability",
+      "difficulty": 5,
+      "num_parts": 1,
+      "upvotes": 80,
+      "url": "https://openquant.co/questions/dice-game-2"
+    },
+    {
+      "slug": "dice-game-3",
+      "name": "Dice Game 3",
+      "topic": "Probability",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 79,
+      "url": "https://openquant.co/questions/dice-game-3"
+    },
+    {
+      "slug": "dice-games-ev",
+      "name": "Dice Games EV",
+      "topic": "Probability",
+      "difficulty": 4,
+      "num_parts": 2,
+      "upvotes": 68,
+      "url": "https://openquant.co/questions/dice-games-ev"
+    },
+    {
+      "slug": "dice-labeling",
+      "name": "Dice Labeling",
+      "topic": "Probability",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 10,
+      "url": "https://openquant.co/questions/dice-labeling"
+    },
+    {
+      "slug": "digit-sum-of-19",
+      "name": "Digit Sum of 19",
+      "topic": "Discrete Math",
+      "difficulty": 7,
+      "num_parts": 1,
+      "upvotes": 187,
+      "url": "https://openquant.co/questions/digit-sum-of-19"
+    },
+    {
+      "slug": "digit-sum-of-one-million",
+      "name": "Digit Sum of One Million",
+      "topic": "Brainteaser",
+      "difficulty": 4,
+      "num_parts": 1,
+      "upvotes": 15,
+      "url": "https://openquant.co/questions/digit-sum-of-one-million"
+    },
+    {
+      "slug": "dinner-for-four",
+      "name": "Dinner For Four",
+      "topic": "Discrete Math",
+      "difficulty": 4,
+      "num_parts": 1,
+      "upvotes": 32,
+      "url": "https://openquant.co/questions/dinner-for-four"
+    },
+    {
+      "slug": "disease-incidence",
+      "name": "Disease Incidence",
+      "topic": "Statistics",
+      "difficulty": 3,
+      "num_parts": 3,
+      "upvotes": 40,
+      "url": "https://openquant.co/questions/disease-incidence"
+    },
+    {
+      "slug": "diverging-roads",
+      "name": "Diverging Roads",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 26,
+      "url": "https://openquant.co/questions/diverging-roads"
+    },
+    {
+      "slug": "divisible-by-37",
+      "name": "Divisible by 37",
+      "topic": "Brainteaser",
+      "difficulty": 5,
+      "num_parts": 1,
+      "upvotes": 1,
+      "url": "https://openquant.co/questions/divisible-by-37"
+    },
+    {
+      "slug": "dollar-cent-confusion",
+      "name": "Dollar Cent Confusion",
+      "topic": "Brainteaser",
+      "difficulty": 4,
+      "num_parts": 1,
+      "upvotes": 6,
+      "url": "https://openquant.co/questions/dollar-cent-confusion"
+    },
+    {
+      "slug": "door-to-offer",
+      "name": "Door to Offer",
+      "topic": "Brainteaser",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 13,
+      "url": "https://openquant.co/questions/door-to-offer"
+    },
+    {
+      "slug": "dot-placement",
+      "name": "Dot Placement",
+      "topic": "Probability",
+      "difficulty": 1,
+      "num_parts": 1,
+      "upvotes": 342,
+      "url": "https://openquant.co/questions/dot-placement"
+    },
+    {
+      "slug": "drinking-dan",
+      "name": "Drinking Dan",
+      "topic": "Brainteaser",
+      "difficulty": 1,
+      "num_parts": 1,
+      "upvotes": 129,
+      "url": "https://openquant.co/questions/drinking-dan"
+    },
+    {
+      "slug": "egg-drop",
+      "name": "Egg Drop",
+      "topic": "Brainteaser",
+      "difficulty": 4,
+      "num_parts": 1,
+      "upvotes": 19,
+      "url": "https://openquant.co/questions/egg-drop"
+    },
+    {
+      "slug": "equal-rations",
+      "name": "Equal Rations",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 25,
+      "url": "https://openquant.co/questions/equal-rations"
+    },
+    {
+      "slug": "even-before-odd",
+      "name": "Even Before Odd",
+      "topic": "Probability",
+      "difficulty": 4,
+      "num_parts": 1,
+      "upvotes": 672,
+      "url": "https://openquant.co/questions/even-before-odd"
+    },
+    {
+      "slug": "even-flips",
+      "name": "Even Flips",
+      "topic": "Probability",
+      "difficulty": 5,
+      "num_parts": 1,
+      "upvotes": 93,
+      "url": "https://openquant.co/questions/even-flips"
+    },
+    {
+      "slug": "even-prime-sum",
+      "name": "Even Prime Sum",
+      "topic": "Probability",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 45,
+      "url": "https://openquant.co/questions/even-prime-sum"
+    },
+    {
+      "slug": "exactly-6",
+      "name": "Exactly 6",
+      "topic": "Probability",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 86,
+      "url": "https://openquant.co/questions/exactly-6"
+    },
+    {
+      "slug": "expected-couples",
+      "name": "Expected Couples",
+      "topic": "Probability",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 76,
+      "url": "https://openquant.co/questions/expected-couples"
+    },
+    {
+      "slug": "expected-value-of-highest-die",
+      "name": "Expected Value of Highest Die",
+      "topic": "Probability",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 119,
+      "url": "https://openquant.co/questions/expected-value-of-highest-die"
+    },
+    {
+      "slug": "favorite-color",
+      "name": "Favorite Color",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 22,
+      "url": "https://openquant.co/questions/favorite-color"
+    },
+    {
+      "slug": "filet-mignon",
+      "name": "Filet Mignon",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 42,
+      "url": "https://openquant.co/questions/filet-mignon"
+    },
+    {
+      "slug": "find-the-money-box",
+      "name": "Find the Money Box",
+      "topic": "Probability",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 43,
+      "url": "https://openquant.co/questions/find-the-money-box"
+    },
+    {
+      "slug": "find-the-variance",
+      "name": "Find the Variance",
+      "topic": "Statistics",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 52,
+      "url": "https://openquant.co/questions/find-the-variance"
+    },
+    {
+      "slug": "first-steps",
+      "name": "First Steps",
+      "topic": "Probability",
+      "difficulty": 8,
+      "num_parts": 1,
+      "upvotes": 249,
+      "url": "https://openquant.co/questions/first-steps"
+    },
+    {
+      "slug": "first-to-50",
+      "name": "First to 50",
+      "topic": "Brainteaser",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 88,
+      "url": "https://openquant.co/questions/first-to-50"
+    },
+    {
+      "slug": "flipped-in-succession",
+      "name": "Flipped in Succession",
+      "topic": "Probability",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 12,
+      "url": "https://openquant.co/questions/flipped-in-succession"
+    },
+    {
+      "slug": "football-cards",
+      "name": "Football Cards",
+      "topic": "Probability",
+      "difficulty": 4,
+      "num_parts": 1,
+      "upvotes": 20,
+      "url": "https://openquant.co/questions/football-cards"
+    },
+    {
+      "slug": "forgetting-neighbor",
+      "name": "Forgetting Neighbor",
+      "topic": "Discrete Math",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 37,
+      "url": "https://openquant.co/questions/forgetting-neighbor"
+    },
+    {
+      "slug": "forwards-and-futures",
+      "name": "Forwards and Futures",
+      "topic": "Finance",
+      "difficulty": 5,
+      "num_parts": 1,
+      "upvotes": 6,
+      "url": "https://openquant.co/questions/forwards-and-futures"
+    },
+    {
+      "slug": "four-integers",
+      "name": "Four Integers",
+      "topic": "Discrete Math",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 81,
+      "url": "https://openquant.co/questions/four-integers"
+    },
+    {
+      "slug": "four-of-a-kind",
+      "name": "Four of a Kind",
+      "topic": "Probability",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 139,
+      "url": "https://openquant.co/questions/four-of-a-kind"
+    },
+    {
+      "slug": "free-sundae",
+      "name": "Free Sundae",
+      "topic": "Probability",
+      "difficulty": 6,
+      "num_parts": 1,
+      "upvotes": 31,
+      "url": "https://openquant.co/questions/free-sundae"
+    },
+    {
+      "slug": "fruit-basket",
+      "name": "Fruit Basket",
+      "topic": "Probability",
+      "difficulty": 5,
+      "num_parts": 1,
+      "upvotes": 142,
+      "url": "https://openquant.co/questions/fruit-basket"
+    },
+    {
+      "slug": "german-tanks",
+      "name": "German Tanks",
+      "topic": "Statistics",
+      "difficulty": 5,
+      "num_parts": 1,
+      "upvotes": 9,
+      "url": "https://openquant.co/questions/german-tanks"
+    },
+    {
+      "slug": "gone-fishing",
+      "name": "Gone Fishing",
+      "topic": "Probability",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 78,
+      "url": "https://openquant.co/questions/gone-fishing"
+    },
+    {
+      "slug": "good-grid",
+      "name": "Good Grid",
+      "topic": "Probability",
+      "difficulty": 1,
+      "num_parts": 1,
+      "upvotes": 116,
+      "url": "https://openquant.co/questions/good-grid"
+    },
+    {
+      "slug": "grand-slam-tournament",
+      "name": "Grand Slam Tournament",
+      "topic": "Probability",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 53,
+      "url": "https://openquant.co/questions/grand-slam-tournament"
+    },
+    {
+      "slug": "grid-fill",
+      "name": "Grid Fill",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 97,
+      "url": "https://openquant.co/questions/grid-fill"
+    },
+    {
+      "slug": "growing-fund",
+      "name": "Growing Fund",
+      "topic": "Data Wrangling",
+      "difficulty": 4,
+      "num_parts": 1,
+      "upvotes": 7,
+      "url": "https://openquant.co/questions/growing-fund"
+    },
+    {
+      "slug": "growing-lily-pad",
+      "name": "Growing Lily Pad",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 45,
+      "url": "https://openquant.co/questions/growing-lily-pad"
+    },
+    {
+      "slug": "happy-meal-unveiling",
+      "name": "Happy Meal Unveiling",
+      "topic": "Probability",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 27,
+      "url": "https://openquant.co/questions/happy-meal-unveiling"
+    },
+    {
+      "slug": "heaviest-coin",
+      "name": "Heaviest Coin",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 56,
+      "url": "https://openquant.co/questions/heaviest-coin"
+    },
+    {
+      "slug": "highest-roll-ev",
+      "name": "Highest Roll EV",
+      "topic": "Probability",
+      "difficulty": 5,
+      "num_parts": 1,
+      "upvotes": 372,
+      "url": "https://openquant.co/questions/highest-roll-ev"
+    },
+    {
+      "slug": "hourglass-timing",
+      "name": "Hourglass Timing",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 48,
+      "url": "https://openquant.co/questions/hourglass-timing"
+    },
+    {
+      "slug": "how-many-heads",
+      "name": "How Many Heads",
+      "topic": "Probability",
+      "difficulty": 5,
+      "num_parts": 1,
+      "upvotes": 144,
+      "url": "https://openquant.co/questions/how-many-heads"
+    },
+    {
+      "slug": "hungry-truck-driver",
+      "name": "Hungry Truck Driver",
+      "topic": "Brainteaser",
+      "difficulty": 5,
+      "num_parts": 1,
+      "upvotes": 132,
+      "url": "https://openquant.co/questions/hungry-truck-driver"
+    },
+    {
+      "slug": "illegible-dice",
+      "name": "Illegible Dice",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 15,
+      "url": "https://openquant.co/questions/illegible-dice"
+    },
+    {
+      "slug": "inconsistent-bakers",
+      "name": "Inconsistent Bakers",
+      "topic": "Statistics",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 78,
+      "url": "https://openquant.co/questions/inconsistent-bakers"
+    },
+    {
+      "slug": "infinite-maturity",
+      "name": "Infinite Maturity",
+      "topic": "Finance",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 7,
+      "url": "https://openquant.co/questions/infinite-maturity"
+    },
+    {
+      "slug": "inscribed-circle",
+      "name": "Inscribed Circle",
+      "topic": "Discrete Math",
+      "difficulty": 4,
+      "num_parts": 1,
+      "upvotes": 0,
+      "url": "https://openquant.co/questions/inscribed-circle"
+    },
+    {
+      "slug": "joint-model-evaluation",
+      "name": "Joint Model Evaluation",
+      "topic": "Statistics",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 19,
+      "url": "https://openquant.co/questions/joint-model-evaluation"
+    },
+    {
+      "slug": "king-cake",
+      "name": "King Cake",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 74,
+      "url": "https://openquant.co/questions/king-cake"
+    },
+    {
+      "slug": "king-of-hearts",
+      "name": "King of Hearts",
+      "topic": "Probability",
+      "difficulty": 5,
+      "num_parts": 1,
+      "upvotes": 149,
+      "url": "https://openquant.co/questions/king-of-hearts"
+    },
+    {
+      "slug": "last-marble-standing",
+      "name": "Last Marble Standing",
+      "topic": "Probability",
+      "difficulty": 4,
+      "num_parts": 1,
+      "upvotes": 24,
+      "url": "https://openquant.co/questions/last-marble-standing"
+    },
+    {
+      "slug": "last-one-standing",
+      "name": "Last One Standing",
+      "topic": "Brainteaser",
+      "difficulty": 5,
+      "num_parts": 1,
+      "upvotes": 17,
+      "url": "https://openquant.co/questions/last-one-standing"
+    },
+    {
+      "slug": "last-to-discard",
+      "name": "Last to Discard",
+      "topic": "Brainteaser",
+      "difficulty": 5,
+      "num_parts": 1,
+      "upvotes": 82,
+      "url": "https://openquant.co/questions/last-to-discard"
+    },
+    {
+      "slug": "linear-regression-mle",
+      "name": "Linear Regression MLE",
+      "topic": "Machine Learning",
+      "difficulty": 9,
+      "num_parts": 1,
+      "upvotes": 36,
+      "url": "https://openquant.co/questions/linear-regression-mle"
+    },
+    {
+      "slug": "little-end-of-the-stick",
+      "name": "Little End of the Stick",
+      "topic": "Probability",
+      "difficulty": 3,
+      "num_parts": 2,
+      "upvotes": 12,
+      "url": "https://openquant.co/questions/little-end-of-the-stick"
+    },
+    {
+      "slug": "lucky-bubble",
+      "name": "Lucky Bubble",
+      "topic": "Probability",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 61,
+      "url": "https://openquant.co/questions/lucky-bubble"
+    },
+    {
+      "slug": "maximize-the-product",
+      "name": "Maximize the Product",
+      "topic": "Probability",
+      "difficulty": 4,
+      "num_parts": 2,
+      "upvotes": 44,
+      "url": "https://openquant.co/questions/maximize-the-product"
+    },
+    {
+      "slug": "median-probability",
+      "name": "Median Probability",
+      "topic": "Probability",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 32,
+      "url": "https://openquant.co/questions/median-probability"
+    },
+    {
+      "slug": "message-delivery",
+      "name": "Message Delivery",
+      "topic": "Brainteaser",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 17,
+      "url": "https://openquant.co/questions/message-delivery"
+    },
+    {
+      "slug": "more-heads",
+      "name": "More Heads",
+      "topic": "Probability",
+      "difficulty": 8,
+      "num_parts": 1,
+      "upvotes": 128,
+      "url": "https://openquant.co/questions/more-heads"
+    },
+    {
+      "slug": "most-profitable-strategy",
+      "name": "Most Profitable Strategy",
+      "topic": "Data Wrangling",
+      "difficulty": 4,
+      "num_parts": 1,
+      "upvotes": 5,
+      "url": "https://openquant.co/questions/most-profitable-strategy"
+    },
+    {
+      "slug": "most-traded",
+      "name": "Most Traded",
+      "topic": "Algorithmic Programming",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 13,
+      "url": "https://openquant.co/questions/most-traded"
+    },
+    {
+      "slug": "move-to-the-north",
+      "name": "Move to the North",
+      "topic": "Brainteaser",
+      "difficulty": 4,
+      "num_parts": 1,
+      "upvotes": 15,
+      "url": "https://openquant.co/questions/move-to-the-north"
+    },
+    {
+      "slug": "multiple-of-six",
+      "name": "Multiple of Six",
+      "topic": "Probability",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 201,
+      "url": "https://openquant.co/questions/multiple-of-six"
+    },
+    {
+      "slug": "mystery-bills",
+      "name": "Mystery Bills",
+      "topic": "Brainteaser",
+      "difficulty": 5,
+      "num_parts": 1,
+      "upvotes": 67,
+      "url": "https://openquant.co/questions/mystery-bills"
+    },
+    {
+      "slug": "nomadic-manager",
+      "name": "Nomadic Manager",
+      "topic": "Data Wrangling",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 5,
+      "url": "https://openquant.co/questions/nomadic-manager"
+    },
+    {
+      "slug": "normal-distributions",
+      "name": "Normal Distributions",
+      "topic": "Probability",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 57,
+      "url": "https://openquant.co/questions/normal-distributions"
+    },
+    {
+      "slug": "number-50",
+      "name": "Number 50",
+      "topic": "Brainteaser",
+      "difficulty": 4,
+      "num_parts": 1,
+      "upvotes": 13,
+      "url": "https://openquant.co/questions/number-50"
+    },
+    {
+      "slug": "number-of-runs",
+      "name": "Number of Runs",
+      "topic": "Statistics",
+      "difficulty": 5,
+      "num_parts": 2,
+      "upvotes": 65,
+      "url": "https://openquant.co/questions/number-of-runs"
+    },
+    {
+      "slug": "number-of-turns",
+      "name": "Number of Turns",
+      "topic": "Probability",
+      "difficulty": 4,
+      "num_parts": 1,
+      "upvotes": 46,
+      "url": "https://openquant.co/questions/number-of-turns"
+    },
+    {
+      "slug": "odd-flips",
+      "name": "Odd Flips",
+      "topic": "Probability",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 87,
+      "url": "https://openquant.co/questions/odd-flips"
+    },
+    {
+      "slug": "option-arbitrage",
+      "name": "Option Arbitrage",
+      "topic": "Finance",
+      "difficulty": 5,
+      "num_parts": 1,
+      "upvotes": 21,
+      "url": "https://openquant.co/questions/option-arbitrage"
+    },
+    {
+      "slug": "optionality",
+      "name": "Optionality",
+      "topic": "Finance",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 47,
+      "url": "https://openquant.co/questions/optionality"
+    },
+    {
+      "slug": "orb-draws",
+      "name": "Orb Draws",
+      "topic": "Probability",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 62,
+      "url": "https://openquant.co/questions/orb-draws"
+    },
+    {
+      "slug": "painted-cube",
+      "name": "Painted Cube",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 170,
+      "url": "https://openquant.co/questions/painted-cube"
+    },
+    {
+      "slug": "pay-the-meter",
+      "name": "Pay the Meter",
+      "topic": "Probability",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 25,
+      "url": "https://openquant.co/questions/pay-the-meter"
+    },
+    {
+      "slug": "perfect-samples",
+      "name": "Perfect Samples",
+      "topic": "Statistics",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 14,
+      "url": "https://openquant.co/questions/perfect-samples"
+    },
+    {
+      "slug": "philadelphia-zoo",
+      "name": "Philadelphia Zoo",
+      "topic": "Probability",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 11,
+      "url": "https://openquant.co/questions/philadelphia-zoo"
+    },
+    {
+      "slug": "picture-day",
+      "name": "Picture Day",
+      "topic": "Brainteaser",
+      "difficulty": 4,
+      "num_parts": 1,
+      "upvotes": 18,
+      "url": "https://openquant.co/questions/picture-day"
+    },
+    {
+      "slug": "pirate-loot",
+      "name": "Pirate Loot",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 101,
+      "url": "https://openquant.co/questions/pirate-loot"
+    },
+    {
+      "slug": "place-or-take",
+      "name": "Place or Take",
+      "topic": "Probability",
+      "difficulty": 5,
+      "num_parts": 1,
+      "upvotes": 15,
+      "url": "https://openquant.co/questions/place-or-take"
+    },
+    {
+      "slug": "portfolio-manager",
+      "name": "Portfolio Manager",
+      "topic": "Brainteaser",
+      "difficulty": 3,
+      "num_parts": 2,
+      "upvotes": 197,
+      "url": "https://openquant.co/questions/portfolio-manager"
+    },
+    {
+      "slug": "quilt-shop",
+      "name": "Quilt Shop",
+      "topic": "Statistics",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 14,
+      "url": "https://openquant.co/questions/quilt-shop"
+    },
+    {
+      "slug": "r-squared-range",
+      "name": "R Squared Range",
+      "topic": "Machine Learning",
+      "difficulty": 4,
+      "num_parts": 1,
+      "upvotes": 9,
+      "url": "https://openquant.co/questions/r-squared-range"
+    },
+    {
+      "slug": "race-to-ace",
+      "name": "Race to Ace",
+      "topic": "Probability",
+      "difficulty": 5,
+      "num_parts": 1,
+      "upvotes": 401,
+      "url": "https://openquant.co/questions/race-to-ace"
+    },
+    {
+      "slug": "rainbow-trains",
+      "name": "Rainbow Trains",
+      "topic": "Probability",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 37,
+      "url": "https://openquant.co/questions/rainbow-trains"
+    },
+    {
+      "slug": "random-subsets",
+      "name": "Random Subsets",
+      "topic": "Probability",
+      "difficulty": 6,
+      "num_parts": 1,
+      "upvotes": 28,
+      "url": "https://openquant.co/questions/random-subsets"
+    },
+    {
+      "slug": "red-rubik's-cube",
+      "name": "Red Rubik's cube",
+      "topic": "Probability",
+      "difficulty": 4,
+      "num_parts": 1,
+      "upvotes": 46,
+      "url": "https://openquant.co/questions/red-rubik's-cube"
+    },
+    {
+      "slug": "regression-coefficients",
+      "name": "Regression Coefficients",
+      "topic": "Machine Learning",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 22,
+      "url": "https://openquant.co/questions/regression-coefficients"
+    },
+    {
+      "slug": "remainders",
+      "name": "Remainders",
+      "topic": "Brainteaser",
+      "difficulty": 5,
+      "num_parts": 1,
+      "upvotes": 9,
+      "url": "https://openquant.co/questions/remainders"
+    },
+    {
+      "slug": "repeated-rolling",
+      "name": "Repeated Rolling",
+      "topic": "Statistics",
+      "difficulty": 3,
+      "num_parts": 3,
+      "upvotes": 50,
+      "url": "https://openquant.co/questions/repeated-rolling"
+    },
+    {
+      "slug": "restaurant-meal",
+      "name": "Restaurant Meal",
+      "topic": "Probability",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 25,
+      "url": "https://openquant.co/questions/restaurant-meal"
+    },
+    {
+      "slug": "river-crossing",
+      "name": "River Crossing",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 35,
+      "url": "https://openquant.co/questions/river-crossing"
+    },
+    {
+      "slug": "royal-card-game",
+      "name": "Royal Card Game",
+      "topic": "Probability",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 71,
+      "url": "https://openquant.co/questions/royal-card-game"
+    },
+    {
+      "slug": "rubik's-cube-stickers",
+      "name": "Rubik's Cube Stickers",
+      "topic": "Probability",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 9,
+      "url": "https://openquant.co/questions/rubik's-cube-stickers"
+    },
+    {
+      "slug": "safe-codes",
+      "name": "Safe Codes",
+      "topic": "Discrete Math",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 52,
+      "url": "https://openquant.co/questions/safe-codes"
+    },
+    {
+      "slug": "same-arc",
+      "name": "Same Arc",
+      "topic": "Probability",
+      "difficulty": 6,
+      "num_parts": 1,
+      "upvotes": 16,
+      "url": "https://openquant.co/questions/same-arc"
+    },
+    {
+      "slug": "same-birthday",
+      "name": "Same Birthday",
+      "topic": "Probability",
+      "difficulty": 2,
+      "num_parts": 2,
+      "upvotes": 60,
+      "url": "https://openquant.co/questions/same-birthday"
+    },
+    {
+      "slug": "sample-duplication",
+      "name": "Sample Duplication",
+      "topic": "Statistics",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 32,
+      "url": "https://openquant.co/questions/sample-duplication"
+    },
+    {
+      "slug": "samuel-flips",
+      "name": "Samuel Flips",
+      "topic": "Probability",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 120,
+      "url": "https://openquant.co/questions/samuel-flips"
+    },
+    {
+      "slug": "scattered-coins",
+      "name": "Scattered Coins",
+      "topic": "Brainteaser",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 52,
+      "url": "https://openquant.co/questions/scattered-coins"
+    },
+    {
+      "slug": "see-all-sides",
+      "name": "See All Sides",
+      "topic": "Probability",
+      "difficulty": 4,
+      "num_parts": 1,
+      "upvotes": 14,
+      "url": "https://openquant.co/questions/see-all-sides"
+    },
+    {
+      "slug": "semi-working-gum-machine",
+      "name": "Semi-Working Gum Machine",
+      "topic": "Probability",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 38,
+      "url": "https://openquant.co/questions/semi-working-gum-machine"
+    },
+    {
+      "slug": "sequential-pairs",
+      "name": "Sequential Pairs",
+      "topic": "Probability",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 57,
+      "url": "https://openquant.co/questions/sequential-pairs"
+    },
+    {
+      "slug": "sequential-six",
+      "name": "Sequential Six",
+      "topic": "Probability",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 11,
+      "url": "https://openquant.co/questions/sequential-six"
+    },
+    {
+      "slug": "shadow-cube",
+      "name": "Shadow Cube",
+      "topic": "Brainteaser",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 0,
+      "url": "https://openquant.co/questions/shadow-cube"
+    },
+    {
+      "slug": "shadow-length",
+      "name": "Shadow Length",
+      "topic": "Discrete Math",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 3,
+      "url": "https://openquant.co/questions/shadow-length"
+    },
+    {
+      "slug": "sharing-a-secret",
+      "name": "Sharing a Secret",
+      "topic": "Discrete Math",
+      "difficulty": 6,
+      "num_parts": 1,
+      "upvotes": 11,
+      "url": "https://openquant.co/questions/sharing-a-secret"
+    },
+    {
+      "slug": "shifting-eigenvalues",
+      "name": "Shifting Eigenvalues",
+      "topic": "Discrete Math",
+      "difficulty": 6,
+      "num_parts": 1,
+      "upvotes": 14,
+      "url": "https://openquant.co/questions/shifting-eigenvalues"
+    },
+    {
+      "slug": "sitting-birds",
+      "name": "Sitting Birds",
+      "topic": "Probability",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 24,
+      "url": "https://openquant.co/questions/sitting-birds"
+    },
+    {
+      "slug": "sly-cat",
+      "name": "Sly Cat",
+      "topic": "Probability",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 29,
+      "url": "https://openquant.co/questions/sly-cat"
+    },
+    {
+      "slug": "soccer-match",
+      "name": "Soccer Match",
+      "topic": "Probability",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 54,
+      "url": "https://openquant.co/questions/soccer-match"
+    },
+    {
+      "slug": "soccer-practice",
+      "name": "Soccer Practice",
+      "topic": "Probability",
+      "difficulty": 7,
+      "num_parts": 1,
+      "upvotes": 31,
+      "url": "https://openquant.co/questions/soccer-practice"
+    },
+    {
+      "slug": "society-of-women",
+      "name": "Society of Women",
+      "topic": "Probability",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 40,
+      "url": "https://openquant.co/questions/society-of-women"
+    },
+    {
+      "slug": "space-station",
+      "name": "Space Station",
+      "topic": "Discrete Math",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 8,
+      "url": "https://openquant.co/questions/space-station"
+    },
+    {
+      "slug": "spherical-coordinate-variance",
+      "name": "Spherical Coordinate Variance",
+      "topic": "Statistics",
+      "difficulty": 6,
+      "num_parts": 1,
+      "upvotes": 166,
+      "url": "https://openquant.co/questions/spherical-coordinate-variance"
+    },
+    {
+      "slug": "spinner-game",
+      "name": "Spinner Game",
+      "topic": "Probability",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 29,
+      "url": "https://openquant.co/questions/spinner-game"
+    },
+    {
+      "slug": "stamp-collector",
+      "name": "Stamp Collector",
+      "topic": "Probability",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 36,
+      "url": "https://openquant.co/questions/stamp-collector"
+    },
+    {
+      "slug": "straddle-strat",
+      "name": "Straddle Strat",
+      "topic": "Finance",
+      "difficulty": 3,
+      "num_parts": 2,
+      "upvotes": 16,
+      "url": "https://openquant.co/questions/straddle-strat"
+    },
+    {
+      "slug": "straight-shooter",
+      "name": "Straight Shooter",
+      "topic": "Probability",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 67,
+      "url": "https://openquant.co/questions/straight-shooter"
+    },
+    {
+      "slug": "subtree-removal",
+      "name": "Subtree Removal",
+      "topic": "Probability",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 36,
+      "url": "https://openquant.co/questions/subtree-removal"
+    },
+    {
+      "slug": "sumo-wrestlers",
+      "name": "Sumo Wrestlers",
+      "topic": "Statistics",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 26,
+      "url": "https://openquant.co/questions/sumo-wrestlers"
+    },
+    {
+      "slug": "ten-floor-building",
+      "name": "Ten Floor Building",
+      "topic": "Probability",
+      "difficulty": 4,
+      "num_parts": 1,
+      "upvotes": 283,
+      "url": "https://openquant.co/questions/ten-floor-building"
+    },
+    {
+      "slug": "ten-topping-sundae",
+      "name": "Ten Topping Sundae",
+      "topic": "Brainteaser",
+      "difficulty": 1,
+      "num_parts": 1,
+      "upvotes": 178,
+      "url": "https://openquant.co/questions/ten-topping-sundae"
+    },
+    {
+      "slug": "the-clumsy-chemist",
+      "name": "The Clumsy Chemist",
+      "topic": "Probability",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 8,
+      "url": "https://openquant.co/questions/the-clumsy-chemist"
+    },
+    {
+      "slug": "the-dealer's-deck",
+      "name": "The Dealer's Deck",
+      "topic": "Probability",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 45,
+      "url": "https://openquant.co/questions/the-dealer's-deck"
+    },
+    {
+      "slug": "the-flippant-juror",
+      "name": "The Flippant Juror",
+      "topic": "Probability",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 14,
+      "url": "https://openquant.co/questions/the-flippant-juror"
+    },
+    {
+      "slug": "the-grand-hotel",
+      "name": "The Grand Hotel",
+      "topic": "Brainteaser",
+      "difficulty": 3,
+      "num_parts": 3,
+      "upvotes": 29,
+      "url": "https://openquant.co/questions/the-grand-hotel"
+    },
+    {
+      "slug": "the-lucky-door",
+      "name": "The Lucky Door",
+      "topic": "Probability",
+      "difficulty": 3,
+      "num_parts": 3,
+      "upvotes": 64,
+      "url": "https://openquant.co/questions/the-lucky-door"
+    },
+    {
+      "slug": "three-rings",
+      "name": "Three Rings",
+      "topic": "Probability",
+      "difficulty": 5,
+      "num_parts": 2,
+      "upvotes": 144,
+      "url": "https://openquant.co/questions/three-rings"
+    },
+    {
+      "slug": "three-sticks",
+      "name": "Three Sticks",
+      "topic": "Probability",
+      "difficulty": 5,
+      "num_parts": 1,
+      "upvotes": 108,
+      "url": "https://openquant.co/questions/three-sticks"
+    },
+    {
+      "slug": "tic-tac-toe-sum",
+      "name": "Tic-Tac-Toe Sum",
+      "topic": "Probability",
+      "difficulty": 4,
+      "num_parts": 1,
+      "upvotes": 21,
+      "url": "https://openquant.co/questions/tic-tac-toe-sum"
+    },
+    {
+      "slug": "tiger-and-sheep",
+      "name": "Tiger and Sheep",
+      "topic": "Brainteaser",
+      "difficulty": 4,
+      "num_parts": 1,
+      "upvotes": 19,
+      "url": "https://openquant.co/questions/tiger-and-sheep"
+    },
+    {
+      "slug": "token-tussle",
+      "name": "Token Tussle",
+      "topic": "Probability",
+      "difficulty": 7,
+      "num_parts": 1,
+      "upvotes": 58,
+      "url": "https://openquant.co/questions/token-tussle"
+    },
+    {
+      "slug": "top-buyer-and-seller",
+      "name": "Top Buyer and Seller",
+      "topic": "Data Wrangling",
+      "difficulty": 4,
+      "num_parts": 1,
+      "upvotes": 7,
+      "url": "https://openquant.co/questions/top-buyer-and-seller"
+    },
+    {
+      "slug": "trailing-zeros",
+      "name": "Trailing Zeros",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 9,
+      "url": "https://openquant.co/questions/trailing-zeros"
+    },
+    {
+      "slug": "triangle-garden",
+      "name": "Triangle Garden",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 3,
+      "url": "https://openquant.co/questions/triangle-garden"
+    },
+    {
+      "slug": "triple-coin",
+      "name": "Triple Coin",
+      "topic": "Probability",
+      "difficulty": 3,
+      "num_parts": 1,
+      "upvotes": 45,
+      "url": "https://openquant.co/questions/triple-coin"
+    },
+    {
+      "slug": "undirected-graph-search",
+      "name": "Undirected Graph Search",
+      "topic": "Statistics",
+      "difficulty": 4,
+      "num_parts": 1,
+      "upvotes": 14,
+      "url": "https://openquant.co/questions/undirected-graph-search"
+    },
+    {
+      "slug": "uniform-quotient",
+      "name": "Uniform Quotient",
+      "topic": "Probability",
+      "difficulty": 4,
+      "num_parts": 1,
+      "upvotes": 45,
+      "url": "https://openquant.co/questions/uniform-quotient"
+    },
+    {
+      "slug": "uniform-sum-probability",
+      "name": "Uniform Sum Probability",
+      "topic": "Probability",
+      "difficulty": 5,
+      "num_parts": 1,
+      "upvotes": 13,
+      "url": "https://openquant.co/questions/uniform-sum-probability"
+    },
+    {
+      "slug": "variable-swap",
+      "name": "Variable Swap",
+      "topic": "Machine Learning",
+      "difficulty": 2,
+      "num_parts": 1,
+      "upvotes": 13,
+      "url": "https://openquant.co/questions/variable-swap"
+    },
+    {
+      "slug": "will-it-stand",
+      "name": "Will It Stand",
+      "topic": "Probability",
+      "difficulty": 7,
+      "num_parts": 1,
+      "upvotes": 91,
+      "url": "https://openquant.co/questions/will-it-stand"
+    }
+  ]
+}

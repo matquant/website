@@ -1,0 +1,21 @@
+{
+  "slug": "dice-game-2",
+  "name": "Dice Game 2",
+  "id": "a3ece746-865a-480b-9c79-4086f0b2e31d",
+  "topic": "Probability",
+  "difficulty": 5,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "We play a game with two tetrahedral dice, red and blue, each with faces labeled 1-4 In each turn ...",
+  "youtube": "",
+  "upvotes": 80,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/dice-game-2",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "We play a game with two tetrahedral dice, red and blue, each with faces labeled 1-4. In each turn, you simultaneously roll both dice.\n\nIf the blue shows more than the red, you are paid the difference, otherwise paid nothing. If the blue and red show the same value, the game is immediately over, otherwise, you take another turn.\n\nWhat is the fair value of the game?",
+      "solution": "Let's use a stochastic approach to solve this problem. Let's call $b$ the outcome of the blue die and $r$ the outcome of the red die. First, let's find the $P(b > r)$, $P(b = r)$, and $P(b < r)$ and their outcomes, as they each yield a different result.\n\nTotal cases: $4 \\cdot 4 = 16$\n\nOf these $16$ cases, there are $4$ ways to create an outcome such that $b = r$. Thus,\n$$ P(b = r) = \\frac4{16} = \\frac14 $$\n\nWith the $12$ remaining cases, half will result in $b>r$ and the other half will be $r<b$.\nBoth outcomes have a probability of $\\frac{12}{16} \\cdot \\frac12 = \\frac38$ Thus,\n$ P(b > r) = P(b < r) = \\frac38$\n\nNow let's find our earings given each of these three scenarios. Let's call $x$ our earnings.\n\n In the situation $b = r$, the game stops and we earn nothing so our conditional expectation is $E[x | b = r] = 0$\n\n In the situation $b<r$, we earn nothing but the game doesn't stop so $x$ remains unchanged, therefore:  $E[x | b < r] = E[x]$\n\nIn the final situation where $b>r$, we are paid the difference and are able to continue playing. Of the six total cases where $b>r$, one will result in a difference of $3$, two will result in a difference of $2$, and three will result in a difference of $1$. The average collected difference will be $\\frac16\\cdot3+\\frac26\\cdot2+\\frac36\\cdot1 = \\frac53$. This will be in addition to your earnings so \n$E[x | b > r] = E[x] + \\frac53$\n\nPutting everything together we get:\n$$\nE[x] = \\frac14(0) + \\frac38(E[x]) + \\frac38(E[x] + \\frac53)\n$$\nSolving for $E[x]$ we are left with:\n$$\n\\Longrightarrow E[x] = \\boxed{2.5}\n$$\n\n\n```python\nimport random\n\nroll_dice = lambda: random.randint(1, 4)\n\nearnings = []\nnum_iters = 10000\nfor i in range(num_iters):\n\n    profit = 0\n\n    while(True):\n\n        red = roll_dice()\n        blue = roll_dice()\n\n        if blue == red:\n            break\n\n        elif blue > red:\n            profit += blue - red\n\n        elif blue < red:\n            continue\n\n    earnings.append(profit)\n\nprint(sum(earnings)/num_iters)\n"
+    }
+  ]
+}

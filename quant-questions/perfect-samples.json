@@ -1,0 +1,21 @@
+{
+  "slug": "perfect-samples",
+  "name": "Perfect Samples",
+  "id": "30881b14-9b90-4595-a09b-b2e837966246",
+  "topic": "Statistics",
+  "difficulty": 3,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Assume that you are taking samples of size n from a population. For each sample, let p represent...",
+  "youtube": "",
+  "upvotes": 14,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/perfect-samples",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Assume that you are taking samples of size $s$ from a population. For each sample, let $p$ represent the probability that every point in that sample is an inlier and let $e$ represent the proportion of points in the sample that are outliers. Derive an equation in terms of $s$, $p$ and $e$, to calculate the number of samples ($N$) needed in order to be 99% confident that there it at least one sample drawn that contains no outliers.",
+      "solution": "The problem states that the proportion of points in a sample that are outliers is $e$, and therefore the proportion of points in the sample that are not outliers can be represented as $1-e$.\n\nSince we want to be 99% confident that we get at least one sample that is completely void of outliers, we want to make the $P(\\textrm{Every Sample Contains Outlier}) \\leq 0.01$\n\n$$\n\\begin{equation*}\nP(\\textrm{Sample Contains 0 Outliers}) = (1-e)^s\n\\end{equation*} \\\\\\\n \n\\\\ P(\\textrm{Sample Contains at Least 1 Outlier)} = (1 - (1-e)^s) \\\\\\\n\n\\\\ P(\\textrm{All Samples Contain at Least 1 Outlier}) = (1 - (1-e)^s)^N \\\\\\\n\n\\\\ P(\\textrm{All Samples Contain at Least 1 Outlier}) \\leq (1-p) \\\\\\\n\n\\\\ (1 - (1-e)^s)^N \\leq (1-p)\n$$\n\nFinally, we've arrived at an equation that restricts the probability that all the samples contain an outlier to less than 1%. Finally, we can solve for $N$ to find the number of samples we would need:\n\n$$\n\\begin{equation*}\n(1 - (1-e)^s)^N \\leq (1-p)\n\\end{equation*} \\\\\\\n\n\\\\ N \\gt \\frac{\\log(1-p)}{\\log(1 - (1-e^s))} \\\\\\\n\n\\\\ \\boxed{N \\gt \\frac{\\log(1-0.99)}{\\log(1 - (1-e^s))}}\n$$\n"
+    }
+  ]
+}

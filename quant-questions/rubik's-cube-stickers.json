@@ -1,0 +1,21 @@
+{
+  "slug": "rubik's-cube-stickers",
+  "name": "Rubik's Cube Stickers",
+  "id": "231493a4-4e37-449e-8a48-e725b10ce25a",
+  "topic": "Probability",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "A 4 by 4 by 4 Rubik's Cube is composed of 1 by 1 by 1 mini-cubes. The Rubik's Cube...",
+  "youtube": "",
+  "upvotes": 9,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/rubik's-cube-stickers",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "A $4 \\times 4 \\times 4$ Rubik's Cube is composed of $1 \\times 1 \\times 1$ mini-cubes. The Rubik's Cube has stickers on its outer layer to denote the colors of the cube. How many mini-cubes have at least one sticker on them?",
+      "solution": "There are a total of $4^3$ mini-cubes that compose the Rubik's Cube. Of these, the core $2^3$ mini-cubes that make up the inside of the cube and that are not showing do not have stickers on it. Thus, the total number of mini-cubes that do have stickers on it is:\n\n$$\n4^3-2^3=56\n$$"
+    }
+  ]
+}

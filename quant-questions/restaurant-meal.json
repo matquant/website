@@ -1,0 +1,21 @@
+{
+  "slug": "restaurant-meal",
+  "name": "Restaurant Meal",
+  "id": "a2546e8e-e7bc-44ec-bb95-58fedaaed5c1",
+  "topic": "Probability",
+  "difficulty": 2,
+  "author": "",
+  "author_link": "",
+  "preview": "Three friends all decide to visit a popular restaurant. If each friend randomly and independently...",
+  "youtube": "",
+  "upvotes": 25,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/restaurant-meal",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Three friends all decide to visit a popular restaurant. If each friend randomly and independently chooses to go to either breakfast, lunch, or dinner, what is the probability that all three mealtimes will be selected?",
+      "solution": "Each friend has 3 options (breakfast, lunch, or dinner). Since the choices are independent, the total number of possible outcomes (ways the three friends can choose mealtimes) is $3^3 = 27$.\n\nFor the favorable outcomes, each friend must choose a different mealtime. We need to count how many ways this can happen.\n\n1. The first friend can choose any of the 3 mealtimes.\n2. The second friend must choose a different mealtime from the first, so they have 2 choices.\n3. The third friend must choose the remaining mealtime, so they have 1 choice.\n\nThe number of favorable outcomes is $3 \\times 2 \\times 1 = 6$.\n\nThe probability that all three friends choose different mealtimes is the ratio of favorable outcomes to total outcomes: $\\frac{6}{27} = \\boxed{\\frac{2}{9}}$\n"
+    }
+  ]
+}

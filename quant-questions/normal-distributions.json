@@ -1,0 +1,21 @@
+{
+  "slug": "normal-distributions",
+  "name": "Normal Distributions",
+  "id": "e7d36d05-297b-42d1-9676-632f13c950c6",
+  "topic": "Probability",
+  "difficulty": 3,
+  "author": "Ali",
+  "author_link": "",
+  "preview": "Consider that X and Y are independent standard normal random variables. What is the P[Y>4X]?",
+  "youtube": "",
+  "upvotes": 57,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/normal-distributions",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Consider that $X$ and $Y$ are independent standard normal random variables. What is the $P[Y>4X]$?",
+      "solution": "Since $X$ and $Y$ are both mean $0$ normal random variables, $Y-4X$ is also a mean $0$ normal random variable. Therefore, $P[Y > 4X] = P[Y-4X > 0]$ is asking about the probability that a normal random variable is greater than its mean. This is $0.5$ by the symmetry of the normal distribution about its mean."
+    }
+  ]
+}

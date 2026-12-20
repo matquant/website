@@ -1,0 +1,21 @@
+{
+  "slug": "digit-sum-of-19",
+  "name": "Digit Sum of 19",
+  "id": "3911444c-69f8-45cc-af9b-febae5072c25",
+  "topic": "Discrete Math",
+  "difficulty": 7,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "How many positive integers are there under 1 million...",
+  "youtube": "https://youtu.be/j9JbxkxPnUA",
+  "upvotes": 187,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/digit-sum-of-19",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "How many positive integers are there under 1 million whose digits sum to 19?",
+      "solution": "This is a classic counting problem which requires the creative use of the stars and bars counting technique. Let's first begin by generalizing the ways that we can express all positive integers less than 1 million:\n$$\nx = x_1, x_2, x_3, x_4, x_5, x_6 \n$$\nwhere x is the positive integer less than 1 million, and each $x_i$ is the $ith$ digit of integer $x$. Notice, however, that each $x_i$ is also subject to the constraint:\n$$\n0 \\leq x_i \\leq 9\n$$\nbecause each $x_i$ is a digit, and digits must be between 0 and 9. The third and last constraint would be that:\n$$\nx_1 + x_2 + x_3 + x_4 + x_5 + x_6 = 19\n$$\nThis is the crux of the problem, and states that the sum of the digits must equal 19. \n\nLet's now get into the application of the stars  and bars theorem. By our third constraint, we know that the sum of 6 digits is equal to 19. This is equivalent to partitioning our available 19 'ones' into 6 different 'bins'. Each bin corresponds to a particular $x_i$. We can execute such a partition with 5 different bars (since 5 bars create 6 partitioned spaces). As a result, the number of ways we can select $x_1 ... x_6$ such that the sum is equal to 19 is:\n$$\n{{19+5} \\choose 5} = {{24} \\choose5}\n$$\n$However$, note that in this particular partition, we are allowing each $x_i$ to take on any value between 0 and 19, when constraint number 2 from above says that each $x_i$ can only take on values between 0 and 9, inclusive. As a result, we must $subtract$ out the ways in which we counted that were invalid partitions. This would correspond to counts where $x_i$ was equal to 10 or greater (up to 19). We can count the number of invalid partitions for each $x_i$ using another implementation of stars and bars.\n\nAssigning an invalid value of 10 to a single $x_i$, we then count out the number of ways to assign the remaining 9. This would result in ${{9+5} \\choose5} = {{14} \\choose5}$ invalid ways for each $x_i$. We then multiply this value by 6 (for each $x_i$), and subtract from the total partition count from above, giving us a final value:\n$$\n\\boxed{\n{{24} \\choose5} - 6*{{14} \\choose5}\n}\n$$"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "spherical-coordinate-variance",
+  "name": "Spherical Coordinate Variance",
+  "id": "d55989ee-3e4d-4684-9e68-38c5c8cf5613",
+  "topic": "Statistics",
+  "difficulty": 6,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": " Randomly chose a coordinate (x, y, z) on the unit sphere‌‌‌‌‍‌‌‍‌‌‍‌‍‍‌‍‍‌‌. What is the variance of the z-coordinate?",
+  "youtube": "",
+  "upvotes": 166,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/spherical-coordinate-variance",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": " Randomly chose a coordinate (x, y, z) on the unit sphere‌‌‌‌‍‌‌‍‌‌‍‌‍‍‌‍‍‌‌. What is the variance of the z-coordinate?",
+      "solution": "Using the variance equation we get:\n$$\n\\begin{equation*}\nVar(z) = E[z^2] - E[z]^2\n\\end{equation*}\n$$\n\nWe know the equation of a the unit sphere is:\n$$\n\\begin{equation*}\nx^2+y^2+z^2=1\n\\end{equation*}\n$$\nSince coordinates are uniformly and independently selected, the $z^2$ component will make roughly a third of this. Hence:\n$$\n\\begin{equation*}\nE[z^2] = \\frac13\n\\end{equation*}\n$$\n\nTo find $E[z]$ we can imagine the unit sphere. The average of all coordinates will be in the exact center at $(0, 0, 0)$, giving us our expected value of z. Therefore:\n\n$$\n\\begin{equation*}\nVar(z) = \\frac13 - 0^2 = \\boxed{\\frac13}\n\\end{equation*}\n$$"
+    }
+  ]
+}

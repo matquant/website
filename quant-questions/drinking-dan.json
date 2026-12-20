@@ -1,0 +1,21 @@
+{
+  "slug": "drinking-dan",
+  "name": "Drinking Dan",
+  "id": "d402ad47-6db4-4f1c-a66c-0bebab5fb18b",
+  "topic": "Brainteaser",
+  "difficulty": 1,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Dan has 2 glasses. The first glass was 3/4 full of water while the second was empty. He then ...",
+  "youtube": "https://youtu.be/lyaDtAh1BlE",
+  "upvotes": 129,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/drinking-dan",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Dan has 2 glasses. The first glass was $\\frac{3}{4}$ full of water while the second was empty. He then poured all the water from the first glass to the second, which then became $\\frac{2}{3}$ full of water. What is the fraction of the volume of the first glass divided by the second?\n",
+      "solution": "Let’s denote the volume of the first glass as $\\textit{x}$, and the volume of the second glass as $\\textit{y}$. We can now equate the two volumes as $\\frac{3}{4}x = \\frac{2}{3}y$. This is because the first glass (x) was $\\frac{3}{4}$ full, and after pouring it’s entire contents into the second glass (y), it became $\\frac{2}{3}$ full. So $\\frac{3}{4}$ of the first cup is equal to $\\frac{2}{3}$ of the second glass. We are now asked to solve for the fraction or ratio of the volume of the first glass divided by the volume of the second. We’re asked to solve for the ratio $\\frac{x}{y}$. We can perform algebraic manipulations on our original equality to attain $\\frac{x}{y} = \\frac{\\frac{2}{3}}{\\frac{3}{4}}$. Or, $\\frac{x}{y} = \\frac{8}{9}$. So the ratio of volumes is $\\frac{8}{9}$ (the second one is larger than the first by $\\frac{1}{8}$ or $12.5%$).\n"
+    }
+  ]
+}

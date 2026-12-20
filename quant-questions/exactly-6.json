@@ -1,0 +1,21 @@
+{
+  "slug": "exactly-6",
+  "name": "Exactly 6",
+  "id": "d025032e-db55-4780-ab04-0f36060a5365",
+  "topic": "Probability",
+  "difficulty": 3,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "If I roll a die 36 times, what is the probability that each number appears exactly 6 times?",
+  "youtube": "",
+  "upvotes": 86,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/exactly-6",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "If I roll a dice 36 times, what is the probability that each number appears exactly 6 times?\n",
+      "solution": "To solve this question, we can leverage the multinomial theorem. This theorem states that for an experiment with $n$ trials, with $k$ possible results and $x_1, ..., x_k$ desired outcomes corresponding to each of the possible results, the number of possible experimental outcomes is given by the following formula: ${n \\choose x_1, .., x_k} = \\frac{n!}{x_1, ..., x_k}$\n\nWe know that the probability of any face from the dice showing up is $1/6$ and that we are rolling the dice 36 times. Therefore, we have the solution given below:\n\n${36 \\choose {6, 6, 6, 6, 6, 6}} \\times (1/6)^{36} = \\frac{36!}{6!^6}(\\frac{1}{6})^{36} \\approx 0.00025$\n\nHere is a python program validating our solution:\n\n```python\nimport random\nfrom typing import Callable\nfrom collections import Counter\n\nroll_dice: Callable[[None], int] = lambda: random.randrange(1, 7, 1)\n\ndef simulation() -> bool:\n    # Roll the dice 36 times\n    rolls = [roll_dice() for _ in range(36)]\n    # Count how many times each number appeared\n    counts = Counter(rolls)\n    # Check that each number appeared 6 times\n    return len(counts.keys()) == 6 and all([count == 6 for count in counts.values()])\n\niterations = 100_000\nprobability = sum([simulation() for _ in range(iterations)]) / iterations\nprint(f\"The probability that each number appears exactly six times is: {probability}\")\n\n```\n"
+    }
+  ]
+}

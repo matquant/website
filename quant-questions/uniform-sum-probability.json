@@ -1,0 +1,21 @@
+{
+  "slug": "uniform-sum-probability",
+  "name": "Uniform Sum Probability",
+  "id": "daaafb8f-7bb7-48f0-9516-f7ea04a5b04b",
+  "topic": "Probability",
+  "difficulty": 5,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Is it possible to have two non-fair 6-sided dice, with sides numbered 1 through 6, with a uniform...",
+  "youtube": "",
+  "upvotes": 13,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/uniform-sum-probability",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Is it possible to have two non-fair 6-sided dice, with sides numbered 1 through 6, with a uniform sum probability?",
+      "solution": "$\\boxed{No}$ \n\nLet $p_1,p_2,p_3,p_4,p_5$ and $p_6$ be the probabilities for one 6-sided die, and $q_1,q_2,q_3,q_4,q_5$ and $q_6$ be the probabilities for another. Suppose that these dice together yield sums with uniform probabilities. That is, suppose $P(\\text{sum} = k) = \\frac{1}{11}$ for $k=2,...,12$. Then:\n\n$$\np_1q_1 = \\frac{1}{11} \\quad \\text{and} \\quad p_6q_6 = \\frac{1}{11}\n$$\n\nAlso,\n\n$$\n\\frac{1}{11} = P(\\text{sum} = 7) \\geq p_1q_6 + p_6q_1\n$$\n\nso:\n\n$$\np_1\\frac{1}{11p_6} + p_6\\frac{1}{11p_1} \\leq \\frac{1}{11}\n$$\n\ni.e\n\n$$\n\\frac{p_1}{p_6} + \\frac{p_6}{p_1} \\leq 1\n$$\n\nNow, if we let $x=\\frac{p_1}{p_6}$, then we have\n\n$$\nx + \\frac{1}{x} \\leq\n$$\n\nwhich is impossible, since for positive real $x, x + \\frac{1}{x} \\geq 2$. Thus, no such dice are possible.\n\n\n\n\n"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "dollar-cent-confusion",
+  "name": "Dollar Cent Confusion",
+  "id": "23591903-fddb-410b-95b0-ee67f4dbdb65",
+  "topic": "Brainteaser",
+  "difficulty": 4,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "A man went to his local bank to cash a check. When giving his money to the cashier, by mistake...",
+  "youtube": "",
+  "upvotes": 6,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/dollar-cent-confusion",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "A man went to his local bank to cash a check. When giving his money to the cashier, by mistake, gave him dollars as cents and cents as dollars. He didn't examine the money and just walked home and spent a nickel on some candy. He then found that he possessed exactly twice as much money as the check was worth. He had no money in his pocket before going to the bank. How much was the check for?",
+      "solution": "He should have received\n$$\nD + \\frac{C}{100}\n$$\nInstead, dollars and cents were swapped, so he received\n$$\nC + \\frac{D}{100}\n$$\n\nHe spent 5 cents, so the amount left was\n$$\nC + \\frac{D}{100} = 0.05\n$$\n\nAfter spending the nickel, he had exactly twice the value of the check\n\n$$\nC + \\frac{D}{100} - 0.05 = 2(D + \\frac{C}{100})\n$$\n\nMultiply both sides by 100 and rearrange:\n\n$$\n100C + D - 5 = 200D + 2C \\\\\n98C = 199D + 5\n$$\n\nNow look for integer solutions with $0 \\leq C \\leq 99$\n\nTrying values of $D$, we find\n\n$$\nD = 31 \\quad C = 63\n$$\n\nTherefore the check was for $\\boxed{31.63}$ dollars"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "tic-tac-toe-sum",
+  "name": "Tic-Tac-Toe Sum",
+  "id": "877f24b0-6e3d-4d69-8f49-47059f9d1e52",
+  "topic": "Probability",
+  "difficulty": 4,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "There is a tic-tac-toe grid in front of you. You permute the integers...",
+  "youtube": "",
+  "upvotes": 21,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/tic-tac-toe-sum",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "There is a tic-tac-toe grid in front of you. You permute the integers 1-9 to the 9 squares in the grid uniformly at random. Find the probability that the sum of each row and column is odd.",
+      "solution": "Label the $3\\times3$ grid cells and view each placed integer by its parity:\nput a $1$ in a cell if the integer there is odd and a $0$ if it is even.\nThere are five odd integers (1,3,5,7,9) and four even integers (2,4,6,8), so we\nneed a $3\\times3$ binary matrix with exactly five $1$'s.\n\nThe requirement that each row and each column sum to an odd number means that\neach row and each column has an odd number of $1$'s. For a $3$-entry row (or\ncolumn) the only possible odd counts are $1$ or $3$. Since the total number of\n$1$'s is $5$, the row-counts (and column-counts) must be a permutation of\n\\((3,1,1)\\).  \n\nConsequently exactly one row has three $1$'s and exactly one column has three\n$1$'s. Once we choose which row (3 choices) and which column (3 choices) are\nthe \"all-ones\" row and column, the matrix is forced: put $1$'s in every cell of\nthat chosen row and every cell of that chosen column. This yields exactly\n$$\n3\\times 3 = 9\n$$\ndistinct parity matrices, each with exactly five $1$'s and with every row and\ncolumn summing to $1\\pmod 2$.\n\nFor each such parity pattern we can place the five odd numbers in the five\ncells in $5!$ ways and the four even numbers in the remaining four cells in\n$4!$ ways. Thus the number of favorable permutations of $1,\\dots,9$ is\n$$\n9\\cdot 5!\\cdot 4!.\n$$\nThe total number of permutations is \\(9!\\), so the desired probability is\n$$\n\\frac{9\\cdot 5!\\cdot 4!}{9!}\n= \\frac{9\\cdot (5!\\,4!)}{9!}\n= \\frac{25920}{362880}\n= \\boxed{\\frac{1}{14}}.\n$$"
+    }
+  ]
+}

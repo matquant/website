@@ -1,0 +1,21 @@
+{
+  "slug": "coin-bundle",
+  "name": "Coin Bundle",
+  "id": "d5902009-c738-48e7-9987-0f60840635a2",
+  "topic": "Brainteaser",
+  "difficulty": 3,
+  "author": "",
+  "author_link": "",
+  "preview": "You are given a pile of 100 coins. You may arrange these coins into however many stacks...",
+  "youtube": "",
+  "upvotes": 33,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/coin-bundle",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "You are given a pile of 100 coins. You may arrange these coins into however many stacks you want and you may put as many coins into each stack as you would like. Your payout would be the product of the number of coins among all of the stacks. \n\nFor example, if you make three stacks of sizes 20, 20, and 60, your payout is 20 x 20 x 60 = 24000 . The optimal arrangement of the coins will give you a payout of $a * b^c$, where $a$ and $b$ are relatively prime. Find $a$, $b$ and $c$.\n\n",
+      "solution": "Our goal with this question is to maximize the product. Let's start with the simple configuration of 10 stacks with 10 coins each. If we divide each stack of 10 into two stacks of 5, then we get a larger product, as each stack of 10 now contributes $5 * 5 = 25$ to our product instead of $10$. Therefore, we now have 5 stacks of 20. However, as $5 = 3 + 2$ and $3 * 2 = 6 > 5$, we should divide the stacks again. \n\nNow, we are going to try as many stacks of 3 as possible. This would yield 33 stacks of 3 and one extra coin. However, this is not optimal, as removing one of our stacks of 3 and putting it with the lone coin yields $4 * 3^{32} > 3* 3^{32} = 3^{33}$. As we can't divide 4 into anything more optimal, our solution is $4 * 3^{32}$, so the answer is $4, 3, 32$"
+    }
+  ]
+}

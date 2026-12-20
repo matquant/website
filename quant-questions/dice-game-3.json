@@ -1,0 +1,21 @@
+{
+  "slug": "dice-game-3",
+  "name": "Dice Game 3",
+  "id": "642a53a7-058b-4f21-9f67-1a1f6b60b7ef",
+  "topic": "Probability",
+  "difficulty": 3,
+  "author": "Shehruz",
+  "author_link": "",
+  "preview": "You are offered a game where you roll 2 fair 6-sided die and add the sum to your total earnings...",
+  "youtube": "",
+  "upvotes": 79,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/dice-game-3",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "You are offered a game where you roll 2 fair 6-sided die and add the sum to your total earnings. You can roll as many times as you'd like however, in the case where both die land on the same face, the games stops and you lose everything you gained until that point.\n\nFor what values should you re-roll?",
+      "solution": "Our decision comes down to is it worth re-rolling? Intuitively, the greater our current sum, the less we should want to re-roll based on the risk of losing a lot. We should only re-roll when the value of re-rolling is greater than cashing out our current earnings risk free.\n\nLet's call our current earnings $x$. Our expected value on a re-roll given that we have already accumulated $x$ is $\\frac16(0) + \\frac56(x+7)$. This is because we will roll identical faces with probability $\\frac16$ and add to our sum with probability $\\frac56$. In the case we add to our sum, we are expecting a sum of $7$ as we expect a value of $3.5$ from each die.\n\nThe marginal value re-rolling should be greater than taking our earnings risk free so using this we can form our inequality:\n$$\n\\frac16(0) + \\frac56(x+7) > x\n$$\n$$\n\\rightarrow x < \\boxed{35}\n$$\n\n$35$ is the indifference point, thus we should roll for every value before it and keep all values above it."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "see-all-sides",
+  "name": "See All Sides",
+  "id": "1104b523-3b99-4990-bda2-cb439aec9a4f",
+  "topic": "Probability",
+  "difficulty": 4,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "On average, how many times do you need to roll a standard fair 6-sided die to see all of the....",
+  "youtube": "",
+  "upvotes": 14,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/see-all-sides",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "On average, how many times do you need to roll a standard fair 6-sided die to see all of the sides at least once?",
+      "solution": "For $n$ equally likely outcomes, the expected number of trials to see all $n$ at least once is\n\n$$\nE(n) = n \\cdot H_n,\n$$\nwhere\n$$\nH_n = 1 + \\frac{1}{2} + \\frac{1}{3} + \\cdots + \\frac{1}{n}.\n$$\n\nFor $n=6$:\n$$\nH_6 = 1 + \\frac{1}{2} + \\frac{1}{3} + \\frac{1}{4} + \\frac{1}{5} + \\frac{1}{6}.\n$$\n\n$$\nH_6 = \\frac{49}{20} = 2.45.\n$$\n\nMultiply by $n=6$\n$$\nE(6) = 6 \\cdot H_6 = 6 \\cdot \\frac{49}{20} = \\frac{294}{20} = 14.7.\n$$\n\n$$\n\\boxed{14.7}\n$$\n"
+    }
+  ]
+}

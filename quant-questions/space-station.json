@@ -1,0 +1,21 @@
+{
+  "slug": "space-station",
+  "name": "Space Station",
+  "id": "939b2011-5cc7-47e6-ae70-991fd4dac77f",
+  "topic": "Discrete Math",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "The population of a space station on a recolonization mission is kept alive by its expandable...",
+  "youtube": "",
+  "upvotes": 8,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/space-station",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "The population of a space station on a recolonization mission is kept alive by its expandable life support system. Given they are trying to repopulate, the population aboard the station quadruples every 54 years, but the life support system capacity can only be doubled every 54 years. Suppose the initial population is 2 people and the initial life support system has a capacity for 16384 people. How many years will pass before the population reaches the capacity of the support system?",
+      "solution": "Our goal is to find the time (in years) when the population first reaches the system’s capacity. To do this, we compare the exponential growth of the population and the exponential growth of the capacity.\n\n### Step #1: Define the number of growth periods\n\nBecause both the population and capacity grow in discrete 54-year cycles, we define:\n\n$$\nk = \\frac{t}{54}\n$$\n\nwhere\n- $k$ is the number of 54-year periods\n- $t$ is the total number of years\n\nThis allows us to write both quantities as exponential functions of $k$\n\n### Step #2: Write the population as a function of $k$\n\nThe population starts at 2 and quadruples every period, so:\n\n$$\nP(k) = 2 \\cdot 4^k\n$$\n\nIn each 54-year interval, the population is multiplied by 4. After $k$ intervals, this gives $4^k$. Multiplying by the initial population gives the full expression.\n\n\n### Step #3: Write the life support capacity as a function of $k$\n\nThe capacity begins at 16,384 and doubles every period, so:\n\n$$\nC(k) = 16384 \\cdot 2^{k}\n$$\n\nEach period multiplies the capacity 2. After $k$ periods, this produces $2^k$. Again, multiplying by the initial capacity gives the full capacity after $k$ growth cycles.\n\n### Step #4: Set population equal to capacity and solve for $k$\n\n$$\n2 \\cdot 4^{k} = 16384 \\cdot 2^{k} \\\\ \n4^{k} = (2^{2})^{k} = 2^{2k} \\\\\n2 \\cdot 2^{2k} = 16384 \\cdot 2^{k} \\\\\n16384 \\cdot 2^{k} = 2^{14} \\cdot 2^{k} = 2^{k + 14} \\\\\n2^{2k + 1} = 2^{k + 14} \\\\\n2k + 1 = k + 14 \\\\\nk = 13\n$$\n\n### Step #5: Convert number of periods back to years\n\nEach period is 54 years, so:\n\n$$\nt = 54k = 54 \\cdot 13 = \\boxed{702 \\ \\text{years}}\n$$"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "same-birthday",
+  "name": "Same Birthday",
+  "id": "6f478184-169d-498f-a6c4-0e783c8863ee",
+  "topic": "Probability",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "If you have 365 people in a room, what is the likelihood that at least 2 of them have ...",
+  "youtube": "",
+  "upvotes": 60,
+  "num_parts": 2,
+  "url": "https://openquant.co/questions/same-birthday",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "If you have $N \\leq 365$ people in a room, what is the likelihood that at least 2 of them have the same birthday?\n",
+      "solution": "To solve this question, we can leverage the complement rule in probability. We must first calculate the probability that everyone has a unique birthday and then subtract it from one. There are $P_{N}^{365} = \\frac{365}{(365-N)!}$ permutations for $N$ people to have different birthdays. There are $365^N$ total birthday assignments for the $N$ people. Therefore the answer is: $1 - \\frac{P_{N}^{365}}{365^N}$\n"
+    },
+    {
+      "name": "Part 2",
+      "question": "If you have $N$ people in a room, what is the likelihood that someone has the same birthday as you?\n",
+      "solution": "For this question, we will first compute the probability that nobody has the same birthday as us and then subtract it from 1. For computing the probability that nobody has the same birthday as us, there are $364^{N-1}$ possible samples of birthdays excluding our own. There are $365^{n-1}$ possible ways for the other guests to have birthdays. Our answer is: $1 - \\frac{364^{N-1}}{365^{N-1}}$\n"
+    }
+  ]
+}

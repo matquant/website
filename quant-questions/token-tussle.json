@@ -1,0 +1,21 @@
+{
+  "slug": "token-tussle",
+  "name": "Token Tussle",
+  "id": "e56464af-448c-47d4-acdc-4b429dd51bfd",
+  "topic": "Probability",
+  "difficulty": 7,
+  "author": "",
+  "author_link": "",
+  "preview": "Two players each start with 12 tokens. They roll three dice until the sum is either 11 or 14. If...",
+  "youtube": "",
+  "upvotes": 58,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/token-tussle",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Two players each start with 12 tokens. They roll three dice until the sum is either 11 or 14. If the sum is 14, player $A$ gives a token to player $B$; if the sum is 11, player $B$ gives a token to player $A$. They repeat this process until one player, the winner, has all the tokens. What is the probability that player $A$ wins?",
+      "solution": "Let's generalize slightly and suppose that each player starts with $a$ tokens and the probability of player $A$ gaining a token on one turn is $p$.\n\nLet $x$ be the number of $A$'s tokens minus $a$. So the game begins with $x=0$, and player $A$ needs to reach $x = a$ before reaching $x = -a$ in order to win.\n\nWe can view the game as a biased, absorbing random walk: $x$ begins at zero, and at each step, $x$ increases by one (with probability $p$) or decreases by 1 (with probability $1-p$) until $x = a$ or $x = -a$.\n\nLet $R_x$ be $A$'s probability of winning when the number of $A$'s tokens minus $a$ is $x$. Then we know: \n\n$$\nR_a = 1 \\ \\text{and} \\ R_{-a} = 0\n$$\n\nand \n\n$$\nR_n = pR_{n+1} + (1-p)R_n - 1\n$$\n\nfor $-a < n < a$. The equation above is an example of a linear recurrence relation, and we can solve for $R_n$ as follows:\n\n$$\npR_{n+1} = R_n - (1-p)R_{n-1}\n$$\n\nand this has characteristic equation\n\n$$\npx^2 - x + 1 - p = 0\n$$\n\nLet's assume $p > \\frac{1}{2}$. Then the two roots of this equation are $a_1 = 1$ and $a_2 = \\frac{1-p}{p}$. Then there exist constants $c_1$ and $c_2$ such that:\n\n$$\nR_n = c_1a_1^n + c2a^n_2\n$$\n\nwith $0 = R_{-a}$ and $1 = R_a$. Solving, we find $c_1 = \\frac{a_2^a}{a^{2a}_{2} - a^{2a}_{1}}$ and $c_2 = \\frac{-a_1^a}{a^{2a}_2 - a^{2a}_{1}}$. We are interested in $R_0$ and we find:\n\n$$\nR_0 = c_1 + c_2 = \\frac{1}{a_1^a + a_2^a}\n$$\n\nFor our particular problem, $a=12$ and $p = \\frac{9}{14}$ (since the probabilities of throwing a sum of 11 and 14 with three dice are $\\frac{1}{8}$ and $\\frac{5}{72}$, respectively), so $a_2 = \\frac{5}{9}$ and so the probability of player $A$ winning is:\n\n$$\nR_0 = \\frac{1}{1 + (\\frac{5}{9})^{12}} \\approx 0.99913631\n$$"
+    }
+  ]
+}

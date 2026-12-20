@@ -1,0 +1,21 @@
+{
+  "slug": "grand-slam-tournament",
+  "name": "Grand Slam Tournament",
+  "id": "0de15c8e-c7c5-43d7-96d4-348ed67aaa15",
+  "topic": "Probability",
+  "difficulty": 3,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "In Wimbledon, 128 players with a distinct ranking compete to win a Grand Slam tennis title. Assume..",
+  "youtube": "",
+  "upvotes": 53,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/grand-slam-tournament",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "In Wimbledon, 128 players with distinct rankings compete to win a Grand Slam tennis title. Assume that the player with the higher ranking always defeats the player with the lower ranking and the winner proceeds to the next round. What is the probability that the highest ranked player plays the second highest ranked player in the final round?",
+      "solution": "To solve this question try visualizing the tournament bracket. In the first round, 128 players will compete of which 64 will advance to the next round. Each round the number of players halves until we reach the final round.\n\nWe know that the highest-ranked player $P_1$ will always win the tournament. Therefore the second-highest player's, $P_2$, chance of making it to the finals is dependent upon not playing $P_1$ in any of the earlier rounds. \n\nWe noted above that in the first round 128 players will compete. These 128 players will be divided into two subgroups of 64 players each. The only way that $P_2$ doesn't play $P_1$ before the finals is if they are in different subgroups. Therefore the answer to this question is to find the $P(P_1 \\textrm{ and } P_2 \\ \\textrm{are in different subgroups})$.\n\nThere are 127 possible players that $P_2$ can play in the first round, 64 of which are not in the same subgroup as $P_1$. Therefore the probability that $P_1$ and $P_2$ play in the finals is $\\frac{64}{127}$"
+    }
+  ]
+}

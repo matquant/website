@@ -1,0 +1,21 @@
+{
+  "slug": "joint-model-evaluation",
+  "name": "Joint Model Evaluation",
+  "id": "bf4d974b-978c-4a50-9de9-3fdcd60c69a2",
+  "topic": "Statistics",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Using OLS, we regress y onto X1 and find that the model has an R^2 of 0.45. We also regress...",
+  "youtube": "",
+  "upvotes": 19,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/joint-model-evaluation",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Using OLS, we regress $y$ onto $X_1$ and find that the model has an $R^2$ of 0.45. We also regress $y$ onto $X_2$ and find that the model has an $R^2$ of 0.3. Let $[\\min, \\max]$ denote the lower and upper bound of $R^2$ of a model which regresses $y$ onto $X_1, X_2$. Find both the $\\min$ and $\\max$ $R^2$ values for the new model.",
+      "solution": "Recall that $R^2$ quantifies the explanatory power of the model - the variation in the dependent variable ($y$) that can be explained by the independent variables ($X_1, X_2$). When we add a new variable to a regression model, the $R^2$ value can never decrease; rather, it can either increase or stay the same. It will stay the same in the case that both variables are perfectly collinear and increase if there is some variation in $y$ that is explained by one variable and not the other.\n\nBased on this, the minimum $R^2$ of the combined regression will be 0.45 and the maximum $R^2$ of the combined regression will be 0.75."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "sequential-pairs",
+  "name": "Sequential Pairs",
+  "id": "bf19f9a2-84b5-4444-aa65-de2203707106",
+  "topic": "Probability",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Sam has a standard 52 deck of cards. He pulls two cards and they happen to share the same rank...",
+  "youtube": "",
+  "upvotes": 57,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/sequential-pairs",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Sam has a standard 52 deck of cards. He pulls two cards and they happen to share the same rank. What is the probability that the next two cards he draws also share the same rank?",
+      "solution": "If Sam pulls two more cards of the same rank that he just pulled, there are $2\\choose2$ ways to do this. \n\nIf he draws two cards of the same rank but different from his last pair, there are $4\\choose2$ ways of accomplishing this. Of the ranks, $12$ of them are different from his last pull. \n\nGiven that there are $50$ remaining cards in the deck and Sam will pull $2$ more, there exist a total of $50\\choose2$ possible drawings.\n\nSo we get:\n\n$$\n\\frac{1 + 12{4\\choose2}}{50\\choose2} = \\boxed{\\frac{73}{1225}}\n$$"
+    }
+  ]
+}

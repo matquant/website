@@ -1,0 +1,21 @@
+{
+  "slug": "inconsistent-bakers",
+  "name": "Inconsistent Bakers",
+  "id": "c4563f5b-5a2b-4d4e-9454-5450d6b8da61",
+  "topic": "Statistics",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "A donut shop has 25 different bakers, each of whom bake donuts. Each baker's output is...",
+  "youtube": "",
+  "upvotes": 78,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/inconsistent-bakers",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "A donut shop has $25$ different bakers, each of whom bake donuts. Each baker's output is independent from the others. It so happens that the standard deviation in donut output for each baker is $10$. What is the standard deviation in the average number of donuts made by a baker?",
+      "solution": "If the standard deviation of a baker's output is $10$, the variance is $\\sigma_{bakery}^2 = 10^2=100$\n\nSince the total output of the bakery is the sum of independent random variables, the variance in the total number of donuts made is the sum of the variances:\n\n$$\n\\sigma_{bakery}^2 = 25\\cdot100=2500\n$$\n\nWe are interested in the average, which is can be notes as total output over number of bakers. Scaling a number by $n$ scales variance by $n^2$, therefore scaling total output by $\\frac1{25}$ to find average means that the variance of the average number of donuts baked will be scaled by $\\frac1{625}$.\n\n$$\n\\sigma_{\\mu}^2 = \\frac{2500}{625} = 4 \\rightarrow \\sigma_{\\mu} = \\boxed2\n$$\n\n(Note that this process is the same as dividing $\\sigma$ by $\\sqrt{n}$ where $n$ is population size)"
+    }
+  ]
+}

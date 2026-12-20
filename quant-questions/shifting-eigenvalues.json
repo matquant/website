@@ -1,0 +1,21 @@
+{
+  "slug": "shifting-eigenvalues",
+  "name": "Shifting Eigenvalues",
+  "id": "c039b329-3a32-426c-ada8-2d09a9d52594",
+  "topic": "Discrete Math",
+  "difficulty": 6,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Let A be a n X n matrix with eigenvalues 5 and 7. Find the sum of the eigenvalues of...",
+  "youtube": "",
+  "upvotes": 14,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/shifting-eigenvalues",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Let $A$ be a $n \\times n$ matrix with eigenvalues 5 and 7. Find the sum of the eigenvalues of:\n\n$$\nB = ((A - 3I_n)^{-1})^3\n$$\n\n",
+      "solution": "Let $B = ((A - 3I_n)^{-1})^3$. \n\n- Eigenvalues of $A$: $5,7$.\n- Eigenvalues of $A - 3I_n$: $5-3=2$, $7-3=4$.\n- Eigenvalues of $(A - 3I_n)^{-1}$: $1/2$, $1/4$.\n- Eigenvalues of $B = ((A-3I_n)^{-1})^3$: $(1/2)^3 = 1/8$, $(1/4)^3 = 1/64$.\n\nSum of eigenvalues (assuming multiplicity 1 each):\n\n$$\n\\frac{1}{8} + \\frac{1}{64} = \\frac{9}{64}.\n$$"
+    }
+  ]
+}

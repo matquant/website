@@ -1,0 +1,21 @@
+{
+  "slug": "number-50",
+  "name": "Number 50",
+  "id": "0bf73713-ec13-47b5-9407-07ebcf7e9f8f",
+  "topic": "Brainteaser",
+  "difficulty": 4,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "How many 10 digit numbers are there whose digits are prime and whose product of its digits is...",
+  "youtube": "",
+  "upvotes": 13,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/number-50",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "How many 10 digit numbers are there whose digits are prime and whose product of its digits is exactly $100000$?",
+      "solution": "We need 10-digit numbers whose digits are prime digits and whose digit product equals $100000 = 10^5 = 2^5 * 5^5.$\n\n- Any appearance of 3 or 7 would introduce a factor 3 or 7 into the product, which cannot occur, so no digit can be 3 or 7.\n- Thus every digit must be either 2 or 5. If there are $x$ digits equal to $2$ and $y$ digits equal to 5, then \n\n$$\nx + y = 10 \\\\\n2^x5^y = 2^55^5 \\\\\n\\text{Hence} \\ x = 5, y = 5\n$$\n\nSo each valid number is a length - 10 sequence with exactly five 2's and five 5's. The leading digit may be 2 or 5 (nonzero), so no further restriction.\n\nThe number of such sequences is the number of ways to choose positions for the five 2's among 10 slots:\n\n$$\n\\begin{pmatrix}\n10 \\\\ \n5\n\\end{pmatrix} = \\boxed{252}\n$$\n"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "will-it-stand",
+  "name": "Will It Stand",
+  "id": "e6e66ac8-8012-4834-a3d5-1522ea6a2018",
+  "topic": "Probability",
+  "difficulty": 7,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Three legs are positioned uniformly and independently on the perimeter of a circular table. What...",
+  "youtube": "",
+  "upvotes": 91,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/will-it-stand",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Three legs are positioned uniformly and independently on the perimeter of a circular table. What is the probability the table will stand?",
+      "solution": "The key to this problem is to realize that the table will only be stable if all 3 legs do not lie in a common semicircle, or the same $180^\\circ$ interval. To compute this probability, begin with 3 random points on a circle, and draw a semicircle from each point in the counterclockwise direction. For any given semicircle, there will be probability $\\frac12\\cdot\\frac12$ the other 2 points fall into it. Since it is not possible for all the points to lie in more than one of the drawn semi-circles, these events are disjoint and so we can multiply the probabilities of each semi-circle containing all points to obtain the probability all points fall within $180^\\circ$ of each other. We take the complement of this value to determine the probability that all three points are $not$ in the same semicircle, and thus the table will stand. Our answer is:\n$$\n1 - 3\\cdot\\frac14 = \\boxed{\\frac14}\n$$"
+    }
+  ]
+}

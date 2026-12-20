@@ -1,0 +1,21 @@
+{
+  "slug": "cards-reordering",
+  "name": "Cards Reordering",
+  "id": "114df63e-499b-4a39-8ba1-58a3aeb5c107",
+  "topic": "Discrete Math",
+  "difficulty": 3,
+  "author": "",
+  "author_link": "",
+  "preview": "The standard procedure for shuffling a deck of cards is to take the pack face downwards...",
+  "youtube": "",
+  "upvotes": 24,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/cards-reordering",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "The standard procedure for shuffling a deck of cards is to take the pack face downwards in the left hand and then transfer each card one by one to the right hand, putting the second on top of the first, the third under, the fourth above, and so on until all cards are transferred.\n\nIf you perform this operation with an even number of cards and keep on repeating the shuffle in the same way, the cards will in due time return to their original order. Try with 4 cards and you will find the order is restored in 3 shuffles. In fact, where the number of cards is 2, 4, 8, 16, 32, 64, the number of shuffles to get them back to the original arrangement is 2, 3, 4, 5, 6, 7 respectively.\n\nHow many shuffles are necessary in the case of 14 cards?",
+      "solution": "Each shuffle can be represented as a permutation in $S_{14}$, the symmetric group on 14 integers. This is because each of the cards is now permuted to some other spot in the deck, meaning that the shuffle operation can be represented as a permutation of 14 numbers. In two-row notation, this can be written as:\n\n$$\n\\begin{pmatrix} 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 \\\\  14 & 12 & 10 & 8 & 6 & 4 & 2 & 1 & 3 & 5 & 7 & 9 & 11 & 13 \\end{pmatrix}\n$$\n\nwhich, when expressed in cycle notation would be \n\n$$\n\\begin{pmatrix}\n1, 14, 13, 11, 7, 2, 12, 9, 3, 10, 5, 6, 4, 8\n\\end{pmatrix}\n$$\n\nThis cycle is a disjoint one, as nothing maps back before the end. Thus, this permutation has order 14. This means that 14 shuffles are required to get the cards back to their original arrangement."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "slug": "bon-apetit",
+  "name": "Bon Apetit",
+  "id": "16e9f99f-e69f-4968-9b26-83a83cca53a5",
+  "topic": "Statistics",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "The manager of a large Michelin star restaurant is disappointed with his staff and...",
+  "youtube": "",
+  "upvotes": 17,
+  "num_parts": 3,
+  "url": "https://openquant.co/questions/bon-apetit",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "The manager of a large Michelin star restaurant is disappointed with his staff and believes that his chefs are cooking no more than 13 dishes a day. To evaluate this hypothesis, the manager randomly observes the number of dishes that $49$ chefs cook on a random day. He finds that the mean and variance of the number of meals the $40$ chefs cooked is 15 and 4. With these values, the manager runs a statistical test to see if his chefs are making significantly more than 13 dishes a day.",
+      "solution": "For this test, the manager is testing the following hypotheses:\n\n$$\nH_0: \\mu = 13 \\ \\ \\ \\ \\ \\ H_a : \\mu \\gt 13\n$$\n\nSince we have a reasonably large amount of samples ($n \\gt 30$), we can use the Z-statistic.\n\n$$\nZ = \\frac{\\bar{x}- \\mu_0}{\\sqrt{\\sigma^2/n}} = \\frac{15 - 13}{2 / 7} = \\boxed{7}\n$$"
+    },
+    {
+      "name": "Part 2",
+      "question": "The manager of a large Michelin star restaurant is seeking to detect a difference equal to one dish in the average number of meals cooked by his chefs. To check this, he records the number of dishes that $49$ make on a given week. He finds the variance of the number of dishes cooked per chef to be 4. He runs a statistical test with $\\alpha=0.05$ to test the null hypothesis $H_0: \\mu = 13$ against his alternative hypothesis $H_a: \\mu \\gt 13$. What is the probability of a Type II error?",
+      "solution": "To solve this question, we'll begin by computing the rejection region. Since the sample size is reasonably large ($n \\gt 30$) we can use the z-statistic.\n\n$$\nz = \\frac{\\bar{x} - \\mu}{\\frac{\\sigma}{\\sqrt{n}}} = \\frac{\\bar{x} - 13}{2 / \\sqrt{49}} > 1.645 \\Rightarrow \\bar{x} > 13.47\n$$\n\nNext we want to calculate the probability of a type 2 error (commonly known as $\\beta$). Recall that $\\beta$ is simply the probability that we incorrectly fail to reject the null hypothesis.  \n\n$$\n\\beta = P(\\textrm{Fail to reject } H_0 \\ \\vert \\ H_a \\ \\textrm{is true}) = P(\\bar{x} \\leq 13.47 \\ \\vert \\ \\mu = 14)  \\\\\\\n\n\\\\ = P(Z \\leq \\frac{13.47 - 14}{2 / \\sqrt{49}}) = P(Z \\leq -1.855)\n$$\n"
+    },
+    {
+      "name": "Part 3",
+      "question": "The manager of a large Michelin star restaurant is seeking to detect a difference equal to one dish in the average number of meals cooked by his chefs. He runs a statistical test with the null hypothesis $H_0: \\mu = 13$ against his alternative hypothesis $H_a: \\mu = 14$. Assuming $\\sigma^2=4$, what sample size will ensure that $\\alpha=\\beta=0.05$? ",
+      "solution": "For this question, recall the equation for calculating the sample size for an upper-tail $\\alpha$-level test is:\n\n$$\nn = \\frac{(Z_{\\alpha} + Z_\\beta)^2 \\cdot \\sigma^2}{(\\mu_0 - \\mu_a )^2}\n$$\n\nSince we know that $\\alpha=\\beta = 0.05$, it is also the case that $Z_{\\alpha} = Z_{\\beta} = 1.645$. Plugging this into the equation above gives us:\n\n$$\nn = \\frac{(1.645 + 1.645)^2 \\times 4}{(13-14)^2} \\approx 43.29\n$$\n\nThe manager will need $n=44$ observations in order to conduct a test with 95% power."
+    }
+  ]
+}

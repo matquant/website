@@ -1,0 +1,21 @@
+{
+  "slug": "option-arbitrage",
+  "name": "Option Arbitrage",
+  "id": "9dc59409-b40f-4a7d-ba49-2bea22556620",
+  "topic": "Finance",
+  "difficulty": 5,
+  "author": "Ali",
+  "author_link": "",
+  "preview": "Jamison has two call options on the underlying S with initial price S_0 = 24 and strike K=21...",
+  "youtube": "",
+  "upvotes": 21,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/option-arbitrage",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Jamison has two call options on the underlying $S$ with initial price $S_0 = 24$ and strike $K=21$. One option is European and the other is American. A European option is one where you can only exercise it at expiry, while an American option can be exercised at any time.\n\nThe European option is valued at $3.21$ while the American option is valued at $3.15$. You also have access to bonds with discount rate $Z_0 = 0.9$. The underlying pays no dividends.\n\nWhat is the arbitrage? Give the answer in the form of the initial credit you receive. ",
+      "solution": "The American and European calls on non-dividend paying stocks should have the same value. If you exercise the American option and gain $S-K$, it must be worth at least the European call for there to be no arbitrage. We will short the European call and go long the American call. If the call expires in-the-money, then both options have value $S-K$ and we obtain $0$, but we keep our $0.06$. If the calls expire out-of-the-money, then both options have value $0$ and we once again keep our $0.06$."
+    }
+  ]
+}

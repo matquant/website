@@ -1,0 +1,21 @@
+{
+  "slug": "four-integers",
+  "name": "Four Integers",
+  "id": "d8c086b4-c72e-4eae-b0e0-e2d894fab171",
+  "topic": "Discrete Math",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "We have 4 positive integers A, B, C, and D. We know AB = 16, BC = 14, and CD = 63. What is ...",
+  "youtube": "",
+  "upvotes": 81,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/four-integers",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "We have 4 positive integers A, B, C, and D. We know AB = 16, BC = 14, and CD = 63. What is A + B + C + D?\n",
+      "solution": "Since AB = 16, we know that A and B must be factors of 16. The\npositive factors of 16 are 1, 2, 4, 8, and 16. Therefore, A and B can only take on the values (8, 2), (2, 8) or (4, 4).\n\nPossible Combinations\n\n1. A*B = 4 * 4, then A = 4 and B = 4\n2. A*B = 8 * 2 then A = 8 and B = 2\n3. A*B = 2 * 8 then A = 2 and B = 8\n\nSince BC = 14, we know that B and C must be factors of 14. The\npositive factors of 14 are 1, 2, 7, and 14. Previously, we found that B can only be 2, 4 or 8. Since 2 is the only factor of 14 that B can possibly be, B must be 2 and C must be 7. Furthermore, since B is 2, we can also conclude that A must be 8.\n\nFinally, we have CD = 63. Since we know that C must be 7, we can solve for D which equates to 9.\n\nTherefore, A + B + C + D = 8 + 2 + 7 + 9 = 26\n"
+    }
+  ]
+}

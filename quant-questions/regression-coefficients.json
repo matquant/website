@@ -1,0 +1,21 @@
+{
+  "slug": "regression-coefficients",
+  "name": "Regression Coefficients",
+  "id": "1abe5181-e426-4a5d-a7f0-03a1eb95b22f",
+  "topic": "Machine Learning",
+  "difficulty": 3,
+  "author": "",
+  "author_link": "",
+  "preview": "Suppose that we have two datasets X and Y with Var(X) = 10 and Var(Y) = 20. We perform the...",
+  "youtube": "",
+  "upvotes": 22,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/regression-coefficients",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Suppose that we have two datasets $X$ and $Y$ with $Var(X) = 10$ and $Var(Y) = 20$. We perform the linear regression:\n\n$$\ny \\sim \\alpha_x + \\beta_xx\n$$\n\nand obtain $\\beta_x = 1$. Suppose now perform the regression:\n\n$$\nx \\sim \\alpha_y + \\beta_yy\n$$\n\nWhat is the value of $\\beta_y$? ",
+      "solution": "Let $r$ be the Pearson Correlation Coefficient of $X$ and $Y$. Then\n\n$$\n\\beta_x = \\frac{\\sigma_y}{\\sigma_x}\n$$\n\n$$\n\\beta_y = r \\frac{\\sigma_x}{\\sigma_y}\n$$\n\nTherefore:\n\n$$\n\\beta_y = \\frac{\\sigma^2_x}{\\beta_x\\sigma^2_y} \\to \\beta_y = \\beta_x\\frac{\\sigma^2_x}{\\sigma^2_y}\n$$\n\nPlugging in the constants we get:\n\n$$\n\\beta_y = 1 \\times \\frac{10}{20} = \\frac{1}{2}\n$$"
+    }
+  ]
+}

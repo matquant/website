@@ -1,0 +1,21 @@
+{
+  "slug": "ant-journey",
+  "name": "Ant Journey",
+  "id": "9e9f1d4b-4565-465e-a737-c5fadf731adc",
+  "topic": "Brainteaser",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "An ant sits at one corner of a unit cube, wishing to travel to the corner farthest from it. What ...",
+  "youtube": "",
+  "upvotes": 45,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/ant-journey",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "An ant sits at one corner of a unit cube, wishing to travel to the corner farthest from it. What is the minimal distance the ant must travel to achieve its goal? Note that the ant must always be in contact with a surface and cannot fly.",
+      "solution": "To solve this question imagine that you flattened the 3D cube to a two-dimensional surface. The cube would look as follows:\n\n$\\def\\arraystretch{1.5}\n   \\begin{array}{c:c:c}\n    & &  \\\\ \\hdashline\n   &  &   \\\\\n   \\hdashline\n   &  & \n\\end{array}$\n\nThe path from any corner of the cube to the corner furthest from it is a straight line. The path is the hypotenuse of a triangle with side lengths of 1 and 2. Thus the length of the longest path is $\\sqrt5$"
+    }
+  ]
+}

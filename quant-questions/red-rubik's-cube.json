@@ -1,0 +1,21 @@
+{
+  "slug": "red-rubik's-cube",
+  "name": "Red Rubik's cube",
+  "id": "702eba77-b717-4d11-b3f2-daf7537b56a4",
+  "topic": "Probability",
+  "difficulty": 4,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "A white 3x3x3 rubik’s cube is dipped in paint so its entire external surface is colored...",
+  "youtube": "https://youtu.be/770EJh65rjs",
+  "upvotes": 46,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/red-rubik's-cube",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "A standard white 3 x 3 x 3 rubik’s cube is dipped into paint so that its entire external surface is colored red. Then, we explode the rubik’s cube, sending all 27 unit cubes flying everywhere. We inspect one in particular, which is lying face down. No faces are red.\n\nWhat is the probability that this cube was the center one?",
+      "solution": "This question is more of a test of comprehension than a test of mathematical ability or maturity. It's key to realize that we are given a piece of information: that the cube in question has 5 visible white faces. The sixth face is lying face down, and as a result we cannot know whether it is white or red. This implies that the cube in question can either be the center cube, $or$ it could be one of the six cubes which have exactly one red face $and$ that red face happens to be lying face down, leaving 5 visible white faces.\n\nComprehending the implication of the given information is essential to solving the problem. Given this piece of information, we are asked to compute the probability that the cube in question is the one from the center ie. the one with 6 white faces. Since we are asked to compute the probability of an event given some information, we can use Bayes' Rule:\n\nA := cube we see is center cube\n\nB := cube in question has 5 visible white faces\n\n$$\nP(A | B) = \\frac{P(A \\cap B)}{P(B)} = \\frac{P(A)}{P(B)}\n$$\nThe second equality comes from the fact that if the cube in question is the center one, then it is guaranteed to have 5 visible white faces showing no matter its orientation on the ground. As a result, the probability reduces to $P(A)$. \n\nThe $P(A)$ is equal to the probability that we see the center cube. Since there are 27 cubes, this probability is $\\frac{1}{27}$.\n\nThe $P(B)$ is the probability that the cube on the ground has 5 visible white faces. There are only 7 total cubes for which this is possible (the single center cube with 6 white faces, and the 6 cubes in the center of each face, with only 1 red face). $P(B)$ is the collective sum of these two disjoint sets. There are 6 cubes with 1 red face, each occurring with probability $\\frac{1}{27}$, and each with probability $\\frac{1}{6}$ of being red face down, making them validly show 5 white faces. Multiplying through, we get:\n$$\n6*\\frac{1}{27}*\\frac{1}{6} = \\frac{1}{27}\n$$\nThe probability of the center cube occurring and being in a valid orientation is simply $\\frac{1}{27}$ because it will properly show 5 white face in any of it's six orientations.\n\nAdding these two value together we get our $P(B) = \\frac{1}{27} + \\frac{1}{27} = \\frac{2}{27}$\n\nPlugging this back into our original equation, we get:\n$$\nP(A | B) = \\frac{P(A)}{P(B)} = \\frac{\\frac{1}{27}}{\\frac{2}{27}} = \\boxed{\\frac{1}{2}}\n$$"
+    }
+  ]
+}

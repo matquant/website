@@ -1,0 +1,21 @@
+{
+  "slug": "three-sticks",
+  "name": "Three Sticks",
+  "id": "df086e00-6424-4b79-9c71-a5195f2ea899",
+  "topic": "Probability",
+  "difficulty": 5,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Assume you are given a stick that is 1 meter in length. Randomly select 2 points on the stick and...",
+  "youtube": "https://youtu.be/zvTYNSpJAy0",
+  "upvotes": 108,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/three-sticks",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Assume you are given a stick that is 1 meter in length. Randomly select 2 points on the stick and break it at these 2 points to get 3 pieces. What's the probability that the smallest piece is at most 0.2 meter?",
+      "solution": "We can start by illustrating a diagram indicating where the stick is broken into 3 pieces. We denote the first point as $\\textit{x}$ and the second as $\\textit{y}$. Then, the given length of the 3 pieces is $\\textit{x}$, $\\textit{y-x}$, and $\\textit{1-y}$. We are looking to calculate the $P(min(x, y-x, 1-y) \\leq 0.2)$. This corresponds to the event that the length of the smallest of the 3 pieces, or $\\textit{min(x, y-x, 1-y)}$, is at most 0.2, or less than or equal to 0.2.\n\n![Image](/questions-content/three-sticks/image-1.jpg)\n\nThe first key observation to solving this problem is to recognize that $P(min(x, y-x, 1-y) <= 0.2)$ is equal to $1 - P(x, y-x, 1-y \\geq 0.2)$. This is by the complement rule. The complement to the event upper bounding the minimum, is the event that all are above the minimum. This makes logical sense: the ‘opposite’ of the minimum being less than 0.2 is for all to be above 0.2.\n\nWe can now partition the above sample space visually as such. We start with a $\\textit{1 x 1}$ grid, random variables $\\textit{x}$ and $\\textit{y}$ on their respective axes. We then partition this space in half along the line $\\textit{y=x}$, and restrict our outcome space to the upper half triangle of the square. This is because, by indicating that y is the second or $\\textit{maximum}$ of the two points, we are restricting our outcome space to only points with $y \\geq x$.\n\n![Image](/questions-content/three-sticks/image-2.jpg)\n\n![Image](/questions-content/three-sticks/image-3.jpg)\n\nOnce we’ve defined the outcome space, let’s compute the sub area of this triangle that corresponds to the event $P(x, y-x, 1-y >= 0.2)$. The first condition is that $x \\geq 0.2$. We can partition and reduce the event space accordingly. The second condition is that $1-y \\geq 0.2$, or $y \\leq 0.8$. We can reduce the event space accordingly again. The last condition is that $y-x \\geq 0.2$. However, we notice that the remaining space (the white, center triangle), already satisfies this condition. So we’re left to compute the area of this triangle: $0.4*0.4*0.5 = 0.08$. We now divide the area of the event space, by the area of the outcome space, which we defined above to just be the upper half triangle, or 0.5: $0.08 / 0.5 = 0.16$.\n\n![Image](/questions-content/three-sticks/image-4.jpg)\n\nNow remember that this area was needed to calculate the complement of the desired event, so subtract it from 1: $1 - 0.16$, to get $P(min(x, y-x, 1-y) \\leq 0.2) = 0.84$.\n\nHere is a program demonstrating this solution:\n\n```python\nimport random\n\ndef simulate_trial():\n   x, y = random.uniform(0, 1), random.uniform(0, 1)\n   x, y = min(x, y), max(x, y)\n   sides = [x, y-x, 1-y]\n   return min(sides)\n\nres = []\n\nfor _ in range(1_000_000):\n   val = simulate_trail()\n   res.append(val)\n\nprint(len([i for i in res if i <= 0.2] / len(res)))\n```\n"
+    }
+  ]
+}

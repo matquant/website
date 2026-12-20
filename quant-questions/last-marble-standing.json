@@ -1,0 +1,21 @@
+{
+  "slug": "last-marble-standing",
+  "name": "Last Marble Standing",
+  "id": "09df9302-234a-48da-a360-c11eb8943304",
+  "topic": "Probability",
+  "difficulty": 4,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Josephine has r red marbles, b blue marbles, and g green marbles in an urn...",
+  "youtube": "",
+  "upvotes": 24,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/last-marble-standing",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Josephine has $r$ red marbles, $b$ blue marbles, and $g$ green marbles in an urn. She draws out the marbles one at a time without replacement. Find the probability there is at least one green and one blue marble left in the urn right after the last red marble is selected. Find the probability when $r=10, b=20, g=30$.",
+      "solution": "We can model the process of drawing marbles without replacement as choosing a\nuniformly random permutation of all the marbles.  \n\nLet $R$, $B$, and $G$ denote the sets of red, blue, and green marbles.  \nDefine $\\operatorname{last}(C)$ as the position of the last marble of color $C$\nin the permutation.\n\nWe want the probability that after the last red is drawn, there is at least one\nblue and at least one green remaining.  \n\nEquivalently, we want to avoid the two “bad” events:\n\n$$\nA : \\;\\; \\operatorname{last}(G) < \\operatorname{last}(R),\n\\quad\nB : \\;\\; \\operatorname{last}(B) < \\operatorname{last}(R).\n$$\n\nThus the desired probability is\n$$\n\\Pr(\\text{good}) = 1 - \\Pr(A \\cup B) = 1 - \\Pr(A) - \\Pr(B) + \\Pr(A \\cap B).\n$$\n\n---\n\n$\\text{Step 1. Compute Pr(A)}$\n\nAmong the $r+g$ marbles of colors $R \\cup G$, the final marble is equally likely\nto be any of them. Hence\n$$\n\\Pr(A) = \\Pr(\\text{last of $R \\cup G$ is red}) = \\frac{r}{r+g}.\n$$\n\n$\\text{Step 2. Compute Pr(B)}$\n\nBy the same reasoning,\n$$\n\\Pr(B) = \\frac{r}{r+b}.\n$$\n\n$\\text{Step 3. Compute}$ $\\text{Pr}(A \\cap B)$\n\nBoth $A$ and $B$ occur iff the overall last marble is red (so red’s last is\nafter both blue’s and green’s last). Thus\n$$\n\\Pr(A \\cap B) = \\frac{r}{r+b+g}.\n$$\n\n---\n\n$\\text{General formula:}$\n\n$$\n\\Pr(\\text{at least one blue and one green left after last red})\n= 1 - \\frac{r}{r+g} - \\frac{r}{r+b} + \\frac{r}{r+b+g}.\n$$\n\n---\n\n$\\text{Case r=10, b=20, g=30:}$\n\n$$\n1 - \\frac{10}{10+30} - \\frac{10}{10+20} + \\frac{10}{10+20+30}\n= 1 - \\frac{1}{4} - \\frac{1}{3} + \\frac{1}{6}\n= \\frac{7}{12}.\n$$\n\n$$\n\\boxed{\\tfrac{7}{12}}\n$$\n"
+    }
+  ]
+}

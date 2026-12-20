@@ -1,0 +1,21 @@
+{
+  "slug": "nomadic-manager",
+  "name": "Nomadic Manager",
+  "id": "5ae227b0-cdeb-421c-9b8f-e8bbf63780b0",
+  "topic": "Data Wrangling",
+  "difficulty": 3,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "In New York City, there is a select group of hedge fund managers that cherish any opportunity...",
+  "youtube": "",
+  "upvotes": 5,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/nomadic-manager",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "In New York City, there is a select group of hedge fund managers that cherish any opportunity they get to travel. As a result, they often fly from state to state to conduct business meetings and other managerial activities. \n\nGiven a table of flights that the managers took, find the second flight with the largest travel duration between each pair of cities. Order the flights by the flight id in ascending order.\n\nNote: For any two cities A and B, `(takeoff_location=A, arrival_location=B)` and `(takeoff_location=B, arrival_location=A)` are counted as the same pair of cities.\n\n### Example Output\n\n| id     | takeoff_location | arrival_location  | flight_start | flight_end | \n| ----------- | ----------- | ----------- | ----------- | ----------- |\n| 1 | New York City | Boston | 2023-05-01T12:00:00 | 2023-05-01T16:00:00 |\n| 2 | Seattle | San Francisco | 2023-05-03T1:00:00 | 2023-05-05T6:00:00 |\n| 3 | Orlando | Boston | 2023-05-05T18:00:00 | 2023-05-05T22:00:00 |\n\n### Input Tables\n\n`flights`\n\n| Column Name | Data Type |  \n| ----------- | ----------- | \n| id | bigint |\n| takeoff_location | text | \n| arrival_location | text |\n| plane_id | bigint|\n| flight_start | datetime |\n| fligth_end | datetime |\n",
+      "solution": "The first step in solving this question involves calculating the duration of each flight and creating a key that will be associated with each flight. The rationale for creating the key is to group flights that take place between pairs of cities as one pair, regardless of which city is the arrival city and which city is the takeoff city. For example, we want to count `takeoff = New York`, `arrival = Boston` to be the same as `arrival = New York`, `takeoff = Boston`. The key that accomplishes this just combines the takeoff and arrival cities by placing the city that comes first alphabetically at the start of the key and other city at the end of the key.\n\nNow that we have each flight duration and a key that identifies flights between a certain pair of cities, we can assign a ranking to each flight pair based on the magnitude of its flight duration. Since we want the second longest flight between each pair of cities we filter for the records where the ranking equals 2.\n\n\n```sql\nWITH flight_details AS (\n    SELECT\n        f.*,\n        EXTRACT(EPOCH FROM (f.flight_end - f.flight_start)) AS flight_duration,\n        CASE \n            WHEN f.takeoff_location > f.arrival_location \n            THEN f.takeoff_location || '-' || f.arrival_location\n            ELSE f.arrival_location || '-' || f.takeoff_location\n        END AS flight_key\n    FROM \n        flights f \n), flight_duration_rankings AS (\n    SELECT \n        fd.*,\n        RANK() OVER (PARTITION BY fd.flight_key ORDER BY fd.flight_duration DESC) AS rnk\n    FROM \n        flight_details fd \n)\n\nSELECT \n    fdr.id,\n    fdr.arrival_location,\n    fdr.takeoff_location,\n    fdr.flight_start,\n    fdr.flight_end\nFROM \n    flight_duration_rankings fdr \nWHERE \n    rnk = 2\nORDER BY \n    fdr.id ASC \n```"
+    }
+  ]
+}

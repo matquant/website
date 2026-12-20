@@ -1,0 +1,21 @@
+{
+  "slug": "bank-arbitrage",
+  "name": "Bank Arbitrage",
+  "id": "542af2b1-6919-4bd9-89cb-24a571479481",
+  "topic": "Finance",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "You have a bond and bank account that pay 5% and 3% compounded annually. You are allowed to buy...",
+  "youtube": "",
+  "upvotes": 8,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/bank-arbitrage",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "You have a bond and bank account that pay 5% and 3% compounded annually. You are allowed to buy or borrow the bond (needing to repay it back later). Similarly, you are able to borrow money from the bank (needing to pay the principal and interest at the end) or deposit money into the bank. There is an arbitrage opportunity. How much profit will you receive at the end of 11 year if you have $200 total?",
+      "solution": "To make an arbitrage profit, you'll borrow at the lower bank rate (3%) and invest in the higher-yielding bond (5%), using your \\$200 as collateral, then repay the loan with interest and keep the difference.\n\nWith \\$200 at 3% for 11 years, you owe \\$200*(1.03)^11 ≈ \\$276.85, while your \\$200 invested at 5% earns \\$200*(1.05)^11 ≈ \\$342.07, yielding a net profit of \\$342.07 - \\$276.85 = $\\boxed{65.22}$ at the end of year 11, demonstrating a risk-free gain. "
+    }
+  ]
+}

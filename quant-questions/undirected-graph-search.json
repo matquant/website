@@ -1,0 +1,21 @@
+{
+  "slug": "undirected-graph-search",
+  "name": "Undirected Graph Search",
+  "id": "55a4cdf1-2151-4a64-a841-fc3012c06c38",
+  "topic": "Statistics",
+  "difficulty": 4,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "You are given a complete undirected graph with N>=2 nodes. You first select a uniformly random...",
+  "youtube": "",
+  "upvotes": 14,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/undirected-graph-search",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "You are given a complete undirected graph with $N \\geq 2$ nodes. You first select a uniformly random node to go to, and then each step after, you select to move to any of the nodes (including the one you are presently on) in the graph uniformly at random. Find the expected number of turns that are performed until you visit all of the nodes with $N=100$ and round to the nearest integer.",
+      "solution": "We need to solve for the expected number of steps to visit all nodes in a complete graph with N=100 nodes using a random walk.\n\nThis is a classic problem known as the \"coupon collector problem\" or \"cover time\" for random walks on graphs.\n\nHere's the set up the problem:\n\n- We have a complete graph with N=100 nodes\n- At each step, we move to any node (including current) with probability 1/N\n- We want the expected time to visit all nodes\n- For a complete graph, this is equivalent to the coupon collector problem. At any time, if we've visited k distinct nodes, the probability of visiting a new node on the next step is (N-k)/N.\n\nLet $T_k$ be the expected time to go from having visited $k$ nodes to visiting $k+1$ nodes.\n\n$$\nT_k = N/(N-k)\n$$\n\nThis is because we need on average $N/(N-k)$ trials to get a success with probability $(N-k)/N$.\n\nThe total expected time to visit all N nodes starting from having visited 1 node is:\n- $E[T] = T_1 + T_2 + ... + T_{N-1}$\n- $E[T] = N/N + N/(N-1) + N/(N-2) + ... + N/1$\n- $E[T] = N × (1/N + 1/(N-1) + 1/(N-2) + ... + 1/1)$\n- $E[T] = N × H_N$\n\nwhere $H_N$ is the N-th harmonic number.\n\nFor N=100:\n$$\nH_{100} = 1 + 1/2 + 1/3 + ... + 1/100 \\approx 5.1873\n$$\n\nTherefore\n\n$$\nE[T] = 100 * 5.1873 = 518.74 \\approx \\boxed{519}\n$$\n"
+    }
+  ]
+}

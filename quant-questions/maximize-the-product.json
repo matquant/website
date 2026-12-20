@@ -1,0 +1,26 @@
+{
+  "slug": "maximize-the-product",
+  "name": "Maximize the Product",
+  "id": "94f6f185-7416-4b3c-859b-e93fae4d2a17",
+  "topic": "Probability",
+  "difficulty": 4,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Suppose you roll two fair 6-sided dice. What is the expected value of the product of the two dice...",
+  "youtube": "",
+  "upvotes": 44,
+  "num_parts": 2,
+  "url": "https://openquant.co/questions/maximize-the-product",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Suppose you roll two fair 6-sided dice. What is the expected value of the product of the two dice?",
+      "solution": "$$\nE[D1] = E[D2] = \\frac{1+2+3+4+5+6}6 = 3.5\n$$\n\nSince the two rolls are independent, the expected value of the product is the product of the expected values:\n\n$$\nE[D1\\cdot{D2}] = 3.5 \\cdot 3.5 = 12.25\n$$"
+    },
+    {
+      "name": "Part 2",
+      "question": "Suppose you have the two fair 6-sided dice and you are trying to maximize the product with an optional re-roll. What is the expected value with optimal play?",
+      "solution": "Let $a$ and $b$ be the initial rolls. If we reroll one die, the expected value of that die is $3.5$.\n\nThus, the optimal value for each initial outcome is\n$$\nV(a,b)=\\max(ab,3.5a,3.5b).\n$$\n\nThe optimal strategy is to keep both dice when $ab\\ge 3.5\\max(a,b)$; otherwise, reroll the smaller die.\n\nThe expected value is\n$$\n\\mathbb{E}[V]\n=\\frac{1}{36}\\sum_{a=1}^{6}\\sum_{b=1}^{6}\n\\max(ab,3.5a,3.5b).\n$$\n\nEvaluating the 36 equally likely outcomes gives\n$$\n\\sum_{a=1}^{6}\\sum_{b=1}^{6}\n\\max(ab,3.5a,3.5b)=617.\n$$\n\nTherefore,\n$$\n\\mathbb{E}[V]=\\frac{617}{36}\n\\approx 17.14.\n$$\n\n$$\n\\boxed{\\frac{617}{36}\\approx 17.14}\n$$\n```python\nimport random\nfrom typing import Callable\n\nroll_dice: Callable[[None], int] = lambda: random.randrange(1, 7)\n\nproducts = []\n\nfor i in range(1000000):\n\n    d1 = roll_dice()\n    d2 = roll_dice()\n\n    product = d1 * d2\n\n    if min(d1, d2) < 3.5:\n        reroll = roll_dice()\n        product = max(d1, d2) * reroll\n\n    products.append(product)\n\n#expecting something close to 16.83\nprint(sum(products) / len(products))"
+    }
+  ]
+}

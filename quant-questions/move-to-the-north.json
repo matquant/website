@@ -1,0 +1,21 @@
+{
+  "slug": "move-to-the-north",
+  "name": "Move to the North",
+  "id": "7e9a285a-bda2-442b-9871-4f31a2937420",
+  "topic": "Brainteaser",
+  "difficulty": 4,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "How many points are there on the globe, so that if you walk 1km south, then 1km east and then 1km..",
+  "youtube": "",
+  "upvotes": 15,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/move-to-the-north",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "How many points are there on the globe, so that if you walk 1km south, then 1km east and then 1km north, you reach the place where you started?",
+      "solution": "1. $\\text{North Pole solution:}$ \n\n- If a person starts at the North Pole, walks 1 km south, then 1 km east, then 1 km north, they return to the North Pole. \n- This gives $\\text{one solution}$.\n\n2. $\\text{South Pole latitude circles:}$\n\n- Consider circles of latitude near the South Pole. \n- Let $r$ be the radius of a latitude circle whose circumference $C = 1$ km. \n- If a person starts 1 km north of this circle, walks 1 km south, they reach the circle. \n- Walking 1 km east along this circle brings them back to the same point (since the circumference is 1 km). \n- Walking 1 km north returns them to the starting point. \n- More generally, there are circles where $C = 1/n$ km for $n = 1,2,3,\\dots$; walking 1 km east completes exactly $n$ loops and ends up at the same point. \n\n$\\text{Conclusion:}$\n\n- There is $\\text{one solution at the North Pole}$, and\n- $\\text{infinitely many points near the South Pole}$ (on these special latitude circles) that satisfy the condition.\n"
+    }
+  ]
+}

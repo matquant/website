@@ -1,0 +1,21 @@
+{
+  "slug": "royal-card-game",
+  "name": "Royal Card Game",
+  "id": "b248320c-901b-4cd7-b3de-ef7358e7b55f",
+  "topic": "Probability",
+  "difficulty": 3,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "I give you a shuffled deck of $14$ cards which contain exactly one card from each rank and a Joker..",
+  "youtube": "",
+  "upvotes": 71,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/royal-card-game",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "I give you a shuffled deck of $14$ cards which contain exactly one card from each rank and a Joker. You win $100 if you flip over the King, Queen, & Jack but if at any point you have flipped over the Joker, the game ends and you win nothing.\n\nHow much would you be willing to play this game?",
+      "solution": "The only cards that have an effect on the outcome of the game are the King, Queen, Jack, & Joker so only these $4$ cards need to be considered.\n\nYou lose the game if the Joker comes before any one of these three royal cards, so the probability of you winning is the same as the probability the Joker is selected last among these cards. The probability any $1$ of the $4$ cards is last is $\\frac14$.\n\nYour expected earnings from playing this game is $\\frac14\\cdot100$ so you should be willing to pay up until $\\boxed{25}$ dollars for this game."
+    }
+  ]
+}

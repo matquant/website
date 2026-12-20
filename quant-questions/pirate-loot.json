@@ -1,0 +1,21 @@
+{
+  "slug": "pirate-loot",
+  "name": "Pirate Loot",
+  "id": "20de508f-c960-40b3-a017-01a1ee2763c3",
+  "topic": "Brainteaser",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "5 pirates have looted 100 coins from a tropical island. They must vote on how to divide these ...",
+  "youtube": "",
+  "upvotes": 101,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/pirate-loot",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "5 pirates have looted 100 coins from a tropical island. They must vote on how to divide these coins amongst each other. The voting process is as follows:\n\n- The oldest pirate proposes a split (ex: 20, 20, 20, 20, 20)\n- If the oldest pirate's plan gets at least 50% approval (he can vote for himself), the plan is passed. Otherwise he is executed and the process repeats itself with the next oldest pirate.\n\nThe process will continue until a plan is approved. How many gold coins will the oldest pirate get?\n\nAssume the following:\n\n- All pirates are perfectly rational and place the highest priority on staying alive\n\n- After staying alive, all pirates seek to maximize earnings",
+      "solution": "This problem can be solved by thinking about it recursively. Let's first consider the base case and then build up to the problem description with 5 pirates.\n\nIf there is 1 pirate ($n=1$) he will get all 100 coins.\n\nIf there are 2 pirates ($n=2$) the oldest pirate (denoted as pirate #2) will propose a split in which he gets 100 coins and the other pirate (pirate #1) gets 0 coins. This split is guaranteed to pass because only 50% of the pirates must approve the proposal and the oldest pirate will approve it.\n\nIf there are 3 pirates ($n=3$) the oldest pirate (pirate #3) will propose a split in which he keeps 99 coins and gives 1 coin to the pirate #1. Pirate #1 is incentivized to approve the plan because if he rejects the plan he recognizes that he will be back to the case where $n=2$ in which he gets no coins.\n\nIf there are 4 pirates ($n=4$) the oldest pirate (pirate #4) gives himself 99 coins and gives 1 coin to pirate #2. Pirate #2 is incentivize to approve the plan because if he rejects the plan he recognizes that he will be back to the case where $n=3$ in which he gets no coins.\n\nLastly, if there are 5 pirates ($n=5$) the oldest pirate (pirate #5) gives himself 98 coins and gives 1 coin to pirate #3 and 1 coin to pirate #1. Each of these pirates will get nothing if they do not vote to approve the plan.\n\nTherefore the answer to this problem is $\\boxed{98}$. You may have observed that a pattern emerges in this problem. In each step, the oldest pirate will choose to give coins to the pirates who get no coins in the previous step (until he secures $n/2$ votes)."
+    }
+  ]
+}

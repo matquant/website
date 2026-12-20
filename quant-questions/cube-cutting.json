@@ -1,0 +1,21 @@
+{
+  "slug": "cube-cutting",
+  "name": "Cube Cutting",
+  "id": "e188250a-acd9-4489-910f-0322f87f478f",
+  "topic": "Brainteaser",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "What is the smallest number of cuts required to create 64 unit cubes from a 4 by 4 by 4 unit...",
+  "youtube": "",
+  "upvotes": 22,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/cube-cutting",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "What is the smallest number of cuts required to create 64 unit cubes from a 4 by 4 by 4 unit block of wood?\n",
+      "solution": "Think about cutting the cube in half in any dimension ($x$ for instance). Now you have  2\n  blocks of dimension  2×4×4\n .\n\nThe trick is to rearrange the cubes so we can cut both of them in half at the same time, now in a different direction ( 𝑦\n  for instance)\n\nNow we have  4\n  blocks of dimension  2×2×4\n . Rearrange the cubes again to cut all at the same time to knock down the  𝑧\n  dimension.\n\nNow we have used three cuts and have  8\n  cubes of side length  2\n . Keep this pattern going with three more cuts and we see that  6\n  cuts can be used to create  64\n  unit cubes."
+    }
+  ]
+}

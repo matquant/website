@@ -1,0 +1,21 @@
+{
+  "slug": "equal-rations",
+  "name": "Equal Rations",
+  "id": "7298c8c9-1b2e-4229-a6ae-0cef5d321998",
+  "topic": "Brainteaser",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Josiah, Charles, and Michael live together in a cottage and share everything equally...",
+  "youtube": "",
+  "upvotes": 25,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/equal-rations",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Josiah, Charles, and Michael live together in a cottage and share everything equally. Today, Josiah has brought home five bushels of wheat, Charles has brought home three bushels of wheat, and Michael has brought home none. To compensate, Michael gives \\$8 instead for Josiah and Charles to share. How much more money did Josiah receive than Charles?",
+      "solution": "Since the cottage folk split everything equally, everyone will get $\\frac{8}{3}$ bushels of wheat, including Michael. Of this, Josiah contributes $5-\\frac{8}{3} = \\frac{7}{3}$ and Charles contributes $3 - \\frac{8}{3} = \\frac{1}{3}$ to Michael. Because Michael receives $\\frac{8}{3}$ bushels of wheat in exchange for \\$8, each $\\frac{1}{3}$ bushels costs \\$1. If each $\\frac{1}{3}$ bushel costs \\$1, Josiah receives \\$7 and Charles receives \\$1. Therefore, Josiah receives \\$6 more than Charles."
+    }
+  ]
+}

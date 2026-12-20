@@ -1,0 +1,21 @@
+{
+  "slug": "soccer-practice",
+  "name": "Soccer Practice",
+  "id": "66630c11-2152-4458-a542-6222a6a3ff41",
+  "topic": "Probability",
+  "difficulty": 7,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "You are practicing soccer by taking 100 penalty kicks. Assume that you made the first goal but...",
+  "youtube": "",
+  "upvotes": 31,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/soccer-practice",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "You're practicing soccer by taking 100 penalty kicks. Assume that you have made the first goal but missed the second. For each of the following kicks, the probability that you score is the fraction of goals you've made thus far. For example, if you made 17 goals out of the first 30 attempts, then the probability that you make the 31st goal is $\\frac{17}{30}$. After 100 attempts, including the first two, what is the probability that you score exactly 66 penalty kicks?",
+      "solution": "Let $N=100$. Let $K$ be the total number of goals after $N$ kicks. We are told the outcomes of the first two kicks: goal on kick 1 and miss on kick 2. So after the first two kicks we have $S_2=1$ success and $F_2 =1$ failure. For each subsequent kick $t\\geq3$ the probability of scoring is:\n\n$$\n\\text{Pr(score at t | history)} = \\frac{S_{t-1}}{t-1}\n$$\n\nand the probability of missing is $\\frac{t-1-{S_{t-1}}}{t-1}$\n\nFix any particular sequence of outcomes for kicks $3, 4, ...., N$ that results in a total of $K=k$ goals (including the first goal). This means among the $N-2$ remaining kicks there are exactly $k-1$ additional goals and $N-k-1$ additional misses.\n\nCompute the probability of that specific sequence. The denominator contributes a factor of $∏_{m=2}^{N-1}m = (N-1)!$ (because for each $t$ from $3$ to $N$ we divide by $t-1$; the product of those $(t-1) \\ \\text{is} \\ 2 * 3 ... (N-1) = (N-1)!$).\n\nThe numerator collects factors given by the current counts just before each success or failure. As successes occur one by one, the numerators for the success events (after the first) are exactly the integers\n\n$$\n1, 2, ..., k-1\n$$\n\nso their product is $(k-1)!$. Likewise the numerators for the failure events (after the second) are:\n\n$$\n1, 2, ..., N-k -1\n$$\n\nso their product is $(N-k-1)!$. Therefore the probability of that particular ordered sequence (with the first two outcomes fixed) is:\n\n$$\n\\frac{(k-1)!(N-k-1)!}{(N-1)!}\n$$\n\nHow many different ordered sequences of the remaining $N−2$ kicks give exactly $k−1$ successes? Exactly\n\n$$\n\\begin{pmatrix}\nN-2\\\\\nk-1\n\\end{pmatrix}\n$$\n\nchoices of positions for the $k-1$ successes. Multiplying the per-sequence probability by the number of such sequences gives\n\n$$\n\\Pr(K = k)\n=\\binom{N-2}{k-1}\\cdot\\frac{(k-1)!\\,(N-k-1)!}{(N-1)!}\n=\\frac{(N-2)!}{(N-1)!}\n=\\frac{1}{N-1}.\n$$\n\n\n\nThus $K$ is uniform on the integers $k=1, 2,..., N-1$ (these are exactly the possible totals given the first is a goal and the second a miss). For our case $N=100$ we get:\n\n$$\n\\text{Pr(K=66)} = \\frac{1}{100-1} = \\boxed{\\frac{1}{99}}\n$$"
+    }
+  ]
+}

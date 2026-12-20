@@ -1,0 +1,21 @@
+{
+  "slug": "brownian-motion",
+  "name": "Brownian Motion",
+  "id": "139a7c91-6bd1-493a-910b-6d1222b03ccf",
+  "topic": "Probability",
+  "difficulty": 4,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "What is the probability of Brownian Motion hitting -2 before 1?",
+  "youtube": "",
+  "upvotes": 8,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/brownian-motion",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "What is the probability of Brownian Motion hitting -2 before 1?",
+      "solution": "Denote $p$ as the probability you hit -2 before you hit 1.\n\nFrom symmetry, the probability that the Brownian motion hits $-1$ before it hits $1$ is $1/2$.\n\nWhen you are at $-1$, with probability $1/2$ you hit $-2$ before hitting zero.\n\nNow if you are at zero, then the probability is once again $p$ since the problem has restarted. Therefore,\n\n$$\np = \\frac{1}{2}(\\frac{1}{2} + \\frac{1}{2}p) \\rightarrow 4p-p = 1 \\rightarrow \\boxed{p = \\frac{1}{3}}\n$$"
+    }
+  ]
+}

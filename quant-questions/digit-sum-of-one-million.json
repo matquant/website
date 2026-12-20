@@ -1,0 +1,21 @@
+{
+  "slug": "digit-sum-of-one-million",
+  "name": "Digit Sum of One Million",
+  "id": "e976efab-a7bb-4a07-88d4-c930b04fa653",
+  "topic": "Brainteaser",
+  "difficulty": 4,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Calculate the sum of the digits from 1 to 1 million, inclusive? For example, the sum of the digits..",
+  "youtube": "",
+  "upvotes": 15,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/digit-sum-of-one-million",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Calculate the sum of the digits from 1 to 1 million, inclusive? For example, the sum of the digits of 46 is 10.",
+      "solution": "It’s often easier to count digit contributions.\n\nEvery integer from 0 to 999,999 is a 6-digit string if we allow leading zeros. So in that range we have exactly $10^6 =1,000,000$ numbers, each with 6 digits.\n\nEach of the 6 positions (hundreds of thousands, ten-thousands, …, ones) cycles evenly through 0-9.\n\n- In each position, each digit 0,1,…,9 appears exactly 100,000 times (since 1,000,000 / 10 = 100,000).\n- So the total contribution of that digit position to the digit sum is:\n$$\n(0+1+⋯+9)⋅100,000=45⋅100,000=4,500,000.\n$$\n\n- With 6 digit positions, the grand total from 0 to 999,999 is\n$$\n6⋅4,500,000=27,000,000.\n$$\n\nWe want 1 to 1,000,000 not 0 to 999,999\n- If we take the sum from 0 to 999,999 we get 27,000,000\n- Add the digit sum of 1,000,000 which is 1.\n- Remove the digit sum of 0, which is 0.\n\nSo the final answer is:\n\n$$\n27,000,000 + 1 = \\boxed{27,000,001}\n$$"
+    }
+  ]
+}

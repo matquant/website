@@ -1,0 +1,21 @@
+{
+  "slug": "river-crossing",
+  "name": "River Crossing",
+  "id": "3323840a-d08b-4def-91a5-df39d22432c2",
+  "topic": "Brainteaser",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "A farmer is on his way back from the market, with him he has a fox, a chicken, and some grain. When ",
+  "youtube": "https://youtu.be/8n5ijbIsuLI",
+  "upvotes": 35,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/river-crossing",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "A farmer is on his way back from the market, with him he has a fox, a chicken, and some grain. When he reaches a river crossing he must use a small boat only big enough for him and one other item. Unfortunately, if the fox is left alone with the chicken it will eat it, as will the chicken eat the grain. Explain how the farmer can cross the river.\n",
+      "solution": "This is a classic brain teaser problem. In order to solve this puzzle, the\nfarmer must complete the following steps:\n\n1. Take the chicken and drop it off on the other side of the river.\n2. Return back and this time collect the fox.\n3. Travel across the river and drop off the fox. Pick up the chicken that\n   was left in step 1 and return back.\n4. Drop off the chicken and pick up the grain. Take the grain to the other\n   side of the river.\n5. Return to pick up chicken.\n"
+    }
+  ]
+}

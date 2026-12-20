@@ -1,0 +1,21 @@
+{
+  "slug": "the-dealer's-deck",
+  "name": "The Dealer's Deck",
+  "id": "96d8a033-24e1-49c6-8c09-bf8cde11ad6b",
+  "topic": "Probability",
+  "difficulty": 3,
+  "author": "Ali",
+  "author_link": "",
+  "preview": "You walk into a casino and play a game with the dealer. You and the dealer are each...",
+  "youtube": "",
+  "upvotes": 45,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/the-dealer's-deck",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "You walk into a casino and play a game with the dealer. You and the dealer are each dealt a card from a fair, shuffled deck of 52 cards. If you have a strictly larger number than the dealer you will win, otherwise you will lose. What is the probability that you win?",
+      "solution": "We can solve this question using symmetry. There are three distinct outcomes that define the sample space. Let $E_1$ be the event that your number is larger than the dealer's; $E_2$ be the event that your number is equal to the dealer's; $E_3$ be the event that your number is smaller than the dealer's. By symmetry, $P(E_1) = P(E_3)$, so we only need to find $P(E_2)$. We know that when we are dealt a card, there are 51 cards that the dealer could have, of which only 3 could be of the same number, so $P(E_2) = \\frac{3}{51}$. \n\nSince $\\sum_{\\omega \\in \\Omega} P(\\omega) = 1$, we can solve for $P(E_1)$\n\n\n$$\n\\begin{equation}\n\\sum_{\\omega \\in \\Omega} P(\\omega) = P(E_1) + P (E_2) + P(E_3) = 1 \n\\end{equation}\n$$\n\n$$\n\\begin{equation}\n2P(E_1) + P(E_2) = 1  \n\\end{equation}\n$$\n\n$$\n\\begin{equation}\n2P(E_1) + \\frac{3}{51} = 1\n\\end{equation}\n$$\n\n$$\n\\begin{equation}\nP(E_1) = \\frac{8}{17} \n\\end{equation}\n$$\n\n"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "dice-games-ev",
+  "name": "Dice Games EV",
+  "id": "e081ed7d-c5e4-416a-be5f-9650c238745f",
+  "topic": "Probability",
+  "difficulty": 4,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "You are playing a game where two players each roll two dice. If any one die matches the other ...",
+  "youtube": "",
+  "upvotes": 68,
+  "num_parts": 2,
+  "url": "https://openquant.co/questions/dice-games-ev",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "You are playing a game where two players each throw two dice. If any one die matches the other you win a dollar. If there is no match you lose a dollar. Would you play this game?",
+      "solution": "To determine whether we should play this game we can calculate the expected value of playing and determine whether that value is positive. The probability of getting 0 matches can be calculated as the number of ways we roll 4 unique numbers divided by all possible ways we can roll 4 dice. This would equate to: \n\n$$\n\\begin{equation}P(\\textrm{0 matches}) = \\frac{\\textrm{Number of ways to roll 4 unique dice}}{\\textrm{Total number of ways to roll 4 dice}} = \\frac{6 * 5 * 4 * 3}{6^4} = \\frac{5}{18}\\end{equation}\n$$\n\nTo calculate the expected payoff we can compute:\n\n$$\n\\begin{equation} \\textrm{Expected Payoff} = P(\\textrm{At least 1 match}) * 1 - P(\\textrm{0 matches}) * 1  = \\frac{13}{18} - \\frac{5}{18} = \\boxed{\\frac{8}{18}} \\end{equation}\n$$\n\nSince the expected payoff is positive, I would play this game.\n"
+    },
+    {
+      "name": "Part 2",
+      "question": "You are playing a game where you roll one dice. If the value of the dice roll is even you will get 2 times the value of the roll in dollars. If the value of the dice roll is odd you will get just the value of the dice roll. You are also given the chance to reroll the dice once. How much money do you expect to make by playing this game?",
+      "solution": "For this question, we have to consider two primary cases: the player rolling once and the player rolling twice. We can calculate the expected payoff ($EP$) of the game as: \n\n$$\n\\begin{equation} \\textrm{EP} = EP(\\textrm{game | play once}) \\times P(\\textrm{play once}) + EP(\\textrm{game | play twice}) \\times P(\\textrm{play twice}) \\end{equation}\n$$\n\nLet's break down the equation above into parts. First we'll find $EP(\\textrm{game | play once})$. Since we are rolling a fair dice, each outcome of the dice roll is equally likely (1/6) and the payoffs for rolling an odd number are 1, 3, and 5, while the payoffs for rolling an even number are 4, 8, and 12 (double of 2, 4, and 6). Considering the fact that we are given the ability to reroll the dice, it would only make sense to keep the outcome of the first dice roll if we rolled a 4 or 6 (payoffs of \\$8 and \\$12 respectively). \n\nThe rationale for this stems from calculating the expected payoff if we were to play a game in which we could only roll the dice once. In this case the expected payoff is simply the probability of each dice roll outcome times the corresponding value of each dice roll.\n\n$$\n\\begin{equation} EP(\\textrm{game where you only roll once}) = \\frac{1}{6} \\times (1 + 3 + 5 + 4 + 8 + 12) = \\frac{33}{6} = \\$5.5 \\end{equation}\n$$\n\nSince we know that we have the ability to reroll the dice, we would only want to keep the outcome of our first dice roll if the outcome was greater than $EP(\\textrm{game where you only roll once})$ which only occurs if we roll a 4 or 6.\n\nTherefore, we calculate $EP(\\textrm{game | play once})$ as: \n\n$$\n\\begin{equation} EP(\\textrm{game | play once}) = \\frac{1}{2} \\times (8 + 12) = \\frac{20}{2} = \\$10 \\end{equation}\n$$\n\nNow we need to calculate $EP(\\textrm{game | play twice})$. Recall that if we are on our second attempt of playing the game, this is our last chance to roll the dice. Therefore, the expected payoff is the same as that of the hypothetical game we mentioned earlier where you can only roll the dice once. \n\n$$\n\\begin{equation} EP(\\textrm{game | play twice}) = \\frac{1}{6} \\times (1 + 3 + 5 + 4 + 8 + 12) = \\frac{33}{6} = \\$5.5 \\end{equation}\n$$\n\nThe last part involves figuring out $P(\\textrm{play once})$ and $P(\\textrm{play twice})$. The $P(\\textrm{play once})$ is $1/3$ because we will only play once if we roll a 4 or a 6 which represents two of the six possible outcomes of rolling a fair dice. \n\nSince there are only two choices in the game (play once or play twice), we know that $P(\\textrm{play twice})$ must be the complement of the probability of playing once which would be  $1 - P(\\textrm{play once}) = 1 - 1/3 = 2/3$.\n\nPutting this all together we get: \n\n$$\n\\begin{equation} \\textrm{EP} = 10 \\times 1/3 + 5.5 \\times 2/3 = \\boxed{7} \\end{equation}\n$$\n\n"
+    }
+  ]
+}

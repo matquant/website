@@ -1,0 +1,21 @@
+{
+  "slug": "random-subsets",
+  "name": "Random Subsets",
+  "id": "a9e6c1ac-c886-40c3-8881-e3f102c74d4b",
+  "topic": "Probability",
+  "difficulty": 6,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Subsets A and B are chosen uniformly at random from the collections of all subsets of a set X of...",
+  "youtube": "",
+  "upvotes": 28,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/random-subsets",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Subsets $A$ and $B$ are chosen uniformly at random from the collections of all subsets of a set $X$ of cardinality $5$. What is the probability that $A$ is a subset of $B$?",
+      "solution": "The total number of ordered pairs $(A, B)$ is $2^5 * 2^5 = 2^{10} = 1024$.\n\nFor each element $x$ there are 3 valid choices for how it can appear in $(A, B)$ if we require $A ⊆ B$. So the total number of favorable ordered pairs is $3^5 = 243$.\n\nTo expand on the previous statement, we can think of each element $x$ as either in or not in a subset. So, for subsets $A$ and $B$:\n\n- $x \\in A$ or $x \\notin A$\n- $x \\in B$ or $x \\notin B$\n\nThere's two choices for $A$ and two choices for $B$  which equals 4 total possibilities for this single element. We can represent them as ordered pairs: \n\n$$\n(x \\in A?, x\\in B?) \\in \\{(0,0)\\, (0,1), (1,0), (1,1)\\}\n$$\n\nRemember: $A ⊆ B$ means if x is in $A$, then it must also be in $B$.\n\n- Case $(0, 0)$: x is neither in $A$ nor $B$. Allowed (no conflict)\n- Case $(0, 1)$: x is not in $A$ but is in $B$. Allowed (subset rule is still satisfied)\n- Case $(1, 0)$: x is in $A$ but not in $B$. Not allowed\n- Case $(1, 1)$: x is in $A$ and $B$: Allowed\n\nSo, out of the 4 equally likely patterns, 3 are valid when we require $A ⊆ B$.\n\n\nThus the probability that $A$ is a subset of $B$ is $\\frac{243}{1024}$."
+    }
+  ]
+}

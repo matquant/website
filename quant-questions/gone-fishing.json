@@ -1,0 +1,21 @@
+{
+  "slug": "gone-fishing",
+  "name": "Gone Fishing",
+  "id": "7817c26d-b6f7-4af7-bed1-3517e8b89566",
+  "topic": "Probability",
+  "difficulty": 3,
+  "author": "Shehruz",
+  "author_link": "",
+  "preview": "A bear wants to catch 3 fish from a river. when he has caught $3$ fish, he'll leave. When a fish...",
+  "youtube": "",
+  "upvotes": 78,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/gone-fishing",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "A bear wants to catch $3$ fish from a river. Upon catching 3 fish the bear leaves. When a fish comes, there is a $\\frac12$ chance he'll catch it. What is the probability that the fifth fish will not be caught?",
+      "solution": "The bear will only be fishing for the fifth fish when it has caught $0$, $1$, or $2$ fish out of the first $4$. This is binomial with $p = \\frac12$:\n$$\nP(F) = ({4\\choose0}(\\frac12)^4 + {4\\choose1}(\\frac12)^4 + {4\\choose2}(\\frac12)^4) = \\frac{11}{16}\n$$\n\nWe know the bear will catch the fifth fish half the time when it is fishing for it. This corresponds to the probability $\\frac{11}{16}*\\frac{1}{2}$. However, we are looking to compute the probability that the fifth fish is $not$ caught. The probability the fifth fish is not caught is simply the complement of this event and so we get:\n$$\n1 - (\\frac{11}{16}\\cdot\\frac12) = \\boxed{\\frac{21}{32}}\n$$\n\n```python\nimport random\n\ncatch_fish = lambda: True if random.randint(1, 2) == 1 else False\n\nnum_fifth_fish_caught = 0\nnum_iters = 100_000\nfor i in range(num_iters):\n\n    total_fish = 0\n    for fish in range(4):\n\n        if catch_fish():\n            total_fish += 1\n\n    if total_fish < 3:\n        if catch_fish():\n            num_fifth_fish_caught += 1\n\nprint((num_iters - num_fifth_fish_caught)/num_iters)\n"
+    }
+  ]
+}

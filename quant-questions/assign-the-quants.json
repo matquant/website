@@ -1,0 +1,21 @@
+{
+  "slug": "assign-the-quants",
+  "name": "Assign The Quants",
+  "id": "cc079c69-f837-4fc0-a79f-a543885265cf",
+  "topic": "Discrete Math",
+  "difficulty": 4,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "There are ten employees who must be assigned to various tasks. Three members will be working... ",
+  "youtube": "",
+  "upvotes": 31,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/assign-the-quants",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "There are ten employees who must be assigned to various tasks. Three members will be working as quant researchers, four others will be focusing on quant trading, and the rest will work as quant developers.\n\nBefore you make the groups, two employees come forward and admit that they have no skill in research and should not be working on that team.\n\nGiven this restriction, how many ways can you organize the teams?",
+      "solution": "Given these conditions, we should only focus on the two employees that have restrictions to which team they can work on. Summing the number of ways they can work on different teams with the number of ways they can work on the same team will give us the total number of combinations that fulfill the requirement.\n\nIf they work in different teams, one will be in quant trading and the other will be in quant development. For trading, we have two of the inexperienced research members to select from, and then eight of the other employees to select the remaining traders from. For quant development we have just one experienced member left to select and five of the other employees from which we choose two. The remaining go to quant research. This gives us:\n$$\n\\begin{equation*}\n{2\\choose1}{8\\choose3}\\cdot{1\\choose1}{5\\choose2} \\cdot {3\\choose3} = 1120\n\\end{equation*}\n$$\n\nIf the inexperienced members work on the same team, they can either work together on the quant trading team or quant developer team. If it's the trading team, we select both of the members and two of the eight non-restricted members to be on the trading team. The development team will then get three of the six remaining non restricted members. Rest will go to research. Using similar logic we can count the number of ways we can form teams such that the two research inexperienced members are both on the quant development team, making our total for when they are on the same team:\n\n$$\n\\begin{equation*}\n{2\\choose2}{8\\choose2}\\cdot{6\\choose3}\\cdot {3\\choose3} + \n{2\\choose2}{8\\choose1}\\cdot{7\\choose4}\\cdot {3\\choose3} = 840\n\\end{equation*}\n$$\n\nThe total number of teams arrangments that can be formed is the union of these giving us a final answer of: \n$$\n\\begin{equation*}\n1120 + 840 = \\boxed{1960}\n\\end{equation*}\n$$"
+    }
+  ]
+}

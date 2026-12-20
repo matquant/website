@@ -1,0 +1,21 @@
+{
+  "slug": "hungry-truck-driver",
+  "name": "Hungry Truck Driver",
+  "id": "c7b28365-bea4-4410-a23d-4ee2829fa527",
+  "topic": "Brainteaser",
+  "difficulty": 5,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "A truck driver has been tasked with transporting 3000 apples between towns A and B, ...",
+  "youtube": "",
+  "upvotes": 132,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/hungry-truck-driver",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "A truck driver has been tasked with transporting $3000$ apples between towns $A$ and $B$, which are $1000$ miles apart. However, if the truck driver is driving while there are apples in his truck, he will eat them at a rate of $1$ apple per mile. The truck has a maximum capacity of $1000$ apples at any one time. The driver may deposit apples at any point between $A$ and $B$.\n\nHow can he get the maximum possible number of apples from town $A$ to town $B$?\n",
+      "solution": "We have:\n- Total apples: 3000\n- Truck capacity: 1000\n- Distance: 1000 miles\n- Consumption: 1 apple per mile per load\n\n$\\text{Strategy:}$ Divide the journey into stages, where at each stage we transport apples between two points, reducing total apples gradually. At each stage, the distance we move apples is optimized to minimize consumption.\n\n$\\text{Stage 1:}$ Move 3000 apples, truck capacity 1000\n$$\nk = \\frac{3000}{1000} = 3 \\text{ trips}\n$$\nApples eaten per mile: $2k - 1 = 5$  \nDistance until 2000 apples remain: $5x = 1000 \\implies x = 200$ miles\n\n$\\text{Stage 2:}$ Move 2000 apples, k = 2 trips  \nApples eaten per mile: $2k -1 = 3$  \nDistance until 1000 apples remain: $3y = 1000 \\implies y \\approx 333.33$ miles\n\n$\\text{Stage 3:}$ Move remaining 1000 apples, k = 1 trip  \nApples eaten per mile: $2*1-1 = 1$  \nDistance to town B: $1000 - (200+333.33) \\approx 466.67$ miles  \nApples eaten: 466.67 → Apples delivered: $1000 - 466.67 \\approx 533$\n\n$\\text{Maximum apples delivered:}$ $\\boxed{533}$"
+    }
+  ]
+}

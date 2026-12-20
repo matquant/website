@@ -1,0 +1,21 @@
+{
+  "slug": "orb-draws",
+  "name": "Orb Draws",
+  "id": "ac4cdbcc-b2f5-4b7c-a112-243af0460c38",
+  "topic": "Probability",
+  "difficulty": 3,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "An urn containing 2 red and 1 blue orb is in front of you. At each step...",
+  "youtube": "",
+  "upvotes": 62,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/orb-draws",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "An urn containing 2 red and 1 blue orb is in front of you. At each step, you will take out an orb uniformly at random and replace it with a blue orb, regardless of the color selected. Find the expected amount of draws needed until the urn contains only blue orbs.",
+      "solution": "This question has three states which can only be reached successively. The first state is the starting state, or 2R1B (2 red, 1 blue). From here, if we draw a blue orb, we return to this state. If we draw a red orb, it gets replaced with a blue and we advance to the second state, 1R2B.\n\nThis state exhibits similar behavior. If we draw a blue orb, we return to this state. However, if we draw the last red orb, we exit the game with state 0R3B. \n\nThis problem reduces to the sum of the number of draws to advance from state 1 to state 2 (we'll call $X$), and the number of draws to advance from state 2 to exit (we'll call $Y$). \n\nWe want to solve for the total number of draws to advance from state 1 to exit (we'll call $Z$). We know $Z = X + Y$. We're asked to solve for the $\\mathbb{E}(Z)$, or the sum $\\mathbb{E}(X) + \\mathbb{E}(Y)$. $X$ and $Y$ each follow the geometric distribution with different parameters. $X \\sim Geom(2/3)$ and  $X \\sim Geom(1/3)$. This conclusion was drawn from the fact that for each random variable X and Y, we are calculating the number of draws until we observe our first success (in this case, a success is marked by drawing a red marble). \n\nFrom here, we can calculate the expectation of each geometric random variable by taking the inverse of its parameter $p$, $\\mathbb{E}[Geom(p)] = \\frac{1}{p}$. \n$$ \n\\mathbb{E}(Z) = \\mathbb{E}(X) + \\mathbb{E}(Y)\n\\newline\n\\mathbb{E}(Z) = \\mathbb{E}(Geom(\\frac{2}{3}) + \\mathbb{E}(Geom(\\frac{1}{3})\n\\newline\n\\mathbb{E}(Z) = \\frac{3}{2} + 3\n\\newline\n\\mathbb{E}(Z) = \\frac{9}{2}\n$$\n\n```python\nimport random\n\ndef simulate_trial():\n    urn = [0, 0, 1] # 0 = red, 1 = blue\n    count = 0\n    while urn != [1, 1, 1]:\n        sample = random.choice(urn)\n        if sample == 0:\n            urn.remove(0)\n            urn.append(1)\n        count += 1\n    \n    return count\n\nres = []\n\nfor i in range(1_000_000):\n    res.append(simulate_trial())\n\nprint(sum(res) / 1000000)\n```"
+    }
+  ]
+}

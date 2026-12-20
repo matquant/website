@@ -1,0 +1,21 @@
+{
+  "slug": "lucky-bubble",
+  "name": "Lucky Bubble",
+  "id": "d0e9ea9b-2eac-4d9d-8743-a86e3ee9eb99",
+  "topic": "Probability",
+  "difficulty": 3,
+  "author": "Ali",
+  "author_link": "",
+  "preview": "Steven received an array of size n filled with a random permutation of the numbers...",
+  "youtube": "",
+  "upvotes": 61,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/lucky-bubble",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Steven received an array of size $n$ filled with a random permutation of the numbers $1,2,3\\dots,n$. He performs one pass of the bubble sort algorithm and the array becomes sorted. What is the probability of this happening?",
+      "solution": "In total there are $n!$ possible permutations of $n$ numbers and we want only the permutations that end up in a sorted array after a single pass of the bubble sort algorithm. \n\nA single pass runs $n-1$ operations that could be encoded as a $0$ (no swap) or $1$ (swap), leaving a total of $2^{n-1}$ possible swap combinations for the last pass of the bubble sort algorithm.\n\nTo get the probability, we divide this number by the total number of permutations:\n\n$$\n\\begin{equation}\nP(\\textrm{Sorted after one pass}) = \\frac{2^{n-1}}{n!}\n\\end{equation}\n$$"
+    }
+  ]
+}

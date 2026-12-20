@@ -1,0 +1,21 @@
+{
+  "slug": "trailing-zeros",
+  "name": "Trailing Zeros",
+  "id": "6ed36c66-5c92-4901-b052-44b7de102abb",
+  "topic": "Brainteaser",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "How many trailing zeros are there in 100!",
+  "youtube": "",
+  "upvotes": 9,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/trailing-zeros",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "How many trailing zeros are there in 100!",
+      "solution": "A trailing zero occurs with each factor of 10, and so we know that every pair of 2 and 5 will give a trailing zero. Intuitively, the frequency of 2 in the prime factorization of 100! is far greater than the frequency of 5, and thus the number of 5s limits and determines the number of trailing zeros. \n\nAmong the numbers 1, 2, ..., 100, there are 20 numbers that are divisible by 5 (5, 10, ..., 100). Among these numbers, 4 are divisible by 5 twice (25, 50, 75, 100). Therefore, the frequency of 5 is 24, and thus there are $\\boxed{24}$ trailing zeros in 100!."
+    }
+  ]
+}

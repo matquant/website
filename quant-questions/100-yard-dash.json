@@ -1,0 +1,21 @@
+{
+  "slug": "100-yard-dash",
+  "name": "100-Yard Dash",
+  "id": "72f92717-e638-4dee-a988-401514b48763",
+  "topic": "Discrete Math",
+  "difficulty": 6,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "There are six runners in the 100-yard dash. How many ways are there for...",
+  "youtube": "",
+  "upvotes": 38,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/100-yard-dash",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "There are six runners in the 100-yard dash. How many ways are there for three medals to be awarded if ties are possible? \n\n(The runner or runners who finish with the fastest time receive gold medals, the runner or runners who finish with exactly one runner ahead receive silver medals, and the runner or runners who finish with exactly two runners ahead receive bronze medals.)",
+      "solution": "This question reduces to counting the number of ways in which final assignments can take place. Let's begin by enumerating the possible medals awarded.\n\n1) We could have the most simple case, where only gold medals are awarded.\n2) We could have the case where only gold and silver medals are awarded.\n3) We could have the case where gold and bronze medals are awarded.\n4) Lastly, we could have the case where all gold, silver, and bronze medals are awarded. \n\nLet's now begin to count the number of ways in which each case could occur.\n\n1: If only gold medals are awarded, then there must have been a tie for first place. Furthermore, since no silver or bronze medals are awarded, this further stipulates that the number of people who tied for first must either be 3, 4, 5, or 6 (this would ensure no other medals are awarded). We can count the number of ways to choose these many people from the total by the following sum: \n$$\n{6 \\choose{3}} + {6 \\choose{4}} + {6 \\choose5} + {6 \\choose6} = 42\n$$\n\n2: We next have the case where gold and silver medals are awarded. In order for this case to occur, however, there can only be $one$ gold medalist, and the remaining people must tie for second (otherwise, if we had multiple gold medalists, it would be impossible to have a silver medalist). Furthermore, amongst the remaining people who tie for second, we $must$ have at least two of them (otherwise, if there's only one, we'd have a bronze medalist as well). We can count the number of ways using the product rule for each subcase:\n$$\n{6 \\choose1}*[{5 \\choose2} + {5 \\choose3} + {5 \\choose4} + {5 \\choose5}] = 156\n$$\n\n3: We now have the case where gold and bronze medals are awarded. Note that in order for this to happen, exactly two gold medals must be awarded, and at least one person must be awarded a bronze (we can have multiple people tie for bronze). This can happen as such:\n$$\n{6 \\choose2}*[{4 \\choose1} + {4 \\choose2} + {4 \\choose3} + {4 \\choose4}] = 225\n$$\n\n4: Lastly, we have the case where gold, silver, and bronze medals are awarded. This can happen if exactly one person is awarded the gold, exactly one silver is awarded, and at least one person gets bronze (just as above, we can have multiple people tie for bronze).\n$$\n{6 \\choose1}{5 \\choose1}*[{4 \\choose1} + {4 \\choose2} + {4 \\choose3} + {4 \\choose4}] = 450\n$$\n\nEach of these cases is distinct, they can't occur at the same time. So summing over the possible ways each can occur gives us the total number of ways the medals can be awarded.\n\n$$\n42 + 156 + 225 + 450 = \\boxed{873}\n$$"
+    }
+  ]
+}

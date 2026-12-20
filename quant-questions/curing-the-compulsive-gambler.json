@@ -1,0 +1,21 @@
+{
+  "slug": "curing-the-compulsive-gambler",
+  "name": "Curing the Compulsive Gambler",
+  "id": "7b3f9687-3fd1-46ac-a25e-34806c14965c",
+  "topic": "Probability",
+  "difficulty": 3,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Mr. Brown always bets a dollar on the number 13 at roulette against the advice of Kind Friend...",
+  "youtube": "",
+  "upvotes": 10,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/curing-the-compulsive-gambler",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Mr. Brown always bets a dollar on the number 13 at roulette against the advice of Kind Friend. To help cure Mr. Brown of playing roulette, Kind Friend always bets Brown $20 at even money that Brown will be behind at the end of 36 plays. How is the cure working? \n\n(Most American roulette wheels have 38 equally likely numbers. If the player's number comes up, he is paid 35 times his stake and gets his original\nstake back; otherwise he loses his stake.)",
+      "solution": "If Mr. Brown wins once in 36 turns, he is even with the casino. His probability of losing all 36 time is $(\\frac{37}{38})^{36} \\approx 0.383$. In a single turn his expectation is:\n\n$$\n35 (\\frac{1}{38}) - 1(\\frac{37}{38}) = -\\frac{2}{38} (\\text{dollars})\n$$\n\nand in 36 turns\n\n$$\n- \\frac{2(36)}{38} \\approx -1.89 (\\text{dollars})\n$$\n\nAgainst Kind Friend, Mr.Brown has an expectation of \n\n$$\n20(0.617) - 20(0.383) \\approx 4.68 (\\text{dollars})\n$$\n\nAnd so all told Mr.Brown gains $4.68 - 1.89 = 2.79$ dollars per 36 trials; he is finally making money at roulette. Possibly Kind Friend will be cured first. Of course, when Brown loses all 36, he is out $56, which may jolt him a bit.\n"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "dice-game-1",
+  "name": "Dice Game 1",
+  "id": "533495fb-8c19-482b-908d-7e8c4989cac6",
+  "topic": "Probability",
+  "difficulty": 3,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Two players take turns rolling two six-sided dice. Player A goes first, followed by player B ...",
+  "youtube": "",
+  "upvotes": 241,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/dice-game-1",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Two players take turns rolling two six-sided dice. Player A goes first, followed by player B. If player A rolls a sum of 6, they win. If player B rolls a sum of 7, they win. If neither rolls their desired value, the game continues until someone wins. What is the probability that player A wins?\n",
+      "solution": "To begin, let's start by considering the probability of rolling a sum of 6 with two dice and the probability of rolling a sum of 7 with two dice.\n\nWe can roll a six in the following ways: 1&5, 5&1, 2&4, 4&2, 3&3. Since there are 36 total ways to roll two dice, the probability of rolling a sum of 6 is $\\frac{5}{36}$. We can do the same for rolling a sum of 7. A seven can be rolled in the following ways: 1&6, 6&1, 2&5, 5&2, 3&4, 4&3. This gives us the probability of rolling a sum of 7 as $\\frac{6}{36} = \\frac{1}{6}$.\n\nBased on this information, you may be inclined to believe that player B will win the game because the probability of rolling a 7 is larger than the probability of rolling a 6. However, there's one important part of this problem that you must remember - player A goes first. Therefore, we want to investigate whether the advantage of going first offsets the lower probability associated with rolling a sum of 6.\n\nPlayer A can win the game in the following ways:\n\n1. Player A rolls a sum of 6 on their first roll.\n2. Player A fails to roll a sum of 6 on their first roll, then player B fails to roll a sum of 7, and then player A rolls a sum of 6.\n\nNote that pattern #2 can continue indefinitely as long as player A eventually rolls a sum of 6 before player B rolls a sum of 7. In essence, there is a sequence of events that take place with some $k$ number of failures until we encouter the first success of player A rolling a 6. The process we just described can be modeled by the geometric distribution.\n\nLet $p$ be the probability of rolling a sum of 6 with two dice and let $r$ be the probability of rolling a sum of 7 with two dice. Then we can express the probability of the event as: $(1-p)^k(1-r)^kp$\n\nwhere $k = 0,1,2,3....$. We can sum these probabilities to get the probability that player A wins:\n\n$\\sum_{k=0}^{\\inf}(1-p)^k(1-r)^kp = \\frac{p}{1-(1-p)(1-r)} = \\frac{p}{p+r-pr}$\n\nSince $p=\\frac{5}{36}$ and $r=\\frac{1}{6}$ (we calculated these values above), this equals $\\frac{30}{61} \\approx 0.49$. Therefore, this game just slightly favors player B.\n\nHere is a python simulation of the result we just observed:\n\n```python\nimport random\nfrom typing import Callable\n\nrandom.seed(42)\n\nroll_dice: Callable[[None], int] = lambda: random.randrange(1, 7, 1)\n\ndef play_game() -> bool:\n    \"\"\"Returns a boolean indicating whether player A won\"\"\"\n    pa_turn = True\n    while True:\n        dice_roll_sum = roll_dice() + roll_dice()\n        if pa_turn and dice_roll_sum == 6:\n            return True\n        if not pa_turn and dice_roll_sum == 7:\n            return False\n        pa_turn = not pa_turn\n\niterations = 10_000\npa_win_prob = sum([play_game() for _ in range(iterations)]) / iterations\nprint(f\"The probability of Player A winning is {pa_win_prob}\")\n```\n"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "ten-floor-building",
+  "name": "Ten Floor Building",
+  "id": "ea4a98a7-1084-4cfd-a69d-b2ca0fa3480b",
+  "topic": "Probability",
+  "difficulty": 4,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "A building has 10 floors above the basement. If 12 people get into an elevator ...",
+  "youtube": "https://youtu.be/6_7MqWDt9lU",
+  "upvotes": 283,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/ten-floor-building",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "A building has 10 floors above the basement. If 12 people get into an elevator at the basement, and each chooses a floor at random to get out, independently of the others, at how many floors do you expect the elevator to make a stop to let out one or more of these 12 people?\n",
+      "solution": "We can solve this problem through the use of indicator random variables. For a quick recap, indicator random variables are often used to decompose a larger random variable, into smaller, binary constituents. The application of binary random variables in this problem would be breaking down the 10 floors into solitary floors.\n\nFor example, let $\\textit{S}$ be the random variable indicating the number of floors the elevator stopped at. The question is asking for the expectation of $\\textit{S}$, or $\\mathbb{E}[S]$. However, we can break down $\\textit{S}$ into the sum of 10 indicator random variables; we’ll denote them $X_1 … X_{10}$. Each $X_i$ is an indicator random variable for floor $\\textit{i}$. To elaborate, if one of the 12 people gets off on floor 3, then $X_3 = 1$. If nobody gets off on floor 8, then $X_8 = 0$.\n\nThis problem then reduces to finding the $\\mathbb{E}[S] = \\mathbb{E}[X_1 + … + X_{10}] = \\mathbb{E}[X_1] + … + \\mathbb{E}[X_{10}]$ (by Linearity of Expectation). We now need to compute the $\\mathbb{E}[X_i], \\forall i \\in [1 … 10]$. However, due to symmetry (each floor is indistinguishable from the other and has identical distribution) we can simply solve for $\\mathbb{E}[X_i]$ for a generic $\\textit{i}$ (and the sum $\\mathbb{E}[S]$ becomes $10*\\mathbb{E}[X_i]$ since all $X_i$ are equivalent random variables in distribution).\n\nThe expectation of an indicator random variable is equal to the probability of the random variable equalling 1 (this conclusion follows from the definition of expectation). So the problem reduces to finding $\\mathbb{P}(X_i = 1)$. Stated verbally, this is asking for the probability that someone (at least 1) gets off at floor $\\textit{i}$.\n\nWe can solve for this expression using the complement rule. $\\mathbb{P}(X_i = 1) = 1 - \\mathbb{P}(X_i = 0)$. $\\mathbb{P}(X_i = 0)$ is the probability that nobody gets off on floor $\\textit{i}$. The probability that a single person does not get off on floor $\\textit{i}$ is $\\frac{9}{10}$ (he/she chooses any floor except floor $\\textit{i}$). Therefore, since all 12 people choose floors with equal likelihood and independently of each other, the probability that all 12 people choose not to get off at floor $\\textit{i}$ is $\\frac{9}{10}^{12}$.\n\nTherefore, $\\mathbb{P}(X_i = 1) = 1 - \\mathbb{P}(X_i = 0) = 1 - \\frac{9}{10}^{12}$. Cascading upwards, this means $\\mathbb{E}[X_i] = 1 - \\frac{9}{10}^{12}$. And this means $\\mathbb{E}[S] = 10 * \\mathbb{E}[X_i] = 10 * (1 - \\frac{9}{10}^{12}) \\approx 7.17$. So the elevator is expected to stop at around 7 of the 10 floors to drop off the 12 people.\n\nHere is a python program that illustrates this solution:\n\n```python\nimport random\n\ndef simulate_trial() -> int:\n    # each of the 12 people pick a random floor between 1 and 10\n    floors = [random.randint(1, 10) for _ in range(12)]\n\n    # count the number of unique floors the elevator must stop at\n    return len(set(floors))\n\n# list of the number of floors the elevator stopped at for each trial\nres = [simulate_trial() for _ in range(10_000)]\n\n# compute the average, or expected number of floors the elevator needed to stop at over all 10,000 trials\nprint(sum(res) / len(res))\n```\n"
+    }
+  ]
+}

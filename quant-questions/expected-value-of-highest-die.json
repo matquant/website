@@ -1,0 +1,21 @@
+{
+  "slug": "expected-value-of-highest-die",
+  "name": "Expected Value of Highest Die",
+  "id": "182e20f5-926e-4264-b9c2-49421e9ec03f",
+  "topic": "Probability",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "You roll two dice and select the one with the highest roll. What is the expected value of the die...",
+  "youtube": "",
+  "upvotes": 119,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/expected-value-of-highest-die",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "You roll two dice and select the one with the highest roll. What is the expected value of the die you selected?",
+      "solution": "Let's take a look at the probabilities of different maxes.\n\nFor your maximum value to be $1$, both of your rolls must have been $1$. There is $1$ way to do this out of the $36$ total outcomes. $P(max = 1) = \\frac1{36}$\n\nFor your max to be $2$, we can only roll $1's$ and $2's$. This gives us $2$ options for each roll totalling to $4$. However, we must subtract the case where the highest roll is $1$, leaving us with $3$ ways for our max to be $2$.  \n$P(max = 2) = \\frac{4-1}{36} = \\frac{3}{36}$\n\nWe can use a similar process to calculate $P(max = 3) = \\frac{9 - 3 - 1}{36} = \\frac5{36}$\n\nYou can continue using this process to calculate $P(max = n)$ or notice the pattern forming: $P(max = n) = P(max = (n-1)) + \\frac2{36}$\n\n$P(max = 4) = \\frac{7}{36}$\n\n$P(max = 5) = \\frac{9}{36}$\n\n$P(max = 4) = \\frac{11}{36}$\n\n$E(max) = \\sum{P(max = n)\\cdot N = \\frac1{36}}\\cdot1 + \\frac{3}{36}\\cdot2+ \\frac{5}{36}\\cdot3+ \\frac{7}{36}\\cdot4+ \\frac{9}{36}\\cdot5+ \\frac{11}{36}\\cdot6 $\n\n$E(max) = \\frac{161}{36}$"
+    }
+  ]
+}

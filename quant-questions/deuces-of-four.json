@@ -1,0 +1,21 @@
+{
+  "slug": "deuces-of-four",
+  "name": "Deuces of Four",
+  "id": "9e275318-df4a-47be-a80b-b863d8593aef",
+  "topic": "Discrete Math",
+  "difficulty": 3,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Raj and Rachel are playing a special game of tennis with the following rules...",
+  "youtube": "",
+  "upvotes": 37,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/deuces-of-four",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Raj and Rachel are playing a special game of tennis with the following rules:\n\n1) Scoring starts at 0, when someone wins a point, their score goes up by 1 (thus after the first point, the score is either 1-0 or 0-1).\n2) If a player gets 4 points before the other player, they win, $unless$ the score was 3-3 (deuce). If it was a deuce, a player has to win by two points to win the game.\n\nHow many ways are there to get to a score of 4-4?",
+      "solution": "This is an interesting question which asks us to consider various game possibilities. Well, actually, really only 1. The only way for the game to reach a score of 4-4 is if at some point the game was tied up at 3-3. Let's think about this fact logically. If, say, Raj reached 4 before Rachel reached 3 (like a score of 4-2), the game would end and Rachel would never have a chance to reach 4 points. The same is true with scores of 4-1 and 4-0, and of course, is true if Rachel is the one ahead.\n\nThis leads us to the conclusion that both players must reach 3 points each. Let's count the number of valid ways this could happen. In total, there are 6 points scored. We can think of them as slots. Of these 6, 3 of them are going to either Rachel or Raj. To get the total number of ways we could assign 3 of the 6 slots to either Rachel or Raj, we can use $6 \\choose 3$. We are choosing which three of the six points to assign to either player. \n\nSo, there are $6 \\choose 3$ ways to reach a score of 3-3. But how about 4-4? From here, the question is, dare I say, trivial. From 3-3 we can reach 4-4 two ways: either Rachel scores then Raj scores, or Raj scores then Rachel scores. This means there are two ways to reach 4-4 from 3-3. \n\nCombing these results gives us a total number of ways to reach a score of 4-4 as: \n\n$$\n\\boxed{{6 \\choose 3} * 2}\n$$"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "pay-the-meter",
+  "name": "Pay the Meter",
+  "id": "7bf1cac1-959f-432e-bbf1-43ce4dab3f52",
+  "topic": "Probability",
+  "difficulty": 3,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "You are attempting to pay 1 dollar for parking at a parking meter that only accepts real quarters...",
+  "youtube": "",
+  "upvotes": 25,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/pay-the-meter",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "You are attempting to pay 1 dollar for parking at a parking meter that only accepts real quarters. Upon inserting a fake quarter, the meter will reset back to $0.00. If you have an infinitely packed pouch where 40% of the coins are fake quarters.\n\nHow many coins do you expect to insert before the meter has been fully paid?",
+      "solution": "You need four consecutive real quarters (each real with a probability of $p=0.6$); a fake resets the meter to $0$. So this is the waiting time for $r=4$ consecutive successes in $\\text{Bernoulli(p)}$ trials.\n\nA known result:\n\n$$\nE[T_r] = \\frac{1-p^r}{(1-p)p^r}\n$$\n\nPlugging, $p=0.6$, $r=0.4$:\n\n$$\nE[T_4] = \\frac{(1-0.6^4)}{(1-0.6)0.6^4} = \\frac{1-0.1296}{0.4 * 0.1296} \\approx \\boxed{16.79}\n$$\n"
+    }
+  ]
+}

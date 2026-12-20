@@ -1,0 +1,21 @@
+{
+  "slug": "rainbow-trains",
+  "name": "Rainbow Trains",
+  "id": "81b92493-c9af-4856-80cd-ba45ad9a1d6a",
+  "topic": "Probability",
+  "difficulty": 2,
+  "author": "Ali",
+  "author_link": "",
+  "preview": "There are three train cars: a blue one, a red one, and a green one. This train has a...",
+  "youtube": "",
+  "upvotes": 37,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/rainbow-trains",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "There are three train cars: a blue one, a red one, and a green one. This train has a conductor whose job it is to disconnect the train cars in the back and put them in the front. They can do this as many or as few times as they want. If the three train cars are randomly ordered, what is the probability that the conductor can rearrange it into rainbow order? (Note: Here, rainbow order means red, then green, then blue)",
+      "solution": "Let us denote the colors 1, 2, and 3 such that a correct rainbow ordering of the cars is 123. There are $3!$ ways to order the three cars, and of those orders, only three preserve the rainbow order of the cars: 123, 231, and 312. Thus, the probability that the conductor can rearrange the order of the cars into rainbow order is: \n\n$$\n\\begin{equation}\n\\frac{3}{3!} = \\frac{1}{2}\n\\end{equation}\n$$"
+    }
+  ]
+}

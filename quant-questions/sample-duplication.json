@@ -1,0 +1,21 @@
+{
+  "slug": "sample-duplication",
+  "name": "Sample Duplication",
+  "id": "f287a8dc-8cbd-40ba-8c20-b9d9c85eaa59",
+  "topic": "Statistics",
+  "difficulty": 2,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "You are in a research lab in a tropical rainforest and are studying the relationship between...",
+  "youtube": "",
+  "upvotes": 32,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/sample-duplication",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "You are in a research lab in a tropical rainforest and are studying the relationship between temperature and the growth of Cacao trees. Assume you have 50 data points and find a correlation coefficient of 0.75. You decide to duplicate your 50 data points and re-calculate the correlation coefficient. How much did the correlation increase?",
+      "solution": "Recall that the equation for correlation is defined as:\n\n$$\nr = \\frac{\\sum{(x_i - \\bar{x})(y_i - \\bar{y})}}{\\sqrt{\\sum{(x_i - \\bar{x})^2\\sum(y_i - \\bar{y})^2}}}\n$$\n\nNotice that doubling the original sample will not change the value of $\\bar{y}$ or $\\bar{x}$ and therefore will not change the correlation coefficient. Therefore, the correlation will not increase."
+    }
+  ]
+}

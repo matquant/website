@@ -1,0 +1,21 @@
+{
+  "slug": "divisible-by-37",
+  "name": "Divisible by 37",
+  "id": "ea270a48-33e6-4e58-b1d6-e415a176097b",
+  "topic": "Brainteaser",
+  "difficulty": 5,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "Let x be a 5 digit integer in the form 37abc such that 37abc, 37bca, and 37cab are all divisible...",
+  "youtube": "",
+  "upvotes": 1,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/divisible-by-37",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Let $x$ be a 5 digit integer in the form $37abc$ such that $37abc$, $37bca$, and $37cab$ are all divisible by 37. How many possible values of $x$ are there?",
+      "solution": "\n$\\boxed{\\text{There are 28 possible values of} \\ x}$\n\nLet the digits be $a$,$b$,$c$. Since 37,000 is divisible by 37, the three divisibility conditions become\n\n$$ \n26a+10b+c\\equiv 0\\pmod{37},\n$$\n\n$$ \n26b+10c+a\\equiv 0\\pmod{37}, \n$$\n\n$$ \n26c+10a+b\\equiv 0\\pmod{37}. \n$$\n\nSubtracting the first two equations gives\n\n$$ \n25(a-b)+9(b-c)\\equiv 0\\pmod{37}. \n$$\n\nLet $d=a−b$ and $e=b−c$. Since $d,e∈[−9,9]$, the congruence becomes\n\n$$ \n25d+9e\\equiv0\\pmod{37} \\quad\\Longrightarrow\\quad d\\equiv10e\\pmod{37}. \n$$\n\nThe possible pairs (d,e) are\n\n$$ \n(0,0),\\ (3,-7),\\ (4,3),\\ (7,-3),\\ (-3,-4),\\ (-4,7),\\ (4,-7). \n$$\n\nFor each pair, the original divisibility condition is automatically satisfied, and we count the possible values of $c$ that keep all three digits between 0 and 9.\n\n$$\n\\begin{array}{c|c}\n(d,e) & \\text{Number of valid } c \\text{ values} \\\\\n\\hline\n(0,0) & 10 \\\\\n(3,-7) & 3 \\\\\n(4,3) & 3 \\\\\n(7,-3) & 3 \\\\\n(-3,-4) & 3 \\\\\n(-4,7) & 3 \\\\\n(4,-7) & 3\n\\end{array}\n$$\n\nThus,\n\n$$ \n10+6(3)=\\boxed{28} \n$$"
+    }
+  ]
+}

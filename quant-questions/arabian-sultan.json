@@ -1,0 +1,21 @@
+{
+  "slug": "arabian-sultan",
+  "name": "Arabian Sultan",
+  "id": "e42a3c69-d552-4309-9c96-598d8390df08",
+  "topic": "Brainteaser",
+  "difficulty": 2,
+  "author": "Ali",
+  "author_link": "",
+  "preview": "Once upon a time, an Arabian sultan captured 50 wise men and kept them...",
+  "youtube": "",
+  "upvotes": 40,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/arabian-sultan",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Once upon a time, an Arabian sultan captured 50 wise men and kept them in separate rooms. Every minute, the sultan would call one prisoner into his room where he would have a glass rested on the table in front of him. The wise men could choose to turn the glass over or do nothing.\n\nThe only way for the wise men to be released was if one of them correctly stated that they have all been called to the sultan at least once. If the statement was wrong, every wise man would be executed. Before the wise men were imprisoned in separate rooms, they were allowed to communicate only once.\n\nDoes there exist a strategy that the wise men can use to ensure that everyone has been called by the sultan at least once before making the statement?",
+      "solution": "The strategy would be as follows. The wise men would designate one spokesman (the person to make the statement) out of the 50 men, and the remaining 49 men would act symmetrically. The strategy would involve having each of the 49 wise men flip the glass upside down the **first time** they see it facing up. The spokesman would flip the glass facing up each time he sees it facing down. After the 49th flip, the spokesman can declare that all wise men have been called. "
+    }
+  ]
+}

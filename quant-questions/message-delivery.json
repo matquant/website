@@ -1,0 +1,21 @@
+{
+  "slug": "message-delivery",
+  "name": "Message Delivery",
+  "id": "56179ee6-8f16-4767-a134-b730c592bdfe",
+  "topic": "Brainteaser",
+  "difficulty": 3,
+  "author": "OpenQuant",
+  "author_link": "",
+  "preview": "You need to communicate with your colleague in Greenwich via a messenger service...",
+  "youtube": "",
+  "upvotes": 17,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/message-delivery",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "You need to communicate with your colleague in Greenwich via a messenger service. Your documents are sent in a padlock box. Unfortunately the messenger service is not secure, so anything inside an unlocked box will be lost (including any locks you place inside the box) during the delivery. The high-security padlocks you and your colleague each use have only one key which the person placing the lock owns. How can you securely send a document to your colleague?",
+      "solution": "If you have a document to deliver, clearly you cannot deliver it in an unlocked box. So the first step is to deliver it to Greenwich in a locked box. Since you are the person who has the key to that lock, your colleague cannot open the box to get the document. Somehow you need to remove the lock before he can get the document, which means the box should be sent back to you before your colleague can get the document.\n\nSo what can he do before he sends back the box? He can place a second lock on the box, which he has the key to! Once the box is back to you, you remove your own lock and send the box back to your colleague. He opens his own lock and gets the document. "
+    }
+  ]
+}

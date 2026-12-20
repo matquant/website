@@ -1,0 +1,21 @@
+{
+  "slug": "more-heads",
+  "name": "More Heads",
+  "id": "a915912c-00fe-4ba4-b1dc-81456e7eb3f5",
+  "topic": "Probability",
+  "difficulty": 8,
+  "author": "Shehruz",
+  "author_link": "",
+  "preview": "Alice and Bob each have a coin and flip it until they get a heads. If Bob flipped his coin more...",
+  "youtube": "",
+  "upvotes": 128,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/more-heads",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "Alice and Bob each have a coin and flip it until they get a heads. If Bob flipped his coin more times than Alice, what is the expected number of times Alice flipped her coin?",
+      "solution": "Let's denote $A$ as the number of times Alice flips her coin and $B$ the number of times Bob flips his coin. We are given the condition $A < B$. Upon finding $P(A < B)$ we can form our conditional expectations. By symmetry $P(A < B) = P(B < A)$ so we see that:\n$$\nP(A < B) = \\frac{1 - P(A =B)}2\n$$\nThere is a $\\frac12\\cdot\\frac12$ chance both coins are flipped once,  $\\frac14\\cdot\\frac14$ twice,  $\\frac18\\cdot\\frac18$ three times and so on. Thus,\n$$\nP(A = B) = \\frac14+\\frac1{16}+\\frac1{64}...\n$$\n$$\n\\rightarrow 4P(A = B) = 1 + \\frac14+\\frac1{16}+\\frac1{64}...\n$$\nSubtracting the top from bottom we see:\n$$\n3P(A = B) = 1\n$$\n$$\n\\rightarrow P(A = B) = \\frac13\n$$\nUsing this we compute:\n$$\nP(A < B) = \\frac{1 - \\frac13}2 = \\frac13\n$$\n\nWe can now compute $P(A = n | A < B)$. If Alice flips her coin once, we know that she must get a heads on the first flip and Bob must get a tails on his first flip. If she flips her coin twice, she gets a heads followed by tails and Bob gets tails for his first two flips and so on. Our conditional expectations:\n$$\nE[A | A < B] = \\frac{\\frac12\\cdot\\frac12}{\\frac13}(1) + \\frac{\\frac14\\cdot\\frac14}{\\frac13}(2) + \\frac{\\frac18\\cdot\\frac18}{\\frac13}(3)... = \\frac34(1) + \\frac3{16}(2) + \\frac3{64}(3)...\n$$\n$$\n= \\frac34(1) + \\frac3{16}(2) + \\frac3{64}(3)...\n$$\n\nWe can compute $4E[A | A < B] - E[A | A < B]$ as:\n$$\n4E[A | A < B] = 3(1) + \\frac3{4}(2) + \\frac3{16}(3) + \\frac3{64}(4)...\n$$\n$$\n4E[A | A < B] - E[A | A < B] = 3E[A | A < B] = 3 + \\frac34 + \\frac3{16} + \\frac3{64}...\n$$\nSimilarly we compute:\n$$\n12E[A | A < B] = 12 + 3 + \\frac34 + \\frac3{16} + \\frac3{64}...\n$$\n$$\n12E[A | A < B] - 3E[A | A < B] = 9E[A | A < B] = 12\n$$\n$$\n\\Longrightarrow E[A | A < B] = \\boxed{\\frac43}\n$$\n\n```python \nimport random\n\nflip_coin = lambda: True if random.randint(1,2) == 1 else False\n\nalice_flip_counts = []\nnum_iters = 100_000\nfor i in range(num_iters):\n\n    alice_flips = 0\n    while(True):\n\n        bob_flips_heads = flip_coin()\n        if bob_flips_heads:\n            break\n\n        alice_flips += 1\n\n        alice_flips_heads = flip_coin()\n        if alice_flips_heads:\n            alice_flip_counts.append(alice_flips)\n            break\n\n#expecting close to 4/3\nprint(sum(alice_flip_counts) / len(alice_flip_counts))"
+    }
+  ]
+}

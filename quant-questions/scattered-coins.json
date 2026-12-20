@@ -1,0 +1,21 @@
+{
+  "slug": "scattered-coins",
+  "name": "Scattered Coins",
+  "id": "7b3fe812-606b-4ddf-81e2-df04e0b5f6d4",
+  "topic": "Brainteaser",
+  "difficulty": 3,
+  "author": "Ali",
+  "author_link": "",
+  "preview": "You are standing in a room in which the floor is scattered with 1000 coins. Out of those coins...",
+  "youtube": "",
+  "upvotes": 52,
+  "num_parts": 1,
+  "url": "https://openquant.co/questions/scattered-coins",
+  "parts": [
+    {
+      "name": "Part 1",
+      "question": "You are standing in a room in which the floor is scattered with 1000 coins. Out of those coins, 980 have tails facing up and the remaining 20 have heads facing up. Your task is to separate the coins into two piles. Can you ensure that both piles have an equal number of heads facing up? You are not allowed to touch the coins to determine their side, but you can flip as many coins as you'd like.",
+      "solution": "Let's assume that we begin by separating the coins into two piles. The first pile has $n$ coins and the second pile has $1000-n$ coins. If $m$ is the number of coins in pile 1 with heads facing up, then $20-m$ is the number of heads in pile 2 that we need to have heads facing up. This also means that there are $n-m$ coins in the first pile with a tails facing up.\n\nIf we were to flip all coins in the first pile, all heads become tails and all tails become heads. As a result, the first pile will have $n-m$ heads and $m$ tails. So to start, we need to make the number of heads in the first pile equal to the number of heads in the second pile: $n-m = 20-m$. The solution to this equation is $n=20$.\n\nTherefore, if we take 20 coins at random and turn them all over, the number of heads facing up in the pile with 20 coins should be the same as the number of heads facing up in the pile with 980 coins.\n\n"
+    }
+  ]
+}
