@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAT Newsroom</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2300274C'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23FFCB05' font-family='Georgia'>M</text></svg>">
+<style>
+  :root {
+    --navy: #00274C;
+    --navy-2: #0A3A6B;
+    --blue: #FFCB05;
+    --blue-soft: #FFF4CE;
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --ink: #1c2733;
+    --muted: #6b7a8c;
+    --line: #e2e8f0;
+    --green: #1a8f5c;
+    --green-soft: #e3f5ec;
+    --amber: #b97d10;
+    --amber-soft: #fdf3df;
+    --red: #c0392b;
+    --red-soft: #fdeae7;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { font-family: var(--sans); background: var(--bg); color: var(--ink); }
+  button { font-family: inherit; cursor: pointer; }
+  input, textarea { font-family: inherit; }
+  .hidden { display: none !important; }
+
+  /* ---------- gate ---------- */
+  #gate {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 55%, #1E4C8F 100%);
+  }
+  .gate-card {
+    background: var(--card); border-radius: 16px; padding: 44px 40px; width: 380px;
+    box-shadow: 0 24px 60px rgba(4, 16, 30, .45); text-align: center;
+  }
+  .gate-logo {
+    width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 16px;
+    background: var(--navy); color: var(--blue); font-family: Georgia, serif;
+    font-size: 34px; display: flex; align-items: center; justify-content: center;
+  }
+  .gate-card h1 { font-size: 22px; margin-bottom: 6px; }
+  .gate-card p { color: var(--muted); font-size: 13px; margin-bottom: 26px; }
+  .gate-card input {
+    width: 100%; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 10px;
+    font-size: 15px; outline: none; transition: border-color .15s;
+  }
+  .gate-card input:focus { border-color: var(--navy); }
+  .gate-card button {
+    width: 100%; margin-top: 14px; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--navy); color: #fff; font-size: 15px; font-weight: 600; transition: background .15s;
+  }
+  .gate-card button:hover { background: var(--navy-2); }
+  .gate-err { color: var(--red); font-size: 13px; margin-top: 12px; min-height: 16px; }
+
+  /* ---------- shell ---------- */
+  #app { display: flex; flex-direction: column; height: 100vh; }
+  .topbar {
+    display: flex; align-items: center; gap: 14px; padding: 0 22px; height: 58px;
+    background: var(--navy); color: #fff; flex-shrink: 0;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; letter-spacing: .2px; }
+  .brand .logo {
+    width: 30px; height: 30px; border-radius: 8px; background: rgba(255,255,255,.12);
+    color: var(--blue); font-family: Georgia, serif; font-size: 17px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .brand small { color: var(--blue); font-weight: 500; font-size: 12px; }
+  .topbar .spacer { flex: 1; }
+  .btn {
+    border: 0; border-radius: 9px; padding: 9px 16px; font-size: 13.5px; font-weight: 600;
+    background: var(--blue-soft); color: var(--navy); transition: filter .15s, background .15s;
+    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  }
+  .btn:hover { filter: brightness(.96); }
+  .btn.primary { background: var(--blue); color: var(--navy); }
+  .btn.ghost { background: rgba(255,255,255,.12); color: #fff; }
+  .btn.danger { background: var(--red-soft); color: var(--red); }
+  .btn.small { padding: 6px 11px; font-size: 12.5px; border-radius: 7px; }
+
+  /* ---------- archive ---------- */
+  #archiveView { flex: 1; overflow-y: auto; padding: 30px 26px 60px; }
+  .archive-inner { max-width: 860px; margin: 0 auto; }
+  .archive-head { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+  .archive-head h2 { font-size: 22px; }
+  .count-pill { background: var(--blue-soft); color: var(--navy); border-radius: 99px; padding: 3px 11px; font-size: 12.5px; font-weight: 600; }
+  .filters { display: flex; gap: 8px; margin: 16px 0 20px; }
+  .chip {
+    border: 1.5px solid var(--line); background: var(--card); color: var(--muted);
+    border-radius: 99px; padding: 6px 15px; font-size: 13px; font-weight: 600; transition: all .15s;
+  }
+  .chip.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .news-row {
+    display: flex; align-items: center; gap: 16px; background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; padding: 15px 18px; margin-bottom: 10px; transition: box-shadow .15s, border-color .15s;
+  }
+  .news-row:hover { box-shadow: 0 3px 14px rgba(14, 42, 71, .08); border-color: #d3dde8; }
+  .status-chip {
+    border: 0; border-radius: 99px; padding: 6px 13px; font-size: 12px; font-weight: 700;
+    letter-spacing: .3px; min-width: 84px; text-align: center; transition: all .15s;
+  }
+  .status-chip.draft { background: var(--amber-soft); color: var(--amber); }
+  .status-chip.sent  { background: var(--green-soft); color: var(--green); }
+  .status-chip:hover { filter: brightness(.95); cursor: pointer; }
+  .news-main { flex: 1; min-width: 0; cursor: pointer; }
+  .news-title { font-size: 15.5px; font-weight: 650; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .news-meta { color: var(--muted); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row-actions { display: flex; gap: 7px; }
+  .empty {
+    text-align: center; color: var(--muted); padding: 70px 0; font-size: 14.5px;
+    background: var(--card); border: 1.5px dashed var(--line); border-radius: 14px;
+  }
+  .empty b { color: var(--ink); }
+
+  /* ---------- editor ---------- */
+  #editorView { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  .editor-bar {
+    display: flex; align-items: center; gap: 12px; padding: 12px 20px;
+    background: var(--card); border-bottom: 1px solid var(--line); flex-shrink: 0; flex-wrap: wrap;
+  }
+  #titleInput {
+    flex: 1; min-width: 200px; font-size: 17px; font-weight: 650; border: 1.5px solid transparent;
+    border-radius: 9px; padding: 8px 12px; background: transparent; outline: none; transition: all .15s;
+  }
+  #titleInput:hover, #titleInput:focus { border-color: var(--line); background: var(--bg); }
+  .save-note { color: var(--muted); font-size: 12.5px; min-width: 64px; text-align: right; }
+  .split { flex: 1; display: flex; min-height: 0; }
+  .pane { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .pane-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+    color: var(--muted); padding: 9px 18px; background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  #bodyInput {
+    flex: 1; border: 0; outline: none; resize: none; padding: 20px 22px;
+    font-family: var(--mono); font-size: 13.5px; line-height: 1.65; color: var(--ink); background: var(--card);
+  }
+  .preview-pane { background: #e8ecf2; border-left: 1px solid var(--line); }
+  .preview-scroll { flex: 1; overflow-y: auto; padding: 26px 16px; }
+
+  /* toast */
+  #toast {
+    position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--navy); color: #fff; padding: 11px 20px; border-radius: 10px;
+    font-size: 13.5px; font-weight: 600; opacity: 0; pointer-events: none; transition: all .25s; z-index: 99;
+    box-shadow: 0 10px 30px rgba(4,16,30,.35);
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 860px) {
+    .split { flex-direction: column; }
+    .preview-pane { border-left: 0; border-top: 1px solid var(--line); }
+    #bodyInput { min-height: 220px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ AUTH GATE (placeholder — swap for DB-backed auth later) ============ -->
+<div id="gate">
+  <div class="gate-card">
+    <div class="gate-logo">M</div>
+    <h1>MAT Newsroom</h1>
+    <p>Newsletter drafting &amp; archive for Michigan Algorithmic Traders</p>
+    <input type="password" id="gatePw" placeholder="Password" autocomplete="current-password">
+    <button id="gateBtn">Enter</button>
+    <div class="gate-err" id="gateErr"></div>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="app" class="hidden">
+  <div class="topbar">
+    <div class="brand"><div class="logo">M</div> MAT Newsroom <small>· MAT · University of Michigan</small></div>
+    <div class="spacer"></div>
+    <button class="btn ghost" id="logoutBtn">Log out</button>
+  </div>
+
+  <!-- archive -->
+  <div id="archiveView">
+    <div class="archive-inner">
+      <div class="archive-head">
+        <h2>Newslist</h2>
+        <span class="count-pill" id="countPill"></span>
+        <div class="spacer"></div>
+        <button class="btn primary" id="newBtn">+ New newsletter</button>
+      </div>
+      <div class="filters">
+        <button class="chip on" data-f="all">All</button>
+        <button class="chip" data-f="draft">Not sent</button>
+        <button class="chip" data-f="sent">Sent</button>
+      </div>
+      <div id="newsList"></div>
+    </div>
+  </div>
+
+  <!-- editor -->
+  <div id="editorView" class="hidden">
+    <div class="editor-bar">
+      <button class="btn small" id="backBtn">← Archive</button>
+      <span class="save-note" id="issueTag"></span>
+      <input id="titleInput" placeholder="Newsletter title">
+      <button class="status-chip draft" id="statusChip" title="Click to toggle sent / not sent">DRAFT</button>
+      <span class="save-note" id="saveNote"></span>
+      <button class="btn small" id="copyBtn">⧉ Copy Brevo HTML</button>
+      <button class="btn small" id="dlBtn">↓ Download</button>
+      <button class="btn small danger" id="delBtn">Delete</button>
+    </div>
+    <div class="split">
+      <div class="pane">
+        <div class="pane-label">Editor — markdown</div>
+        <textarea id="bodyInput" spellcheck="false"></textarea>
+      </div>
+      <div class="pane preview-pane">
+        <div class="pane-label">Live preview — email as Brevo will render it</div>
+        <div class="preview-scroll"><div style="display:flex;justify-content:center;"><div id="preview" style="max-width:560px;width:100%;"></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+"use strict";
+/* ================= CONFIG ================= */
+const CONFIG = {
+  // shortcut: password is client-side only; swap for DB-backed sessions when the database lands
+  gatePassword: "mat-officers",
+  sampleName: "Charles",           // used in previews & test copies in place of {{ contact.FIRSTNAME }}
+  storeKey: "mat_newsroom_v1",
+};
+
+/* ================= AUTH SEAM (replace with DB adapter later) ================= */
+const Auth = {
+  key: "mat_newsroom_authed",
+  isAuthed: () => sessionStorage.getItem(Auth.key) === "1",
+  verify: (pw) => pw === CONFIG.gatePassword,
+  login: () => sessionStorage.setItem(Auth.key, "1"),
+  logout: () => sessionStorage.removeItem(Auth.key),
+};
+
+/* ================= STORE SEAM (localStorage now — swap object for a DB adapter later) ================= */
+const Store = {
+  _read() { try { return JSON.parse(localStorage.getItem(CONFIG.storeKey)) || []; } catch { return []; } },
+  _write(rows) { localStorage.setItem(CONFIG.storeKey, JSON.stringify(rows)); },
+  list() { return Store._read().sort((a, b) => b.updatedAt - a.updatedAt); },
+  get(id) { return Store._read().find(r => r.id === id) || null; },
+  put(doc) {
+    const rows = Store._read();
+    const i = rows.findIndex(r => r.id === doc.id);
+    doc.updatedAt = Date.now();
+    if (i >= 0) rows[i] = doc; else rows.push(doc);
+    Store._write(rows);
+    return doc;
+  },
+  remove(id) { Store._write(Store._read().filter(r => r.id !== id)); },
+  nextIssue() { return Store._read().reduce((m, r) => Math.max(m, r.issue || 0), 0) + 1; },
+};
+
+/* ============ EMAIL TEMPLATE ============ */
+// Branded wrapper: bodyHtml is the rendered markdown; Brevo personalization is preserved on export.
+function emailHtml(bodyHtml, opts = {}) {
+  const first = opts.exportMode ? "{{ contact.FIRSTNAME }}" : CONFIG.sampleName;
+  const dateStr = opts.dateStr || new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }).toUpperCase();
+  const issueLine = opts.issue ? `ISSUE #${opts.issue} · ${dateStr} · TEAM MEMBERS ONLY` : `${dateStr} · TEAM MEMBERS ONLY`;
+  return `<html><body style="margin:0;padding:24px;background:#f7f3e4;font-family:Arial,Helvetica,sans-serif;color:#1a1a1a;">
+<div style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:10px;overflow:hidden;border:1px solid #e8e1cb;">
+  <div style="height:6px;background:#FFCB05;"></div>
+  <div style="background:#00274C;padding:22px 28px;">
+    <div style="color:#FFCB05;font-size:21px;font-weight:bold;letter-spacing:.5px;">MICHIGAN ALGORITHMIC TRADERS</div>
+    <div style="color:#FFCB05;font-size:11px;margin-top:7px;letter-spacing:1.2px;font-weight:bold;">${issueLine}</div>
+    <div style="color:#FFCB05;opacity:.62;font-size:11px;margin-top:4px;">Internal newsletter — not for distribution outside the club</div>
+  </div>
+  <div style="padding:28px;">
+    <p style="margin:0 0 14px;font-size:15px;line-height:1.6;">Hi ${first},</p>
+${bodyHtml}
+    <p style="margin:18px 0 0;font-size:15px;line-height:1.6;">Go Blue,<br><b>The MAT Officer Team</b></p>
+    <div style="background:#00274C;border-radius:10px;padding:18px;text-align:center;margin-top:20px;">
+      <img src="https://zyrxun.github.io/mat-newsroom/mat-logo.png?v=2" width="185" alt="Michigan Algorithmic Traders" style="width:185px;display:block;margin:0 auto;">
+    </div>
+  </div>
+  <div style="background:#00274C;padding:14px 28px;text-align:center;">
+    <div style="color:#B9C7DC;font-size:11px;line-height:1.5;">
+      For MAT team members only — please don't forward outside the club.<br>
+      Michigan Algorithmic Traders · University of Michigan · Ann Arbor
+    </div>
+  </div>
+</div>
+</body></html>`;
+}
+
+/* ============ MARKDOWN (tiny, HTML-escaped, inline-styled for email) ============ */
+function esc(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function inlineMd(t) {
+  return t
+    .replace(/\*\*(.+?)\*\*/g, "<b style='color:#1a1a1a;'>$1</b>")
+    .replace(/\*(.+?)\*/g, "<i>$1</i>")
+    .replace(/\[(.+?)\]\(((?:https?|mailto):[^\s)]+)\)/g, "<a href='$2' style='color:#00274C;font-weight:bold;'>$1</a>")
+    .replace(/`([^`]+)`/g, "<code style='background:#f0f2f5;border-radius:4px;padding:1px 5px;font-size:13px;'>$1</code>");
+}
+function mdToEmailHtml(md) {
+  const out = [];
+  let list = null; // 'ul' | 'ol'
+  const closeList = () => {
+    if (!list) return;
+    out.push(`    </${list}>`);
+    list = null;
+  };
+  for (const raw of md.replace(/\r\n/g, "\n").split("\n")) {
+    const line = raw.trimEnd();
+    if (!line.trim()) { closeList(); continue; }
+    const h = line.match(/^(#{1,3})\s+(.*)/);
+    if (h) {
+      closeList();
+      const size = { 1: "22px", 2: "17px", 3: "15px" }[h[1].length];
+      out.push(`    <p style="margin:18px 0 10px;font-size:${size};font-weight:bold;color:#00274C;">${inlineMd(esc(h[2]))}</p>`);
+      continue;
+    }
+    const ul = line.match(/^[-*]\s+(.*)/);
+    const ol = line.match(/^\d+[.)]\s+(.*)/);
+    if (ul || ol) {
+      const want = ul ? "ul" : "ol";
+      if (list !== want) { closeList(); out.push(`    <${want} style="margin:0 0 14px;padding-left:22px;">`); list = want; }
+      out.push(`      <li style="margin:0 0 6px;font-size:15px;line-height:1.6;">${inlineMd(esc((ul || ol)[1]))}</li>`);
+      continue;
+    }
+    closeList();
+    out.push(`    <p style="margin:0 0 14px;font-size:15px;line-height:1.6;">${inlineMd(esc(line))}</p>`);
+  }
+  closeList();
+  return out.join("\n");
+}
+
+/* ================= APP STATE ================= */
+const $ = (id) => document.getElementById(id);
+let currentId = null;
+let filter = "all";
+let saveTimer = null;
+let toastTimer = null;
+
+function toast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 1900);
+}
+
+function fmtDate(ts) {
+  return new Date(ts).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+}
+
+/* ---------- gate ---------- */
+function tryLogin() {
+  if (Auth.verify($("gatePw").value)) {
+    Auth.login();
+    $("gate").classList.add("hidden");
+    $("app").classList.remove("hidden");
+    renderArchive();
+  } else {
+    $("gateErr").textContent = "Wrong password — try again.";
+    $("gatePw").value = "";
+  }
+}
+$("gateBtn").onclick = tryLogin;
+$("gatePw").addEventListener("keydown", (e) => { if (e.key === "Enter") tryLogin(); });
+$("logoutBtn").onclick = () => { Auth.logout(); location.reload(); };
+
+/* ---------- archive ---------- */
+function filtered() {
+  const rows = Store.list();
+  return filter === "all" ? rows : rows.filter(r => r.status === filter);
+}
+function renderArchive() {
+  const rows = filtered();
+  const all = Store.list();
+  $("countPill").textContent = `${rows.length} newsletter${rows.length === 1 ? "" : "s"} · ${all.filter(r => r.status === "sent").length} sent`;
+  const box = $("newsList");
+  box.innerHTML = "";
+  if (!rows.length) {
+    box.innerHTML = `<div class="empty">Nothing here yet.<br><b>Click “+ New newsletter”</b> to draft your first MAT newsletter.</div>`;
+    return;
+  }
+  for (const r of rows) {
+    const row = document.createElement("div");
+    row.className = "news-row";
+    const sentBit = r.status === "sent" ? ` · sent ${fmtDate(r.sentAt)}` : "";
+    row.innerHTML = `
+      <button class="status-chip ${r.status}" data-id="${r.id}" title="Click to toggle sent / not sent">${r.status === "sent" ? "SENT" : "NOT SENT"}</button>
+      <div class="news-main" data-id="${r.id}">
+        <div class="news-title">${r.issue ? "#" + r.issue + " · " : ""}${esc(r.title || "Untitled")}</div>
+        <div class="news-meta">created ${fmtDate(r.createdAt)}${sentBit}</div>
+      </div>
+      <div class="row-actions">
+        <button class="btn small" data-edit="${r.id}">Edit</button>
+        <button class="btn small danger" data-del="${r.id}">Delete</button>
+      </div>`;
+    box.appendChild(row);
+  }
+  box.querySelectorAll(".status-chip").forEach(el => el.onclick = (e) => { e.stopPropagation(); toggleSent(el.dataset.id); });
+  box.querySelectorAll(".news-main").forEach(el => el.onclick = () => openEditor(el.dataset.id));
+  box.querySelectorAll("[data-edit]").forEach(el => el.onclick = () => openEditor(el.dataset.edit));
+  box.querySelectorAll("[data-del]").forEach(el => el.onclick = () => removeNewsletter(el.dataset.del));
+}
+function toggleSent(id) {
+  const r = Store.get(id);
+  if (!r) return;
+  r.status = r.status === "sent" ? "draft" : "sent";
+  r.sentAt = r.status === "sent" ? Date.now() : null;
+  Store.put(r);
+  if (currentId === id) syncEditorChip(r);
+  renderArchive();
+  toast(r.status === "sent" ? "Marked as sent ✓" : "Marked as not sent");
+}
+function removeNewsletter(id) {
+  const r = Store.get(id);
+  if (!r) return;
+  if (!confirm(`Delete “${r.title || "Untitled"}”? This can't be undone.`)) return;
+  Store.remove(id);
+  if (currentId === id) showArchive();
+  renderArchive();
+  toast("Deleted");
+}
+document.querySelectorAll(".filters .chip").forEach(el => el.onclick = () => {
+  filter = el.dataset.f;
+  document.querySelectorAll(".filters .chip").forEach(c => c.classList.toggle("on", c === el));
+  renderArchive();
+});
+
+/* ---------- editor ---------- */
+const TEMPLATE_BODY = `*(Sections below are a starting point — delete whatever this issue doesn't need.)*
+
+## 📄 Research Papers
+- **"Paper title"** (authors, venue) — one line on why it matters
+- **"Paper title"** — one-line takeaway and a [link](https://)
+
+## 💼 Jobs & Internships
+- Role — firm — deadline/apply-by — [link](https://)
+
+## 📰 News
+- What happened and why it matters to the club
+
+## 📅 Events
+- **Event name** — date/time — location — who should come
+
+## 🔗 Resources
+- New in the [resource drive](https://) this week
+
+## 📍 Next Meeting
+**Day, Date · Time · Room**
+Agenda: what we'll cover, what to bring.`;
+
+function newNewsletter() {
+  const doc = {
+    id: "n_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+    title: "",
+    body: TEMPLATE_BODY,
+    status: "draft",
+    issue: Store.nextIssue(),
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    sentAt: null,
+  };
+  Store.put(doc);
+  openEditor(doc.id);
+  toast("New newsletter created");
+}
+function openEditor(id) {
+  const r = Store.get(id);
+  if (!r) return;
+  if (!r.issue) { r.issue = Store.nextIssue(); Store.put(r); }
+  currentId = id;
+  $("archiveView").classList.add("hidden");
+  $("editorView").classList.remove("hidden");
+  $("titleInput").value = r.title;
+  $("bodyInput").value = r.body;
+  $("issueTag").textContent = "Issue #" + r.issue;
+  syncEditorChip(r);
+  $("saveNote").textContent = "";
+  renderPreview();
+  document.title = (r.title || "Untitled") + " · MAT Newsroom";
+}
+function syncEditorChip(r) {
+  const chip = $("statusChip");
+  chip.textContent = r.status === "sent" ? "SENT ✓" : "NOT SENT";
+  chip.className = "status-chip " + r.status;
+}
+function currentDoc() {
+  const r = Store.get(currentId);
+  if (!r) return null;
+  r.title = $("titleInput").value;
+  r.body = $("bodyInput").value;
+  return r;
+}
+function scheduleSave() {
+  $("saveNote").textContent = "editing…";
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveNow, 600);
+}
+function saveNow() {
+  const r = currentDoc();
+  if (!r) return;
+  Store.put(r);
+  $("saveNote").textContent = "saved ✓";
+}
+$("titleInput").oninput = () => { scheduleSave(); document.title = ($("titleInput").value || "Untitled") + " · MAT Newsroom"; };
+$("bodyInput").oninput = () => { scheduleSave(); renderPreview(); };
+$("statusChip").onclick = () => toggleSent(currentId);
+$("backBtn").onclick = () => { saveNow(); showArchive(); };
+$("newBtn").onclick = newNewsletter;
+$("delBtn").onclick = () => removeNewsletter(currentId);
+function curIssue() { const r = Store.get(currentId); return r ? r.issue : null; }
+$("copyBtn").onclick = () => {
+  const r = currentDoc();
+  const html = emailHtml(mdToEmailHtml(r.body), { exportMode: true, issue: curIssue() });
+  copyText(html).then(ok => toast(ok ? "Brevo HTML copied — paste into Brevo's campaign editor" : "Copy failed — use Download instead"));
+};
+$("dlBtn").onclick = () => {
+  const r = currentDoc();
+  const blob = new Blob([emailHtml(mdToEmailHtml(r.body), { exportMode: true, issue: curIssue() })], { type: "text/html" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = (r.title || "newsletter").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".html";
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+
+function renderPreview() {
+  $("preview").innerHTML = emailHtml(mdToEmailHtml($("bodyInput").value), { issue: curIssue() });
+}
+function showArchive() {
+  currentId = null;
+  $("editorView").classList.add("hidden");
+  $("archiveView").classList.remove("hidden");
+  document.title = "MAT Newsroom";
+  renderArchive();
+}
+
+/* ---------- clipboard ---------- */
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(() => true).catch(() => fallbackCopy(text));
+  return Promise.resolve(fallbackCopy(text));
+}
+function fallbackCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch { ok = false; }
+  ta.remove();
+  return ok;
+}
+
+/* ---------- self-test (?selftest=1) ---------- */
+function selfTest() {
+  const results = [];
+  const eq = (name, got, want) => results.push([name, JSON.stringify(got) === JSON.stringify(want), got]);
+  // markdown: escaping
+  eq("esc", esc("<b>&"), "&lt;b&gt;&amp;");
+  // markdown: heading + bold + list + paragraph
+  const html = mdToEmailHtml("# T\n**b** text\n\n- one\n- two\n\nplain");
+  eq("md heading", html.includes("font-size:22px;font-weight:bold"), true);
+  eq("md bold", html.includes("<b style='color:#1a1a1a;'>b</b>"), true);
+  eq("md ul", /<ul[^>]*>.*one.*two.*<\/ul>/s.test(html), true);
+  eq("md para", html.includes(">plain</p>"), true);
+  eq("md xss", mdToEmailHtml("<script>").includes("&lt;script&gt;"), true);
+  // md: ol + link + code
+  const h2 = mdToEmailHtml("1. first\n2. second\n\n[site](https://x.y)\n\n`c`");
+  eq("md ol", /<ol[^>]*>/.test(h2), true);
+  eq("md link", h2.includes("href='https://x.y'"), true);
+  eq("md mailto", mdToEmailHtml("[r](mailto:a@b.c)").includes("href='mailto:a@b.c'"), true);
+  eq("md code", h2.includes("<code"), true);
+  // template: personalization preserved on export, sampled in preview
+  eq("tpl export merge tag", emailHtml("<p>x</p>", { exportMode: true }).includes("{{ contact.FIRSTNAME }}"), true);
+  eq("tpl preview sample", emailHtml("<p>x</p>").includes(CONFIG.sampleName), true);
+  // store CRUD on a scratch key
+  const oldKey = CONFIG.storeKey;
+  CONFIG.storeKey = "mat_newsroom_selftest";
+  localStorage.removeItem(CONFIG.storeKey);
+  const d = { id: "t1", title: "A", body: "b", status: "draft", createdAt: 1, updatedAt: 1, sentAt: null };
+  Store.put(d);
+  Store.put({ ...d, title: "B" });
+  eq("store update", Store.get("t1").title, "B");
+  Store.remove("t1");
+  eq("store delete", Store.get("t1"), null);
+  // issue numbering
+  eq("nextIssue empty", Store.nextIssue(), 1);
+  Store.put({ id: "a", issue: 1 }); Store.put({ id: "b", issue: 3 });
+  eq("nextIssue max+1", Store.nextIssue(), 4);
+  Store.remove("a"); Store.remove("b");
+  // template: members-only notice + logo always present
+  const tplHtml = emailHtml("<p>x</p>", { exportMode: true, issue: 2 });
+  eq("tpl members only", tplHtml.includes("TEAM MEMBERS ONLY"), true);
+  eq("tpl logo", tplHtml.includes("mat-logo.png"), true);
+  CONFIG.storeKey = oldKey;
+  // report
+  const fails = results.filter(r => !r[1]);
+  const line = `SELFTEST ${results.length - fails.length}/${results.length} passed` + (fails.length ? " — FAILED: " + fails.map(f => f[0] + " → " + JSON.stringify(f[2]).slice(0, 80)).join(" | ") : "");
+  console.log(line);
+  document.title = line;
+  const el = document.createElement("pre");
+  el.style.cssText = "position:fixed;top:0;left:0;right:0;z-index:999;background:#fff;color:#000;padding:20px;font-size:13px;margin:0;";
+  el.textContent = line;
+  document.body.appendChild(el);
+}
+if (new URLSearchParams(location.search).get("selftest") === "1") selfTest();
+
+/* ---------- boot ---------- */
+if (Auth.isAuthed()) {
+  $("gate").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  renderArchive();
+}
+</script>
+</body>
+</html>
