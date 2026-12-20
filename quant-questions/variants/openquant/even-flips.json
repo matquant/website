@@ -1,0 +1,14 @@
+{
+  "slug": "even-flips",
+  "name": "Even Flips",
+  "topic": "Probability",
+  "difficulty": 5,
+  "changed": "The stopping condition was changed from two consecutive identical faces to three consecutive identical faces (HHH or TTT).",
+  "variant_question": "Paul flips a fair coin until he obtains three consecutive heads or three consecutive tails for the first time. Find the probability Paul flips the coin an even number of times.",
+  "solution": "Let $N$ be the total number of flips and track the current run of equal faces. Define $e_k$ as the probability that the number of **additional** flips is even when the current run has length $k$ ($k=1,2$), and let $o_k = 1 - e_k$.\n\nFrom a run of length $k$, flip once more. With probability $\\frac12$ the new face differs and the run resets to length $1$; with probability $\\frac12$ it matches, giving run length $k+1$ — and if $k+1=3$ the game stops immediately, contributing an odd count. Hence\n\n$$e_1 = \\tfrac12 o_1 + \\tfrac12 o_2, \\qquad e_2 = \\tfrac12 o_1.$$\n\nUsing $o_k = 1 - e_k$, the second equation gives $e_2 = \\frac{1-e_1}{2}$, and the first gives $e_1 = \\frac{(1-e_1)+(1-e_2)}{2}$, i.e. $3e_1 + e_2 = 2$. Substituting:\n\n$$3e_1 + \\frac{1-e_1}{2} = 2 \\;\\Longrightarrow\\; 5e_1 = 3 \\;\\Longrightarrow\\; e_1 = \\frac35.$$\n\nThe game always starts with one flip, which creates a run of length $1$. The total number of flips is even exactly when the number of additional flips is odd:\n\n$$P(N \\text{ even}) = 1 - e_1 = \\frac25.$$\n\nSanity check: $P(N=n) = F_{n-2}/2^{n-1}$, since before stopping the flip string splits into runs of length $1$ or $2$ ending in a run of length exactly $3$ (a composition of $n-3$ into 1s and 2s, counted by Fibonacci numbers, with 2 choices of starting face). Summing $F_{n-2}/2^{n-1}$ over even $n$ converges to $0.4$, confirming the answer.",
+  "final_answer": "2/5",
+  "answer_numeric": 0.4,
+  "sim_result": 0.4008475,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/even-flips"
+}

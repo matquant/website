@@ -1,0 +1,14 @@
+{
+  "slug": "football-cards",
+  "name": "Football Cards",
+  "topic": "Probability",
+  "difficulty": 4,
+  "changed": "Number of packs changed from 6 to 8 (number of distinct card types kept at 10).",
+  "variant_question": "James has 8 packs of football cards. Each pack only contains 1 card inside. There are 10 distinct cards he can get, each of which is equally likely to appear in any pack. Find the expected number of distinct football cards that James obtains in the 8 packs.",
+  "solution": "Let $X$ be the number of distinct cards James obtains. Define an indicator variable $I_k$ for each of the 10 card types:\n\n$$I_k = \\begin{cases} 1 & \\text{if card } k \\text{ appears in at least one of the 8 packs} \\\\ 0 & \\text{otherwise} \\end{cases}$$\n\nThen $X = I_1 + I_2 + \\cdots + I_{10}$, and by linearity of expectation:\n\n$$E[X] = \\sum_{k=1}^{10} E[I_k] = \\sum_{k=1}^{10} P(\\text{card } k \\text{ appears at least once}).$$\n\nFor a fixed card type $k$, the probability it does **not** appear in a single pack is $\\frac{9}{10}$. Since the packs are independent, the probability it appears in none of the 8 packs is $\\left(\\frac{9}{10}\\right)^8$. Therefore:\n\n$$P(I_k = 1) = 1 - \\left(\\frac{9}{10}\\right)^8.$$\n\nBy symmetry this probability is the same for every card type, so:\n\n$$E[X] = 10 \\left(1 - \\left(\\frac{9}{10}\\right)^8\\right).$$\n\nNow compute: $\\left(\\frac{9}{10}\\right)^8 = 0.43046721$, so\n\n$$E[X] = 10 \\times (1 - 0.43046721) = 10 \\times 0.56953279 = 5.6953279.$$",
+  "final_answer": "5.6953279",
+  "answer_numeric": 5.6953279,
+  "sim_result": 5.69455,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/football-cards"
+}

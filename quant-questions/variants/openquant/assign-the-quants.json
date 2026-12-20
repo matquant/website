@@ -1,0 +1,14 @@
+{
+  "slug": "assign-the-quants",
+  "name": "Assign The Quants",
+  "topic": "Discrete Math",
+  "difficulty": 4,
+  "changed": "Changed total employees from 10 to 12, group sizes from 3/4/3 to 4/5/3, and the number of unskilled-for-research employees from 2 to 3.",
+  "variant_question": "There are twelve employees who must be assigned to various tasks. Four members will be working as quant researchers, five others will be focusing on quant trading, and the rest will work as quant developers.\n\nBefore you make the groups, three employees come forward and admit that they have no skill in research and should not be working on that team.\n\nGiven this restriction, how many ways can you organize the teams?",
+  "solution": "We must split the 12 employees into a research team of 4, a trading team of 5, and a development team of the remaining 3, with the constraint that 3 specific employees cannot be placed in research.\n\n**Step 1: Choose the researchers.**\nOnly $12 - 3 = 9$ employees are eligible for research, so the research team can be chosen in\n$$\\binom{9}{4} = 126$$\nways.\n\n**Step 2: Choose the traders.**\nAfter picking researchers, $12 - 4 = 8$ employees remain. The trading team of 5 can be chosen in\n$$\\binom{8}{5} = 56$$\nways. Note that the 3 restricted employees may freely serve as traders or developers, so no further constraints apply here.\n\n**Step 3: The developers.**\nThe remaining $3$ employees automatically form the development team, which can happen in $\\binom{3}{3} = 1$ way.\n\nMultiplying the independent choices:\n$$\\binom{9}{4}\\binom{8}{5}\\binom{3}{3} = 126 \\times 56 \\times 1 = 7056.$$\n\nSo there are $7056$ valid ways to organize the teams.",
+  "final_answer": "7056",
+  "answer_numeric": 7056.0,
+  "sim_result": 7056.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/assign-the-quants"
+}

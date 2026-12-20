@@ -1,0 +1,14 @@
+{
+  "slug": "triple-coin",
+  "name": "Triple Coin",
+  "topic": "Probability",
+  "difficulty": 3,
+  "changed": "The number of flips required before the repeat: instead of flipping twice and getting two heads, the selected coin is flipped three times yielding three heads, and we ask for the probability of a fourth head. The coin set (always-heads, always-tails, fair) is unchanged.",
+  "variant_question": "You have 3 coins. One always comes up heads, one always comes up tails, and one is just a regular fair coin. If you pick one coin at random, flip it three times and get heads all three times, what's the probability of flipping the same coin again and getting heads a fourth time?",
+  "solution": "Let $H_3$ be the event of observing three heads, and $H_4$ the event that a fourth flip is also heads.\n\nEach coin is picked with probability $1/3$. Compute the probability of three heads:\n\n$$P(H_3) = \\tfrac{1}{3}(1) + \\tfrac{1}{3}(0) + \\tfrac{1}{3}\\left(\\tfrac{1}{2}\\right)^3 = \\tfrac{1}{3} + \\tfrac{1}{24} = \\tfrac{3}{8}.$$\n\nNow the probability of three heads followed by a fourth head:\n\n$$P(H_3 \\cap H_4) = \\tfrac{1}{3}(1) + \\tfrac{1}{3}(0) + \\tfrac{1}{3}\\left(\\tfrac{1}{2}\\right)^4 = \\tfrac{1}{3} + \\tfrac{1}{48} = \\tfrac{17}{48}.$$\n\nBy Bayes' rule:\n\n$$P(H_4 \\mid H_3) = \\frac{17/48}{3/8} = \\frac{17}{48} \\cdot \\frac{8}{3} = \\frac{17}{18}.$$\n\nCheck via posterior coin weights: given $H_3$, the all-heads coin has posterior $\\frac{1/3}{3/8} = \\frac{8}{9}$ and the fair coin has posterior $\\frac{1/24}{3/8} = \\frac{1}{9}$ (the all-tails coin is ruled out). Then the probability of heads is $\\frac{8}{9}\\cdot 1 + \\frac{1}{9}\\cdot\\frac{1}{2} = \\frac{17}{18}$, confirming the result.",
+  "final_answer": "17/18",
+  "answer_numeric": 0.9444444444444444,
+  "sim_result": 0.9448773641649402,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/triple-coin"
+}

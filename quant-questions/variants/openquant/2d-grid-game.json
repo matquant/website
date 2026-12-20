@@ -1,0 +1,14 @@
+{
+  "slug": "2d-grid-game",
+  "name": "2D Grid Game",
+  "topic": "Discrete Math",
+  "difficulty": 4,
+  "changed": "Grid dimensions changed from 6×6 to 5×8 (start still (1,1), end is now (5,8)), so Part 1 counts a different binomial coefficient; Part 2 kept as the general N×M algorithm.",
+  "variant_question": "You are playing a 2D game where your character is trapped within a 5×8 grid. Your character starts at the top left corner of the grid marked (1, 1) and can only move right and down.\n\n**Part 1**\n\nHow many possible paths can your character take to get to the bottom right of the grid marked (5, 8)?\n\n**Part 2**\n\nCan you write an algorithm to solve this for an arbitrary $N$ by $M$ dimension grid?",
+  "solution": "**Part 1**\n\nAny path from $(1,1)$ to $(5,8)$ consists of exactly $5-1=4$ down moves and $8-1=7$ right moves, i.e. $11$ moves in total. A path is uniquely determined by choosing which of the $11$ steps are down moves, so the number of paths is\n\n$$\\binom{11}{4} = \\frac{11!}{4!\\,7!} = 330.$$\n\n**Part 2**\n\nUse dynamic programming. Let $dp[i][j]$ denote the number of paths from $(1,1)$ to cell $(i,j)$. The only ways to arrive at $(i,j)$ are from the cell above or the cell to the left, so\n\n$$dp[i][j] = dp[i-1][j] + dp[i][j-1],$$\n\nwith base case $dp[1][1] = 1$ and $dp[i][j] = 0$ outside the grid. Fill the table row by row; the answer is $dp[N][M]$. This runs in $O(NM)$ time and can use only $O(M)$ space with a rolling row. It matches the closed form $\\binom{N+M-2}{N-1}$.",
+  "final_answer": "330",
+  "answer_numeric": 330.0,
+  "sim_result": 330.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/2d-grid-game"
+}

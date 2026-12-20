@@ -1,0 +1,15 @@
+{
+  "slug": "conditional-die-rolls",
+  "name": "Conditional Die Rolls",
+  "topic": "Probability",
+  "difficulty": 4,
+  "variant_question": "Dan rolls a fair 10-sided die (faces 1 through 10) repeatedly until he gets a 10. (a) Given that he did *not* see a 9, what is the expected number of times Dan rolled his die? (b) Given that he saw a 9, what is the expected number of times Dan rolled his die? (c) Given that he saw only even numbers, what is the expected number of times Dan rolled his die?",
+  "solution": "Let $N$ be the number of rolls until the first 10. Each roll lands on 10 with probability $1/10$, on 9 with probability $1/10$, and otherwise with probability $8/10$. Unconditionally, $N$ is geometric with $E[N]=10$.\n\n**Key sums:** For $0<q<1$, $\\sum_{n\\ge1} q^{n-1}p = \\frac{p}{1-q}$ and $\\sum_{n\\ge1} n q^{n-1}p = \\frac{p}{(1-q)^2}$.\n\n**(a) No 9 seen.** Event $A$: all rolls before the 10 lie in $\\{1,\\dots,8\\}$. Then\n$$P(A)=\\sum_{n\\ge1}\\left(\\tfrac{8}{10}\\right)^{n-1}\\tfrac1{10}=\\frac{1/10}{2/10}=\\frac12,$$\n$$E[N\\cdot 1_A]=\\sum_{n\\ge1} n\\left(\\tfrac{8}{10}\\right)^{n-1}\\tfrac1{10}=\\frac{1/10}{(2/10)^2}=\\frac52.$$\nThus $E[N\\mid A]=\\frac{5/2}{1/2}=5$.\n\n**(b) A 9 seen.** Since $E[N]=10$ and $E[N\\cdot 1_A]=\\frac52$,\n$$E[N\\cdot 1_{A^c}]=10-\\frac52=\\frac{15}{2},\\qquad P(A^c)=\\frac12,$$\nso $E[N\\mid A^c]=\\frac{15/2}{1/2}=15$.\n(Check: $\\frac12\\cdot 5+\\frac12\\cdot 15=10$.)\n\n**(c) Only even numbers.** Event $C$: all rolls (including the last) are even, so pre-10 rolls lie in $\\{2,4,6,8\\}$:\n$$P(C)=\\sum_{n\\ge1}\\left(\\tfrac{4}{10}\\right)^{n-1}\\tfrac1{10}=\\frac{1/10}{6/10}=\\frac16,$$\n$$E[N\\cdot 1_C]=\\frac{1/10}{(6/10)^2}=\\frac{10}{36}=\\frac{5}{18}.$$\nHence $E[N\\mid C]=\\frac{5/18}{1/6}=\\frac53$.\n(Consistency: conditioned on $C$, $N$ is geometric with success probability $\\frac{6}{10}=\\frac35$, since the wait to leave $\\{2,4,6,8\\}$ is independent of which of \\{odd, 10\\} appears.)",
+  "final_answer": "(a) $E[N \\mid \\text{no 9}] = 5$,  (b) $E[N \\mid \\text{a 9 seen}] = 15$,  (c) $E[N \\mid \\text{only evens}] = \\dfrac{5}{3}$.",
+  "answer_numeric": 3.0,
+  "sim_result": 21.668296353149913,
+  "verified": false,
+  "needs_review": true,
+  "model": "glm-5.4",
+  "original_url": "https://openquant.co/questions/conditional-die-rolls"
+}

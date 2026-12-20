@@ -1,0 +1,14 @@
+{
+  "slug": "digit-sum-of-one-million",
+  "name": "Digit Sum of One Million",
+  "topic": "Brainteaser",
+  "difficulty": 4,
+  "changed": "The upper limit was changed from 1 million (10^6) to 10 million (10^7).",
+  "variant_question": "Calculate the sum of the digits of all integers from 1 to 10 million, inclusive. For example, the sum of the digits of 46 is 10.",
+  "solution": "Consider all integers from $0$ to $9{,}999{,}999$ and write each one as a 7-digit string by padding with leading zeros (padding adds nothing to any digit sum).\n\nBy symmetry, in each of the 7 digit positions, each digit $0,1,\\dots,9$ appears exactly $10^6$ times (there are $10^7$ numbers total, split evenly among the 10 possible digits in any fixed position). The sum of the digits $0$ through $9$ is $45$, so each position contributes\n\n$$10^6 \\times 45 = 45{,}000{,}000.$$\n\nAcross all 7 positions, the numbers $0$ through $9{,}999{,}999$ therefore contribute\n\n$$7 \\times 45{,}000{,}000 = 315{,}000{,}000.$$\n\nNow add the remaining number, $10{,}000{,}000$, whose digit sum is $1$.\n\nTotal:\n\n$$315{,}000{,}000 + 1 = 315{,}000{,}001.$$",
+  "final_answer": "315,000,001",
+  "answer_numeric": 315000001.0,
+  "sim_result": 315000001.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/digit-sum-of-one-million"
+}

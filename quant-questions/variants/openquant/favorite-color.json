@@ -1,0 +1,14 @@
+{
+  "slug": "favorite-color",
+  "name": "Favorite Color",
+  "topic": "Brainteaser",
+  "difficulty": 2,
+  "changed": "The four 'isn't' counts were changed from 15, 23, 20, 17 to 13, 19, 16, 18, giving a new total.",
+  "variant_question": "In a group of people, each person's favorite color is either red, blue, yellow, or green. If 13 people's favorite color isn't red, 19 people's favorite color isn't blue, 16 people's favorite color isn't yellow, and 18 people's favorite color isn't green, how many total people are there?",
+  "solution": "Let $r, b, y, g$ be the numbers of people whose favorite color is red, blue, yellow, and green, respectively, and let $N = r + b + y + g$ be the total.\n\nEach statement tells us the total minus the people who like that color:\n- $N - r = 13$ (not red)\n- $N - b = 19$ (not blue)\n- $N - y = 16$ (not yellow)\n- $N - g = 18$ (not green)\n\nAdd all four equations. Each person is counted in exactly three of them (a red-lover appears in the \"not blue,\" \"not yellow,\" and \"not green\" groups, and similarly for the others), so the left side is $3N$:\n\n$$3N = 13 + 19 + 16 + 18 = 66$$\n\nTherefore $N = 66 / 3 = 22$.\n\nConsistency check: the individual counts are $r = 22 - 13 = 9$, $b = 22 - 19 = 3$, $y = 22 - 16 = 6$, $g = 22 - 18 = 4$, all nonnegative and summing to $9 + 3 + 6 + 4 = 22$, confirming the answer.",
+  "final_answer": "22",
+  "answer_numeric": 22.0,
+  "sim_result": 22.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/favorite-color"
+}

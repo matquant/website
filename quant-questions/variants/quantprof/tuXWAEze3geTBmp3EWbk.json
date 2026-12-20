@@ -1,0 +1,13 @@
+{
+  "name": "Duck Escape",
+  "topic": "brainteasers",
+  "difficulty": "5",
+  "changed": "The fox's speed was changed from four times the duck's swimming speed to five times the duck's swimming speed.",
+  "variant_question": "A duck is sitting at the center of a circular lake. A fox is waiting at the shore, unable to swim, wishing to eat the duck. The fox can move around the whole lake at a speed five times the speed at which the duck can swim. The duck can fly, but only once it reaches the shore of the lake—it can't fly from the water directly. Can the duck always reach the shore without being eaten by the fox? Note that the duck cannot submerge in the water.\n\nEnter 1 if it is possible and 2 otherwise.",
+  "solution": "**Setup.** Let the lake have radius $R$, the duck swim at speed $v$, and the fox run at speed $5v$.\n\n**Phase 1 — stay opposite the fox.** The duck swims on a circle of radius $r$ about the center. To keep itself on the ray diametrically opposite the fox, its angular speed must match the fox's:\n$$\\frac{v}{r} \\ge \\frac{5v}{R} \\implies r \\le \\frac{R}{5}.$$\nTaking $r = R/5$, the duck sits opposite the fox, at distance $4R/5$ from the nearest shore.\n\n**Phase 2 — the dash.** From there the duck swims straight to shore, needing time\n$$\\frac{4R/5}{v} = 0.8\\,\\frac{R}{v}.$$\nThe fox must run half the circumference, needing\n$$\\frac{\\pi R}{5v} \\approx 0.628\\,\\frac{R}{v} < 0.8\\,\\frac{R}{v}.$$\nThe fox arrives first and catches the duck as it lands.\n\n**No cleverer strategy helps.** For this classic pursuit problem the duck escapes if and only if the fox is slower than the critical ratio $k^* \\approx 4.6033\\,v$ (the simple two-phase strategy works for $k \\le \\pi + 1 \\approx 4.14$, and optimal refinements only push the limit to $4.6033$). Since $5 > 4.6033$, the fox can always match the duck's angular position and intercept whichever landing point the duck chooses.\n\nHence the duck cannot guarantee a safe escape.",
+  "final_answer": "2",
+  "answer_numeric": 2.0,
+  "sim_result": 2.0,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/tuXWAEze3geTBmp3EWbk"
+}

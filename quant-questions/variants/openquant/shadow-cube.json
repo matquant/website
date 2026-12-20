@@ -1,0 +1,14 @@
+{
+  "slug": "shadow-cube",
+  "name": "Shadow Cube",
+  "topic": "Brainteaser",
+  "difficulty": 3,
+  "changed": "Replaced the six-sided cube with a regular tetrahedron (four triangular faces), so the extremal count changes from 6 to 4.",
+  "variant_question": "You shine a light on a regular tetrahedron (a solid with four triangular faces) to see how many sides its shadow will have. What is the maximum number of sides possible using any orientation of the tetrahedron and any position of the light?",
+  "solution": "The shadow of a convex solid is the projection of its outline (silhouette). Each straight side of the shadow comes from an edge of the solid that separates a face turned **toward** the light from a face turned **away** from it.\n\nLabel the tetrahedron's faces $F_1, F_2, F_3, F_4$. For any light direction, sort the faces into a front set (lit) and a back set (in shadow). A silhouette edge is exactly an edge with one lit face and one shaded face adjacent to it.\n\nCount silhouette edges by how many faces are lit:\n\n- **1 face lit** (light nearly perpendicular to a face): the silhouette is bounded by that face's 3 edges — a triangle, so $3$ sides.\n- **2 faces lit** (light roughly along an edge between them): the two lit faces share one edge, and the two shaded faces share one edge. Each lit face borders two shaded faces, contributing $2$ silhouette edges each, for $2+2 = 4$ silhouette edges — a quadrilateral.\n- **3 faces lit** (light nearly along a vertex direction): this is the mirror of the 1-face case, again a triangle.\n\nSince two faces of a tetrahedron always share an edge, the 2-lit/2-shaded configuration is realizable: shine the light along a direction roughly parallel to one edge of the tetrahedron, e.g. grazing the edge between two faces. The shadow outline is then a genuine four-sided polygon (a convex quadrilateral, like a slightly skewed rectangle).\n\nNo configuration can exceed $4$ sides, because with only $4$ faces total, at most $2$ faces can be lit while the outline gains sides, and each such arrangement yields at most $2$ silhouette edges per lit face, capped by the quadrilateral case above.\n\nHence the maximum number of sides of the shadow is $4$.",
+  "final_answer": "4",
+  "answer_numeric": 4.0,
+  "sim_result": 4.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/shadow-cube"
+}

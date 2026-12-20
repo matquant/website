@@ -1,0 +1,14 @@
+{
+  "slug": "king-of-hearts",
+  "name": "King of Hearts",
+  "topic": "Probability",
+  "difficulty": 5,
+  "changed": "The position of the first ace changed from card #14 to card #20, and the target card changed from the king of hearts to the queen of spades.",
+  "variant_question": "You take a standard shuffled deck of cards and keep flipping cards over until the first ace appears, which is card #20. What's the probability the next card is the queen of spades?",
+  "solution": "**Setup.** Condition on the event that the first ace is exactly the 20th card. Then cards 1-19 contain no aces: they form a uniformly random 19-card subset of the 48 non-aces (in random order), and card 20 is one of the 4 aces.\n\n**Step 1: Where is the queen of spades?**\nSince the first 19 cards are a uniform subset of the 48 non-aces, the queen of spades lies among them with probability $\\frac{19}{48}$. She therefore survives into the last 32 cards with probability\n$$1 - \\frac{19}{48} = \\frac{29}{48}.$$\n\n**Step 2: Is she card #21?**\nGiven she survived, the 32 cards after position 20 (the 29 remaining non-aces plus the 3 remaining aces) are in uniform random order, so the probability she occupies position 21 is $\\frac{1}{32}$.\n\n**Combine.**\n$$P(\\text{card 21 is } Q\\spadesuit) = \\frac{29}{48} \\cdot \\frac{1}{32} = \\frac{29}{1536} \\approx 0.0189.$$\n\nNote this is slightly below $\\frac{1}{52}$: learning that the first 19 cards contain no aces makes it somewhat more likely the queen of spades was already among them, so she is less likely to still be waiting in the deck.",
+  "final_answer": "29/1536",
+  "answer_numeric": 0.018880208333333332,
+  "sim_result": 0.018779342723004695,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/king-of-hearts"
+}

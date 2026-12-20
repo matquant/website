@@ -1,0 +1,13 @@
+{
+  "name": "Marble Swap I",
+  "topic": "probability",
+  "difficulty": "6",
+  "changed": "The number of swaps was changed from 125 (odd) to 100 (even), which moves the problem to the even-parity permutation class, so the answer is no longer 0 but requires the uniformity argument on the even permutations.",
+  "variant_question": "You have 3 marbles: red, blue, and green, placed in that order. In each move, you randomly select two distinct marbles and swap them. After 100 moves, what is the probability that the marbles are back in their original order (red, blue, green)?",
+  "solution": "Track the arrangement as a permutation $\\sigma$ of the three positions. Each move applies one of the three transpositions $(12), (13), (23)$ chosen uniformly, and every transposition flips the parity of $\\sigma$.\n\nThe symmetric group $S_3$ has 3 even permutations (the identity $e$ and the two 3-cycles) and 3 odd permutations (the three transpositions).\n\n**Claim:** after $n \\ge 1$ moves, the state is uniformly distributed over the permutations of the same parity class as $n$ (even permutations if $n$ is even, odd if $n$ is odd).\n\n*Proof by induction:* After 1 move, we are uniformly on the 3 odd permutations. From any odd permutation, applying each of the three transpositions gives the three distinct even permutations; for example, starting from $(12)$:\n$$(12)(12)=e,\\qquad (12)(13),\\qquad (12)(23),$$\nwhich are the identity and the two 3-cycles. So each odd state transitions with probability $1/3$ to each even state, and symmetrically each even state transitions uniformly to all 3 odd states. Hence uniformity on the correct parity class persists for every $n \\ge 1$.\n\nSince 100 is even, after 100 moves the arrangement is uniform over $\\{e, (123), (132)\\}$. The original order (red, blue, green) corresponds to the identity, so\n\n$$P(\\text{original order}) = P(e) = \\frac{1}{3}.$$\n\n(Note: had the number of moves been odd, as with 125, the probability would be exactly 0, since the identity is even and unreachable.)",
+  "final_answer": "1/3",
+  "answer_numeric": 0.3333333333333333,
+  "sim_result": 0.3333333333333333,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/fcBjWTOh8G7XWqk6hnPF"
+}

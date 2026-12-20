@@ -1,0 +1,14 @@
+{
+  "slug": "sample-duplication",
+  "name": "Sample Duplication",
+  "topic": "Statistics",
+  "difficulty": 2,
+  "changed": "Number of data points changed from 50 to 80 and the correlation coefficient from 0.75 to 0.60.",
+  "variant_question": "You are in a research lab in a tropical rainforest studying the relationship between humidity and the growth of Cacao trees. Assume you have 80 data points and find a correlation coefficient of 0.60. You decide to duplicate your 80 data points (adding an exact copy of each point) and re-calculate the correlation coefficient. How much did the correlation increase?",
+  "solution": "Duplicating every data point leaves the Pearson correlation unchanged. Write\n\n$$r = \\frac{\\sum_i (x_i - \\bar{x})(y_i - \\bar{y})}{\\sqrt{\\sum_i (x_i - \\bar{x})^2}\\,\\sqrt{\\sum_i (y_i - \\bar{y})^2}}.$$\n\nWhen each of the 80 points appears twice, the sample means $\\bar{x}$ and $\\bar{y}$ are unchanged, since the sum of each variable simply doubles while $n$ doubles as well. Meanwhile the centered cross-products and squared deviations each appear twice, so the numerator and both sums in the denominator are all multiplied by 2. The two factors of 2 in the denominator cancel the factor of 2 in the numerator:\n\n$$r' = \\frac{2\\sum_i (x_i - \\bar{x})(y_i - \\bar{y})}{\\sqrt{2\\sum_i (x_i - \\bar{x})^2}\\,\\sqrt{2\\sum_i (y_i - \\bar{y})^2}} = r = 0.60.$$\n\nSo the new correlation is still $0.60$, and the increase is $0.60 - 0.60 = 0$. Duplicating data inflates the sample size (and would shrink standard errors) but cannot change the correlation itself.",
+  "final_answer": "0 (the correlation stays at 0.60, so it increases by 0)",
+  "answer_numeric": 0.0,
+  "sim_result": 9.353628982466944e-20,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/sample-duplication"
+}

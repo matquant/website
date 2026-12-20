@@ -1,0 +1,13 @@
+{
+  "name": "Game Of Chords",
+  "topic": "brainteasers",
+  "difficulty": "5",
+  "changed": "Number of points changed from 40 to 52 (winner remains Alice via the same fixed-game-length parity argument, now 101 or 49 chords).",
+  "variant_question": "Fifty-two points are placed evenly around the circumference of a circle. Alice and Bob take turns drawing chords between two distinct points. A new chord must not intersect any existing chord in the interior of the circle, though it may meet other chords at points on the circumference. Alice moves first. The player who cannot draw a legal chord on their turn loses. Under optimal play, which player has a winning strategy? Enter 1 for Alice and 2 for Bob.",
+  "solution": "**Key invariant.** The game ends exactly when the drawn chords form a triangulation of the 52-gon. If some face had 4 or more of the points on its boundary, two non-adjacent points of that face would define a chord lying strictly inside it, crossing no existing chord — a legal move. So at termination every face is a triangle.\n\n**Counting moves.** A triangulation of an $n$-gon always contains exactly $n-3$ diagonals, no matter how it is built. Moreover, a chord joining adjacent points (a polygon side) never crosses any other chord in its interior, so all $n$ sides are necessarily drawn before play stops. Hence every complete game consists of exactly\n$$2n-3$$\nchords, regardless of the players' choices. (Even under the stricter reading where only non-adjacent chords are legal, the count is $n-3$ — the parity is the same.)\n\nFor $n = 52$:\n$$2(52)-3 = 101,$$\nwhich is odd (and $52-3 = 49$ is odd as well).\n\nSince the total number of moves is fixed at an odd number, Alice makes the last move, and Bob is the player left with no legal chord. Strategy is irrelevant — the game length is invariant, so Bob loses no matter how either player plays.",
+  "final_answer": "1",
+  "answer_numeric": 1.0,
+  "sim_result": 1.0,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/ynmCNn6SCa6JVawYqE1m"
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "four-of-a-kind",
+  "name": "Four of a Kind",
+  "topic": "Probability",
+  "difficulty": 2,
+  "changed": "The hand size was changed from a 5-card hand to a 7-card hand (Texas hold'em style), keeping a standard 52-card deck and asking for the probability the hand contains four of a kind.",
+  "variant_question": "What is the probability that a 7-card hand dealt from a standard 52-card deck contains four of a kind?",
+  "solution": "Count 7-card hands that contain all four cards of some rank.\n\n**Numerator:** Choose the rank for the four-of-a-kind: $13$ ways. The four cards of that rank are forced, so choose the remaining $3$ cards from the other $48$ cards: $\\binom{48}{3}$ ways. Since a 7-card hand cannot contain two different quads (that would need 8 cards), no hand is double-counted:\n$$N = 13\\binom{48}{3} = 13 \\cdot 17296 = 224848.$$\n\n**Denominator:** Total 7-card hands:\n$$\\binom{52}{7} = 133784560.$$\n\n**Probability:**\n$$P = \\frac{13\\binom{48}{3}}{\\binom{52}{7}} = \\frac{224848}{133784560} = \\frac{1}{595} \\approx 0.00168.$$\n\nNote this counts every hand containing a quad exactly once; hands like quad-plus-trips still fall in this category and are counted once, since only one rank can supply all four of its cards in a 7-card hand.",
+  "final_answer": "1/595",
+  "answer_numeric": 0.0016806722689075631,
+  "sim_result": 0.001714,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/four-of-a-kind"
+}

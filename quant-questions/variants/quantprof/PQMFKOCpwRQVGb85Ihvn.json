@@ -1,0 +1,13 @@
+{
+  "name": "Count Regions I",
+  "topic": "combinatorics",
+  "difficulty": "5",
+  "changed": "Changed n from 10 to 12; the answer uses the same lazy-caterer formula n(n+1)/2 + 1.",
+  "variant_question": "Determine the maximum number of regions into which a plane can be divided using $n$ straight lines. For example, a single line divides the plane into $2$ regions.\n\nEnter the answer for $n = 12$.",
+  "solution": "Let $R(n)$ be the maximum number of regions formed by $n$ lines. To maximize regions, arrange the lines so no two are parallel and no three meet at a single point.\n\nConsider adding the $k$-th line to a configuration of $k-1$ lines. The new line can intersect each of the $k-1$ existing lines at distinct points, giving $k-1$ intersection points along it. These points split the new line into $k$ segments (two rays and $k-2$ inner pieces). Each segment lies inside a current region and cuts it into two, so the $k$-th line adds exactly $k$ new regions.\n\nStarting from $R(0) = 1$ (the whole plane) and summing the increments:\n\n$$R(n) = 1 + \\sum_{k=1}^{n} k = 1 + \\frac{n(n+1)}{2}.$$\n\nCheck small cases: $R(1) = 1 + 1 = 2$, matching the example; $R(2) = 1 + 3 = 4$ (two crossing lines make four regions).\n\nFor $n = 12$:\n\n$$R(12) = 1 + \\frac{12 \\cdot 13}{2} = 1 + 78 = 79.$$\n\nThus the maximum number of regions is $79$.",
+  "final_answer": "79",
+  "answer_numeric": 79.0,
+  "sim_result": 79.0,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/PQMFKOCpwRQVGb85Ihvn"
+}

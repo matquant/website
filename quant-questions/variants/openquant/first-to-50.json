@@ -1,0 +1,16 @@
+{
+  "slug": "first-to-50",
+  "name": "First to 50",
+  "topic": "Brainteaser",
+  "difficulty": 3,
+  "variant_question": "Bob and Jill are playing a competitive game in which they take turns calling out numbers. The first person to call the number 100 wins. The rules are: the player who starts must call out an integer between 1 and 9, and each new number called must be larger than the previous number by at least 1 and by no more than 9. If Bob and Jill both play optimally, should Bob want to go first to win the game?",
+  "solution": "**Answer: No — the player who goes *second* wins with optimal play, so Bob should not want to go first.**\n\n**Key idea: identify losing positions.**\n\nCall the current number $n$; the player to move must add between 1 and 9. A position is *losing* for the player to move if every legal move hands the opponent a winning position.\n\n**Work backwards from 100.**\n\n- If $91 \\le n \\le 99$: the mover can reach $100$ directly and wins. So these are winning positions.\n- If $n = 90$: every legal move lands in $91,\\dots,99$, all winning for the opponent. So $90$ is **losing** for the player to move.\n- If $81 \\le n \\le 89$: the mover can move to $90$, giving the opponent a losing position. So these are winning.\n- If $n = 80$: every move lands in $81,\\dots,89$ (all winning for the opponent), so $80$ is **losing**.\n\nContinuing inductively, the losing positions are exactly the multiples of 10:\n$$0, 10, 20, 30, 40, 50, 60, 70, 80, 90.$$\n\n**Bob's starting position is $n=0$** (he must produce the first number, $1$–$9$). Since $0$ is a multiple of 10, it is a **losing position** for the player to move. Hence Bob cannot force a win by going first.\n\n**Jill's (second player's) winning strategy:**\n\nWhenever Bob adds $k$ (where $1 \\le k \\le 9$), Jill adds $10-k$, which is a legal move since $1 \\le 10-k \\le 9$. This lets Jill call exactly\n$$10, 20, 30, 40, 50, 60, 70, 80, 90, \\text{ and finally } 100.$$\nIndeed: after Bob's first call ($1$–$9$), Jill calls $10$; after each Bob call $10m + k$, Jill calls $10(m+1)$. From $90$, Bob must call $91$–$99$, and Jill then calls $100$ and wins.\n\n**Conclusion:** The first player inevitably hands the second player control of the multiples of 10. Therefore the second player has a forced win, and **Bob should not want to go first** — he should go second.",
+  "final_answer": "No. With optimal play the second player wins: Jill can always reply to an increment of $k$ with $10-k$, calling 10, 20, ..., 90, and then 100. So Bob should not go first; going second is the winning move.",
+  "answer_numeric": 100.0,
+  "sim_result": 0.0,
+  "verified": false,
+  "verification": "manual",
+  "needs_review": false,
+  "model": "glm-5.4",
+  "original_url": "https://openquant.co/questions/first-to-50"
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "perfect-samples",
+  "name": "Perfect Samples",
+  "topic": "Statistics",
+  "difficulty": 3,
+  "changed": "Changed the confidence level from 99% to 95%, and added concrete values (sample size s = 4, outlier proportion e = 0.3) so a numeric instance must be solved.",
+  "variant_question": "Assume you are taking samples of size $s$ from a population. For each sample, let $p$ denote the probability that every point in that sample is an inlier and let $e$ denote the proportion of points in the population that are outliers. Derive an equation in terms of $s$, $p$ and $e$ for the number of samples ($N$) needed to be 95% confident that at least one sample drawn contains no outliers, and evaluate it for $s = 4$ and $e = 0.3$.",
+  "solution": "**Probability a single sample is clean.** With outlier fraction $e$ and sample size $s$, a sample contains no outliers with probability\n$$p = (1-e)^s.$$\nFor $s=4$, $e=0.3$: $p = 0.7^4 = 0.2401$.\n\n**Probability at least one of $N$ samples is clean.** Draws are independent, so a given sample fails with probability $1-p$, and all $N$ samples fail with probability $(1-p)^N$. Thus the probability that at least one sample contains no outliers is $1-(1-p)^N$. Requiring 95% confidence:\n$$1-(1-p)^N \\ge 0.95 \\;\\Longleftrightarrow\\; (1-p)^N \\le 0.05.$$\n\n**Solve for $N$.** Taking natural logarithms:\n$$N \\ge \\frac{\\ln(0.05)}{\\ln\\!\\big(1-(1-e)^s\\big)}.$$\n\n**Evaluate.** Here $1-p = 0.7599$, so\n$$N \\ge \\frac{-2.9957}{-0.2746} \\approx 10.91.$$\nRounding up to the next integer gives $N = 11$. Check: $0.7599^{11} \\approx 0.0488 < 0.05$, while $0.7599^{10} \\approx 0.0642 > 0.05$, so 11 is minimal.",
+  "final_answer": "$N = \\left\\lceil \\frac{\\ln(0.05)}{\\ln\\big(1-(1-e)^s\\big)} \\right\\rceil$; for $s=4$, $e=0.3$, $N = 11$",
+  "answer_numeric": 11.0,
+  "sim_result": 11.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/perfect-samples"
+}

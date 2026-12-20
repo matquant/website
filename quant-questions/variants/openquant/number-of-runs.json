@@ -1,0 +1,14 @@
+{
+  "slug": "number-of-runs",
+  "name": "Number of Runs",
+  "topic": "Statistics",
+  "difficulty": 5,
+  "changed": "The deck size changed from 52 (26 red, 26 black) to 40 (20 red, 20 black); Part 2 now asks for a general deck of X cards with k red and k black (2k total).",
+  "variant_question": "Imagine you are given a 40-card deck consisting of 20 red cards and 20 black cards. A run is defined as a block of cards that are drawn consecutively and all have the same color. As an example, BBRRBBB has 3 runs.\n\n**Part 1**\n\nFind the expected number of runs in this shuffled 40-card deck.\n\n**Part 2**\n\nGeneralize: give a formula for the expected number of runs in a deck of $2k$ cards containing $k$ red and $k$ black cards.",
+  "solution": "Define indicator variables $I_i$ for $i = 2, \\dots, 40$, where $I_i = 1$ if card $i$ has a different color than card $i-1$ (i.e., a new run starts at position $i$). Then the number of runs is\n\n$$R = 1 + \\sum_{i=2}^{40} I_i,$$\n\nsince the first card always starts one run, and every color change adds one more.\n\nBy linearity of expectation,\n\n$$\\mathbb{E}[R] = 1 + \\sum_{i=2}^{40} \\mathbb{E}[I_i] = 1 + \\sum_{i=2}^{40} \\Pr(\\text{card } i \\text{ differs from card } i-1).$$\n\nCondition on the color of card $i-1$. If it is red, the remaining 39 cards contain 19 red and 20 black, so the probability card $i$ is black is $\\frac{20}{39}$. The symmetric argument holds if card $i-1$ is black. Hence\n\n$$\\Pr(I_i = 1) = \\frac{20}{39} \\quad \\text{for every } i = 2, \\dots, 40,$$\n\nwhich is independent of the position $i$.\n\nTherefore,\n\n$$\\mathbb{E}[R] = 1 + 39 \\cdot \\frac{20}{39} = 1 + 20 = 21.$$\n\n**Part 2:** The same argument with $k$ cards of each color gives $\\Pr(I_i = 1) = \\frac{k}{2k-1}$ for each of the $2k-1$ adjacent pairs, so\n\n$$\\mathbb{E}[R] = 1 + (2k-1)\\cdot\\frac{k}{2k-1} = k + 1.$$\n\nThe key technique is linearity of expectation over adjacent-pair indicators.",
+  "final_answer": "21",
+  "answer_numeric": 21.0,
+  "sim_result": 20.99701,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/number-of-runs"
+}

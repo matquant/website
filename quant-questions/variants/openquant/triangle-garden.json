@@ -1,0 +1,14 @@
+{
+  "slug": "triangle-garden",
+  "name": "Triangle Garden",
+  "topic": "Brainteaser",
+  "difficulty": 2,
+  "changed": "Side lengths changed from 55, 62, 117 yards to 43, 57, 100 yards (still degenerate since 43 + 57 = 100); price changed from $10 to $12 per square yard.",
+  "variant_question": "A neighbor told you he was offered a triangular piece of ground for a garden. Its sides were 43 yards, 57 yards, and 100 yards. The price was $12 per square yard. What will its cost be?",
+  "solution": "The plot is only worth paying for if it encloses actual area. Test the side lengths with Heron's formula. The semiperimeter is\n\n$$s = \\frac{43 + 57 + 100}{2} = \\frac{200}{2} = 100 \\text{ yards}.$$\n\nThen the area is\n\n$$A = \\sqrt{s(s-a)(s-b)(s-c)} = \\sqrt{100 \\cdot (100-43) \\cdot (100-57) \\cdot (100-100)}.$$\n\nThe last factor is $s - c = 100 - 100 = 0$, so\n\n$$A = \\sqrt{100 \\cdot 57 \\cdot 43 \\cdot 0} = 0.$$\n\nThe reason is simple: the two shorter sides satisfy $43 + 57 = 100$, the length of the longest side. A triangle exists only when the sum of any two sides strictly exceeds the third; here the two shorter sides would lie flat along the longest side, so the \"triangle\" is degenerate — just a straight line segment of zero area.\n\nThe cost is therefore the area times the price per square yard:\n\n$$\\text{Cost} = 0 \\times 12 = 0.$$\n\nThe neighbor would be paying $12 per square yard for no ground at all, so the plot is worthless as a garden.",
+  "final_answer": "$0",
+  "answer_numeric": 0.0,
+  "sim_result": 0.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/triangle-garden"
+}

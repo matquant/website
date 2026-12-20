@@ -1,0 +1,14 @@
+{
+  "slug": "safe-codes",
+  "name": "Safe Codes",
+  "topic": "Discrete Math",
+  "difficulty": 3,
+  "changed": "The code length was changed from three digits to four digits; the hints (no zero digits, digit sum not exceeding ten) stay the same.",
+  "variant_question": "An electronic safe has a four digit code. You are given two hints regarding the code to the safe:\n\n* None of the digits are zero\n* The sum of the digits does not exceed ten\n\nHow many possible four digit entries satisfy these two requirements?",
+  "solution": "Each digit $d_1, d_2, d_3, d_4$ is an integer from $1$ to $9$ (no zeros), and we need\n$$d_1 + d_2 + d_3 + d_4 \\le 10.$$\n\nShift each digit down by $1$ by setting $e_i = d_i - 1$. Then each $e_i$ is a nonnegative integer and the condition becomes\n$$e_1 + e_2 + e_3 + e_4 \\le 6.$$\n\nNote that the upper bound $d_i \\le 9$ (i.e., $e_i \\le 8$) is automatically respected, since the total sum is at most $6$, so no individual $e_i$ can exceed $6$.\n\nIntroduce a slack variable $s \\ge 0$ to turn the inequality into an equality:\n$$e_1 + e_2 + e_3 + e_4 + s = 6.$$\n\nBy stars and bars, the number of nonnegative integer solutions is\n$$\\binom{6 + 5 - 1}{5 - 1} = \\binom{10}{4} = 210.$$\n\nEvery solution corresponds uniquely to a valid code (add $1$ back to each $e_i$), so this counts exactly the four digit codes with no zeros and digit sum at most ten.",
+  "final_answer": "210",
+  "answer_numeric": 210.0,
+  "sim_result": 210.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/safe-codes"
+}

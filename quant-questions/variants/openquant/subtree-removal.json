@@ -1,0 +1,14 @@
+{
+  "slug": "subtree-removal",
+  "name": "Subtree Removal",
+  "topic": "Probability",
+  "difficulty": 3,
+  "changed": "Replaced the generic rooted tree with a concrete 11-node instance: root r has children a, b, c; a has 3 children (one of which has one child), b has 2 children, c has 1 child; picks are uniform over remaining non-root nodes. The general depth-sum formula is then evaluated numerically.",
+  "variant_question": "You are given the following rooted tree with 11 nodes: the root $r$ has three children $a, b, c$; node $a$ has three children $a_1, a_2, a_3$, node $b$ has two children $b_1, b_2$, and node $c$ has one child $c_1$; node $a_1$ has one child $x$. On each step, you choose uniformly at random one of the remaining non-root nodes and delete it together with all of its descendants, repeating this until only the root remains. Find the expected number of steps.",
+  "solution": "**Coupling.** Give every non-root node $v$ an independent label $T_v \\sim U[0,1]$, and in each step delete the remaining non-root node with the smallest label. Since remaining labels are exchangeable, this reproduces the original process.\n\n**Key probability.** Each step chooses exactly one node and the root is never chosen, so\n$$\\mathbb{E}[\\text{steps}] = \\sum_{v \\neq r} \\Pr[v \\text{ is chosen}].$$\nLet $d(v)$ be the depth of $v$ (distance from the root). The path from $v$ up to (but excluding) the root contains exactly $d(v)$ nodes, including $v$. If some strict ancestor $u$ on this path has $T_u < T_v$, then $u$ is deleted first and takes $v$ with it, so $v$ is never itself chosen. Conversely, if $T_v$ is the minimum on that path, no ancestor can be chosen before $v$ (its ancestors all lie on the path), so nothing deletes $v$ early and $v$ gets chosen. By symmetry among the $d(v)$ i.i.d. labels,\n$$\\Pr[v \\text{ is chosen}] = \\frac{1}{d(v)}.$$\nHence $\\mathbb{E}[\\text{steps}] = \\sum_{v \\neq r} \\frac{1}{d(v)}$.\n\n**Compute for the tree.** Depths:\n- depth $1$: $a, b, c$ — 3 nodes;\n- depth $2$: $a_1, a_2, a_3, b_1, b_2, c_1$ — 6 nodes;\n- depth $3$: $x$ — 1 node.\n\nTherefore\n$$\\mathbb{E} = 3\\cdot\\frac{1}{1} + 6\\cdot\\frac{1}{2} + 1\\cdot\\frac{1}{3} = 3 + 3 + \\frac{1}{3} = \\frac{19}{3}.$$",
+  "final_answer": "19/3",
+  "answer_numeric": 6.333333333333333,
+  "sim_result": 6.340875,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/subtree-removal"
+}

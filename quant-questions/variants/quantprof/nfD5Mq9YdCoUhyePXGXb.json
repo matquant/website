@@ -1,0 +1,13 @@
+{
+  "name": "Standing Table I",
+  "topic": "probability",
+  "difficulty": "7",
+  "changed": "The number of randomly chosen leg-attachment points was changed from three to four.",
+  "variant_question": "Four points are chosen independently and uniformly at random on the circumference of a circular table. Legs are attached at those four points. What is the probability that the table stands?\n\nEnter your answer rounded to 5 decimal places.",
+  "solution": "The table (with center of mass at its center) stands exactly when the center lies inside the convex hull of the four contact points on the circumference. So we need $P(\\text{center inside hull of 4 random points})$.\n\nIt is easier to compute the complement: the center is **not** in the hull iff all four points fit inside some semicircle (then the hull is a quadrilateral/triangle missing the center).\n\nCompute $P(\\text{all 4 points in a semicircle})$: condition on the angular position of one designated point. For a specific point to serve as the left edge of a containing semicircle, the other $3$ points must fall within the next $180^\\circ$ of arc, which has probability $(1/2)^3 = 1/8$. Each of the $4$ points can be the left edge of such a semicircle, and these events are mutually exclusive (two distinct points cannot both be the counterclockwise-extreme of a containing semicircle unless all points coincide with an endpoint, a probability-zero case). Hence\n\n$$P(\\text{all in a semicircle}) = 4 \\cdot \\frac{1}{8} = \\frac{4}{2^3} = \\frac{1}{2}.$$\n\nThis is the general formula $n/2^{n-1}$ for $n$ points. Therefore\n\n$$P(\\text{stands}) = 1 - \\frac{1}{2} = \\frac{1}{2} = 0.50000.$$\n\n(As a sanity check, the same method with $n=3$ gives $1 - 3/4 = 1/4$, the classic three-legged table result.)",
+  "final_answer": "0.50000",
+  "answer_numeric": 0.5,
+  "sim_result": 0.500715,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/nfD5Mq9YdCoUhyePXGXb"
+}

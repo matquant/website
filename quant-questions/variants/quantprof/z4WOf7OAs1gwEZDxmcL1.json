@@ -1,0 +1,13 @@
+{
+  "name": "Missing Pairwise Product",
+  "topic": "brainteasers",
+  "difficulty": "3",
+  "changed": "Replaced the five known pairwise products {9, 10, 12, 27, 30} with {6, 10, 14, 15, 35} (underlying numbers a=2, b=3, c=5, d=7), so the hidden product is now bd = 21 instead of 22.5.",
+  "variant_question": "You have four positive real numbers $a, b, c,$ and $d$. The products of each pair of these numbers form the set $\\{6, 10, 14, 15, 35, x\\}$. Determine the value of $x$.\n\nEnter your answer rounded to 5 decimal places.",
+  "solution": "The six pairwise products of $a, b, c, d$ split into three pairs sharing the same product $abcd$:\n$$ab\\cdot cd = ac\\cdot bd = ad\\cdot bc.$$\nSo the six given numbers must partition into three pairs, each pair multiplying to the same constant $P$.\n\nAmong the five known values $\\{6, 10, 14, 15, 35\\}$, we need two disjoint pairs with equal product. The only such choice is\n$$6\\cdot 35 = 210, \\qquad 14\\cdot 15 = 210.$$\n(All other pairings yield products like $60, 84, 90, 140, 150, 350$, which no disjoint pair of remaining values can match.)\n\nTherefore the leftover known value $10$ must pair with $x$:\n$$10x = 210 \\quad\\Longrightarrow\\quad x = 21.$$\n\nExistence check: assign $ab=6$, $ac=10$, $bc=15$, $ad=14$, $bd=21$, $cd=35$. From $ab=6$ and $ac=10$, we get $b/c = 3/5$; combined with $bc=15$, this gives $b=3$, $c=5$, hence $a=2$ and $d=7$. The six products are $6, 10, 14, 15, 21, 35$, exactly matching the set, so a valid quadruple exists and the answer is consistent.\n\nThus $x = 21$, i.e. $21.00000$.",
+  "final_answer": "21",
+  "answer_numeric": 21.0,
+  "sim_result": 21.0,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/z4WOf7OAs1gwEZDxmcL1"
+}

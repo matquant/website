@@ -1,0 +1,14 @@
+{
+  "slug": "random-subsets",
+  "name": "Random Subsets",
+  "topic": "Probability",
+  "difficulty": 6,
+  "changed": "The cardinality of the ground set X is changed from 5 to 8.",
+  "variant_question": "Subsets $A$ and $B$ are chosen uniformly at random from the collections of all subsets of a set $X$ of cardinality $8$. What is the probability that $A$ is a subset of $B$?",
+  "solution": "Consider each of the $8$ elements $x \\in X$ independently. For a fixed element, the random choices of $A$ and $B$ place it in exactly one of four equally likely states:\n\n1. $x \\notin A$ and $x \\notin B$ (probability $1/4$),\n2. $x \\in A$ and $x \\notin B$ (probability $1/4$),\n3. $x \\notin A$ and $x \\in B$ (probability $1/4$),\n4. $x \\in A$ and $x \\in B$ (probability $1/4$).\n\nIndeed, $x$'s membership in $A$ and in $B$ are two independent fair coin flips, so each of the four combinations occurs with probability $(1/2)(1/2) = 1/4$.\n\nThe event $A \\subseteq B$ fails exactly when some element lies in $A$ but not in $B$, i.e. when at least one element is in state 2. Thus $A \\subseteq B$ holds precisely when **every** element avoids state 2, which happens with probability $3/4$ per element.\n\nSince the $8$ elements behave independently, the probability that all of them avoid the bad state is\n\n$$P(A \\subseteq B) = \\left(\\frac{3}{4}\\right)^{8} = \\frac{3^8}{4^8} = \\frac{6561}{65536}.$$\n\nAs a sanity check, when $|X|=n$ the same argument gives $(3/4)^n$, which for $n=8$ yields the value above; it is slightly less than $1/2 \\cdot (3/4)^5 \\approx 0.24$, consistent with the decreasing trend in $n$.",
+  "final_answer": "6561/65536",
+  "answer_numeric": 0.1001129150390625,
+  "sim_result": 0.09997,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/random-subsets"
+}

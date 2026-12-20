@@ -1,0 +1,14 @@
+{
+  "slug": "deconstructed-rubik's-cube",
+  "name": "Deconstructed Rubik's Cube",
+  "topic": "Probability",
+  "difficulty": 3,
+  "changed": "Replaced the standard 3x3x3 cube (27 pieces) with a 4x4x4 cube (64 pieces), keeping the same 'see 5 non-painted sides' setup and the same Bayes-rule solution method.",
+  "variant_question": "You have a 4x4x4 Rubik's Cube and you break it apart into 64 unit cubes. You put those 64 cubes into a bag and randomly pull one out and toss it in the air. The cube lands such that you can only see 5 non-painted sides. What is the probability that you pulled a cube with exactly one colored side?",
+  "solution": "**Count the pieces.** Disassembling a $4\\times4\\times4$ cube yields 64 unit cubes:\n- 8 corners with 3 painted faces,\n- 24 edge pieces with 2 painted faces,\n- 24 face-center pieces with 1 painted face,\n- 8 interior cubes with 0 painted faces.\n\n**Apply Bayes.** Let $A$ = 'the pulled cube has exactly one colored face' and $B$ = 'the tossed cube shows 5 non-painted faces.' The toss randomizes orientation, so the hidden (bottom) face is uniformly one of the 6 faces.\n\n- One painted face: $B$ occurs exactly when the painted face is the hidden one, so $P(B\\mid A)=1/6$.\n- Two or three painted faces: $B$ requires hiding at least 2 painted faces, but only 1 face is hidden, so $P(B)=0$ for edges and corners.\n- Zero painted faces: $B$ always occurs, $P(B\\mid\\text{interior})=1$.\n\nPriors: $P(A)=24/64$, $P(\\text{interior})=8/64$. Then\n\n$$P(A\\mid B)=\\frac{\\tfrac{24}{64}\\cdot\\tfrac{1}{6}}{\\tfrac{24}{64}\\cdot\\tfrac{1}{6}+\\tfrac{8}{64}\\cdot 1}=\\frac{\\tfrac{1}{16}}{\\tfrac{1}{16}+\\tfrac{1}{8}}=\\frac{1/16}{3/16}=\\frac{1}{3}.$$\n\nOnly single-face pieces and interior pieces can show 5 unpainted sides; among those scenarios, the single-face pieces are twice as likely to be the cause, giving probability $1/3$.",
+  "final_answer": "1/3",
+  "answer_numeric": 0.3333333333333333,
+  "sim_result": 0.33420981338942807,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/deconstructed-rubik's-cube"
+}

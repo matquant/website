@@ -1,0 +1,14 @@
+{
+  "slug": "picture-day",
+  "name": "Picture Day",
+  "topic": "Brainteaser",
+  "difficulty": 4,
+  "changed": "The number of students was changed from 10 to 12 (so 5 students stand on each side of the two center positions instead of 4).",
+  "variant_question": "Twelve students of distinct heights are lining up for a picture. The photographer requires that the two tallest students stand in the two center positions and that the remaining students line up such that the heights strictly descend outwards. How many ways can the students line up?",
+  "solution": "Label the positions $1$ through $12$; the center positions are $6$ and $7$.\n\n**Step 1: Place the two tallest.** They must occupy positions $6$ and $7$, and they can be assigned in $2! = 2$ ways.\n\n**Step 2: Place the remaining ten students.** The condition that heights strictly descend outwards means that, moving away from the center on each side, the heights must strictly decrease. Equivalently, on the left side (positions $1$–$5$) heights strictly increase toward the center, and on the right side (positions $8$–$12$) heights strictly increase toward the center from the right.\n\nOnce we choose *which* 5 of the 10 remaining students go on the left side, their order is forced: exactly one arrangement puts them in strictly increasing height toward the center. The other 5 students go on the right side, and again exactly one order works (strictly increasing toward position $12$'s far end... i.e., strictly increasing toward the center).\n\nThus the number of valid configurations is\n$$\n2 \\cdot \\binom{10}{5} = 2 \\cdot 252 = 504.\n$$",
+  "final_answer": "504",
+  "answer_numeric": 504.0,
+  "sim_result": 504.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/picture-day"
+}

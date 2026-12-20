@@ -1,0 +1,16 @@
+{
+  "slug": "soccer-match",
+  "name": "Soccer Match",
+  "topic": "Probability",
+  "difficulty": 2,
+  "variant_question": "Two teams, $A$ and $B$, played soccer three times in three independent matches. The average accuracy of shots taken by team $A$ in match 1 was greater than the average accuracy of shots taken by team $B$ in match 1. The average accuracy of team $A$ in match 2 was also greater than that of team $B$ in match 2, and likewise in match 3. Based on this data, can we conclude that the average accuracy of team $A$ is greater than the average accuracy of team $B$ in the three matches together? If yes, explain why. If the answer is no, provide a counter-example.",
+  "solution": "**Answer: No** — this is an instance of Simpson's paradox. The combined accuracy over three matches is the *pooled* accuracy: total goals divided by total shots. This pooled figure is a **weighted average** of the per-match accuracies, with weights equal to the number of shots taken in each match. Since the two teams may take very different numbers of shots in each match, the weights differ, and the pooled comparison can reverse even though $A$ beat $B$ in every single match. Concretely, if $g_{A,i}, n_{A,i}$ are team $A$'s goals and shots in match $i$, the pooled accuracy is\n$$\n\\bar{a}_A=\\frac{\\sum_i g_{A,i}}{\\sum_i n_{A,i}}=\\sum_i w_{A,i}\\, a_{A,i}, \\qquad w_{A,i}=\\frac{n_{A,i}}{\\sum_j n_{A,j}},\n$$\nand the weights $w_{A,i}$ and $w_{B,i}$ are not the same for the two teams, so termwise dominance $a_{A,i}>a_{B,i}$ does **not** imply $\\bar a_A > \\bar a_B$.\n\n**Counterexample.**\n\n| Match | Team $A$ | Team $B$ |\n|---|---|---|\n| 1 | 1 goal / 1 shot = $100\\%$ | 8 goals / 10 shots = $80\\%$ |\n| 2 | 1 goal / 1 shot = $100\\%$ | 8 goals / 10 shots = $80\\%$ |\n| 3 | 1 goal / 10 shots = $10\\%$ | 0 goals / 10 shots = $0\\%$ |\n\nIn every match, $A$'s accuracy exceeds $B$'s ($100\\%>80\\%$, $100\\%>80\\%$, $10\\%>0\\%$). Yet pooled over all three matches:\n$$\n\\bar a_A=\\frac{1+1+1}{1+1+10}=\\frac{3}{12}=25\\%,\\qquad\n\\bar a_B=\\frac{8+8+0}{10+10+10}=\\frac{16}{30}\\approx 53.3\\%.\n$$\nSo $B$'s overall accuracy is more than double $A$'s, despite $A$ winning the accuracy comparison in each match. The reversal occurs because $A$ took most of its shots (10 of 12) in the low-accuracy match, while $B$ took most of its shots in the high-accuracy matches.\n\n(If instead one averaged the three per-match accuracies *unweighted*, then $A$ would indeed be higher — but \"accuracy in the three matches together\" normally means the pooled ratio, for which the conclusion fails.)",
+  "final_answer": "No. Per-match dominance does not imply pooled dominance because the combined accuracy is a shot-weighted average (Simpson's paradox). Counterexample: Match 1: A 1/1 (100%) vs B 8/10 (80%); Match 2: A 1/1 (100%) vs B 8/10 (80%); Match 3: A 1/10 (10%) vs B 0/10 (0%). A beats B in every match, yet overall A = 3/12 = 25% < B = 16/30 ≈ 53.3%.",
+  "answer_numeric": 53.3,
+  "sim_result": 0.973610585313155,
+  "verified": false,
+  "verification": "manual",
+  "needs_review": false,
+  "model": "glm-5.4",
+  "original_url": "https://openquant.co/questions/soccer-match"
+}

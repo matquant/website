@@ -1,0 +1,13 @@
+{
+  "slug": "door-to-offer",
+  "name": "Door to Offer",
+  "topic": "Brainteaser",
+  "difficulty": 3,
+  "changed": "The destinations and stakes were changed: the two doors now lead to a $150,000 signing-bonus corner office versus an exit lounge, and the left/right labeling is made explicit; the question is posed in a fixed yes/no composite form rather than the open 'which door' form.",
+  "variant_question": "You are facing two doors. The left door leads to a corner office with a $150,000 signing bonus, and the right door leads to the exit lounge. In front of each door stands a guard: one guard always tells the truth and the other always lies. You may ask exactly one yes/no question to exactly one guard. You want the signing-bonus office. What question do you ask, and how do you act on the answer?",
+  "solution": "**The question:** Ask either guard (the choice of guard is irrelevant):\n\n> \"If I asked you whether the left door leads to the signing-bonus office, would you say yes?\"\n\n**Why it works — case analysis.** Let $L$ be the proposition \"the left door is the bonus office.\"\n\n*Truth-teller:* If $L$ is true, he would answer \"yes\" to the direct question, and he truthfully reports that: **yes**. If $L$ is false, he would answer \"no,\" and truthfully reports: **no**. So the truth-teller's answer equals the truth of $L$.\n\n*Liar:* If $L$ is true, to the direct question he would lie and say \"no.\" Now asked \"would you say yes?\" the honest fact is \"no,\" so he lies about it and says **yes**. If $L$ is false, he would lie on the direct question and say \"yes\"; the honest fact is \"yes,\" so he lies and says **no**. So the liar's answer also equals the truth of $L$.\n\nThe double negation cancels the liar's falsehood: both guards answer \"yes\" exactly when the left door is the bonus office.\n\n**How to act:**\n- Answer \"yes\" $\\Rightarrow$ take the **left** door.\n- Answer \"no\" $\\Rightarrow$ take the **right** door.\n\n(Equivalently, you may ask \"Would the *other* guard say the left door leads to the office?\" — there the lie passes through exactly one guard, so you act on the *opposite* of the answer.)\n\nYou are guaranteed the $150,000 signing bonus with probability 1.",
+  "final_answer": "Ask either guard: \"Would the other guard answer yes if I asked whether the left door leads to the signing bonus?\" If the answer is yes, take the right door; if no, take the left door.",
+  "verification": "manual",
+  "needs_review": true,
+  "original_url": "https://openquant.co/questions/door-to-offer"
+}

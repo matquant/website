@@ -1,0 +1,13 @@
+{
+  "name": "3 Dice Minimum",
+  "topic": "probability",
+  "difficulty": "7",
+  "changed": "Changed three 100-sided dice to four 20-sided dice (both the number of dice and the number of sides).",
+  "variant_question": "What is the expected value of the smallest number rolled when four fair 20-sided dice are rolled?\n\nEnter your answer rounded to 5 decimal places.",
+  "solution": "Use the tail-sum identity for the minimum $M$ of the four rolls:\n\n$$\\mathbb{E}[M] = \\sum_{k=1}^{20} \\Pr(M \\ge k).$$\n\nSince all four dice must show at least $k$, and each die satisfies this with probability $\\frac{20-k+1}{20}$, we get\n\n$$\\Pr(M \\ge k) = \\left(\\frac{21-k}{20}\\right)^4.$$\n\nSubstituting $j = 21 - k$ (so $j$ runs from $20$ down to $1$):\n\n$$\\mathbb{E}[M] = \\sum_{j=1}^{20} \\left(\\frac{j}{20}\\right)^4 = \\frac{1}{20^4}\\sum_{j=1}^{20} j^4.$$\n\nUsing the power sum formula $\\sum_{j=1}^{n} j^4 = \\frac{n(n+1)(2n+1)(3n^2+3n-1)}{30}$ with $n=20$:\n\n$$\\sum_{j=1}^{20} j^4 = \\frac{20 \\cdot 21 \\cdot 41 \\cdot 1259}{30} = 722{,}666.$$\n\nSince $20^4 = 160{,}000$:\n\n$$\\mathbb{E}[M] = \\frac{722{,}666}{160{,}000} = 4.5166625.$$\n\nRounded to 5 decimal places: $\\boxed{4.51666}$.",
+  "final_answer": "4.51666",
+  "answer_numeric": 4.51666,
+  "sim_result": 4.5185425,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/9o5CSpeSfjSHP6Gz9lXm"
+}

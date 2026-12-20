@@ -1,0 +1,14 @@
+{
+  "slug": "hourglass-timing",
+  "name": "Hourglass Timing",
+  "topic": "Brainteaser",
+  "difficulty": 2,
+  "changed": "Replaced the 4-minute and 7-minute hourglasses with 5-minute and 8-minute hourglasses, and changed the target from 9 minutes to 12 minutes (same structure: the answer follows the pattern 4a - b).",
+  "variant_question": "Given a 5-minute and an 8-minute hourglass, how would you measure exactly 12 minutes?",
+  "solution": "Let $t=0$ be the moment we start both hourglasses, and track each flip:\n\n1. **$t=0$:** Start both the 5-minute and the 8-minute hourglasses.\n2. **$t=5$:** The 5-minute glass empties. Immediately flip it over (it now holds 5 minutes of sand on top).\n3. **$t=8$:** The 8-minute glass empties. Immediately flip it over. Note the 5-minute glass has been running for 3 minutes since its flip, so it has 2 minutes of sand left on top.\n4. **$t=10$:** The 5-minute glass empties again. In the 2 minutes from $t=8$ to $t=10$, the 8-minute glass has run, so exactly **2 minutes' worth of sand** sits in its bottom bulb (with 6 minutes still on top). Flip the 8-minute glass now: the 2 minutes of sand moves to the top.\n5. **$t=12$:** That 2-minute measure of sand runs out of the 8-minute glass. Exactly 12 minutes have elapsed since $t=0$.\n\n**Why it works:** The total time decomposes as\n$$12 = 8 + 2 + 2,$$\nwhere the two 2-minute intervals come from reusing the partial sand of the 8-minute glass: it runs only 2 of its 8 minutes between $t=8$ and $t=10$ (it gets cut off when the 5-minute glass empties), and flipping it turns that partial amount into a precise 2-minute timer.",
+  "final_answer": "12 minutes",
+  "answer_numeric": 12.0,
+  "sim_result": 12.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/hourglass-timing"
+}

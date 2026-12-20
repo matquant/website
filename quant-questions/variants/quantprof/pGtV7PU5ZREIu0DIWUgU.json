@@ -1,0 +1,15 @@
+{
+  "slug": "pGtV7PU5ZREIu0DIWUgU",
+  "id": "pGtV7PU5ZREIu0DIWUgU",
+  "name": "Ants On A Circle III",
+  "topic": "probability",
+  "difficulty": "10",
+  "changed": "Number of ants changed from 10 to 12.",
+  "variant_question": "Twelve ants are placed at equal spacing around a circle. Each ant independently chooses clockwise or counterclockwise and then moves at constant speed so that, if uninterrupted, each would make exactly one full revolution in one minute. When two ants meet they instantly reverse direction and continue at the same speed. The ants are distinguishable. What is the probability that after one minute every ant is exactly at its own starting point? Enter your answer rounded to 5 decimal places.",
+  "solution": "Use the standard equivalence: when two equal-speed ants collide and reverse, this is identical to the ants passing through each other while exchanging labels (phantom ants). In the phantom picture, every ant travels exactly one full revolution in one minute, so after one minute the 12 starting positions are each occupied by exactly one ant, regardless of the directions chosen. The only question is which labels end up where. If k of the 12 ants initially choose clockwise, the label permutation is a rotation by k positions along the circle (a well-known bookkeeping result: each pass-through swaps adjacent labels, and the net effect is a cyclic shift equal to the number of clockwise-moving ants). For every ant to return to its own starting point we need the identity permutation, i.e., k ≡ 0 (mod 12), which means k = 0 or k = 12 — all ants choose the same direction. Since each ant picks a direction independently with probability 1/2, all 2^n = 4096 direction assignments are equally likely, and exactly 2 of them are favorable.",
+  "final_answer": "2/4096 = 0.00048828125, which rounds to 0.00049",
+  "verification": "manual",
+  "needs_review": true,
+  "model": "glm-5.3-flash",
+  "original_url": "https://quantprof.org/problems/pGtV7PU5ZREIu0DIWUgU"
+}

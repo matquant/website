@@ -1,0 +1,16 @@
+{
+  "slug": "the-flippant-juror",
+  "name": "The Flippant Juror",
+  "topic": "Probability",
+  "difficulty": 3,
+  "variant_question": "A three-man jury has two members each of whom independently has probability p = 3/4 of making the correct decision, and a third member who is correct with probability q = 3/5 (majority rules). A one-man jury has probability p = 3/4 of making the correct decision. Which jury has the better probability of making the correct decision, and what are the two probabilities?",
+  "solution": "For the three-man jury to be correct under majority rule, at least 2 of the 3 members must decide correctly. Let $A, B$ denote the two members with correctness probability $p = 3/4$, and $C$ the member with probability $q = 3/5$; all decide independently.\n\n**Case 1: All three correct.**\n$$P(ABC) = \\frac34 \\cdot \\frac34 \\cdot \\frac35 = \\frac{27}{80}.$$\n\n**Case 2: Exactly two correct.**\n(a) $A,B$ correct, $C$ wrong:\n$$\\frac34 \\cdot \\frac34 \\cdot \\frac25 = \\frac{18}{80}.$$\n(b) Exactly one of $A,B$ correct, $C$ correct:\n$$2 \\cdot \\frac34 \\cdot \\frac14 \\cdot \\frac35 = \\frac{18}{80}.$$\nSo\n$$P(\\text{exactly two}) = \\frac{18}{80} + \\frac{18}{80} = \\frac{36}{80}.$$\n\nTherefore the three-man jury is correct with probability\n$$P_3 = \\frac{27}{80} + \\frac{36}{80} = \\frac{63}{80}.$$\n\nThe one-man jury is correct with probability\n$$P_1 = \\frac34 = \\frac{60}{80}.$$\n\nSince $\\frac{63}{80} > \\frac{60}{80}$, the three-man jury has the better probability of making the correct decision.",
+  "final_answer": "The three-man jury is better: its probability of a correct decision is 63/80, versus 3/4 = 60/80 for the one-man jury.",
+  "answer_numeric": 80.0,
+  "sim_result": 0.786932,
+  "verified": true,
+  "verification": "sim",
+  "needs_review": false,
+  "model": "glm-5.4",
+  "original_url": "https://openquant.co/questions/the-flippant-juror"
+}

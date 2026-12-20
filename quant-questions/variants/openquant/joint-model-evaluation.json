@@ -1,0 +1,17 @@
+{
+  "slug": "joint-model-evaluation",
+  "name": "Joint Model Evaluation",
+  "topic": "Statistics",
+  "difficulty": 2,
+  "changed": "The individual R^2 values were changed from (0.45, 0.30) to (0.60, 0.25) for the regressions of y onto X_1 and y onto X_2 respectively; the question structure is otherwise identical.",
+  "variant_question": "Using OLS, we regress $y$ onto $X_1$ and find that the model has an $R^2$ of 0.60. We also regress $y$ onto $X_2$ and find that the model has an $R^2$ of 0.25. Let $[\\min, \\max]$ denote the lower and upper bound of $R^2$ of a model which regresses $y$ onto $X_1, X_2$. Find both the $\\min$ and $\\max$ $R^2$ values for the new model.",
+  "solution": "**Setup.** For any OLS regression of $y$, $R^2 = 1 - \\frac{\\mathrm{SSR}}{\\mathrm{TSS}}$, and $\\mathrm{TSS}$ is the same for every model of $y$. So maximizing (minimizing) $R^2$ is equivalent to minimizing (maximizing) the residual sum of squares of the joint model $y \\sim X_1 + X_2$.\n\n**Lower bound.** The joint model *nests* both simple models: setting the coefficients on $X_2$ to zero reproduces the fit of $y \\sim X_1$, and vice versa. Since OLS minimizes SSR over a larger parameter space, the SSR of the joint model cannot exceed that of either nested model:\n$$\\mathrm{SSR}_{12} \\le \\min(\\mathrm{SSR}_1, \\mathrm{SSR}_2) \\;\\Rightarrow\\; R^2_{12} \\ge \\max(0.60, 0.25) = 0.60.$$\nThis bound is *sharp*: if $X_2$ lies in the column span of $X_1$ (or is orthogonal to the residual of $y$ on $X_1$), it adds nothing, so $R^2_{12} = 0.60$.\n\n**Upper bound.** The incremental explanatory power of $X_2$ beyond $X_1$ cannot exceed what $X_2$ explains on its own, i.e. $R^2_{12} - R^2_1 \\le R^2_2$. Hence\n$$R^2_{12} \\le \\min(R^2_1 + R^2_2,\\; 1) = \\min(0.60 + 0.25,\\, 1) = 0.85.$$\nThis bound is also sharp: when $X_1$ and $X_2$ are orthogonal regressors, their explained variances add exactly and $R^2_{12} = 0.85$.\n\n(Standard interview answer; the upper bound presumes the regressors contribute non-interactively, i.e. no suppressor effects.)\n\n**Conclusion.** Every value in $[0.60, 0.85]$ is attainable, and both endpoints are achieved.",
+  "final_answer": "min R^2 = 0.60, max R^2 = 0.85",
+  "answer_numeric": 0.85,
+  "sim_result": 0.9878,
+  "verified": false,
+  "verification": "manual",
+  "needs_review": false,
+  "model": "glm-5.4",
+  "original_url": "https://openquant.co/questions/joint-model-evaluation"
+}

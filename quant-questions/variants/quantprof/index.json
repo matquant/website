@@ -1,0 +1,478 @@
+{
+  "meta": {
+    "scraped_originals": "2026-12-19",
+    "variants_generated": "2026-12-19",
+    "count": 58,
+    "verified_by_simulation": 55,
+    "manual_review": 2,
+    "unverified_needs_review": 1,
+    "model": "GLM variants + solutions; answers cross-checked by executed Monte Carlo simulation",
+    "note": "Derived practice variants (numbers changed, solutions written fresh). Original question sets (c) OpenQuant / QuantProf."
+  },
+  "questions": [
+    {
+      "slug": "aemGJfNz4FhaAY9oCETM",
+      "name": "Increasing Dice Rolls III",
+      "topic": "probability",
+      "difficulty": "1",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "go2O0Tb4MGhBlbkEcsXZ",
+      "name": "Expected Area",
+      "topic": "probability",
+      "difficulty": "1",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "7cVbcRx4j4RbuF50absC",
+      "name": "Unequal Neighbors",
+      "topic": "brainteasers",
+      "difficulty": "10",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "Bj2IfH9hxnWyvNfXvYT0",
+      "name": "Count Regions III",
+      "topic": "combinatorics",
+      "difficulty": "10",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "YK6Lt9yYGlBlo0FjIN1y",
+      "name": "Dice Rolls Product",
+      "topic": "probability",
+      "difficulty": "10",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "oBEV7DTEfCcAAJvqmRim",
+      "name": "Fifth Card",
+      "topic": "brainteasers",
+      "difficulty": "10",
+      "verified": false,
+      "verification": "unverified"
+    },
+    {
+      "slug": "pGtV7PU5ZREIu0DIWUgU",
+      "name": "Ants On A Circle III",
+      "topic": "probability",
+      "difficulty": "10",
+      "verified": false,
+      "verification": "manual"
+    },
+    {
+      "slug": "ACCZZsJnsV0zpa8JFgWg",
+      "name": "Normal Inequality IV",
+      "topic": "probability",
+      "difficulty": "3",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "HjnEoCTRyFCj3jZMxuF7",
+      "name": "Game Of Discarding Cards",
+      "topic": "probability",
+      "difficulty": "3",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "QKKFg6JdOUP701x05Drm",
+      "name": "Chords Forming Quadrilateral",
+      "topic": "probability",
+      "difficulty": "3",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "VRbixpKrhiSOLGNJXJAX",
+      "name": "All Odds Before Even",
+      "topic": "probability",
+      "difficulty": "3",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "hVvQJF4xziXTFC9Zx0Vd",
+      "name": "Exponent Perfect Square",
+      "topic": "brainteasers",
+      "difficulty": "3",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "z4WOf7OAs1gwEZDxmcL1",
+      "name": "Missing Pairwise Product",
+      "topic": "brainteasers",
+      "difficulty": "3",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "AYNN1PcYgMs55tgUulO4",
+      "name": "Frog Return",
+      "topic": "probability",
+      "difficulty": "4",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "ExynrsbJIdqrJeUpG10E",
+      "name": "Fill In The Blanks",
+      "topic": "probability",
+      "difficulty": "4",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "HxEr4QbtQKuih65DRQmA",
+      "name": "Odd Heads II",
+      "topic": "probability",
+      "difficulty": "4",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "JbNIftTgNc5esaoW0yXL",
+      "name": "Jumping Frog V",
+      "topic": "combinatorics",
+      "difficulty": "4",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "LEz6IssOj9ucRuFEhWTp",
+      "name": "Ship Destroyer",
+      "topic": "probability",
+      "difficulty": "4",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "jWzbKaVmrVjeX5ynIeM4",
+      "name": "At Least Six I",
+      "topic": "probability",
+      "difficulty": "4",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "mv8rQteiWf1RP7FUrsV0",
+      "name": "Count Paths II",
+      "topic": "combinatorics",
+      "difficulty": "4",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "o47TcFdyo7lXGOQ6haQt",
+      "name": "Marble Swap II",
+      "topic": "probability",
+      "difficulty": "4",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "qJeDfIasw5TvL30cMut4",
+      "name": "Jumping Frog IV",
+      "topic": "combinatorics",
+      "difficulty": "4",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "sn53QramErrKcaN9nGem",
+      "name": "Five Light Bulbs",
+      "topic": "probability",
+      "difficulty": "4",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "vhaHnfbQ0LbgDa82zOCl",
+      "name": "Ants On A Circle I",
+      "topic": "probability",
+      "difficulty": "4",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "2XcBo9tU50BvdNeSLaum",
+      "name": "Dot Product",
+      "topic": "probability",
+      "difficulty": "5",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "6CtZ2xP3S2xqnChrtu8O",
+      "name": "Game Of Placing Knights",
+      "topic": "brainteasers",
+      "difficulty": "5",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "AixrWODjq1By7lcySbre",
+      "name": "Chess Tournament III",
+      "topic": "probability",
+      "difficulty": "5",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "KUF1oXX5y4ulgloRcs8c",
+      "name": "Bulbs In A Grid",
+      "topic": "probability",
+      "difficulty": "5",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "PQMFKOCpwRQVGb85Ihvn",
+      "name": "Count Regions I",
+      "topic": "combinatorics",
+      "difficulty": "5",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "WwInzW03EaILF5FJU0Sn",
+      "name": "Ant On A Cube I",
+      "topic": "probability",
+      "difficulty": "5",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "escwebu4m7EXrrNg7f8U",
+      "name": "Game On Divisors III",
+      "topic": "brainteasers",
+      "difficulty": "5",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "gMPfjR3OkoHLA13Oqn2L",
+      "name": "Direction Change I",
+      "topic": "probability",
+      "difficulty": "5",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "kZoqS05qoc0HojGf8hIt",
+      "name": "10 Consecutive Heads",
+      "topic": "probability",
+      "difficulty": "5",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "o4qVwvMnII8PdAC6RLuv",
+      "name": "Monster Escape II",
+      "topic": "probability",
+      "difficulty": "5",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "rIt7Q1MHbdLNpYq7XWof",
+      "name": "Chords Intersection I",
+      "topic": "probability",
+      "difficulty": "5",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "tuXWAEze3geTBmp3EWbk",
+      "name": "Duck Escape",
+      "topic": "brainteasers",
+      "difficulty": "5",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "ynmCNn6SCa6JVawYqE1m",
+      "name": "Game Of Chords",
+      "topic": "brainteasers",
+      "difficulty": "5",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "4BK31wmvCMk6mmkqeJgr",
+      "name": "Even Marbles Everywhere I",
+      "topic": "probability",
+      "difficulty": "6",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "A8wk94JnqXADdeUzgxmW",
+      "name": "Game Of Evaluation",
+      "topic": "brainteasers",
+      "difficulty": "6",
+      "verified": false,
+      "verification": "manual"
+    },
+    {
+      "slug": "TEgMMpbVu74PugKzBxci",
+      "name": "Dice Game III",
+      "topic": "probability",
+      "difficulty": "6",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "aHfLAix1Y8MakxncRe28",
+      "name": "1 Leftward Jump",
+      "topic": "probability",
+      "difficulty": "6",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "fcBjWTOh8G7XWqk6hnPF",
+      "name": "Marble Swap I",
+      "topic": "probability",
+      "difficulty": "6",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "pnb5ahpuG7yp1ZTeyaz3",
+      "name": "Constrained Subsets II",
+      "topic": "combinatorics",
+      "difficulty": "6",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "y8KWlZw34p0fbBQjDGDp",
+      "name": "Dice Game VII",
+      "topic": "probability",
+      "difficulty": "6",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "0RMlz7xCnMaOFyVAuWnz",
+      "name": "Moving The Piece I",
+      "topic": "brainteasers",
+      "difficulty": "7",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "9o5CSpeSfjSHP6Gz9lXm",
+      "name": "3 Dice Minimum",
+      "topic": "probability",
+      "difficulty": "7",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "nfD5Mq9YdCoUhyePXGXb",
+      "name": "Standing Table I",
+      "topic": "probability",
+      "difficulty": "7",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "uMrsZFmuMpZiLY6Kay3M",
+      "name": "Monster Escape I",
+      "topic": "probability",
+      "difficulty": "7",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "vLdfKriwhLUMSeLEHKAt",
+      "name": "Non-empty Intersection",
+      "topic": "probability",
+      "difficulty": "7",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "MLTiU6nMqczf3E7x9b7G",
+      "name": "Standing Table II",
+      "topic": "probability",
+      "difficulty": "8",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "NpvwCzfvQStXmKQ84ItI",
+      "name": "Difficult Die Constraints",
+      "topic": "probability",
+      "difficulty": "8",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "YEnNX7eZV5DaXNmSPz4P",
+      "name": "Hard Grid Arrangement",
+      "topic": "combinatorics",
+      "difficulty": "8",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "edvspNN4ck9iRbEM31FJ",
+      "name": "Letter-envelope Pairing",
+      "topic": "probability",
+      "difficulty": "8",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "etfoMVgVDRsYWbX5zr9Y",
+      "name": "Find The Units Digit",
+      "topic": "brainteasers",
+      "difficulty": "8",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "oEhBkc828kHy9h0glUG8",
+      "name": "Scary Permutation",
+      "topic": "combinatorics",
+      "difficulty": "8",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "qb5p2f7OejdhswMqyk2r",
+      "name": "Same Arc I",
+      "topic": "probability",
+      "difficulty": "8",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "vyBOIEvY5nmpJUwxqfRF",
+      "name": "Grid Frog I",
+      "topic": "combinatorics",
+      "difficulty": "8",
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "DZt5ssEtl9xylFhqk1R0",
+      "name": "Matrix Attack III",
+      "topic": "probability",
+      "difficulty": "9",
+      "verified": true,
+      "verification": "sim"
+    }
+  ]
+}

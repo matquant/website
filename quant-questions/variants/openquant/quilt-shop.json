@@ -1,0 +1,14 @@
+{
+  "slug": "quilt-shop",
+  "name": "Quilt Shop",
+  "topic": "Statistics",
+  "difficulty": 2,
+  "changed": "Sample size changed from 1000 to 480 quilts, and green count changed from 400 to 200; null proportion remains 1/3 for three equal-preference colors.",
+  "variant_question": "A quilt shop sells three different colored quilts: blue, red, and green. Of the first 480 quilts sold, 200 were green. Calculate the appropriate test statistic to determine if customers have a preference for green quilts. Assume random sampling, variance homogeneity, and that preference is approximately normally distributed.",
+  "solution": "If customers have no color preference among the three quilts, the true proportion of green quilts sold is $p_0 = 1/3$. The appropriate test is a one-proportion $z$-test:\n\n$$z = \\frac{\\hat{p} - p_0}{\\sqrt{p_0(1-p_0)/n}}$$\n\nThe sample proportion is\n\n$$\\hat{p} = \\frac{200}{480} = \\frac{5}{12}.$$\n\nThe standard error under the null hypothesis is\n\n$$\\text{SE} = \\sqrt{\\frac{(1/3)(2/3)}{480}} = \\sqrt{\\frac{2}{4320}} = \\sqrt{\\frac{1}{2160}} \\approx 0.02153.$$\n\nThe observed deviation is\n\n$$\\hat{p} - p_0 = \\frac{5}{12} - \\frac{4}{12} = \\frac{1}{12} \\approx 0.08333.$$\n\nTherefore the test statistic is\n\n$$z = \\frac{1/12}{\\sqrt{1/2160}} = \\sqrt{\\frac{2160}{144}} = \\sqrt{15} \\approx 3.87.$$\n\nSince $|z| \\approx 3.87$ is large (two-sided $p$-value $\\approx 0.0001$), we would reject the null hypothesis and conclude customers show a preference for green quilts. The test statistic value itself is $\\sqrt{15}$.",
+  "final_answer": "$\\sqrt{15} \\approx 3.87$",
+  "answer_numeric": 3.87,
+  "sim_result": 3.8839032819478083,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/quilt-shop"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Odd Heads II",
+  "topic": "probability",
+  "difficulty": "4",
+  "changed": "Number of coins changed from 100 to 250 (biased coins from 99 to 249); evaluation point changed from p = 0.10 to p = 0.30.",
+  "variant_question": "You toss 250 coins. 249 of them are biased and show heads with a probability $p$, where $0 \\le p \\le 1$. The remaining one coin is fair. What is the probability of getting an odd number of heads in terms of $p$?\n\nEnter the answer for p = 0.30 rounded to 5 decimal places.\n",
+  "solution": "Let $B$ be the number of heads among the 249 biased coins, and let $F \\in \\{0,1\\}$ be the outcome of the fair coin. The total number of heads is $B + F$, and we want $P(B + F \\text{ odd})$.\n\nCondition on the fair coin:\n$$\nP(\\text{odd}) = P(F=0)\\,P(B \\text{ odd}) + P(F=1)\\,P(B \\text{ even}) = \\tfrac12 P(B \\text{ odd}) + \\tfrac12 P(B \\text{ even}).\n$$\n\nSince $B$ is either odd or even, $P(B \\text{ odd}) + P(B \\text{ even}) = 1$, so\n$$\nP(\\text{odd}) = \\tfrac12.\n$$\n\nIntuitively, the fair coin flips the parity of the total with probability exactly $1/2$, so no matter how the 249 biased coins behave (i.e., for every value of $p$), an odd total occurs with probability $1/2$.\n\nOne can also verify with the standard formula: for $\\mathrm{Binomial}(n,p)$, $P(\\text{odd}) = \\frac{1-(1-2p)^n}{2}$ and $P(\\text{even}) = \\frac{1+(1-2p)^n}{2}$; averaging these with weights $1/2$ each cancels the $(1-2p)^{249}$ terms exactly, again yielding $1/2$.\n\nThus for $p = 0.30$ (and indeed for every $p \\in [0,1]$), the probability of an odd number of heads is exactly $0.5$.",
+  "final_answer": "0.50000",
+  "answer_numeric": 0.5,
+  "sim_result": 0.49932,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/HxEr4QbtQKuih65DRQmA"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Ship Destroyer",
+  "topic": "probability",
+  "difficulty": "4",
+  "changed": "The grid is shrunk to a $3 \\times 3$ grid with 9 ships (one per cell), and the number of bombs is reduced from 4 to 3; the answer is still requested to 5 decimal places.",
+  "variant_question": "Nine ships occupy the cells of a $3 \\times 3$ grid. You have three bombs to drop, each landing independently and uniformly at random in one of the 9 cells (with repetition allowed). Whenever a bomb lands in a particular cell, it destroys every ship in that bomb's row and its column. What is the probability that, after all three bombs have fallen, every ship on the grid has been destroyed?\n\nEnter your answer rounded to 5 decimal places.",
+  "solution": "Label the cells $(r,c)$ with $r,c \\in \\{1,2,3\\}$. After the bombs fall, a ship at $(r,c)$ survives exactly when no bomb landed in row $r$ **and** no bomb landed in column $c$. Therefore every ship is destroyed if and only if **every row contains a bomb**, or **every column contains a bomb** — otherwise the cell at an unhit row and an unhit column survives.\n\nLet $A$ be the event that all 3 rows are hit, and $B$ the event that all 3 columns are hit. Each bomb's row is uniform over 3 values, so\n$$P(A) = \\frac{3!}{3^3} = \\frac{6}{27} = \\frac{2}{9},$$\nand by symmetry $P(B) = 2/9$.\n\nFor $A \\cap B$: the three bomb rows must form a permutation of $\\{1,2,3\\}$ (3! ways) and the three bomb columns must form a permutation (3! ways). Since each bomb contributes a row and a column, there are $3^6 = 729$ equally likely outcomes, of which $3! \\cdot 3! = 36$ are favorable:\n$$P(A \\cap B) = \\frac{36}{729} = \\frac{4}{81}.$$\n\nBy inclusion–exclusion,\n$$P(A \\cup B) = \\frac{2}{9} + \\frac{2}{9} - \\frac{4}{81} = \\frac{36}{81} - \\frac{4}{81} = \\frac{32}{81} \\approx 0.3950617\\ldots$$",
+  "final_answer": "32/81 ≈ 0.39506",
+  "answer_numeric": 0.39506,
+  "sim_result": 0.395607,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/LEz6IssOj9ucRuFEhWTp"
+}

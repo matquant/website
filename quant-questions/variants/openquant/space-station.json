@@ -1,0 +1,14 @@
+{
+  "slug": "space-station",
+  "name": "Space Station",
+  "topic": "Discrete Math",
+  "difficulty": 2,
+  "changed": "Initial population changed from 2 to 6, initial capacity changed from 16384 to 6144 people, and the doubling/quadrupling period changed from 54 years to 36 years.",
+  "variant_question": "The population of a space station on a recolonization mission is kept alive by its expandable life support system. The population aboard the station quadruples every 36 years, but the life support system capacity can only be doubled every 36 years. Suppose the initial population is 6 people and the initial life support system has a capacity for 6144 people. How many years will pass before the population reaches the capacity of the support system?",
+  "solution": "Let $t$ be the number of years elapsed and let $x = t/36$ count how many 36-year periods have passed.\n\nThe population grows by a factor of 4 per period, starting from 6:\n$$P(x) = 6 \\cdot 4^x.$$\n\nThe capacity grows by a factor of 2 per period, starting from 6144:\n$$C(x) = 6144 \\cdot 2^x = 6 \\cdot 2^{10} \\cdot 2^x = 6 \\cdot 2^{10+x}.$$\n\nThe population reaches capacity when $P(x) = C(x)$:\n$$6 \\cdot 4^x = 6 \\cdot 2^{10+x}.$$\n\nDivide both sides by 6 and write $4^x = 2^{2x}$:\n$$2^{2x} = 2^{10+x} \\quad\\Longrightarrow\\quad 2x = 10 + x \\quad\\Longrightarrow\\quad x = 10.$$\n\nSo equality occurs after 10 periods of 36 years each:\n$$t = 10 \\cdot 36 = 360 \\text{ years}.$$\n\nCheck: after 360 years, population $= 6 \\cdot 4^{10} = 6 \\cdot 1048576 = 6291456$, and capacity $= 6144 \\cdot 2^{10} = 6144 \\cdot 1024 = 6291456$. They match, confirming the answer.",
+  "final_answer": "360 years",
+  "answer_numeric": 360.0,
+  "sim_result": 360.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/space-station"
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "drinking-dan",
+  "name": "Drinking Dan",
+  "topic": "Brainteaser",
+  "difficulty": 1,
+  "changed": "The fractions changed: first glass is $\\frac{5}{6}$ full instead of $\\frac{3}{4}$, and the second glass becomes $\\frac{4}{7}$ full instead of $\\frac{2}{3}$.",
+  "variant_question": "Dan has 2 glasses. The first glass was $\\frac{5}{6}$ full of water while the second was empty. He then poured all the water from the first glass to the second, which then became $\\frac{4}{7}$ full of water. What is the fraction of the volume of the first glass divided by the second?",
+  "solution": "Let $V_1$ and $V_2$ denote the capacities of the first and second glass. Initially, the first glass holds $\\frac{5}{6}V_1$ of water. After Dan pours all of that water into the second glass, the second glass is $\\frac{4}{7}$ full, so the amount of water is now $\\frac{4}{7}V_2$. Since no water is spilled, the amount of water is conserved:\n\n$$\\frac{5}{6}V_1 = \\frac{4}{7}V_2.$$\n\nSolving for the ratio $\\frac{V_1}{V_2}$, we divide both sides by $V_2$ and multiply by $\\frac{6}{5}$:\n\n$$\\frac{V_1}{V_2} = \\frac{4/7}{5/6} = \\frac{4}{7} \\cdot \\frac{6}{5} = \\frac{24}{35}.$$\n\nThus the capacity of the first glass is $\\frac{24}{35}$ times the capacity of the second glass.",
+  "final_answer": "24/35",
+  "answer_numeric": 0.6857142857142857,
+  "sim_result": 0.6857142857133176,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/drinking-dan"
+}

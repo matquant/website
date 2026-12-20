@@ -1,0 +1,16 @@
+{
+  "slug": "heaviest-coin",
+  "name": "Heaviest Coin",
+  "topic": "Brainteaser",
+  "difficulty": 2,
+  "variant_question": "You are given 27 coins and one old-fashioned balance scale. All coins weigh the same, except one which is heavier than the rest. How would you determine which coin is the heaviest while only being able to use the scale three times?",
+  "solution": "## Strategy\n\nThe key idea is to divide the coins into **three equal groups** at each step. Each weighing tells us which of three groups contains the heavy coin, so each weighing cuts the candidates by a factor of 3. Since $27 = 3^3$, three weighings suffice.\n\n## Procedure\n\n**Weighing 1:** Split the 27 coins into three groups of 9 coins each; call them $A$, $B$, $C$. Weigh $A$ against $B$.\n- If $A$ is heavier, the heavy coin is in $A$.\n- If $B$ is heavier, it is in $B$.\n- If the scale balances, it is in $C$.\n\nWe now know a group of **9 coins** containing the heavy one.\n\n**Weighing 2:** Split those 9 coins into three groups of 3: $D$, $E$, $F$. Weigh $D$ against $E$.\n- If $D$ is heavier, the coin is in $D$.\n- If $E$ is heavier, it is in $E$.\n- If balanced, it is in $F$.\n\nWe now have **3 candidate coins**.\n\n**Weighing 3:** Take the 3 candidates; call them $x$, $y$, $z$. Weigh $x$ against $y$.\n- If $x$ is heavier, $x$ is the heavy coin.\n- If $y$ is heavier, $y$ is the heavy coin.\n- If balanced, $z$ is the heavy coin.\n\n## Why It Works\n\nEach weighing has three possible outcomes (left heavier, right heavier, balanced), and the procedure maps each outcome to a distinct group. Thus each weighing reduces the candidate set from $n$ to $n/3$: \n$$27 \\xrightarrow{\\text{W1}} 9 \\xrightarrow{\\text{W2}} 3 \\xrightarrow{\\text{W3}} 1.$$\nSince $3^3 = 27$, exactly three weighings are guaranteed to identify the heavy coin (and three is optimal, since two weighings distinguish at most $3^2 = 9$ outcomes).",
+  "final_answer": "Split the coins into three groups of 9 and weigh two groups against each other; the heavier group (or the unweighed group if balanced) contains the heavy coin. Repeat with that group split into three groups of 3, then weigh two of the final 3 coins. The heavier pan's coin — or the unweighed coin if the pans balance — is the heavy coin. Three weighings suffice because $3^3 = 27$.",
+  "answer_numeric": 27.0,
+  "sim_result": 1.0,
+  "verified": false,
+  "verification": "manual",
+  "needs_review": false,
+  "model": "glm-5.4",
+  "original_url": "https://openquant.co/questions/heaviest-coin"
+}

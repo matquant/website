@@ -1,0 +1,13 @@
+{
+  "name": "Five Light Bulbs",
+  "topic": "probability",
+  "difficulty": "4",
+  "changed": "Number of bulbs changed from 5 to 6 (and correspondingly the state space from 32 to 64 configurations).",
+  "variant_question": "Six light bulbs are initially all off. Every second, one bulb is chosen uniformly at random and flipped (if it's on it turns off; if it's off it turns on). What is the expected time until all six bulbs are off again?",
+  "solution": "Track the state of the system as the exact configuration of the 6 bulbs, i.e., a vector in $\\{0,1\\}^6$. Each second, flipping one uniformly chosen bulb moves the state to a uniformly chosen neighbor of the current configuration on the 6-dimensional hypercube. This defines a finite, irreducible, aperiodic Markov chain (self-loops occur when a bulb that is already... no—every flip changes the state, but the chain on configurations still mixes; irreducibility holds since any configuration is reachable).\n\nThe stationary distribution is uniform: each transition goes from a configuration to one of its 6 neighbors, and every configuration has exactly 6 neighbors, so the uniform distribution satisfies the balance equations $\\pi_j = \\sum_i \\pi_i P_{ij}$ with $\\pi_j = 1/2^6 = 1/64$ for all $j$.\n\nA standard renewal argument (Kac's formula) says: for a stationary irreducible Markov chain, the expected return time to a state $i$ equals $1/\\pi_i$. Intuitively, in stationarity the chain visits the all-off configuration a fraction $1/64$ of the seconds, so on average it takes $64$ seconds between consecutive visits.\n\nTherefore, starting from the all-off state, the expected time to return to it (counting the flip steps until the state is all-off again) is $1/\\pi_0 = 64$ seconds.\n\nSanity check with the general formula: for $n$ bulbs the answer is $2^n$; for $n=6$ this gives $2^6 = 64$.",
+  "final_answer": "64",
+  "answer_numeric": 64.0,
+  "sim_result": 64.13893,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/sn53QramErrKcaN9nGem"
+}

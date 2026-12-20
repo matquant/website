@@ -1,0 +1,13 @@
+{
+  "name": "Even Marbles Everywhere I",
+  "topic": "probability",
+  "difficulty": "6",
+  "changed": "Grid size changed from 8x8 to 4x4; marbles still black/white with equal probability.",
+  "variant_question": "Each square on a $4 \\times 4$ grid is randomly filled with a black or white marble. What is the probability that the number of white marbles in EVERY row and EVERY column is even?\n\nEnter your answer rounded to 5 decimal places.",
+  "solution": "Think of each marble as a fair coin flip, so all $2^{16}$ colorings are equally likely.\n\nFix the colors of the $9$ cells in the upper-left $3 \\times 3$ subgrid arbitrarily — $2^9$ choices. Now count completions:\n\n- Each cell in column 4 (rows 1 through 3) is **forced**: it must be white exactly when that row's first three cells contain an odd number of whites. This makes each of the top three rows even.\n- Each cell in row 4 (columns 1 through 3) is **forced** so that each of the first three columns has an even number of whites.\n\nThe remaining corner cell (row 4, column 4) must simultaneously make row 4 even and column 4 even. These requirements agree: summing the parities of the three forced cells in row 4 and the three forced cells in column 4, both totals equal the number of whites among all forced cells modulo 2. Hence exactly one color of the corner works.\n\nSo each of the $2^9$ choices of the upper-left block yields exactly one valid grid, giving $2^7 = 128$ valid colorings out of $2^{16}$ total.\n\n$$P = \\frac{2^7}{2^{16}} = 2^{-9} = \\frac{1}{512} = 0.001953125$$\n\nRounded to 5 decimal places: $0.00195$.",
+  "final_answer": "0.00195",
+  "answer_numeric": 0.00195,
+  "sim_result": 0.007726666666666666,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/4BK31wmvCMk6mmkqeJgr"
+}

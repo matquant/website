@@ -1,0 +1,16 @@
+{
+  "slug": "top-buyer-and-seller",
+  "name": "Top Buyer and Seller",
+  "topic": "Data Wrangling",
+  "difficulty": 4,
+  "variant_question": "Write a SQL query to find the trader who bought and sold the most TSLA stock in the past 14 days. Allow for ties and return the answer ordered by total transactions in descending order.\n\nYou are given the following table called `transactions_table`\n\n| Column Name      | Data Type |\n| ----------- | ----------- |\n| transaction_date      | datetime       |\n| stock_symbol   |  text     |\n| buyer_id      | bigint       |\n| seller_id   |  bigint     |\n| transaction_id      | bigint       |\n| purchase_price  |  float    |\n\nHere is an example of how the output should look:\n\n| trader_id      | transactions |\n| ----------- | ----------- |\n| 98765      |  42       |\n",
+  "solution": "## Approach\n\nEach row in `transactions_table` represents one trade with **two** participants: a buyer and a seller. To rank traders by total activity (buys + sells), we must count each trader's appearances on **both sides** of every TSLA transaction.\n\n**Steps:**\n1. Filter the last 14 days of TSLA trades.\n2. Use `UNION ALL` to stack two row sets: one mapping `buyer_id` to `trader_id`, another mapping `seller_id` to `trader_id` (`UNION ALL` keeps duplicates so counts aren't lost).\n3. `GROUP BY trader_id` and count rows to get each trader's total transactions.\n4. `ORDER BY transactions DESC` with **no `LIMIT`**, so ties are all returned.\n\n## Query\n\n```sql\nSELECT\n    trader_id,\n    COUNT(*) AS transactions\nFROM (\n    SELECT buyer_id AS trader_id, transaction_id\n    FROM transactions_table\n    WHERE stock_symbol = 'TSLA'\n      AND transaction_date >= CURRENT_DATE - INTERVAL '14 day'\n\n    UNION ALL\n\n    SELECT seller_id AS trader_id, transaction_id\n    FROM transactions_table\n    WHERE stock_symbol = 'TSLA'\n      AND transaction_date >= CURRENT_DATE - INTERVAL '14 day'\n) AS tsla_trades\nGROUP BY trader_id\nORDER BY transactions DESC;\n```\n\n## Notes\n\n- **Why `UNION ALL` and not `UNION`?** `UNION` would deduplicate identical (trader, transaction) pairs and corrupt the counts.\n- **Ties:** Because there is no `LIMIT 1`, every trader sharing the top count is returned.\n- **Correctness:** A trader appearing as buyer in 3 trades and seller in 4 trades is counted 7 times, correctly reflecting that they \"bought and sold\" 7 transactions total.",
+  "final_answer": "SELECT trader_id, COUNT(*) AS transactions\nFROM (\n    SELECT buyer_id AS trader_id, transaction_id\n    FROM transactions_table\n    WHERE stock_symbol = 'TSLA'\n      AND transaction_date >= CURRENT_DATE - INTERVAL '14 day'\n    UNION ALL\n    SELECT seller_id AS trader_id, transaction_id\n    FROM transactions_table\n    WHERE stock_symbol = 'TSLA'\n      AND transaction_date >= CURRENT_DATE - INTERVAL '14 day'\n) AS tsla_trades\nGROUP BY trader_id\nORDER BY transactions DESC;",
+  "answer_numeric": 14.0,
+  "sim_result": 2.7948,
+  "verified": false,
+  "verification": "manual",
+  "needs_review": false,
+  "model": "glm-5.4",
+  "original_url": "https://openquant.co/questions/top-buyer-and-seller"
+}

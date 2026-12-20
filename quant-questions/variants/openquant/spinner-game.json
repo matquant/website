@@ -1,0 +1,14 @@
+{
+  "slug": "spinner-game",
+  "name": "Spinner Game",
+  "topic": "Probability",
+  "difficulty": 3,
+  "changed": "Spinner size changed from 7 to 10 spots; target number changed from 5 to 7 and must now appear three times (instead of twice); blocker numbers changed from 4 and 6 to 3 and 8.",
+  "variant_question": "You have a spinner with 10 equally-likely spots, numbered 1-10. Keeping track of all spins, you win if the number \"7\" shows up three times before seeing \"3\" and \"8\". What is your probability of winning?",
+  "solution": "**Reduce to relevant spins.** Only spins of $3,7,8$ matter; each relevant spin is equally likely to be any of these ($1/3$ each). Track state $(i,s)$, where $i$ is the number of 7s so far and $s\\in\\{0,1\\}$ is the number of distinct blockers (3 or 8) seen; $s=2$ means a loss, and $i=3$ means a win.\n\n**State $(i,1)$: one blocker seen.** The next relevant spin is the missing blocker with probability $1/3$ (loss), a 7 with probability $1/3$ (advance), or the seen blocker with probability $1/3$ (stay). So\n$$P(i,1)=\\frac{1}{3}P(i+1,1)+\\frac{1}{3}P(i,1)\\;\\Rightarrow\\;P(i,1)=\\frac{1}{2}P(i+1,1).$$\nWith $P(3,\\cdot)=1$: $P(2,1)=\\frac12$, $P(1,1)=\\frac14$, $P(0,1)=\\frac18$.\n\n**State $(i,0)$: no blocker seen.** Either blocker (total probability $2/3$) moves to $(i,1)$, while a 7 advances:\n$$P(i,0)=\\frac{1}{3}P(i+1,0)+\\frac{2}{3}P(i,1).$$\n\nCompute downward from $P(3,0)=1$:\n$$P(2,0)=\\frac13(1)+\\frac23\\left(\\frac12\\right)=\\frac23,$$\n$$P(1,0)=\\frac13\\left(\\frac23\\right)+\\frac23\\left(\\frac14\\right)=\\frac{7}{18},$$\n$$P(0,0)=\\frac13\\left(\\frac{7}{18}\\right)+\\frac23\\left(\\frac18\\right)=\\frac{7}{54}+\\frac{1}{12}=\\frac{14}{108}+\\frac{9}{108}=\\frac{23}{108}.$$\n\nSanity check: this is below the $7/18\\approx 0.389$ probability of the analogous game needing only two 7s, as expected since a third 7 is required.",
+  "final_answer": "23/108",
+  "answer_numeric": 0.21296296296296297,
+  "sim_result": 0.21379,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/spinner-game"
+}

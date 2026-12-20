@@ -1,0 +1,14 @@
+{
+  "slug": "multiple-of-six",
+  "name": "Multiple of Six",
+  "topic": "Probability",
+  "difficulty": 3,
+  "changed": "Replaced the six-sided die with a fair eight-sided die (faces 1-8) and the stopping condition from a multiple of 6 to a multiple of 8.",
+  "variant_question": "You roll a fair eight-sided die (faces 1 through 8) and keep a running sum of the outcomes until the sum is a multiple of 8. What is the expected number of rolls?",
+  "solution": "Track the running sum modulo 8; the process lives on states $0,1,\\dots,7$, and we want the expected number of rolls to first hit state $0$, starting from $0$.\n\nLet $E_j$ be the expected number of further rolls when the current sum is $\\equiv j \\pmod 8$. From any state $j$, rolling $r \\in \\{1,\\dots,8\\}$ moves the state to $(j+r) \\bmod 8$, and since $r \\mapsto j+r \\bmod 8$ is a bijection, each of the 8 residues is reached with probability $1/8$.\n\nBy the translation symmetry of the chain, all nonzero states look identical, so write $E_j = E$ for $j = 1,\\dots,7$.\n\nFrom a nonzero state, exactly one face sends us to $0$ (ending the process) and the other seven faces send us to nonzero states:\n$$E = 1 + \\tfrac{1}{8}\\big(0 + 7E\\big) \\implies \\tfrac{1}{8}E = 1 \\implies E = 8.$$\n\nFrom state $0$, we must roll at least once; face $8$ lands on $0$ immediately, the other seven faces move to a nonzero state:\n$$E_0 = 1 + \\tfrac{1}{8}\\big(0 + 7E\\big) = 1 + \\tfrac{7}{8}\\cdot 8 = 8.$$\n\nSanity check via renewal theory: after each roll the residue is uniform on $\\mathbb{Z}_8$, so hits on $0$ form a geometric waiting time with success probability $p = 1/8$, whose mean is $1/p = 8$.",
+  "final_answer": "8",
+  "answer_numeric": 8.0,
+  "sim_result": 8.011595,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/multiple-of-six"
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "painted-cube",
+  "name": "Painted Cube",
+  "topic": "Brainteaser",
+  "difficulty": 2,
+  "changed": "Cube dimensions changed from 10×10×10 to 7×7×7 unit cubes.",
+  "variant_question": "You have a $7$ by $7$ by $7$ cube made out of individual unpainted unit cubes. If you dip the entire cube in paint, how many individual cubes did not touch any paint?",
+  "solution": "When the big cube is dipped in paint, every unit cube on the surface gets painted. A unit cube avoids paint only if it lies strictly inside the large cube.\n\nTo find the interior cubes, think of peeling away one layer from each of the six faces of the $7 \\times 7 \\times 7$ cube. Removing one layer of cubes from every face leaves a smaller solid block whose side length is\n\n$$7 - 2 = 5.$$\n\nWhy subtract 2? Each side of the cube loses one layer at each of its two ends (e.g., along the $x$-direction, cubes with $x = 1$ or $x = 7$ are on the surface, so only $x = 2, 3, 4, 5, 6$ remain, which is $5$ positions).\n\nThe unpainted cubes are therefore exactly the cubes of this inner $5 \\times 5 \\times 5$ block, since every cube in it has at least one unit of distance from each face. The count is\n\n$$5^3 = 125.$$\n\nAs a check: total cubes $= 7^3 = 343$. Painted cubes are the surface layer: $343 - 125 = 218$, which matches the standard surface count $6 \\cdot 7^2 - 12 \\cdot 7 + 8 = 294 - 84 + 8 = 218$. The arithmetic is consistent, so the number of cubes that did not touch paint is $125$.",
+  "final_answer": "125",
+  "answer_numeric": 125.0,
+  "sim_result": 125.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/painted-cube"
+}

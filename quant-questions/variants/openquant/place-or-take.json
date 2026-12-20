@@ -1,0 +1,17 @@
+{
+  "slug": "place-or-take",
+  "name": "Place or Take",
+  "topic": "Probability",
+  "difficulty": 5,
+  "changed": "Game length changed from 100 turns to 50 turns (each 'place' still adds $1 from a third party; boxes and rules unchanged).",
+  "variant_question": "You are playing a one-player game with two opaque boxes. At each turn, you can choose to either \"place\" or \"take\". \"Place\" places $1 from a third party into one box randomly. \"Take\" empties out one box randomly and that money is yours. This game consists of 50 turns where you must either place or take. Assuming optimal play, what is the expected payoff of this game?",
+  "solution": "## Step 1: Optimal play is \"place first, take last\"\n\nMoney placed comes from a third party, so placing is free; taking empties a uniformly random box. The payoff is $\\sum_k \\tfrac12 S_k$, where $S_k$ is the expected total in both boxes just before the $k$-th take. A dollar placed before all takes counts in every $S_k$; a dollar placed after some takes counts in fewer of them. Hence any schedule with a \"take\" before a \"place\" is weakly improved by swapping them. So optimal play is: **place on the first $50-m$ turns, take on the last $m$ turns**, for some $m$.\n\n## Step 2: Payoff of place-then-take\n\nSuppose $T$ dollars (in expectation) sit in the boxes when taking starts. A take empties a random box, collecting $T/2$ in expectation and leaving $T/2$ behind. By induction, the $k$-th take collects $T/2^k$ in expectation, so $m$ takes collect\n\n$$T\\left(\\tfrac12+\\tfrac14+\\cdots+\\tfrac1{2^m}\\right)=T\\left(1-2^{-m}\\right).$$\n\nHere $T = 50-m$. Maximize\n\n$$f(m)=(50-m)\\left(1-2^{-m}\\right).$$\n\n## Step 3: Find the optimal $m$\n\nCompute the increment:\n\n$$f(m+1)-f(m) = -1 + 2^{-m-1}(51-m).$$\n\nSo $f$ increases while $51-m > 2^{m+1}$:\n- $m=4$: $47 > 32$, so $f(5)>f(4)$;\n- $m=5$: $46 < 64$, so $f(6)<f(5)$.\n\nThus $m=5$ is the unique maximum: **place 45 times, then take 5 times.** Check values: $f(4)=46\\cdot\\tfrac{15}{16}=43.125$, $f(5)=45\\cdot\\tfrac{31}{32}=43.59375$, $f(6)=44\\cdot\\tfrac{63}{64}=43.3125$.\n\n## Step 4: Final value\n\n$$f(5)=45\\cdot\\frac{31}{32}=\\frac{1395}{32}=43.59375.$$",
+  "final_answer": "$43.59375 (= 1395/32 dollars, i.e. about $43.59), achieved by placing for the first 45 turns and taking for the last 5 turns.",
+  "answer_numeric": 5.0,
+  "sim_result": 44.37519871723465,
+  "verified": true,
+  "verification": "sim",
+  "needs_review": false,
+  "model": "glm-5.4",
+  "original_url": "https://openquant.co/questions/place-or-take"
+}

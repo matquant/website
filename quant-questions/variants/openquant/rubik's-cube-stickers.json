@@ -1,0 +1,14 @@
+{
+  "slug": "rubik's-cube-stickers",
+  "name": "Rubik's Cube Stickers",
+  "topic": "Probability",
+  "difficulty": 2,
+  "changed": "Cube size changed from 4x4x4 to 6x6x6.",
+  "variant_question": "A $6 \\times 6 \\times 6$ Rubik's Cube is composed of $1 \\times 1 \\times 1$ mini-cubes. The Rubik's Cube has stickers on its outer layer to denote the colors of the cube. How many mini-cubes have at least one sticker on them?",
+  "solution": "**Total mini-cubes.**\n\nThe cube is $6 \\times 6 \\times 6$, so it contains\n\n$$6^3 = 216$$\n\nmini-cubes in total.\n\n**Mini-cubes with no stickers.**\n\nA mini-cube has a sticker exactly when it lies on the outer surface of the big cube. The mini-cubes with no sticker are precisely the ones completely hidden in the interior. Removing the outermost layer of mini-cubes from each side leaves an inner block of size $(6-2) \\times (6-2) \\times (6-2)$, so the number of un-stickered mini-cubes is\n\n$$(6-2)^3 = 4^3 = 64.$$\n\n**Mini-cubes with at least one sticker.**\n\nSubtracting the interior cubes from the total gives\n\n$$216 - 64 = 152.$$\n\n**Sanity check via face counting.**\n\nCounting directly: 6 faces of $6 \\times 6 = 36$ stickers gives $216$, but corner cubes are counted 3 times, edge cubes twice, and face-center cubes once. With $8$ corners, $12 \\times 4 = 48$ edge cubes, and $6 \\times 16 = 96$ face-center cubes, inclusion–exclusion yields $8 + 48 + 96 = 152$, matching the subtraction method.\n\nTherefore, $152$ mini-cubes have at least one sticker.",
+  "final_answer": "152",
+  "answer_numeric": 152.0,
+  "sim_result": 152.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/rubik's-cube-stickers"
+}

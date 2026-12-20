@@ -1,0 +1,14 @@
+{
+  "slug": "filet-mignon",
+  "name": "Filet Mignon",
+  "topic": "Brainteaser",
+  "difficulty": 2,
+  "changed": "Number of steaks increased from 4 to 7 (grill capacity and cook time per side kept the same).",
+  "variant_question": "Your grill can hold a maximum of 3 pieces of Filet Mignon at a time. It takes one minute to cook one side of the steak, and both sides must be cooked in order for it to be considered ready to eat. How many minutes will it take you to cook 7 pieces of Filet Mignon?",
+  "solution": "**Lower bound.** Cooking 7 steaks requires $7 \\times 2 = 14$ side-cookings. Each minute the grill handles at most 3 sides, so at least $\\lceil 14/3 \\rceil = 5$ minutes are needed.\n\n**Achievability.** Label the steaks A–G and schedule so the grill is nearly full every minute, never cooking both sides of one steak in the same minute:\n\n- **Minute 1:** A-side 1, B-side 1, C-side 1\n- **Minute 2:** A-side 2, B-side 2, D-side 1\n- **Minute 3:** C-side 2, D-side 2, E-side 1\n- **Minute 4:** E-side 2, F-side 1, G-side 1\n- **Minute 5:** F-side 2, G-side 2\n\nEvery steak gets both sides cooked, no steak occupies two grill slots in the same minute, and the total is $3+3+3+3+2 = 14$ side-cookings in 5 minutes.\n\nNote that the naive approach — grilling steaks in batches of 3, two minutes per batch — would take $4$ batches worth of time ($2+2+2$ minutes for three batches of 3, plus 2 minutes for the leftover pair), i.e., up to 8 minutes. By overlapping first and second sides of different steaks (e.g., flipping A and B while starting D), we avoid idle grill slots and hit the theoretical minimum of 5 minutes.\n\nTherefore the 7 steaks can be ready in exactly 5 minutes.",
+  "final_answer": "5",
+  "answer_numeric": 5.0,
+  "sim_result": 5.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/filet-mignon"
+}

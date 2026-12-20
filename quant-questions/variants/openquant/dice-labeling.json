@@ -1,0 +1,14 @@
+{
+  "slug": "dice-labeling",
+  "name": "Dice Labeling",
+  "topic": "Probability",
+  "difficulty": 3,
+  "changed": "Replaced the 6-sided cube (labels 1-6, rotation group order 24) with a regular 8-sided die, i.e., a regular octahedron (labels 1-8, rotation group order 24). Answer changes from 6!/24 = 30 to 8!/24 = 1680.",
+  "variant_question": "How many distinct ways can you label a regular 8-sided die (a regular octahedron) with the numbers 1 through 8, one number per face, if you wipe off all the markings? Two labelings that can be turned into each other by rotating the die are not considered distinct.",
+  "solution": "## Setup\n\nThe die is a regular octahedron with $8$ triangular faces, and we write the distinct numbers $1,2,\\dots,8$ on the faces. Two labelings are the same if some rotation of the solid carries one onto the other.\n\n## Step 1: Labelings ignoring rotations\n\nPlacing $8$ distinct numbers on $8$ faces is a bijection, so there are\n\n$$8! = 40320$$\n\nraw labelings.\n\n## Step 2: Size of the rotation group of the octahedron\n\nClassify the rotational symmetries by their axes:\n\n- **Through opposite vertices:** the octahedron has $6$ vertices, giving $3$ axes. Rotations by $90^\\circ, 180^\\circ, 270^\\circ$ about each: $3 \\times 3 = 9$ rotations.\n- **Through centers of opposite faces:** $4$ pairs of opposite faces give $4$ axes. Rotations by $120^\\circ, 240^\\circ$ about each: $4 \\times 2 = 8$ rotations.\n- **Through midpoints of opposite edges:** $6$ such axes, each admitting a $180^\\circ$ rotation: $6$ rotations.\n- **The identity:** $1$.\n\nTotal rotations:\n\n$$1 + 9 + 8 + 6 = 24.$$\n\n(Equivalently, the octahedron is dual to the cube, so its rotation group has the same order, $24$.)\n\n## Step 3: Every equivalence class has exactly 24 members\n\nSince all $8$ labels are distinct, a rotation leaves a labeling unchanged only if it returns every face to itself. No nontrivial rotation of the octahedron does this: each one moves at least one face to a different position, which would place a different number there. Hence the stabilizer of any labeling is trivial, and by orbit-stabilizer each equivalence class has size\n\n$$\\frac{|\\text{group}|}{|\\text{stabilizer}|} = \\frac{24}{1} = 24.$$\n\n## Step 4: Divide out the rotations\n\n$$\\text{Distinct labelings} = \\frac{8!}{24} = \\frac{40320}{24} = 1680.$$\n\n## Sanity check\n\nEach distinct physical die corresponds to $24$ raw labelings (one per orientation of the octahedron), and $1680 \\times 24 = 40320 = 8!$, confirming the count.",
+  "final_answer": "1680",
+  "answer_numeric": 1680.0,
+  "sim_result": 1680.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/dice-labeling"
+}

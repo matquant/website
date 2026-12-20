@@ -1,0 +1,17 @@
+{
+  "slug": "color-elimination",
+  "name": "Color Elimination",
+  "topic": "Brainteaser",
+  "difficulty": 2,
+  "changed": "Deck size changed from a standard 52 cards (26 red / 26 black) to 30 cards (16 red / 14 black); prize changed from $100 to $60. Rules and turn order unchanged.",
+  "variant_question": "Jane offers to play the following game with you. You use a deck of 30 cards: 16 red and 14 black. You take turns drawing two cards at a time, Jane going first. If the two cards are black, Jane keeps them; if both are red, you keep them; if there is one red and one black, the cards are discarded. When you have gone through the deck, you and Jane combine your cards, shuffle them, and resume, playing until one of the colors is eliminated. If any red cards remain at that point, you win $60. What is a fair price to pay to play this game?",
+  "solution": "**Key invariant.** Let\n\n$$D = (\\text{red cards in play}) - (\\text{black cards in play}),$$\n\nwhere \"in play\" means cards in the undealt deck **plus** both players' kept piles. Initially $D = 16 - 14 = 2$.\n\nEvery possible event preserves $D$:\n\n- A **red pair** moves two red cards from the deck into your pile — they remain in play, so $D$ is unchanged.\n- A **black pair** moves two black cards into Jane's pile — likewise $D$ is unchanged.\n- A **mixed pair** discards one red and one black — $D$ is unchanged.\n- Combining and shuffling the kept cards only relabels which cards count as \"the deck\"; totals in play are untouched.\n\nHence at every moment $R_{\\text{play}} = B_{\\text{play}} + 2$.\n\n**Which color dies?** Since $R_{\\text{play}} \\ge 2 > 0$ always, red can never be eliminated. The game terminates almost surely: whenever the deck contains more than 4 cards (or exactly 6 with composition 4R/2B), a mixed pair appears with probability bounded away from 0, strictly shrinking the deck, so infinitely many non-shrinking rounds has probability 0. Therefore the game ends exactly when **black** is eliminated, and at that instant precisely $2$ red cards remain in play.\n\n**Payoff.** You win $60 with probability $1$:\n\n$$E[\\text{payoff}] = 1 \\cdot 60 = 60.$$\n\nThe game is worth $60 to you with certainty, so a fair (zero-edge) price to pay is $60. (Contrast the original 52-card game: there $D = 0$ always, so both colors vanish simultaneously and the fair price is $0.)",
+  "final_answer": "$60 (the fair price is 60 dollars, since black — never red — is eliminated and exactly 2 red cards always remain)",
+  "answer_numeric": 2.0,
+  "sim_result": 60.0,
+  "verified": true,
+  "verification": "sim",
+  "needs_review": false,
+  "model": "glm-5.4",
+  "original_url": "https://openquant.co/questions/color-elimination"
+}

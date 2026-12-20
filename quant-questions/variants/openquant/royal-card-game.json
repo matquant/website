@@ -1,0 +1,14 @@
+{
+  "slug": "royal-card-game",
+  "name": "Royal Card Game",
+  "topic": "Probability",
+  "difficulty": 3,
+  "changed": "The winning condition now requires flipping the Ace as well (Ace, King, Queen, Jack — four cards instead of three), and the prize is changed from $100 to $150. The deck size (13 ranks + Joker = 14 cards) is kept.",
+  "variant_question": "I give you a shuffled deck of $14$ cards which contain exactly one card from each rank and a Joker. You win $150 if you flip over the Ace, King, Queen, & Jack, but if at any point you have flipped over the Joker, the game ends and you win nothing.\n\nHow much would you be willing to pay to play this game?",
+  "solution": "Only the relative order of the $5$ relevant cards matters: Ace, King, Queen, Jack, and the Joker. The other $9$ cards are irrelevant filler.\n\nBy symmetry, all $5!$ orderings of these $5$ cards are equally likely in the shuffled deck. You win exactly when the Joker appears **last** among these $5$ cards — i.e., you flip all four royals before ever seeing the Joker. If the Joker appears anywhere before the fourth royal, the game ends with no payout.\n\nExactly $1$ of the $5!$ orderings has the Joker last, so\n\n$$P(\\text{win}) = \\frac{1}{5}.$$\n\nEquivalently, the Joker's rank among the $5$ special cards is uniform on $\\{1,2,3,4,5\\}$, and you win only if it is $5$.\n\nThe expected value of the game is therefore\n\n$$\\mathbb{E}[\\text{payout}] = 150 \\times \\frac{1}{5} = 30.$$\n\nA risk-neutral player should be willing to pay up to the expected value, i.e. $\\$30$, to play; paying anything more loses money on average.",
+  "final_answer": "$30",
+  "answer_numeric": 30.0,
+  "sim_result": 29.95275,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/royal-card-game"
+}

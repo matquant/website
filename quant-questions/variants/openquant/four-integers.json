@@ -1,0 +1,14 @@
+{
+  "slug": "four-integers",
+  "name": "Four Integers",
+  "topic": "Discrete Math",
+  "difficulty": 2,
+  "changed": "Changed the products from AB=16, BC=14, CD=63 to AB=12, BC=15, CD=35 (new unique solution A=4, B=3, C=5, D=7).",
+  "variant_question": "We have 4 positive integers A, B, C, and D. We know AB = 12, BC = 15, and CD = 35. What is A + B + C + D?",
+  "solution": "Since $B$ and $C$ are positive integers with $BC = 15$, the pair $(B, C)$ must be one of $(1, 15), (3, 5), (5, 3), (15, 1)$.\n\nAlso, $C$ must divide $CD = 35$, so $C \\in \\{1, 5, 7, 35\\}$. Among the candidates above, only $C = 1$ and $C = 5$ survive:\n\n- If $C = 1$, then $B = 15$. But $B$ must divide $AB = 12$, and $15 \\nmid 12$. Rejected.\n- If $C = 5$, then $B = 3$. Since $3 \\mid 12$, we get $A = 12/3 = 4$, and $D = 35/5 = 7$. Valid.\n\nThus the unique solution is $A = 4$, $B = 3$, $C = 5$, $D = 7$. Checking: $AB = 12$, $BC = 15$, $CD = 35$. ✓\n\nTherefore $A + B + C + D = 4 + 3 + 5 + 7 = 19$.",
+  "final_answer": "19",
+  "answer_numeric": 19.0,
+  "sim_result": 19.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/four-integers"
+}

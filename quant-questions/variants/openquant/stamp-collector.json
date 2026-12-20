@@ -1,0 +1,14 @@
+{
+  "slug": "stamp-collector",
+  "name": "Stamp Collector",
+  "topic": "Probability",
+  "difficulty": 2,
+  "changed": "Increased the number of stamp types from 4 to 6 and the target number of unique types from 3 to 4; the waiting-time (geometric/coupon collector) method is unchanged.",
+  "variant_question": "A stamp collector is attempting to collect 6 different stamp types. If she is equally likely to find each type of stamp, what is the expected number of stamps that she would have to find in order to find four different unique stamp types?",
+  "solution": "Let $T_k$ be the expected number of stamps she must find to go from $k-1$ unique types to $k$ unique types. By linearity of expectation, the answer is $T_1 + T_2 + T_3 + T_4$.\n\nWhen she already owns $k-1$ distinct types out of 6, each new stamp is a *new* type with probability $p_k = \\frac{6-(k-1)}{6}$, since $6-(k-1)$ of the 6 equally likely types are ones she doesn't have. The number of stamps needed to see the next new type is geometric with success probability $p_k$, so its expectation is $1/p_k$.\n\n- $T_1$: the first stamp is always new, so $T_1 = 1$.\n- $T_2$: $p_2 = \\tfrac{5}{6}$, so $T_2 = \\tfrac{6}{5}$.\n- $T_3$: $p_3 = \\tfrac{4}{6} = \\tfrac{2}{3}$, so $T_3 = \\tfrac{3}{2}$.\n- $T_4$: $p_4 = \\tfrac{3}{6} = \\tfrac{1}{2}$, so $T_4 = 2$.\n\nTherefore,\n$$E = 1 + \\frac{6}{5} + \\frac{3}{2} + 2 = \\frac{10 + 12 + 15 + 20}{10} = \\frac{57}{10} = 5.7.$$\n\nEquivalently, using the coupon collector formula $E = n\\,(H_n - H_{n-m})$ with $n=6$, $m=4$: $E = 6\\left(\\frac{1}{3}+\\frac{1}{4}+\\frac{1}{5}+\\frac{1}{6}\\right) = \\frac{57}{10}$.",
+  "final_answer": "57/10 (i.e., 5.7 stamps)",
+  "answer_numeric": 5.7,
+  "sim_result": 5.699275,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/stamp-collector"
+}

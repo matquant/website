@@ -1,0 +1,14 @@
+{
+  "slug": "philadelphia-zoo",
+  "name": "Philadelphia Zoo",
+  "topic": "Probability",
+  "difficulty": 3,
+  "changed": "Changed the zoo/exhibit, expanded species from 2 to 3 (giant panda, koala, red panda), reduced actions from 5 to 4 (eating, sleeping, climbing, resting), and changed the observed event to 'a koala climbing' with the question asking about both animals climbing.",
+  "variant_question": "At the San Diego Zoo, there are 3 types of animals at the Panda Canyon exhibit: giant panda, koala, red panda. The animals each perform one of these 4 actions: eating, sleeping, climbing, resting. I saw two animals at the exhibit and one of them was a koala climbing. Assuming that it is equally likely for me to have seen any combination of species and actions (including duplicates), what is the probability that both animals were climbing?",
+  "solution": "Each sighting is one of $3 \\times 4 = 12$ equally likely (species, action) combinations. Since the two sightings are independent and ordered, there are $12^2 = 144$ equally likely outcomes.\n\n**Conditioning event:** at least one sighting is koala-climbing (call it $K$). The number of ordered pairs containing at least one $K$ is:\n$$12 + 12 - 1 = 23,$$\nwhere we subtract 1 because the pair $(K, K)$ is counted twice. By symmetry, these 23 outcomes are equally likely, so this is our reduced sample space.\n\n**Favorable outcomes:** both animals are climbing AND at least one is $K$. There are $3$ climbing combinations (one per species): giant panda climbing ($P$), koala climbing ($K$), red panda climbing ($R$). The ordered pairs using only these three in which $K$ appears at least once are:\n$$(K,K),\\ (K,P),\\ (P,K),\\ (K,R),\\ (R,K),$$\nwhich gives $5$ favorable outcomes (alternatively: $3 \\times 3 = 9$ all-climbing pairs, minus the $9 - 5 = 4$ pairs avoiding $K$, i.e. pairs from $\\{P, R\\}$ only: $2^2 = 4$).\n\nTherefore the conditional probability is:\n$$P(\\text{both climbing} \\mid \\text{one is koala climbing}) = \\frac{5}{23}.$$\n\nIntuition: seeing one koala climbing fixes one slot; the other slot is uniformly one of 12 combos, and we must also ensure the known one is climbing (which it is), so we count pairs sharing the climbing action.",
+  "final_answer": "5/23",
+  "answer_numeric": 0.21739130434782608,
+  "sim_result": 0.21710471072298262,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/philadelphia-zoo"
+}

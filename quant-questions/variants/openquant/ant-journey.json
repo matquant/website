@@ -1,0 +1,16 @@
+{
+  "slug": "ant-journey",
+  "name": "Ant Journey",
+  "topic": "Brainteaser",
+  "difficulty": 2,
+  "variant_question": "An ant sits at one corner of a 1 x 2 x 3 rectangular box, wishing to travel to the corner farthest from it. What is the minimal distance the ant must travel to achieve its goal? Note that the ant must always be in contact with a surface and cannot fly.",
+  "solution": "Place the box with dimensions $a=1$, $b=2$, $c=3$, and let the ant start at corner $(0,0,0)$, aiming for $(1,2,3)$.\n\n**Key idea: unfolding.** Since the ant must stay on the surface, the shortest route crosses one or more faces. If we unfold the faces the ant traverses into a plane, the shortest path becomes a straight line segment. A shortest path from one corner to the opposite corner will cross exactly one edge shared by two adjacent faces (routes crossing more edges are longer), so we examine the ways to unfold two adjacent faces containing the start and end corners.\n\n**The three unfoldings.** Depending on which edge the path crosses, the unfolded flat region is a rectangle of size $(a+b)\\times c$, $(a+c)\\times b$, or $(b+c)\\times a$, and the straight-line distance is the diagonal:\n\n1. Cross an edge so that the two smallest dimensions combine:\n$$\\sqrt{(1+2)^2 + 3^2} = \\sqrt{9+9} = \\sqrt{18} = 3\\sqrt{2} \\approx 4.243.$$\n\n2. Combine dimensions 1 and 3:\n$$\\sqrt{(1+3)^2 + 2^2} = \\sqrt{16+4} = \\sqrt{20} = 2\\sqrt{5} \\approx 4.472.$$\n\n3. Combine dimensions 2 and 3:\n$$\\sqrt{(2+3)^2 + 1^2} = \\sqrt{25+1} = \\sqrt{26} \\approx 5.099.$$\n\n**Conclusion.** The smallest of these is $\\sqrt{18}$. In the optimal unfolding (faces $1\\times 3$ and $2\\times 3$ unfolded into a $3\\times 3$ square), the path is the diagonal of that square, which stays within the unfolded faces, so it corresponds to a valid surface path.\n\n$$\\boxed{3\\sqrt{2}}$$",
+  "final_answer": "$3\\sqrt{2}$",
+  "answer_numeric": 2.0,
+  "sim_result": 4.242640687119754,
+  "verified": true,
+  "verification": "sim",
+  "needs_review": false,
+  "model": "glm-5.4",
+  "original_url": "https://openquant.co/questions/ant-journey"
+}

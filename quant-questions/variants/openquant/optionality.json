@@ -1,0 +1,14 @@
+{
+  "slug": "optionality",
+  "name": "Optionality",
+  "topic": "Finance",
+  "difficulty": 2,
+  "changed": "All tickers stay but prices and strikes were changed: Parts A/B now use a $57.50 strike call and a $62.50 strike call with close price $60; Parts C/D now use a $58.25 strike put with close prices $60 and $57 respectively.",
+  "variant_question": "Please complete the following sentences:\n\n**Part A**: If the close price of ABC at expiration is \\$60, a \\$57.50 strike call is worth \\$_____\n\n**Part B**: If the close price of ABV at expiration is \\$60, a \\$62.50 strike call is worth \\$_____\n\n**Part C**: If the close price of ABX at expiration is \\$60, a \\$58.25 strike put is worth \\$_____\n\n**Part D**: If the close price of ABY at expiration is \\$57, a \\$58.25 strike put is worth \\$_____",
+  "solution": "At expiration, an option's value is its **intrinsic value** only — time value is gone.\n\n- A **call** pays off $\\max(S - K,\\ 0)$: it is exercised only if the stock closes **above** the strike $K$.\n- A **put** pays off $\\max(K - S,\\ 0)$: it is exercised only if the stock closes **below** the strike $K$.\n\n**Part A**: Call, $S = 60$, $K = 57.50$:\n$$\\max(60 - 57.50, 0) = 2.50$$\nThe call finishes $2.50$ in-the-money.\n\n**Part B**: Call, $S = 60$, $K = 62.50$:\n$$\\max(60 - 62.50, 0) = 0$$\nThe call is out-of-the-money (strike above the close), so it expires worthless.\n\n**Part C**: Put, $S = 60$, $K = 58.25$:\n$$\\max(58.25 - 60, 0) = 0$$\nThe put is out-of-the-money (close above the strike), so it expires worthless.\n\n**Part D**: Put, $S = 57$, $K = 58.25$:\n$$\\max(58.25 - 57, 0) = 1.25$$\nThe put finishes $1.25$ in-the-money.\n\nKey intuition: an option can never have negative intrinsic value — the holder simply lets it expire unexercised when it would produce a negative payoff.",
+  "final_answer": "Part A: $2.50; Part B: $0; Part C: $0; Part D: $1.25",
+  "answer_numeric": 1.25,
+  "sim_result": 1.25,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/optionality"
+}

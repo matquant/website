@@ -1,0 +1,13 @@
+{
+  "name": "Expected Area",
+  "topic": "probability",
+  "difficulty": "1",
+  "changed": "The sampling set was enlarged from {1,2,3,4,5} to {1,2,3,4,5,6,7,8}, changing the mean of X and Y from 3 to 4.5.",
+  "variant_question": "Two integers $X$ and $Y$ are chosen independently and uniformly from the set $\\{1, 2, 3, 4, 5, 6, 7, 8\\}$. Note that since the selection is independent, $X$ and $Y$ may be equal. These values serve as the legs of a right triangle with vertices at $(0, 0)$, $(X, 0)$, and $(0, Y)$. What is the expected area of this triangle?\n\nEnter your answer rounded to 5 decimal places.",
+  "solution": "The triangle is right-angled at the origin, with legs of lengths $X$ (along the $x$-axis) and $Y$ (along the $y$-axis). Its area is therefore\n$$A = \\frac{1}{2}XY.$$\n\nSince $X$ and $Y$ are independent and identically distributed, the expectation factors:\n$$\\mathbb{E}[A] = \\frac{1}{2}\\,\\mathbb{E}[XY] = \\frac{1}{2}\\,\\mathbb{E}[X]\\,\\mathbb{E}[Y] = \\frac{\\mathbb{E}[X]^2}{2}.$$\n\nWith $X$ uniform on $\\{1, \\dots, 8\\}$,\n$$\\mathbb{E}[X] = \\frac{1+2+3+4+5+6+7+8}{8} = \\frac{36}{8} = 4.5 = \\frac{9}{2}.$$\n\nThus\n$$\\mathbb{E}[A] = \\frac{1}{2}\\left(\\frac{9}{2}\\right)^2 = \\frac{1}{2}\\cdot\\frac{81}{4} = \\frac{81}{8} = 10.125.$$\n\nRounded to 5 decimal places, the expected area is $10.12500$.",
+  "final_answer": "10.12500",
+  "answer_numeric": 10.125,
+  "sim_result": 10.1102025,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/go2O0Tb4MGhBlbkEcsXZ"
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "flipped-in-succession",
+  "name": "Flipped in Succession",
+  "topic": "Probability",
+  "difficulty": 3,
+  "changed": "Changed the setup from 5 coins split 3-and-2 to 7 coins split 4-and-3: the number of heads in the first four flips must equal the number of heads in the last three flips.",
+  "variant_question": "Seven fair coins are flipped in succession. What is the probability that the number of heads in the first four coin flips is equal to the number of heads in the last three coin flips?",
+  "solution": "Let $X \\sim \\mathrm{Bin}(4, 1/2)$ be the number of heads in the first four flips and $Y \\sim \\mathrm{Bin}(3, 1/2)$ the number of heads in the last three flips. Since the flips are independent,\n\n$$P(X = Y) = \\sum_{k=0}^{3} P(X=k)\\,P(Y=k) = \\sum_{k=0}^{3} \\frac{\\binom{4}{k}}{16}\\cdot\\frac{\\binom{3}{k}}{8}.$$\n\nThe numerator counts pairs of subsets (heads sets) of sizes 4 and 3 with equal numbers $k$ of chosen heads. By Vandermonde's identity,\n\n$$\\sum_{k} \\binom{4}{k}\\binom{3}{k} = \\sum_k \\binom{4}{k}\\binom{3}{3-k} = \\binom{7}{4} = 35.$$\n\nDirectly: $k=0$: $1\\cdot 1$; $k=1$: $4\\cdot 3$; $k=2$: $6\\cdot 3$; $k=3$: $4\\cdot 1$, giving $1+12+18+4=35$.\n\nThe total number of equiprobable outcomes for 7 flips is $2^7 = 128$, so\n\n$$P(X = Y) = \\frac{\\binom{7}{4}}{2^7} = \\frac{35}{128} \\approx 0.2734.$$\n\nIntuition: among all $\\binom{7}{4}$ ways to place heads and tails, exactly $\\binom{7}{4}$ configurations have the first four positions and last three positions balancing out, out of $128$ total outcomes.",
+  "final_answer": "35/128",
+  "answer_numeric": 0.2734375,
+  "sim_result": 0.27358,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/flipped-in-succession"
+}

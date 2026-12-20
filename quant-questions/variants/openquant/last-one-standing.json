@@ -1,0 +1,14 @@
+{
+  "slug": "last-one-standing",
+  "name": "Last One Standing",
+  "topic": "Brainteaser",
+  "difficulty": 5,
+  "changed": "Number of people reduced from 100 to 50.",
+  "variant_question": "Suppose there are 50 people standing in a circle numbered 1-50. Person 1 is given a sword and uses it to slay person 2. Person 3 picks up the sword and uses it to eliminate person 4, and so on, with each slayer passing the sword to the next living person, who kills the next living person after them. This continues until just one person remains. Which person is the survivor?",
+  "solution": "Write the headcount as a power of two plus a remainder:\n\n$$50 = 32 + 18.$$\n\nTwo observations drive the solution:\n\n**1. Powers of two favor the sword-holder.** If the number of living people is a power of 2, then after every full round of kills the count stays even, and the sword returns exactly to the person who started that round. Hence the person holding the sword at the moment the count becomes a power of 2 is the eventual survivor.\n\n**2. Counting the pre-phase kills.** Since $18 < 25$, the kills proceed cleanly in order with no wraparound: person 1 kills 2, person 3 kills 4, ..., person 35 kills 36. Exactly 18 people die in this phase — persons $2, 4, 6, \\ldots, 36$.\n\nAt that point, $50 - 18 = 32$ people remain (a power of two), and the sword has just passed to **person 37**, who will kill person 38 next. From here, each full round halves the group: $32 \\to 16 \\to 8 \\to 4 \\to 2 \\to 1$, with the sword returning to person 37 after every round. Because 32 is a power of 2, person 37 can never be eliminated.\n\nIn general, for $n = 2^m + L$, the survivor is $2L + 1$. Here $L = 18$, giving $2(18) + 1 = 37$.",
+  "final_answer": "37",
+  "answer_numeric": 37.0,
+  "sim_result": 37.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/last-one-standing"
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "8-clubs",
+  "name": "8 Clubs",
+  "topic": "Statistics",
+  "difficulty": 3,
+  "changed": "Number of cards dealt changed from 8 to 10, and the suit counted changed from clubs to spades (same 13/52 composition, so the method is identical but the answer differs).",
+  "variant_question": "10 cards are dealt out from a standard deck. Find the variance of the number of spades in the 10 cards.",
+  "solution": "Let $X$ be the number of spades among the 10 dealt cards. Since 10 cards are drawn without replacement from 52 cards containing 13 spades, $X$ follows a hypergeometric distribution with parameters $N=52$, $K=13$, $n=10$.\n\nCompute $\\mathbb{E}[X]$ via indicator variables: each card is a spade with probability $\\tfrac{13}{52}=\\tfrac14$, so\n$$\\mathbb{E}[X] = 10\\cdot \\tfrac14 = \\tfrac52.$$\n\nFor the variance, use the general hypergeometric formula:\n$$\\mathrm{Var}(X) = n\\cdot \\frac{K}{N}\\cdot \\left(1-\\frac{K}{N}\\right)\\cdot \\frac{N-n}{N-1}.$$\nPlugging in:\n$$\\mathrm{Var}(X) = 10\\cdot\\frac14\\cdot\\frac34\\cdot\\frac{42}{51} = \\frac{15}{8}\\cdot\\frac{42}{51} = \\frac{630}{408} = \\frac{105}{68}.$$\n\nAlternatively, without replacement each pair of cards are both spades with probability $\\tfrac{13}{52}\\cdot\\tfrac{12}{51}=\\tfrac{1}{17}$, so $\\mathbb{E}[X(X-1)] = 10\\cdot 9\\cdot\\tfrac{1}{17} = \\tfrac{90}{17}$. Then\n$$\\mathrm{Var}(X) = \\mathbb{E}[X(X-1)] + \\mathbb{E}[X] - (\\mathbb{E}[X])^2 = \\frac{90}{17} + \\frac52 - \\frac{25}{4} = \\frac{90}{17} - \\frac{15}{4} = \\frac{360-255}{68} = \\frac{105}{68}.$$\n\nBoth methods agree: $\\mathrm{Var}(X) = \\dfrac{105}{68} \\approx 1.544$.",
+  "final_answer": "105/68",
+  "answer_numeric": 1.5441176470588236,
+  "sim_result": 1.5428227679,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/8-clubs"
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "remainders",
+  "name": "Remainders",
+  "topic": "Brainteaser",
+  "difficulty": 5,
+  "changed": "The range of divisors changed from 2 through 10 to 3 through 12 (remainders 1 through 10), so the answer changes from 2519 to lcm(3,...,12) − 1 = 27719.",
+  "variant_question": "What is the smallest positive integer that has a remainder of 1 when divided by 3, a remainder of 2 when divided by 4, ..., and a remainder of 10 when divided by 12?",
+  "solution": "We need a positive integer $N$ such that\n$$N \\equiv 1 \\pmod{3},\\; N \\equiv 2 \\pmod{4},\\; \\ldots,\\; N \\equiv 10 \\pmod{12}.$$\n\nObserve that each remainder is exactly one less than its modulus: $1 = 3 - 1$, $2 = 4 - 1$, ..., $10 = 12 - 1$. In other words, for every $k = 3, 4, \\ldots, 12$,\n$$N \\equiv -1 \\pmod{k}.$$\n\nEquivalently, $N + 1$ is divisible by every integer from 3 to 12. The smallest positive integer with this property is the least common multiple of $3, 4, \\ldots, 12$, which equals $\\mathrm{lcm}(1, 2, \\ldots, 12)$.\n\nFactor each integer from 3 to 12 and take the highest power of each prime that appears:\n- $2$: highest power is $2^3 = 8$ (from 8),\n- $3$: highest power is $3^2 = 9$ (from 9),\n- $5$: appears as $5$ (from 5, 10),\n- $7$: appears as $7$ (from 7),\n- $11$: appears as $11$ (from 11).\n\nTherefore\n$$\\mathrm{lcm}(3,\\ldots,12) = 8 \\cdot 9 \\cdot 5 \\cdot 7 \\cdot 11 = 27720.$$\n\nSo the smallest admissible value of $N + 1$ is $27720$, giving $N = 27720 - 1 = 27719$. Any smaller positive $N$ would require $N+1$ to be a smaller common multiple of $3,\\ldots,12$, which does not exist, so $27719$ is minimal.",
+  "final_answer": "27719",
+  "answer_numeric": 27719.0,
+  "sim_result": 27718.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/remainders"
+}

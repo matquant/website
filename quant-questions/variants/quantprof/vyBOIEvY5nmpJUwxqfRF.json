@@ -1,0 +1,13 @@
+{
+  "name": "Grid Frog I",
+  "topic": "combinatorics",
+  "difficulty": "8",
+  "changed": "The grid was changed from $2\\times 8$ (16 cells) to $2\\times 10$ (20 cells), so all intermediate Fibonacci values and the final count change.",
+  "variant_question": "A $2\\times 10$ grid has one frog in each of its $20$ cells. Simultaneously, every frog must jump to one of its neighboring cells (only cells sharing a side count; diagonal moves are not allowed). After all jumps, exactly one frog must occupy each cell again. In how many different ways can all the frogs move so that no two frogs land in the same square?",
+  "solution": "**Setup.** Color the $2\\times 10$ grid like a checkerboard, so every cell is adjacent only to cells of the opposite color. There are $10$ black and $10$ white cells, one frog in each.\n\n**Key observation.** Every frog jumps to a cell of the opposite color. Since exactly $10$ frogs start on black cells and there are exactly $10$ white cells, and no two frogs may share a landing cell, the black-starting frogs must land *bijectively* on the white cells; likewise, white-starting frogs land bijectively on the black cells.\n\nA bijection that sends each black cell to an adjacent white cell, hitting each white cell exactly once, is exactly a perfect matching of the grid graph — equivalently, a domino tiling of the $2\\times 10$ board.\n\n**Counting tilings.** Let $T(n)$ be the number of domino tilings of a $2\\times n$ board. Look at the leftmost column: it is either covered by one vertical domino (leaving a $2\\times(n-1)$ board) or by two stacked horizontal dominoes, which force a horizontal pair in the next column as well (leaving a $2\\times(n-2)$ board). Thus\n$$T(n) = T(n-1) + T(n-2),\\qquad T(1)=1,\\; T(2)=2.$$\nComputing:\n$$T(3)=3,\\; T(4)=5,\\; T(5)=8,\\; T(6)=13,\\; T(7)=21,\\; T(8)=34,\\; T(9)=55,\\; T(10)=89.$$\n\n**Combining.** The black frogs' targets (white cells) and the white frogs' targets (black cells) are disjoint sets, so the two bijections are chosen independently: $89$ choices each. The total number of valid movements is\n$$89^2 = 7921.$$",
+  "final_answer": "7921",
+  "answer_numeric": 7921.0,
+  "sim_result": 7921.0,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/vyBOIEvY5nmpJUwxqfRF"
+}

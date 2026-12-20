@@ -1,0 +1,14 @@
+{
+  "slug": "sly-cat",
+  "name": "Sly Cat",
+  "topic": "Probability",
+  "difficulty": 2,
+  "changed": "Changed the probability the cat leaves from 0.001 to 0.01 and the probability the neighbor lies from 0.1 to 0.2.",
+  "variant_question": "You have a pet cat that has a sly tendency to leave your house while you are away. Every day while you are out, you call your neighbor to ask them whether your cat has left your house. Your neighbor always responds with a yes or a no, but sometimes they lie, saying that your cat left when it has not, or vice versa.\n\nSuppose the probability that your cat leaves the house on a given day is 0.01 and the probability that your neighbor lies is 0.2 (independent of whether your cat actually left the house or not).\n\nWhat is the probability that your cat left the house given that your neighbor says it did?",
+  "solution": "Let $L$ be the event that the cat left the house, and $S$ be the event that the neighbor says it did.\n\nPrior: $P(L) = 0.01$, so $P(L^c) = 0.99$.\n\nIf the cat left, the neighbor tells the truth with probability $1 - 0.2 = 0.8$, so $P(S \\mid L) = 0.8$.\n\nIf the cat did not leave, the neighbor must be lying to say it did, so $P(S \\mid L^c) = 0.2$.\n\nBy the law of total probability:\n\n$$P(S) = P(S \\mid L)P(L) + P(S \\mid L^c)P(L^c) = 0.8 \\times 0.01 + 0.2 \\times 0.99 = 0.008 + 0.198 = 0.206.$$\n\nApplying Bayes' theorem:\n\n$$P(L \\mid S) = \\frac{P(S \\mid L)P(L)}{P(S)} = \\frac{0.008}{0.206} = \\frac{4}{103} \\approx 0.0388.$$\n\nIntuition: the low prior probability of the cat leaving ($1\\%$) combined with a fairly unreliable neighbor ($20\\%$ lie rate) means a \"yes\" answer is far more likely to be a lie than the truth, so the posterior probability remains small at about $3.9\\%$.",
+  "final_answer": "4/103 ≈ 0.0388",
+  "answer_numeric": 0.0388,
+  "sim_result": 0.039142536541292024,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/sly-cat"
+}

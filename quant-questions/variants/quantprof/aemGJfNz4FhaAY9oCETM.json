@@ -1,0 +1,13 @@
+{
+  "name": "Increasing Dice Rolls III",
+  "topic": "probability",
+  "difficulty": "1",
+  "changed": "The die is changed from six-sided to eight-sided (faces 1–8); structure and counting method are unchanged.",
+  "variant_question": "A fair eight-sided die with faces numbered 1 through 8 is rolled twice, and the two outcomes are recorded in order. What is the probability that the number obtained on the second roll is strictly larger than the number obtained on the first roll?\n\nEnter your answer rounded to 5 decimal places.",
+  "solution": "There are $8 \\times 8 = 64$ equally likely ordered pairs $(a, b)$, where $a$ is the first roll and $b$ is the second roll.\n\nWe count the pairs with $b > a$. For each value of $a$, the second roll $b$ can be any of the $8 - a$ values strictly greater than $a$ (namely $a+1, a+2, \\ldots, 8$):\n\n- $a = 1$: $b \\in \\{2,\\ldots,8\\}$, giving $7$ pairs\n- $a = 2$: $6$ pairs\n- $a = 3$: $5$ pairs\n- $a = 4$: $4$ pairs\n- $a = 5$: $3$ pairs\n- $a = 6$: $2$ pairs\n- $a = 7$: $1$ pair\n- $a = 8$: $0$ pairs\n\nTotal favorable pairs: $7 + 6 + 5 + 4 + 3 + 2 + 1 + 0 = 28$.\n\nEquivalently, the number of pairs with $b > a$ equals the number of ways to choose 2 distinct faces from 8, since each unordered pair of distinct values corresponds to exactly one ordered pair with the larger value second:\n$$\\binom{8}{2} = \\frac{8 \\cdot 7}{2} = 28.$$\n\nTherefore the probability is\n$$P = \\frac{28}{64} = \\frac{7}{16} = 0.43750.$$",
+  "final_answer": "7/16 (0.43750)",
+  "answer_numeric": 0.4375,
+  "sim_result": 0.437005,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/aemGJfNz4FhaAY9oCETM"
+}

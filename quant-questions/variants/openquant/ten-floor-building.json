@@ -1,0 +1,14 @@
+{
+  "slug": "ten-floor-building",
+  "name": "Ten Floor Building",
+  "topic": "Probability",
+  "difficulty": 4,
+  "changed": "Changed the number of floors above the basement from 10 to 8 and the number of people from 12 to 15.",
+  "variant_question": "A building has 8 floors above the basement. If 15 people get into an elevator at the basement, and each chooses a floor at random to get out, independently of the others, at how many floors do you expect the elevator to make a stop to let out one or more of these 15 people?",
+  "solution": "Let $X$ be the number of floors at which the elevator stops. Write $X = I_1 + I_2 + \\cdots + I_8$, where $I_j$ is the indicator variable that equals 1 if at least one of the 15 people gets off at floor $j$.\n\nFor a fixed floor $j$, each person independently does **not** choose floor $j$ with probability $\\frac{7}{8}$ (since there are 8 possible floors). Hence the probability that no one gets off at floor $j$ is\n$$P(I_j = 0) = \\left(\\frac{7}{8}\\right)^{15},$$\nso\n$$P(I_j = 1) = 1 - \\left(\\frac{7}{8}\\right)^{15}.$$\n\nBy linearity of expectation (which does not require independence of the indicators),\n$$E[X] = \\sum_{j=1}^{8} E[I_j] = 8\\left(1 - \\left(\\frac{7}{8}\\right)^{15}\\right).$$\n\nNumerically, $\\left(\\frac{7}{8}\\right)^{15} = \\frac{7^{15}}{8^{15}} = \\frac{4747561509943}{35184372088832} \\approx 0.134934$, so\n$$E[X] \\approx 8(1 - 0.134934) = 8 \\times 0.865066 \\approx 6.9205.$$\n\nThus we expect the elevator to make about 6.92 stops.",
+  "final_answer": "$8\\left(1-\\left(\\frac{7}{8}\\right)^{15}\\right) \\approx 6.9205$",
+  "answer_numeric": 6.9205,
+  "sim_result": 6.921205,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/ten-floor-building"
+}

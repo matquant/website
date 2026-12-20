@@ -1,0 +1,14 @@
+{
+  "slug": "most-traded",
+  "name": "Most Traded",
+  "topic": "Algorithmic Programming",
+  "difficulty": 2,
+  "changed": "Changed the example tickers and trade volumes: NVDA 800, AAPL 450, NVDA 1200, AMD 3000, querying most_traded(2), so the top two stocks by cumulative volume are AMD (3000) and NVDA (800+1200=2000).",
+  "variant_question": "Given a stream of stock data, create a data structure that can efficiently handle the following functions:\n\n- `execute_trade(ticker, volume)` - store the trade that has occurred\n- `most_traded(k)` - return the $k$ most traded stocks by total volume. The return format should be a list of strings, each formatted as: `<TICKER> <VOLUME>`\n\nExample:\n\n```python\nst = StockTracker()\nst.execute_trade('NVDA', 800)\nst.execute_trade('AAPL', 450)\nst.execute_trade('NVDA', 1200)\nst.execute_trade('AMD', 3000)\nst.most_traded(2)\n# This should return:\n# ['AMD 3000', 'NVDA 2000']\n```\n\nComplete the following class:\n\n```python\nfrom typing import List\n\nclass StockTracker:\n    def __init__(self) -> None:\n        pass\n\n    def execute_trade(self, ticker: str, volume: int) -> None:\n        pass\n\n    def most_traded(self, k: int) -> List[str]:\n        pass\n```",
+  "solution": "Maintain a hash map from ticker to cumulative traded volume, so each trade is absorbed in $O(1)$ time. When `most_traded(k)` is called, select the $k$ tickers with the largest volumes. Sorting all $n$ tickers costs $O(n \\log n)$, but a size-$k$ min-heap (via `heapq.nlargest`) achieves $O(n \\log k)$, which is better when $k \\ll n$.\n\n```python\nimport heapq\nfrom typing import List\n\nclass StockTracker:\n    def __init__(self) -> None:\n        self.volumes = {}  # ticker -> total volume\n\n    def execute_trade(self, ticker: str, volume: int) -> None:\n        self.volumes[ticker] = self.volumes.get(ticker, 0) + volume\n\n    def most_traded(self, k: int) -> List[str]:\n        top = heapq.nlargest(k, self.volumes.items(), key=lambda x: x[1])\n        return [f'{t} {v}' for t, v in top]\n```\n\nTrace on the example: after the four trades the map is `{'NVDA': 2000, 'AAPL': 450, 'AMD': 3000}`. The two largest volumes are AMD with $3000$ and NVDA with $800 + 1200 = 2000$, so the result is `['AMD 3000', 'NVDA 2000']`.\n\nComplexity: `execute_trade` is $O(1)$ expected time and $O(1)$ extra space per call; `most_traded(k)` is $O(n \\log k)$ time and $O(k)$ extra space, where $n$ is the number of distinct tickers.",
+  "final_answer": "['AMD 3000', 'NVDA 2000']",
+  "answer_numeric": 2000.0,
+  "sim_result": 2000.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/most-traded"
+}

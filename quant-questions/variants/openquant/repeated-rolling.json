@@ -1,0 +1,15 @@
+{
+  "slug": "repeated-rolling",
+  "name": "Repeated Rolling",
+  "topic": "Statistics",
+  "difficulty": 3,
+  "changed": "The die is changed from 6-sided to fair 8-sided, and the partial sum in Part 2 is changed from $p_1+\\dots+p_{10}$ to $p_1+\\dots+p_6$.",
+  "variant_question": "Suppose a game has you roll a fair eight-sided die repeatedly, until you first encounter a number which has previously appeared. Let $r$ denote the number of times the die was rolled, and $p_r$ the probability of rolling $r$ times.\n\n**Part 1**\n\nCalculate $p_3$.\n\n**Part 2**\n\nWhat is the value of $p_1 + p_2 + \\dots + p_6$?\n\n**Part 3**\n\nWhat is $p_5$ given that this iteration of the game has taken at least 3 rolls?",
+  "solution": "With an $n$-sided die, the game stops exactly at roll $r$ when the first $r-1$ rolls are all distinct and roll $r$ matches one of them:\n$$p_r = \\frac{n(n-1)\\cdots(n-r+2)}{n^{r-1}}\\cdot\\frac{r-1}{n},\\qquad p_1 = 0.$$\n\n**Part 1** ($n=8$): rolls 1 and 2 must differ ($7/8$), then roll 3 matches one of them ($2/8$):\n$$p_3 = \\frac{7}{8}\\cdot\\frac{2}{8} = \\frac{7}{32}.$$\n\n**Part 2:** Compute each term for $n=8$:\n$$p_2 = \\frac{1}{8},\\quad p_4 = \\frac{8\\cdot7\\cdot6}{8^3}\\cdot\\frac{3}{8} = \\frac{63}{256},$$\n$$p_5 = \\frac{8\\cdot7\\cdot6\\cdot5}{8^4}\\cdot\\frac{4}{8} = \\frac{105}{512},\\quad p_6 = \\frac{8\\cdot7\\cdot6\\cdot5\\cdot4}{8^5}\\cdot\\frac{5}{8} = \\frac{525}{4096}.$$\nWith common denominator $4096$:\n$$\\frac{512 + 896 + 1008 + 840 + 525}{4096} = \\frac{3781}{4096}.$$\n(Equivalently, $1 - p_7 - p_8 - p_9 = 1 - \\tfrac{315}{4096}$.)\n\n**Part 3:** Since $p_1 = 0$ and $p_2 = 1/8$, we have $P(R \\ge 3) = 1 - \\tfrac18 = \\tfrac78$. Therefore\n$$P(R = 5 \\mid R \\ge 3) = \\frac{p_5}{P(R\\ge 3)} = \\frac{105/512}{7/8} = \\frac{105}{512}\\cdot\\frac{8}{7} = \\frac{15}{64}.$$",
+  "final_answer": "Part 1: 7/32; Part 2: 3781/4096; Part 3: 15/64",
+  "answer_numeric": 64.0,
+  "sim_result": 0.23425556815272647,
+  "verified": false,
+  "needs_review": true,
+  "original_url": "https://openquant.co/questions/repeated-rolling"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "1 Leftward Jump",
+  "topic": "probability",
+  "difficulty": "6",
+  "changed": "Number of stones increased from 7 to 9, and the required number of leftward jumps changed from exactly 1 to exactly 2.",
+  "variant_question": "A frog began its journey on the first stone in a sequence of nine stones, numbered 1 through 9 from left to right. With each move, the frog hopped to a stone it hadn't already landed on. What is the probability that after touching all the stones, the frog made precisely two jumps to the left during its hops?\n\nEnter your answer rounded to 5 decimal places.",
+  "solution": "Since the frog starts on stone 1, the smallest label, the first hop is always rightward, and the rest of the path is a uniformly random permutation $\\pi = (\\pi_1, \\dots, \\pi_8)$ of the stones $2, 3, \\dots, 9$. A jump to the left occurs exactly at a **descent** of $\\pi$, i.e., a position where $\\pi_i > \\pi_{i+1}$ (the initial comparison $1 > \\pi_1$ never holds). So we need permutations of 8 elements with exactly 2 descents — the Eulerian number $A(8,2)$:\n\n$$P = \\frac{A(8,2)}{8!}$$\n\nUsing the inclusion-exclusion formula for Eulerian numbers,\n\n$$A(n,k) = \\sum_{j=0}^{k+1} (-1)^j \\binom{n+1}{j}(k+1-j)^n,$$\n\nwith $n = 8$, $k = 2$:\n\n$$A(8,2) = \\binom{9}{0}3^8 - \\binom{9}{1}2^8 + \\binom{9}{2}1^8 - \\binom{9}{3}\\,0^8 = 6561 - 2304 + 36 - 0 = 4293.$$\n\n(One can verify this with the recurrence $A(n,k) = (k+1)A(n-1,k) + (n-k)A(n-1,k-1)$ using row $n=7$: $1, 120, 1191, 2416, \\dots$)\n\nTherefore,\n\n$$P = \\frac{4293}{40320} = \\frac{477}{4480} \\approx 0.106473,$$\n\nwhich rounds to $0.10647$.",
+  "final_answer": "0.10647",
+  "answer_numeric": 0.10647,
+  "sim_result": 0.10647321428571428,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/aHfLAix1Y8MakxncRe28"
+}

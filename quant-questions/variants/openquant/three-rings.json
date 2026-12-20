@@ -1,0 +1,16 @@
+{
+  "slug": "three-rings",
+  "name": "Three Rings",
+  "topic": "Probability",
+  "difficulty": 5,
+  "variant_question": "You are shooting arrows at a target with three regions: there is a circle with a 4 inch radius, a ring around it with an outer radius of 10 inches, and a ring around that with an outer radius of 12 inches. Each arrow hits the target somewhere uniformly at random.\n\nWhat's the probability that you land exactly one arrow in each of the three regions?\n\nNow you shoot $3n$ arrows. Derive an expression that represents the probability that you land exactly $n$ arrows in each of the 3 regions?",
+  "solution": "### Set up the probabilities\nThe three disjoint regions have areas\n\\[\nA_1=\\pi(4)^2=16\\pi,\\qquad A_2=\\pi(10^2-4^2)=84\\pi,\n\\]\n\\[\nA_3=\\pi(12^2-10^2)=44\\pi.\n\\]\nSince the total area is \\(144\\pi\\), each arrow independently lands in regions 1, 2, and 3 with probabilities\n\\[\np_1=\\frac{16}{144}=\\frac19,\\qquad\np_2=\\frac{84}{144}=\\frac7{12},\\qquad\np_3=\\frac{44}{144}=\\frac{11}{36}.\n\\]\n\nFor three arrows, there are \\(3!\\) orders in which the three regions can each receive one arrow. Thus\n\\[\nP(1,1,1)=3!\\left(\\frac19\\right)\\left(\\frac7{12}\\right)\n\\left(\\frac{11}{36}\\right)=\\frac{77}{648}.\n\\]\n\nFor \\(3n\\) arrows, exactly \\(n\\) arrows must fall in each region. The multinomial distribution gives\n\\[\nP(n,n,n)\n=\\binom{3n}{n,n,n}p_1^n p_2^n p_3^n\n=\\frac{(3n)!}{(n!)^3}\n\\left(\\frac19\\right)^n\n\\left(\\frac7{12}\\right)^n\n\\left(\\frac{11}{36}\\right)^n.\n\\]\nTherefore,\n\\[\nP(n,n,n)=\\frac{(3n)!}{(n!)^3}\n\\left(\\frac{77}{3888}\\right)^n.\n\\]",
+  "final_answer": "For 3 arrows: \\(\\boxed{\\frac{77}{648}}\\). For \\(3n\\) arrows: \\(\\boxed{\\displaystyle \\frac{(3n)!}{(n!)^3}\\left(\\frac{77}{3888}\\right)^n}\\).",
+  "answer_numeric": 3888.0,
+  "sim_result": 0.057122,
+  "verified": false,
+  "verification": "manual",
+  "needs_review": false,
+  "model": "glm-5.4",
+  "original_url": "https://openquant.co/questions/three-rings"
+}

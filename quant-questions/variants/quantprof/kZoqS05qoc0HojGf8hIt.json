@@ -1,0 +1,13 @@
+{
+  "name": "10 Consecutive Heads",
+  "topic": "probability",
+  "difficulty": "5",
+  "changed": "The required run length was changed from 10 consecutive heads to 5 consecutive heads (coin remains fair).",
+  "variant_question": "What is the expected number of flips required to obtain 5 consecutive heads when flipping a fair coin?",
+  "solution": "Let $E_k$ be the expected number of flips to get $k$ consecutive heads from scratch, so $E_0 = 0$.\n\nWhen trying to extend a run to $k$ consecutive heads, each attempt takes on average 2 flips and succeeds with probability $1/2$. If it succeeds we are done; if it fails (a tail appears), the run resets and we must achieve $k-1$ consecutive heads again from scratch:\n\n$$E_k = 2\\left(\\tfrac{1}{2}\\cdot 0 + \\tfrac{1}{2}(E_{k-1} + E_k)\\right) + 1,$$\n\nwhere the expected cost of a failed attempt includes restarting toward $k-1$ heads. Rearranging gives the standard recurrence:\n\n$$E_k = 2E_{k-1} + 2.$$\n\nSolving by iteration:\n\n$$E_k + 2 = 2(E_{k-1} + 2),$$\n\nso $E_k + 2 = 2^k (E_0 + 2) = 2^{k+1}$, hence\n\n$$E_k = 2^{k+1} - 2.$$\n\nQuick check of small cases: $E_1 = 2$ (expected flips for one head), $E_2 = 6$, $E_3 = 14$, which match the well-known values.\n\nFor $k = 5$:\n\n$$E_5 = 2^6 - 2 = 64 - 2 = 62.$$\n\nTherefore the expected number of flips to see 5 heads in a row is 62.",
+  "final_answer": "62",
+  "answer_numeric": 62.0,
+  "sim_result": 62.20311,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/kZoqS05qoc0HojGf8hIt"
+}

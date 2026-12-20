@@ -1,0 +1,14 @@
+{
+  "slug": "see-all-sides",
+  "name": "See All Sides",
+  "topic": "Probability",
+  "difficulty": 4,
+  "changed": "Replaced the standard 6-sided die with a fair 8-sided die; the coupon-collector structure and solution method are unchanged.",
+  "variant_question": "On average, how many times do you need to roll a fair 8-sided die (faces numbered 1 through 8) to see all 8 faces at least once?",
+  "solution": "This is a coupon-collector problem. Suppose you have already seen $k$ distinct faces. Each roll shows a new face with probability $\\frac{8-k}{8}$, so the number of rolls needed to see a new face is geometric with mean $\\frac{8}{8-k}$.\n\nBy linearity of expectation, the total expected number of rolls to collect all 8 faces is\n\n$$E = \\sum_{k=0}^{7} \\frac{8}{8-k} = 8 \\sum_{j=1}^{8} \\frac{1}{j} = 8 H_8,$$\n\nwhere $H_8$ is the 8th harmonic number. Computing:\n\n$$H_8 = 1 + \\frac12 + \\frac13 + \\frac14 + \\frac15 + \\frac16 + \\frac17 + \\frac18 = \\frac{840 + 420 + 280 + 210 + 168 + 140 + 120 + 105}{840} = \\frac{2283}{840} = \\frac{761}{280}.$$\n\nTherefore,\n\n$$E = 8 \\cdot \\frac{761}{280} = \\frac{761}{35} \\approx 21.74.$$\n\nSo on average it takes a bit under 22 rolls to see every face of the 8-sided die at least once.",
+  "final_answer": "761/35 (approximately 21.74)",
+  "answer_numeric": 21.74,
+  "sim_result": 21.73909,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/see-all-sides"
+}

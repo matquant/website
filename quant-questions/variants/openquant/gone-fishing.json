@@ -1,0 +1,15 @@
+{
+  "slug": "gone-fishing",
+  "name": "Gone Fishing",
+  "topic": "Probability",
+  "difficulty": 3,
+  "variant_question": "A bear wants to catch $4$ fish from a river. Upon catching 4 fish the bear leaves. When a fish comes, there is a $\\frac12$ chance he'll catch it. What is the probability that the sixth fish will not be caught?",
+  "solution": "The sixth fish fails to be caught if **either** the bear has already left (he caught his 4th fish among the first 5), **or** the bear is still there but misses it.\n\n**Step 1: Bear has already left.**\nThe bear is gone by the sixth fish if he caught at least 4 of the first 5 fish. Each fish is caught independently with probability $\\tfrac12$, so the number of catches in 5 tries is $\\mathrm{Binomial}(5,\\tfrac12)$. Thus\n$$P(\\text{bear left}) = \\frac{\\binom{5}{4} + \\binom{5}{5}}{2^5} = \\frac{5+1}{32} = \\frac{6}{32}.$$\n\n**Step 2: Bear is still present.**\n$$P(\\text{bear present}) = 1 - \\frac{6}{32} = \\frac{26}{32}.$$\nIf present, the bear misses the sixth fish with probability $\\tfrac12$, contributing\n$$\\frac{26}{32}\\cdot\\frac12 = \\frac{13}{32}.$$\n\n**Step 3: Combine.**\n$$P(\\text{6th fish not caught}) = \\frac{6}{32} + \\frac{13}{32} = \\frac{19}{32}.$$\n\n**Check (complement):** the sixth fish is caught only if the bear is present and catches it:\n$$P(\\text{caught}) = \\frac{26}{32}\\cdot\\frac12 = \\frac{13}{32},\\qquad 1 - \\frac{13}{32} = \\frac{19}{32}. \\checkmark$$",
+  "final_answer": "\\frac{19}{32}",
+  "answer_numeric": 32.0,
+  "sim_result": 0.531128,
+  "verified": false,
+  "needs_review": true,
+  "model": "glm-5.4",
+  "original_url": "https://openquant.co/questions/gone-fishing"
+}

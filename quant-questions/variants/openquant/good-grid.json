@@ -1,0 +1,14 @@
+{
+  "slug": "good-grid",
+  "name": "Good Grid",
+  "topic": "Probability",
+  "difficulty": 1,
+  "changed": "The set S was changed from the symmetric set {-10,...,10} (21 elements) to the asymmetric set {-5,-4,...,6,7} (13 elements), so the counts of nonpositive and nonnegative elements differ.",
+  "variant_question": "Suppose that two integers $a$ and $b$ are uniformly at random selected from $S = \\{-5, -4, ..., 6, 7\\}$. Find the probability that $\\max(0, a) = \\min(0, b)$.",
+  "solution": "Analyze each side separately.\n\n- $\\max(0, a)$ equals $a$ when $a > 0$, and equals $0$ when $a \\le 0$.\n- $\\min(0, b)$ equals $b$ when $b < 0$, and equals $0$ when $b \\ge 0$.\n\nCan the two sides be equal and nonzero? That would require $a > 0$ (so $\\max(0,a)=a$) and $b < 0$ (so $\\min(0,b)=b$) with $a = b$. But then a positive number equals a negative number, which is impossible. Hence equality can occur **only** when both sides equal $0$.\n\nBoth sides equal $0$ exactly when $a \\le 0$ and $b \\ge 0$.\n\nCount favorable pairs:\n- $a \\in \\{-5, -4, -3, -2, -1, 0\\}$: $6$ choices.\n- $b \\in \\{0, 1, 2, 3, 4, 5, 6, 7\\}$: $8$ choices.\n\nSo there are $6 \\times 8 = 48$ favorable ordered pairs.\n\nThe set $S$ has $13$ elements, so the total number of ordered pairs is $13^2 = 169$. Since $(a,b)$ is chosen uniformly, the probability is\n\n$$\\frac{48}{169}.$$",
+  "final_answer": "48/169",
+  "answer_numeric": 0.28402366863905326,
+  "sim_result": 0.28402,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/good-grid"
+}

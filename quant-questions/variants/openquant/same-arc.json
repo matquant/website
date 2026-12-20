@@ -1,0 +1,14 @@
+{
+  "slug": "same-arc",
+  "name": "Same Arc",
+  "topic": "Probability",
+  "difficulty": 6,
+  "changed": "Changed N from 4 to 5 and the arc measure from x = π/2 to x = π/3.",
+  "variant_question": "$N$ points are uniformly at random selected from the circumference of the unit circle. Find the probability that all of them lie within an arc of angular measure $x$ radians, for $0 \\le x \\le \\pi$. Evaluate this for $x = \\frac{\\pi}{3}$ and $N = 5$.",
+  "solution": "Label the points $P_1,\\dots,P_N$. For each $i$, let $E_i$ be the event that all $N$ points lie in the counterclockwise arc of length $x$ starting at $P_i$. Given $P_i$, each of the other $N-1$ points falls in this arc with probability $\\frac{x}{2\\pi}$, independently, so $P(E_i) = \\left(\\frac{x}{2\\pi}\\right)^{N-1}$.\n\nIf all points lie in some arc of length $x \\le \\pi$, then one of the points must be the counterclockwise starting point of such an arc, so the event of interest is $\\bigcup_i E_i$. Moreover, for $x < \\pi$ the events $E_i$ are pairwise disjoint: if arcs of length $x$ starting at both $P_i$ and $P_j$ contained all points, then $P_j$ would lie within $x$ counterclockwise of $P_i$ and $P_i$ within $x$ counterclockwise of $P_j$, forcing $2x \\ge 2\\pi$, i.e. $x \\ge \\pi$; the boundary case $x = \\pi$ has probability zero of ambiguity. Hence\n\n$$P = \\sum_{i=1}^{N} P(E_i) = N\\left(\\frac{x}{2\\pi}\\right)^{N-1}.$$\n\nWith $x = \\frac{\\pi}{3}$ and $N = 5$:\n\n$$P = 5\\left(\\frac{\\pi/3}{2\\pi}\\right)^{4} = 5\\left(\\frac{1}{6}\\right)^{4} = \\frac{5}{1296}.$$\n\nThis is about $0.00386$, consistent with it being a rare configuration for five random points.",
+  "final_answer": "5/1296",
+  "answer_numeric": 0.0038580246913580245,
+  "sim_result": 0.0038225,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/same-arc"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "scattered-coins",
+  "name": "Scattered Coins",
+  "topic": "Brainteaser",
+  "difficulty": 3,
+  "variant_question": "You are standing in a room in which the floor is scattered with 500 coins. Out of those coins, 485 have tails facing up and the remaining 15 have heads facing up. Your task is to separate the coins into two piles. Can you ensure that both piles have an equal number of heads facing up? You are not allowed to touch the coins to determine their side, but you can flip as many coins as you'd like.",
+  "solution": "**Yes — it can always be done, blindly.**\n\n**Procedure:**\n1. Separate out exactly **15 coins** at random into Pile A (leaving 485 coins in Pile B). The choice is arbitrary — no need to see the faces.\n2. **Flip every coin** in Pile A.\n\n**Why it works:**\n\nLet $k$ be the (unknown) number of heads that happen to land in Pile A. Since there are 15 heads in total, the situation before flipping is:\n\n| Pile | Size | Heads | Tails |\n|------|------|-------|-------|\n| A | 15 | $k$ | $15-k$ |\n| B | 485 | $15-k$ | $470+k$ |\n\nNow flip all 15 coins in Pile A. Flipping converts every head into a tail and every tail into a head, so Pile A's heads count becomes its old tails count:\n\n$$\\text{Heads in A after flipping} = 15 - k.$$\n\nPile B was untouched, so it still has $15-k$ heads.\n\nHence **both piles have exactly $15-k$ heads**, regardless of the value of $k$ (which ranges from $0$ to $15$). We never needed to know $k$, so no coin inspection is required — only counting coins and flipping.\n\n**Sanity checks (extremes):**\n- If $k=0$ (all 15 chosen coins were tails): flipping makes all 15 heads in Pile A, and Pile B has $15-0=15$ heads. ✓\n- If $k=15$ (all heads chosen): flipping turns them all to tails, so Pile A has $0$ heads, and Pile B has $15-15=0$ heads. ✓\n\n**Key insight:** the number of coins to isolate must equal the number of heads present (here 15). Flipping swaps heads↔tails in that pile, which exactly mirrors the complement of heads left in the other pile.",
+  "final_answer": "Yes. Take any 15 coins into one pile and flip all of them. If that pile happened to contain $k$ heads, the remaining pile contains $15-k$ heads; flipping the 15-coin pile turns its $15-k$ tails into heads, so both piles end up with $15-k$ heads.",
+  "answer_numeric": 15.0,
+  "sim_result": 1.0,
+  "verified": false,
+  "verification": "manual",
+  "needs_review": false,
+  "model": "glm-5.4",
+  "original_url": "https://openquant.co/questions/scattered-coins"
+}

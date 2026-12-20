@@ -1,0 +1,16 @@
+{
+  "slug": "tiger-and-sheep",
+  "name": "Tiger and Sheep",
+  "topic": "Brainteaser",
+  "difficulty": 4,
+  "variant_question": "Fifty-seven tigers and one sheep are put on a magic island that only has grass. Tigers can eat grass, but they would rather eat sheep. Assume: A. Each time only one tiger can eat one sheep, and that tiger itself will become a sheep after it eats the sheep. B. All tigers are smart and perfectly rational and they want to survive. So will the sheep be eaten?",
+  "solution": "## Setup\n\nKey facts:\n- A tiger that eats the sheep **becomes a sheep** itself.\n- Tigers are perfectly rational and rank **survival first**, eating sheep second.\n\nWe analyze by induction on the number of tigers $n$.\n\n## Base Cases\n\n**$n = 1$:** The lone tiger eats the sheep. It becomes a sheep, but there are no tigers left, so it survives. Both goals achieved. ✓ **Sheep is eaten.**\n\n**$n = 2$:** Suppose a tiger eats the sheep. Then it becomes a sheep facing $n=1$ tiger — and we just showed a single tiger *will* eat the sheep. So the eater gets eaten. Therefore neither tiger dares to eat; both eat grass. ✓ **Sheep survives.**\n\n## Inductive Step\n\nAssume the pattern holds for $n-1$ tigers. Consider $n$ tigers with one sheep. A tiger deciding whether to eat reasons:\n\n- If it eats, it becomes a sheep in a world with $n-1$ tigers.\n- By the induction hypothesis, with $n-1$ tigers the sheep **is eaten** if $n-1$ is odd, and **survives** if $n-1$ is even.\n\nSo:\n- If $n-1$ is **even**, i.e. $n$ is **odd**: eating leads to survival as a sheep among an even number of tigers, who will not eat it. Some tiger will eat (being first strictly dominates waiting, since whoever hesitates may lose the meal). → **Sheep is eaten.**\n- If $n-1$ is **odd**, i.e. $n$ is **even**: eating means becoming a sheep facing an odd number of tigers, so it will be eaten. No tiger eats; all survive on grass. → **Sheep survives.**\n\n## Conclusion\n\n$$\n\\boxed{\\text{Sheep eaten} \\iff n \\text{ is odd}}\n$$\n\nHere $n = 57$, which is **odd**. One of the 57 tigers eats the sheep, becoming a sheep among 56 tigers — an even number — so the new sheep is safe, and all 57 animals survive thereafter.\n\n**Answer: Yes, the sheep will be eaten.**",
+  "final_answer": "Yes. With an odd number of tigers (57), one tiger will eat the sheep; it then becomes a sheep facing 56 (an even number of) tigers, so it is safe. If the count were even, no tiger would eat.",
+  "answer_numeric": 56.0,
+  "sim_result": 0.0,
+  "verified": false,
+  "verification": "manual",
+  "needs_review": false,
+  "model": "glm-5.4",
+  "original_url": "https://openquant.co/questions/tiger-and-sheep"
+}

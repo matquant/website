@@ -1,0 +1,14 @@
+{
+  "slug": "even-prime-sum",
+  "name": "Even Prime Sum",
+  "topic": "Probability",
+  "difficulty": 3,
+  "changed": "The range changed from 1 to 20 to 1 to 30, giving 10 primes instead of 8, so the probability changes from 3/4 to 4/5.",
+  "variant_question": "Two distinct prime integers between 1 and 30, inclusive, are selected uniformly at random. Find the probability their sum is even.",
+  "solution": "The primes between $1$ and $30$ are\n$$2,\\ 3,\\ 5,\\ 7,\\ 11,\\ 13,\\ 17,\\ 19,\\ 23,\\ 29,$$\nso there are $10$ primes total. Choosing two distinct primes uniformly at random gives $\\binom{10}{2}=45$ equally likely pairs.\n\nThe sum of two primes is even exactly when both primes are odd, since an odd $+$ odd $=$ even, while the only even prime, $2$, paired with any odd prime gives an odd sum.\n\nSo we count pairs that avoid $2$. There are $9$ odd primes in the list, giving\n$$\\binom{9}{2}=36$$\nfavorable pairs.\n\nTherefore the probability that the sum is even is\n$$\\frac{36}{45}=\\frac{4}{5}.$$\n\n(Equivalently, the probability of an odd sum is $\\frac{9}{45}=\\frac{1}{5}$, since $2$ must be one of the chosen primes, and $1-\\frac{1}{5}=\\frac{4}{5}$.)",
+  "final_answer": "4/5",
+  "answer_numeric": 0.8,
+  "sim_result": 0.801185,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/even-prime-sum"
+}

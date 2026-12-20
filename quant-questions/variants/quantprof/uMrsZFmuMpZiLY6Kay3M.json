@@ -1,0 +1,13 @@
+{
+  "name": "Monster Escape I",
+  "topic": "probability",
+  "difficulty": "7",
+  "changed": "Grid size changed from $100\\times100$ to $50\\times50$, the character renamed from Mario to Zelda, and the survival time changed from 1000 seconds to 300 seconds; the parity argument still applies since the corners have opposite colors.",
+  "variant_question": "Zelda starts at the bottom-left corner of a $50\\times50$ grid, and a monster starts at the bottom-right corner. Every second, both Zelda and the monster simultaneously move to one of the four neighboring squares (up, down, left, or right - diagonal moves are not allowed). If, at any point, they occupy the same square, Zelda is caught and dies. What is the probability that Zelda survives for $300$ seconds without ever landing on the same square as the monster?",
+  "solution": "Color the grid like a checkerboard: square $(x,y)$ is **white** if $x+y$ is even and **black** if $x+y$ is odd. Each allowed move (up, down, left, or right) changes exactly one coordinate by $\\pm 1$, so it flips the mover's color.\n\nInitially, Zelda is at $(1,1)$, where $1+1=2$ is even (white), and the monster is at $(50,1)$, where $50+1=51$ is odd (black). Since both move simultaneously every second, both colors flip each second. Thus the invariant\n\n$$\\text{parity}(x+y) \\text{ of Zelda's square} \\ne \\text{parity}(x+y) \\text{ of monster's square}$$\n\nholds at every moment $t = 0, 1, 2, \\dots$, forever.\n\nNow suppose they occupied the same square $(x,y)$ at some time. Then $x+y$ would have the same parity for both, contradicting the invariant above. So it is impossible for them to ever share a square, no matter how either of them moves.\n\n(This also rules out even the edge-swapping scenario, which in any case never puts them in the same square at the same instant.)\n\nTherefore Zelda survives all $300$ seconds with certainty, regardless of the movement choices. The probability is $1$.",
+  "final_answer": "1",
+  "answer_numeric": 1.0,
+  "sim_result": 1.0,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/uMrsZFmuMpZiLY6Kay3M"
+}

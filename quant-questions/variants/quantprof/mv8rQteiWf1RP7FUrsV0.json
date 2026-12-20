@@ -1,0 +1,13 @@
+{
+  "name": "Count Paths II",
+  "topic": "combinatorics",
+  "difficulty": "4",
+  "changed": "The destination changed from (8,10) to (6,9), so the grid is smaller and the endpoint has one odd coordinate (the endpoint itself is allowed since only points with both coordinates odd are forbidden).",
+  "variant_question": "How many paths lead from $(0,0)$ to $(6,9)$, given that only moves of one unit right or one unit up are allowed, and it is prohibited to pass through points $(x,y)$ where both $x$ and $y$ are odd?",
+  "solution": "Let $f(x,y)$ be the number of valid paths from $(0,0)$ to $(x,y)$, with $f(0,0)=1$. Forbidden points (both coordinates odd) get $f=0$; otherwise\n$$f(x,y)=f(x-1,y)+f(x,y-1).$$\nThe forbidden points here are $x\\in\\{1,3,5\\}$, $y\\in\\{1,3,5,7,9\\}$. Filling the table row by row ($x=0,\\dots,6$):\n\n- $y=0$: $1,1,1,1,1,1,1$\n- $y=1$: $1,0,1,0,1,0,1$\n- $y=2$: $1,1,2,2,3,3,4$\n- $y=3$: $1,0,2,0,3,0,4$\n- $y=4$: $1,1,3,3,6,6,10$\n- $y=5$: $1,0,3,0,6,0,10$\n- $y=6$: $1,1,4,4,10,10,20$\n- $y=7$: $1,0,4,0,10,0,20$\n- $y=8$: $1,1,5,5,15,15,35$\n- $y=9$: $1,0,5,0,15,0,35$\n\nFor example, $f(2,2)=f(1,2)+f(2,1)=1+1=2$ and $f(6,8)=f(5,8)+f(6,7)=15+20=35$. Since $(5,9)$ is forbidden, the endpoint value is\n$$f(6,9)=f(6,8)+f(5,9)=35+0=35.$$\n\nCross-check: on an odd row a path may not take a horizontal step (that would visit odd-odd points), so it must cross each odd row $1,3,5,7,9$ at an even column $2m\\in\\{0,2,4,6\\}$, with these crossing columns nondecreasing. The crossings form a nondecreasing sequence $m_1\\le\\dots\\le m_4\\le 3$ for the last four odd rows, and $\\binom{3+4}{4}=35$, agreeing with the table.",
+  "final_answer": "35",
+  "answer_numeric": 35.0,
+  "sim_result": 35.0,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/mv8rQteiWf1RP7FUrsV0"
+}

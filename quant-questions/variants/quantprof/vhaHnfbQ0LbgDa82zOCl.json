@@ -1,0 +1,13 @@
+{
+  "name": "Ants On A Circle I",
+  "topic": "probability",
+  "difficulty": "4",
+  "changed": "Number of ants changed from 9 to 12; all other features (equal spacing, one full revolution per minute, instant reversal on meeting, indistinguishability, one-minute horizon) kept, so the same ghost/passthrough argument applies.",
+  "variant_question": "Twelve ants are placed at equal spacing around a circle. Each ant independently chooses clockwise or counterclockwise and then moves at constant speed so that, if uninterrupted, each would make exactly one full revolution in one minute. When two ants meet they instantly reverse direction and continue at the same speed. The ants are indistinguishable, so we only care about which geometric points around the circle are occupied, not which ant is which. What is the probability that after one minute the set of occupied points is exactly the same set of twelve starting points?",
+  "solution": "**Ghost trick.** Since the ants are indistinguishable, an instantaneous reversal at a meeting is observationally identical to the two ants passing through each other and exchanging identities. So instead track \"ghost\" ants that never turn: ghost $i$ starts at angle $\\theta_i$ and moves with signed speed $s_i = \\pm 1$ revolution per minute, unchanged forever. The set of points occupied by the real ants always coincides with the set occupied by the ghosts.\n\nGhost $i$'s position at time $t$ is\n$$\\theta_i + s_i t \\pmod{1}.$$\nAt $t = 1$ minute this equals $\\theta_i \\pm 1 \\equiv \\theta_i \\pmod{1}$. So each ghost is back at its own starting point after one minute, regardless of which directions were chosen — the reversals are irrelevant to the occupied set.\n\nHence for every one of the $2^{12}$ direction assignments, the twelve occupied points after one minute are exactly the twelve equally spaced starting points. The event occurs with certainty; the probability is $1$. (The spacing and the count 12 never matter — only the full-revolution-per-minute speed and the one-minute horizon do.)",
+  "final_answer": "1",
+  "answer_numeric": 1.0,
+  "sim_result": 1.0,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/vhaHnfbQ0LbgDa82zOCl"
+}

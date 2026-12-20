@@ -1,0 +1,14 @@
+{
+  "slug": "regression-coefficients",
+  "name": "Regression Coefficients",
+  "topic": "Machine Learning",
+  "difficulty": 3,
+  "changed": "Variances changed from 10 and 20 to 6 and 9, and the slope changed from 1 to 2, yielding beta_y = 4/3 instead of 1/2.",
+  "variant_question": "Suppose that we have two datasets $X$ and $Y$ with $Var(X) = 6$ and $Var(Y) = 9$. We perform the linear regression:\n\n$$\ny \\sim \\alpha_x + \\beta_x x\n$$\n\nand obtain $\\beta_x = 2$. Suppose now we perform the regression:\n\n$$\nx \\sim \\alpha_y + \\beta_y y\n$$\n\nWhat is the value of $\\beta_y$?",
+  "solution": "In a simple linear regression of $y$ on $x$, the OLS slope is\n\n$$\n\\beta_x = \\frac{Cov(X,Y)}{Var(X)}.\n$$\n\nSince $\\beta_x = 2$ and $Var(X) = 6$, the covariance must be\n\n$$\nCov(X,Y) = \\beta_x \\cdot Var(X) = 2 \\cdot 6 = 12.\n$$\n\nFor the reverse regression of $x$ on $y$, the slope is\n\n$$\n\\beta_y = \\frac{Cov(X,Y)}{Var(Y)}.\n$$\n\nThe covariance is symmetric, so $Cov(X,Y)$ is again $12$. With $Var(Y) = 9$:\n\n$$\n\\beta_y = \\frac{12}{9} = \\frac{4}{3}.\n$$\n\nEquivalently, the product of the two slopes satisfies $\\beta_x \\beta_y = \\frac{Cov(X,Y)^2}{Var(X)Var(Y)} = R^2 \\le 1$, and here $\\frac{4}{3} \\cdot 2 = \\frac{8}{3} \\le 9 \\cdot 6 / 36 = 1.5$, consistent since $R^2 = 8/9$.",
+  "final_answer": "4/3",
+  "answer_numeric": 1.3333333333333333,
+  "sim_result": 1.3333333333333333,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/regression-coefficients"
+}

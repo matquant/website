@@ -1,0 +1,13 @@
+{
+  "name": "Game Of Discarding Cards",
+  "topic": "probability",
+  "difficulty": "3",
+  "changed": "Deck changed from 52 cards (26 red, 26 black) to a 48-card deck with 24 red and 24 black cards (24 pairs); the win prize was raised from $10 to $20, and ties now pay $5 instead of nothing.",
+  "variant_question": "A casino offers a card game using a special 48-card deck containing 24 red and 24 black cards. Players turn over two cards at a time: if both cards are black, they go to the dealer's pile; if both are red, they go to the player's pile; if one card is red and the other is black, both are discarded. This process is repeated for 24 pairs until all cards are exhausted. If the player ends up with more cards than the dealer, they win $20; if the two piles tie, they receive $5; otherwise they receive nothing. What is the fair value of this game?",
+  "solution": "Let $r$, $b$, and $m$ denote the number of RR pairs, BB pairs, and mixed pairs produced when the deck is dealt out.\n\nCount the red cards used:\n$$2r + m = 24.$$\n\nCount the black cards used:\n$$2b + m = 24.$$\n\nSubtracting the two equations gives $r = b$, no matter how the deck is shuffled — this identity holds deterministically for every possible deal.\n\nConsequently, the player's pile contains $2r$ cards and the dealer's pile contains $2b = 2r$ cards in every play of the game. The outcome is always an exact tie: the event \"player ends with strictly more cards than the dealer\" has probability $0$, so the $20 prize is never paid. The tie outcome occurs with probability $1$, and it pays $5.\n\nTherefore the fair value is\n$$V = 0 \\cdot 20 + 1 \\cdot 5 = 5.$$\n\nThe casino should charge $5 to make this game fair.",
+  "final_answer": "$5",
+  "answer_numeric": 5.0,
+  "sim_result": 5.0,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/HjnEoCTRyFCj3jZMxuF7"
+}

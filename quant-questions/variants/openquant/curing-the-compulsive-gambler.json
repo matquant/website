@@ -1,0 +1,15 @@
+{
+  "slug": "curing-the-compulsive-gambler",
+  "name": "Curing the Compulsive Gambler",
+  "topic": "Probability",
+  "difficulty": 3,
+  "changed": "Number of plays changed from 36 to 30; Kind Friend's side bet changed from $20 to $25 (same 38-number wheel, same $1 stake on a single number).",
+  "variant_question": "Mr. Brown always bets a dollar on the number 13 at roulette against the advice of Kind Friend. To help cure Mr. Brown of playing roulette, Kind Friend always bets Brown $25 at even money that Brown will be behind at the end of 30 plays. How is the cure working?\n\n(Most American roulette wheels have 38 equally likely numbers. If the player's number comes up, he is paid 35 times his stake and gets his original stake back; otherwise he loses his stake.)",
+  "solution": "**Setup.** Each play, Brown wins with probability $p=\\frac{1}{38}$, netting $+\\$35$, and loses $\\$1$ with probability $\\frac{37}{38}$.\n\n**When is Brown behind?** With $k$ wins in 30 plays, his net is\n\n$$35k-(30-k)=36k-30.$$\n\nFor $k=0$ he is behind $\\$30$; a single win ($k=1$) already leaves him $+\\$6$. So Brown is behind exactly when he never wins:\n\n$$P(\\text{Brown behind})=\\left(\\frac{37}{38}\\right)^{30}\\approx 0.4493.$$\n\n**The side bet.** The friend collects $\\$25$ only when Brown is behind, and pays $\\$25$ otherwise. His expected gain per session is\n\n$$E=25\\left(\\frac{37}{38}\\right)^{30}-25\\left[1-\\left(\\frac{37}{38}\\right)^{30}\\right]=50\\left(\\frac{37}{38}\\right)^{30}-25\\approx 50(0.44931)-25\\approx -\\$2.53.$$\n\n**Conclusion.** The friend wins the side bet with probability only about $0.449$, well under the $1/2$ that even money requires. The cure is not working: the friend is still the underdog, losing on average about $\\$2.53$ per session (though Brown still loses about $\\$11.05$ per session at roulette, so the side bet at least does not discourage him).",
+  "final_answer": "Friend's expected gain = $50(37/38)^{30}-25 \\approx -\\$2.53$ per session; he wins the side bet with probability $(37/38)^{30} \\approx 0.4493$ — the cure is not working.",
+  "answer_numeric": 0.4493,
+  "sim_result": -4.09605,
+  "verified": false,
+  "needs_review": true,
+  "original_url": "https://openquant.co/questions/curing-the-compulsive-gambler"
+}

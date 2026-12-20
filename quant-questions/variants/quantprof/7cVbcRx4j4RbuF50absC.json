@@ -1,0 +1,13 @@
+{
+  "name": "Unequal Neighbors",
+  "topic": "brainteasers",
+  "difficulty": "10",
+  "changed": "The maximum allowed increment per cell was changed from 1 to 2, which shifts the proof from a checkerboard parity argument to a 3-coloring residue argument.",
+  "variant_question": "Given an $m \\times n$ grid of random integers, each cell can have its value increased by at most 2. A cell is considered a neighbor of another if they share a side (not diagonally connected). Determine whether it is possible to modify any grid so that no cell has the same value as any of its neighbors. If possible, explain how this can be achieved. If not, provide an example of a grid where this transformation is impossible.\n\nEnter 1 if it is possible and 2 otherwise.",
+  "solution": "**Answer: Always possible.**\n\n**Construction.** Color cell $(i,j)$ (rows $i$, columns $j$) with the residue\n\n$$c(i,j) = (i + j) \\bmod 3.$$\n\nTwo neighboring cells differ by 1 in exactly one coordinate, so their colors are distinct residues modulo 3.\n\nNow process every cell with original value $v$. Choose the unique integer $k \\in \\{0, 1, 2\\}$ satisfying\n\n$$v + k \\equiv c(i,j) \\pmod{3},$$\n\nand increase the cell by exactly $k$. This is always allowed since $k \\le 2$. After the change, every cell's value is congruent to its color modulo 3.\n\n**Verification.** Take any two neighboring cells. Their colors are different residues mod 3, so their final values are incongruent modulo 3, and therefore they cannot be equal. Since this holds for every adjacent pair, no cell shares a value with any of its side-neighbors.\n\n**Why the bound 2 suffices.** With an increment budget of $b$, the same argument works using $(i+j) \\bmod (b+1)$ coloring: the budget $k \\in \\{0,\\dots,b\\}$ can always hit any target residue modulo $b+1$. With the original bound of 1, the same idea is the checkerboard parity argument; with bound 2 it becomes the 3-coloring above.\n\nSince the construction applies to every possible grid, no counterexample exists, and the required answer is 1.",
+  "final_answer": "1",
+  "answer_numeric": 1.0,
+  "sim_result": 1.0,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/7cVbcRx4j4RbuF50absC"
+}

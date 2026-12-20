@@ -1,0 +1,14 @@
+{
+  "name": "Fifth Card",
+  "topic": "brainteasers",
+  "difficulty": "10",
+  "changed": "The deck changed from a 52-card deck (13 ranks x 4 suits) to a 32-card deck (8 ranks x 4 suits); the structure (draw five, reveal four, friend names the fifth) and solution method (pigeonhole same-suit key card + permutation encoding) are unchanged.",
+  "variant_question": "Five cards are drawn from a 32-card deck consisting of ranks 1 through 8 in each of four suits. You see all five cards and may arrange them in any order, revealing the first four face up. You and your friend agree on a strategy beforehand. Find a strategy by which your friend can always determine the fifth (hidden) card from the four revealed cards.",
+  "solution": "**Agreed conventions:** Ranks $1$–$8$ form a circle (rank $1$ follows rank $8$). Suits have a fixed tie-breaking order, e.g. Clubs < Diamonds < Hearts < Spades, giving a total order on all cards.\n\n**Step 1 - choose the key card.** Among $5$ cards and only $4$ suits, the pigeonhole principle guarantees two cards of the same suit, of ranks $a$ and $b$. On the $8$-cycle, the clockwise distance $a \\to b$ plus $b \\to a$ equals $8$, so one direction has distance $d \\in \\{1,2,3,4\\}$. Hide the card $H$ reached after $d$ clockwise steps from the other same-suit card $K$ (the key card), and reveal $K$ first. Your friend instantly learns the hidden suit and that $\\mathrm{rank}(H) = \\mathrm{rank}(K) + d \\pmod 8$.\n\n**Step 2 - encode $d$ with the last three cards.** The remaining three cards, laid down in your chosen order, form one of $3! = 6$ permutations. Rank these permutations lexicographically using the total order; agree that lexicographic orderings $1,2,3,4$ mean $d = 1,2,3,4$ (codes $5,6$ are unused since $d \\le 4$).\n\n**Why it works:** Every deal has a same-suit pair, so a key card always exists; the required distance always lies in $1$–$4$, exactly the range the orderings encode; and mod-$8$ addition recovers the hidden rank. The friend can therefore always name the fifth card.",
+  "final_answer": "Use a pigeonhole same-suit pair: reveal the 'key' card first (giving the hidden suit), hide the card $d$ clockwise steps from it with $d\\in\\{1,2,3,4\\}$ on the 8-cycle, and encode $d$ by the lexicographically-ranked ordering of the remaining three cards.",
+  "answer_numeric": 8.0,
+  "sim_result": 1.0,
+  "verified": false,
+  "needs_review": true,
+  "original_url": "https://quantprof.org/problems/oBEV7DTEfCcAAJvqmRim"
+}

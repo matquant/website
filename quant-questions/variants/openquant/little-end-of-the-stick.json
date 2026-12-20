@@ -1,0 +1,15 @@
+{
+  "slug": "little-end-of-the-stick",
+  "name": "Little End of the Stick",
+  "topic": "Probability",
+  "difficulty": 3,
+  "variant_question": "A 12-inch stick is broken in two at a uniformly random point. What is the average length of the smaller piece? What is the average ratio of the smaller length to the larger?",
+  "solution": "Let the break point be $X \\sim \\text{Uniform}(0,12)$, so the pieces have lengths $X$ and $12-X$.\n\n**Average length of the smaller piece.**\n\nThe smaller piece is $\\min(X, 12-X)$. On $0 < x < 6$ this equals $x$; on $6 < x < 12$ it equals $12-x$. Using symmetry:\n\n$$\nE[\\min(X,12-X)] = \\frac{2}{12}\\int_0^6 x\\,dx = \\frac{2}{12}\\cdot\\frac{36}{2} = 3.\n$$\n\nSo the average length of the smaller piece is **3 inches**.\n\n**Average ratio of smaller to larger.**\n\nThe ratio is $R = \\dfrac{\\min(X,12-X)}{\\max(X,12-X)}$. On $0 < x < 6$ it equals $\\dfrac{x}{12-x}$, and by symmetry the expectation is twice the integral over $[0,6]$:\n\n$$\nE[R] = \\frac{2}{12}\\int_0^6 \\frac{x}{12-x}\\,dx.\n$$\n\nRewrite the integrand: $\\dfrac{x}{12-x} = \\dfrac{12}{12-x} - 1$. Then\n\n$$\n\\int_0^6 \\left(\\frac{12}{12-x} - 1\\right)dx\n= \\Big[-12\\ln(12-x) - x\\Big]_0^6\n= \\big(-12\\ln 6 - 6\\big) - \\big(-12\\ln 12\\big)\n= 12\\ln 2 - 6.\n$$\n\nTherefore\n\n$$\nE[R] = \\frac{2}{12}\\left(12\\ln 2 - 6\\right) = 2\\ln 2 - 1 \\approx 0.3863.\n$$\n\n**Answers:** the smaller piece averages $3$ inches, and the smaller-to-larger ratio averages $2\\ln 2 - 1 \\approx 0.386$.",
+  "final_answer": "Average length of the smaller piece: 3 inches. Average ratio of smaller to larger: 2 ln 2 − 1 ≈ 0.3863.",
+  "answer_numeric": 0.3863,
+  "sim_result": 0.38621447820309546,
+  "verified": true,
+  "needs_review": false,
+  "model": "glm-5.4",
+  "original_url": "https://openquant.co/questions/little-end-of-the-stick"
+}

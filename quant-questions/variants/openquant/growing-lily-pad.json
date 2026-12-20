@@ -1,0 +1,14 @@
+{
+  "slug": "growing-lily-pad",
+  "name": "Growing Lily Pad",
+  "topic": "Brainteaser",
+  "difficulty": 2,
+  "changed": "Total time changed from 30 days to 25 days, and initial number of lily pads changed from 8 to 16.",
+  "variant_question": "There is a single lily pad floating in a pond. Every day, the lily pad doubles in area until it covers the entire pond. It takes exactly 25 days for the single lily pad to cover the entire pond. If we instead started with 16 lily pads on the first day, how many days would it take to cover the entire pond?",
+  "solution": "Let the area of one lily pad be one unit. Since the pad doubles in area each day, starting from 1 pad, after $n$ days the covered area is $2^n$ pad-units. The pond is fully covered after 25 days, so the pond's area is $2^{25}$ pad-units.\n\nNow suppose we start with 16 pads on day 1. Each pad doubles daily, so the total area after $n$ days is\n$$16 \\cdot 2^{n} = 2^4 \\cdot 2^{n} = 2^{n+4}.$$\n\nWe need this to equal the pond's area:\n$$2^{n+4} = 2^{25},$$\nso $n + 4 = 25$, giving $n = 21$.\n\nIntuitively, starting with 16 pads is equivalent to giving the single pad a 4-day head start, since $16 = 2^4$. The growth process saves exactly the 4 days it would take the original pad to grow from area 1 to area 16, so the pond is covered $25 - 4 = 21$ days after the start.",
+  "final_answer": "21",
+  "answer_numeric": 21.0,
+  "sim_result": 20.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/growing-lily-pad"
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "dice-coin-paradigm",
+  "name": "Dice Coin Paradigm",
+  "topic": "Probability",
+  "difficulty": 4,
+  "changed": "The die is changed from 6-sided to 8-sided, and the target value is changed from 1 to 5 (probability calculation is analogous).",
+  "variant_question": "We flip a fair coin until we obtain our first heads. Given the first heads occurs on the $n$th flip, we roll a fair $8$-sided die $n$ times. Find the probability that the die value 5 is observed in the rolls.",
+  "solution": "Let $N$ be the flip on which the first heads appears. Then $\\mathbb{P}(N = n) = (1/2)^n$ for $n \\ge 1$.\n\nConditional on $N = n$, we roll the fair 8-sided die $n$ times. The probability of seeing at least one 5 is the complement of seeing no 5s:\n$$\\mathbb{P}(\\text{at least one 5} \\mid N = n) = 1 - \\left(\\tfrac{7}{8}\\right)^n.$$\n\nBy the law of total probability,\n$$\\mathbb{P}(\\text{at least one 5}) = \\sum_{n=1}^{\\infty} \\left(\\tfrac{1}{2}\\right)^n \\left[1 - \\left(\\tfrac{7}{8}\\right)^n\\right].$$\n\nSplit into two geometric series:\n$$\\sum_{n=1}^{\\infty} \\left(\\tfrac{1}{2}\\right)^n = 1, \\qquad \\sum_{n=1}^{\\infty} \\left(\\tfrac{1}{2} \\cdot \\tfrac{7}{8}\\right)^n = \\sum_{n=1}^{\\infty} \\left(\\tfrac{7}{16}\\right)^n = \\frac{7/16}{1 - 7/16} = \\frac{7}{9}.$$\n\nTherefore,\n$$\\mathbb{P}(\\text{at least one 5}) = 1 - \\frac{7}{9} = \\frac{2}{9}.$$\n\nIntuitively, the long geometric tails of $N$ exactly balance the geometric decay of failure probability, giving the clean ratio $\\frac{2}{9}$.",
+  "final_answer": "2/9",
+  "answer_numeric": 0.2222222222222222,
+  "sim_result": 0.2228625,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/dice-coin-paradigm"
+}

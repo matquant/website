@@ -1,0 +1,14 @@
+{
+  "slug": "the-dealer's-deck",
+  "name": "The Dealer's Deck",
+  "topic": "Probability",
+  "difficulty": 3,
+  "changed": "The deck is changed from 52 cards (13 ranks × 4 suits) to a 32-card deck (8 ranks × 4 suits), and the rule that ties (equal rank) count as a loss is kept explicit.",
+  "variant_question": "You walk into a casino and play a game with the dealer. You and the dealer are each dealt one card from a fair, shuffled 32-card deck consisting of 8 ranks (7, 8, 9, 10, J, Q, K, A) with 4 suits each. If your card's rank is strictly higher than the dealer's rank you win; otherwise (including ties) you lose. What is the probability that you win?",
+  "solution": "Let $W$ be the event you win. By symmetry, swapping the two cards shows\n$$P(\\text{your rank} > \\text{dealer's rank}) = P(\\text{dealer's rank} > \\text{your rank}),$$\nsince the deck is fair and both cards come from the same deck. Let $t = P(\\text{tie in rank})$. Since ties count as losses,\n$$P(W) = \\frac{1 - t}{2}.$$\nNow compute $t$. Condition on your card: of the remaining $31$ cards, exactly $3$ share your rank (one per other suit). Hence\n$$t = \\frac{3}{31}.$$\nTherefore\n$$P(W) = \\frac{1 - \\tfrac{3}{31}}{2} = \\frac{28/31}{2} = \\frac{14}{31} \\approx 0.4516.$$\nAs a check: counting ordered pairs, there are $32 \\cdot 31 = 992$ equally likely deals. Ties account for $32 \\cdot 3 = 96$ pairs; of the remaining $896$, exactly half ($448$) have your rank higher, giving $448/992 = 14/31$, confirming the answer.",
+  "final_answer": "14/31",
+  "answer_numeric": 0.45161290322580644,
+  "sim_result": 0.450785,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/the-dealer's-deck"
+}

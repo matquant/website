@@ -1,0 +1,14 @@
+{
+  "slug": "deuces-of-four",
+  "name": "Deuces of Four",
+  "topic": "Discrete Math",
+  "difficulty": 3,
+  "changed": "The target tie score was changed from 4-4 to 5-5 (same rules, one more level of deuce).",
+  "variant_question": "Raj and Rachel are playing a special game of tennis with the following rules:\n\n1) Scoring starts at 0; when someone wins a point, their score goes up by 1 (after the first point the score is either 1-0 or 0-1).\n2) If a player gets 4 points before the other player, they win, unless the score was 3-3 (deuce). If it was a deuce, a player has to win by two points to win the game.\n\nHow many ways are there to get to a score of 5-5?",
+  "solution": "For the game to reach 5-5, neither player can ever have reached 4 points while the other had fewer than 3 — otherwise the game would have ended. So the score must pass through deuce at 3-3: the first 6 points must be split 3-3, and since the 6 points are independent, this can happen in $\\binom{6}{3} = 20$ orders.\n\nFrom 3-3 (deuce), the score must next reach 4-4 before either player can lead by two, since a run of two points by one player would end the game. To go from 3-3 to 4-4, exactly one of the next two points goes to each player, which can happen in $2$ orders (Raj then Rachel, or Rachel then Raj).\n\nSimilarly, from 4-4 the game must again reach an even tie, so the next two points must again be split 1-1, which can happen in $2$ orders.\n\nThus every valid path to 5-5 consists of three independent stages:\n\n- reach 3-3: $20$ ways,\n- reach 4-4 from deuce: $2$ ways,\n- reach 5-5 from 4-4: $2$ ways.\n\nBy the multiplication principle, the total number of ways is\n\n$$20 \\times 2 \\times 2 = 80.$$\n\n(A quick check: any path to 5-5 is a sequence of 10 points split 5-5 that visits 3-3 before anyone hits 4 points, which forces exactly this two-point-at-a-time split structure after deuce.)",
+  "final_answer": "80",
+  "answer_numeric": 80.0,
+  "sim_result": 80.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/deuces-of-four"
+}

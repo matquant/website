@@ -1,0 +1,14 @@
+{
+  "slug": "chess-tournament",
+  "name": "Chess Tournament",
+  "topic": "Brainteaser",
+  "difficulty": 3,
+  "changed": "Changed the number of players from 128 to 64.",
+  "variant_question": "A chess tournament has 64 players, each with a distinct rating. The tournament is set up as a single-elimination bracket. Assume that the player with the higher rating always wins against a lower rated opponent and that the winner proceeds to the subsequent round. What is the probability that the highest rated and second-highest rated players will meet in the final?",
+  "solution": "Since the higher-rated player always wins, the **highest-rated player** wins every match and is guaranteed to reach the final.\n\nThe **second-highest-rated player** beats everyone except the top player. Therefore, the second-highest player reaches the final **if and only if** they are placed in the opposite half of the bracket from the top player (so the two cannot meet before the final).\n\nAssume the 64 players are assigned to the 64 bracket slots uniformly at random. Fix the slot occupied by the top player. The second-highest player is then equally likely to occupy any of the remaining $63$ slots.\n\nEach half of the bracket contains $32$ slots. Since the top player occupies one slot in their half, the opposite half still has all $32$ slots available, and exactly these $32$ slots result in the two players being in different halves.\n\nHence the probability that the second-highest player lands in the opposite half is\n\n$$\n\\frac{32}{63}.\n$$\n\nEquivalently: the top player's half has $31$ other slots and the other half has $32$, so out of $63$ equally likely positions for the runner-up, $32$ yield a final meeting. No other pairings matter, since the top two players defeat all other opponents with certainty.",
+  "final_answer": "32/63",
+  "answer_numeric": 0.5079365079365079,
+  "sim_result": 0.50968,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/chess-tournament"
+}

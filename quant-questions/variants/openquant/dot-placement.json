@@ -1,0 +1,14 @@
+{
+  "slug": "dot-placement",
+  "name": "Dot Placement",
+  "topic": "Probability",
+  "difficulty": 1,
+  "changed": "The polygon was changed from an octagon (8 edges) to a decagon (10 edges), while keeping three dots and the same uniform-per-edge placement model.",
+  "variant_question": "You place three dots along the edges of a decagon at random. What is the probability that all three dots lie on distinct edges of the decagon?",
+  "solution": "Assume each dot is placed independently and uniformly on one of the decagon's $10$ edges, so every ordered assignment of edges is equally likely.\n\n**Total outcomes:** Each of the $3$ dots has $10$ choices, giving\n$$10^3 = 1000 \\text{ equally likely placements.}$$\n\n**Favorable outcomes:** Count placements where all edges differ:\n- The first dot may land on any edge: $10$ choices.\n- The second dot must avoid that edge: $9$ choices.\n- The third dot must avoid both chosen edges: $8$ choices.\n\nSo the number of favorable placements is\n$$10 \\times 9 \\times 8 = 720.$$\n\n**Probability:**\n$$P = \\frac{10 \\cdot 9 \\cdot 8}{10^3} = \\frac{720}{1000} = \\frac{18}{25}.$$\n\nEquivalently, this is the falling factorial $(10)_3$ divided by $10^3$, the standard 'birthday problem' computation: the chance of no collision among three independent uniform draws from $10$ categories.",
+  "final_answer": "18/25",
+  "answer_numeric": 0.72,
+  "sim_result": 0.721305,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/dot-placement"
+}

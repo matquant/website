@@ -1,0 +1,13 @@
+{
+  "name": "Standing Table II",
+  "topic": "probability",
+  "difficulty": "8",
+  "changed": "The number of legs/points was changed from five to six (points uniformly and independently placed on the circle).",
+  "variant_question": "Six points are chosen independently and uniformly at random on the circumference of a circular table. Legs are attached at those six points. What is the probability that the table stands? Enter your answer rounded to 5 decimal places.",
+  "solution": "Normalize the circumference to $1$. Order the six points clockwise and let $G_1,\\dots,G_6$ be the six arc gaps between consecutive points, so $\\sum G_i = 1$.\n\nThe table tips over exactly when all six legs lie inside some semicircle, which happens exactly when some gap satisfies $G_i \\ge \\tfrac12$ (the complementary arc of length $\\le \\tfrac12$ then contains all points). Two distinct gaps cannot both exceed $\\tfrac12$ since the gaps sum to $1$, so these events are essentially disjoint (overlap has probability $0$).\n\nCompute the probability of one such gap. Say the gap $G_1 \\ge \\tfrac12$ means that going clockwise from point $P_1$, the arc of length $\\tfrac12$ is empty of other points, i.e., all other five points lie in the complementary semicircle starting at $P_1$. Fixing $P_1$ (rotational symmetry), each of the other five points independently lands in that fixed semicircle with probability $\\tfrac12$, giving probability $(\\tfrac12)^5$.\n\nEach of the six points is equally likely to be the counterclockwise endpoint of a containing semicircle, and these events are disjoint, so by symmetry\n$$P(\\text{tips}) = 6\\left(\\frac12\\right)^5 = \\frac{6}{32} = \\frac{3}{16}.$$\n\nTherefore\n$$P(\\text{stands}) = 1 - \\frac{3}{16} = \\frac{13}{16} = 0.8125.$$\n\nRounded to 5 decimal places: $0.81250$.",
+  "final_answer": "0.81250",
+  "answer_numeric": 0.8125,
+  "sim_result": 0.814045,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/MLTiU6nMqczf3E7x9b7G"
+}

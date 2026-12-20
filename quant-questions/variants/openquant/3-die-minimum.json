@@ -1,0 +1,14 @@
+{
+  "slug": "3-die-minimum",
+  "name": "3 Die Minimum",
+  "topic": "Statistics",
+  "difficulty": 9,
+  "changed": "Changed the number of sides on each die from 100 to 50 (still three dice, still asking for expected minimum).",
+  "variant_question": "Suppose you roll three fair 50-sided die. What is the expected value of the lowest roll?",
+  "solution": "Let $M$ be the minimum of the three rolls. Use the tail-sum formula for a positive integer random variable:\n\n$$E[M] = \\sum_{k=1}^{50} P(M \\ge k).$$\n\nSince each die is uniform on $\\{1, \\dots, 50\\}$, the probability a single roll is at least $k$ is $\\frac{50 - k + 1}{50} = \\frac{51 - k}{50}$. The three rolls are independent, so\n\n$$P(M \\ge k) = \\left(\\frac{51 - k}{50}\\right)^3.$$\n\nTherefore\n\n$$E[M] = \\sum_{k=1}^{50} \\left(\\frac{51 - k}{50}\\right)^3 = \\frac{1}{50^3} \\sum_{j=1}^{50} j^3,$$\n\nsubstituting $j = 51 - k$. Using the identity $\\sum_{j=1}^{n} j^3 = \\left(\\frac{n(n+1)}{2}\\right)^2$, we get\n\n$$\\sum_{j=1}^{50} j^3 = \\left(\\frac{50 \\cdot 51}{2}\\right)^2 = 1275^2 = 1{,}625{,}625.$$\n\nThus\n\n$$E[M] = \\frac{1{,}625{,}625}{125{,}000} = \\frac{2601}{200} = 13.005.$$\n\nSanity check: the general formula for three $n$-sided dice is $E[M] = \\frac{(n+1)^2}{4n}$, which gives $\\frac{51^2}{200} = 13.005$ here — slightly above $n/4 = 12.5$, as expected.",
+  "final_answer": "13.005",
+  "answer_numeric": 13.005,
+  "sim_result": 13.005,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/3-die-minimum"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Non-empty Intersection",
+  "topic": "probability",
+  "difficulty": "7",
+  "changed": "The number of random intervals was changed from 5 to 7, and the containing interval was changed from [0, 1] to [0, 2] (the latter does not affect the probability, but changes the stated problem).",
+  "variant_question": "Seven random intervals are generated within the interval $[0, 2]$. Each interval is formed by independently selecting two points uniformly at random from $[0, 2]$, and taking the smaller as the left endpoint and the larger as the right endpoint. What is the probability that all seven intervals share a common (non-empty) intersection?\n\nEnter your answer rounded to 5 decimal places.",
+  "solution": "**Setup.** Each of the 7 intervals uses two independent uniform points on $[0,2]$, giving $14$ i.i.d. uniform points in total, and a uniformly random perfect matching of them into 7 pairs (which two points form which interval), independent of the point values. Since $[0,2]$ is a rescaling of $[0,1]$, the domain length is irrelevant.\n\n**Key reduction.** Sort the points as $X_{(1)} < \\cdots < X_{(14)}$. Each pair contributes one left endpoint (its smaller point) and one right endpoint (its larger point), so exactly 7 sorted positions hold left endpoints. The intervals share a common point iff\n$$\\max_i L_i \\le \\min_i R_i,$$\nmeaning every left endpoint lies at or below every right endpoint. As all positions are distinct, this forces the left endpoints to occupy exactly positions $1,\\dots,7$ and the right endpoints positions $8,\\dots,14$. Equivalently, every one of the 7 pairs must match a point from the lower half $\\{1,\\dots,7\\}$ with a point from the upper half $\\{8,\\dots,14\\}$.\n\n**Counting.** The total number of perfect matchings of 14 points is $(14-1)!! = 13!! = 135135$. The favorable matchings correspond to bijections between the 7 lower slots and the 7 upper slots, of which there are $7! = 5040$. Hence\n$$P = \\frac{7!}{13!!} = \\frac{5040}{135135} = \\frac{16}{429} \\approx 0.0372960.$$",
+  "final_answer": "16/429 ≈ 0.03730",
+  "answer_numeric": 0.0373,
+  "sim_result": 0.03726,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/vLdfKriwhLUMSeLEHKAt"
+}

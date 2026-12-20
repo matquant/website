@@ -1,0 +1,13 @@
+{
+  "name": "Matrix Attack III",
+  "topic": "probability",
+  "difficulty": "9",
+  "changed": "Changed the matrix order from 7 to 9 (entries 1 through 9), keeping the column-permutation and symmetry conditions.",
+  "variant_question": "Let $A = (a_{ij})$ be a $9 \\times 9$ matrix of integers satisfying:\n\n• Column-permutation condition: Each column contains the numbers $1, 2, \\dots, 9$ exactly once.\n• Symmetry condition: $a_{ij} = a_{ji}$ for all $i, j$.\n\nWhat is the probability that the main diagonal entries $a_{11}, a_{22}, \\dots, a_{99}$ also form a permutation of $1, 2, \\dots, 9$; that is, the numbers $1$ through $9$ appear exactly once on the main diagonal?",
+  "solution": "Fix a value $v \\in \\{1, \\dots, 9\\}$ and count how many cells of $A$ equal $v$. By the column condition, $v$ appears exactly once in each of the 9 columns, so exactly $9$ times in total.\n\nNow split these occurrences into off-diagonal and diagonal ones. If $a_{ij} = v$ with $i \\neq j$, then symmetry forces $a_{ji} = v$ too. These symmetric pairs are disjoint, so the total number of off-diagonal cells containing $v$ is even, say $2k_v$.\n\nHence the number of diagonal cells containing $v$ equals\n\n$$9 - 2k_v,$$\n\nwhich is odd, and in particular at least $1$. So **every** value $1, \\dots, 9$ must appear at least once on the main diagonal.\n\nBut the diagonal has only $9$ entries, and we have $9$ values each occupying at least one of them. Therefore each value appears on the diagonal exactly once; otherwise some value would appear twice, leaving no room for another value that must appear.\n\nThus the diagonal of every matrix satisfying the two conditions is automatically a permutation of $1, \\dots, 9$. The event in question occurs for every valid matrix, so the probability is $1$.",
+  "final_answer": "1",
+  "answer_numeric": 1.0,
+  "sim_result": 1.0,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/DZt5ssEtl9xylFhqk1R0"
+}

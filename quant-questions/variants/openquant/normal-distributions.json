@@ -1,0 +1,14 @@
+{
+  "slug": "normal-distributions",
+  "name": "Normal Distributions",
+  "topic": "Probability",
+  "difficulty": 3,
+  "changed": "The coefficient 4 in the inequality Y > 4X is replaced by 2, making the event Y > 2X.",
+  "variant_question": "Suppose that $X$ and $Y$ are independent standard normal random variables. What is $P[Y > 2X]$?",
+  "solution": "Define the random variable\n\n$$Z = Y - 2X.$$\n\nSince $X$ and $Y$ are independent normal random variables, any linear combination of them is also normally distributed. The mean of $Z$ is\n\n$$\\mathbb{E}[Z] = \\mathbb{E}[Y] - 2\\mathbb{E}[X] = 0 - 2(0) = 0,$$\n\nand because $X$ and $Y$ are independent, the variance is\n\n$$\\mathrm{Var}(Z) = \\mathrm{Var}(Y) + (-2)^2\\,\\mathrm{Var}(X) = 1 + 4 = 5.$$\n\nThus $Z \\sim N(0, 5)$.\n\nThe event $\\{Y > 2X\\}$ is exactly the event $\\{Z > 0\\}$. A normal distribution is symmetric about its mean, and the mean of $Z$ is $0$, so exactly half of the probability mass of $Z$ lies above $0$:\n\n$$P[Z > 0] = \\frac{1}{2}.$$\n\nTherefore,\n\n$$P[Y > 2X] = \\frac{1}{2}.$$\n\nNote that the same argument shows $P[Y > cX] = 1/2$ for any constant $c$, since $Y - cX \\sim N(0, 1+c^2)$ is always symmetric about zero.",
+  "final_answer": "1/2",
+  "answer_numeric": 0.5,
+  "sim_result": 0.500395,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/normal-distributions"
+}

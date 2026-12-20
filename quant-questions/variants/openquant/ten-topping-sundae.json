@@ -1,0 +1,14 @@
+{
+  "slug": "ten-topping-sundae",
+  "name": "Ten Topping Sundae",
+  "topic": "Brainteaser",
+  "difficulty": 1,
+  "changed": "The number of toppings was changed from 10 to 8.",
+  "variant_question": "At an ice cream parlor you are presented with 8 toppings to choose from. How many different combinations of ice cream can you create with those 8 toppings? Assume that you must choose at least 1 topping.",
+  "solution": "Each of the 8 toppings can be treated as a binary decision: for every topping, you either include it or leave it out. By the multiplication principle, the total number of possible subsets of toppings is $2^8 = 256$, since each of the 8 independent choices doubles the count.\n\nHowever, this total includes the case where you select no toppings at all (the empty set). The problem requires choosing at least 1 topping, so we must exclude that single empty combination:\n\n$2^8 - 1 = 256 - 1 = 255$.\n\nEquivalently, this is the sum of binomial coefficients $\\sum_{k=1}^{8} \\binom{8}{k} = \\binom{8}{1} + \\binom{8}{2} + \\cdots + \\binom{8}{8} = 8 + 28 + 56 + 70 + 56 + 28 + 8 + 1 = 255$, confirming the count of all non-empty selections.",
+  "final_answer": "255",
+  "answer_numeric": 255.0,
+  "sim_result": 255.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/ten-topping-sundae"
+}

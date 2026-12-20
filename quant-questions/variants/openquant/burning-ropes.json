@@ -1,0 +1,14 @@
+{
+  "slug": "burning-ropes",
+  "name": "Burning Ropes",
+  "topic": "Brainteaser",
+  "difficulty": 4,
+  "changed": "Each rope now burns for exactly 40 minutes (instead of 60), and the target time to measure is exactly 30 minutes (instead of 45).",
+  "variant_question": "You have two ropes. Each rope will take exactly 40 minutes to burn all the way through. The densities of each rope vary throughout at unknown rates, causing some portions to burn fast and others to burn slow.\n\nUsing nothing but a lighter and the two ropes, how can you measure exactly 30 minutes?",
+  "solution": "The key fact: if a rope burns in $T$ minutes when lit at one end, lighting it at **both ends** simultaneously makes it finish in exactly $T/2$ minutes, regardless of how unevenly it burns. The two flames meet after the whole rope is consumed, and together they consume the rope's total burn time $T$ at a combined rate of $2T$ per hour's worth, so the time is $T/2$.\n\n**Procedure:**\n\n1. At time $0$, light **Rope A at both ends** and **Rope B at one end**, all at the same moment.\n2. Rope A has $T = 40$ minutes of burn, lit at both ends, so it is fully consumed at $40/2 = 20$ minutes.\n3. At the 20-minute mark, Rope B has $40 - 20 = 20$ minutes of burn time remaining. **Immediately light Rope B's other end.**\n4. With both ends burning, Rope B's remaining 20 minutes of material is consumed twice as fast: it burns out after $20/2 = 10$ more minutes.\n5. The moment Rope B finishes, exactly $20 + 10 = 30$ minutes have elapsed. Stop the timer / take the measurement then.\n\nIn general this scheme measures $\\tfrac{3T}{4}$; with $T = 40$, that is $\\tfrac{3 \\cdot 40}{4} = 30$ minutes. The non-uniform burning rates never matter, because each step only relies on total remaining burn time, which is preserved no matter how the material is distributed along the rope.",
+  "final_answer": "Light rope A at both ends and rope B at one end simultaneously; when A finishes (20 min), light B's other end; B burns out 10 minutes later, giving exactly 30 minutes.",
+  "answer_numeric": 30.0,
+  "sim_result": 30.212849170964734,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/burning-ropes"
+}

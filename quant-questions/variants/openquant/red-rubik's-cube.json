@@ -1,0 +1,14 @@
+{
+  "slug": "red-rubik's-cube",
+  "name": "Red Rubik's cube",
+  "topic": "Probability",
+  "difficulty": 4,
+  "changed": "Cube size changed from 3x3x3 (27 cubes) to 5x5x5 (125 cubes), keeping the same structure: paint the outside, explode, observe one cube's visible face is not red, find the probability it is the single center cube.",
+  "variant_question": "A standard white 5 x 5 x 5 Rubik's cube is dipped into paint so that its entire external surface is colored red. Then, the Rubik's cube is exploded, sending all 125 unit cubes flying everywhere. We inspect one in particular, which is lying face down, so we only see one of its faces. That face is not red. What is the probability that this cube is the center one?",
+  "solution": "The 5 x 5 x 5 cube is made of $125$ unit cubes, each having $6$ faces, so there are $125 \\times 6 = 750$ unit faces in total.\n\nThe painted surface consists of the $6$ big faces of the large cube, each made of $5 \\times 5 = 25$ unit faces, so the number of red unit faces is $6 \\times 25 = 150$. Hence the number of white (unpainted) unit faces is\n\n$$750 - 150 = 600.$$\n\nOur observation is that the visible face of the inspected cube is white. Since all unit faces are symmetric under the explosion, each of the $600$ white faces is equally likely to be the face we are looking at.\n\nThe center cube is the unique cube lying strictly inside the 5 x 5 x 5 block (surrounded on all six sides), so none of its faces were painted: all $6$ of its faces are white. Every other cube has at least one red face, so its white faces are distinguishable from the center cube's faces.\n\nTherefore, among the $600$ equally likely white faces, exactly $6$ belong to the center cube. By the definition of conditional probability,\n\n$$P(\\text{center} \\mid \\text{visible face white}) = \\frac{6}{600} = \\frac{1}{100}.$$\n\nSo the probability that the inspected cube is the center one is $\\frac{1}{100}$.",
+  "final_answer": "1/100",
+  "answer_numeric": 0.01,
+  "sim_result": 0.010054561185042934,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/red-rubik's-cube"
+}

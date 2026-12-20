@@ -1,0 +1,13 @@
+{
+  "name": "Constrained Subsets II",
+  "topic": "combinatorics",
+  "difficulty": "6",
+  "changed": "Set changed from {1,...,30} to {1,...,22}; threshold changed from 232 to 126 (total sum is now 253, so the threshold is half rounded down).",
+  "variant_question": "How many subsets of the set $\\{1, 2, 3, \\dots, 22\\}$ have the property that the sum of the elements of the subset is greater than $126$?",
+  "solution": "The sum of all elements of $\\{1,2,\\dots,22\\}$ is $\\frac{22\\cdot 23}{2} = 253$, which is odd.\n\nThere are $2^{22}$ subsets in total. Pair every subset $S$ with its complement $S^c$. Since $S \\neq S^c$, the subsets split into $2^{21}$ complementary pairs.\n\nLet $s(S)$ denote the sum of the elements of $S$. For any subset,\n$$s(S) + s(S^c) = 253.$$\nBecause the sums are integers and $253$ is odd, exactly one of the two sums is at least $127$, i.e., strictly greater than $126$:\n\n- If $s(S) \\le 126$, then $s(S^c) = 253 - s(S) \\ge 127 > 126$.\n- If $s(S) \\ge 127$, then $s(S^c) = 253 - s(S) \\le 126$.\n\nSo the two members of a complementary pair can never both have sum greater than $126$, and they can never both fail to: exactly one subset in each pair has the desired property.\n\nTherefore, the number of subsets whose elements sum to more than $126$ equals the number of complementary pairs:\n$$2^{21} = 2{,}097{,}152.$$",
+  "final_answer": "2,097,152",
+  "answer_numeric": 2097152.0,
+  "sim_result": 2097152.0,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/pnb5ahpuG7yp1ZTeyaz3"
+}

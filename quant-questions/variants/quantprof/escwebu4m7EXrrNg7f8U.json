@@ -1,0 +1,13 @@
+{
+  "name": "Game On Divisors III",
+  "topic": "brainteasers",
+  "difficulty": "5",
+  "changed": "The pile size changed from 2025 stones to 1936 stones, which flips the winner from Bob (2) to Alice (1).",
+  "variant_question": "Alice and Bob play with a pile of 1936 stones. On a turn a player may remove any positive number of stones that is a factor of the current number of stones in the pile. The player who takes the last stone loses. Alice goes first. Who has a winning strategy under optimal play? Enter 1 for Alice and 2 for Bob.",
+  "solution": "**Setup.** Removing the entire pile is an immediate loss (the mover takes the last stone), and it is never forced, since $1$ divides every pile size. So rational players only leave positive piles. Classify each pile size $n$ as winning (W) or losing (L) for the player to move.\n\n**Claim.** Odd $n$ are L; even $n$ are W.\n\n*Proof by strong induction.* Base: $n=1$ — the only move takes the last stone, so the mover loses: L. Assume the claim holds for all piles smaller than $n$.\n\n- If $n$ is odd, every divisor $d\\mid n$ is odd, so $n-d$ is even (and $<n$). Every legal move therefore hands the opponent a winning position by the induction hypothesis, so $n$ is L.\n- If $n$ is even, remove $d=1$: the pile becomes $n-1$, odd and smaller, hence L by hypothesis. So $n$ is W. $\\square$\n\n**Application.** Since $1936$ is even, it is a winning position for the player to move. Alice removes $1$ stone, leaving the odd pile $1935$. Thereafter she mirrors the strategy: Bob must remove an odd divisor of an odd pile, which always leaves an even pile; Alice then removes $1$, restoring an odd pile. The pile strictly decreases, so eventually Bob is confronted with exactly $1$ stone, whose only legal move — taking the last stone — makes him lose.\n\nHence Alice has a winning strategy.",
+  "final_answer": "1",
+  "answer_numeric": 1.0,
+  "sim_result": 1.0,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/escwebu4m7EXrrNg7f8U"
+}

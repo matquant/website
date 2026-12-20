@@ -1,0 +1,14 @@
+{
+  "slug": "restaurant-meal",
+  "name": "Restaurant Meal",
+  "topic": "Probability",
+  "difficulty": 2,
+  "changed": "Changed the number of friends from three to four, keeping three mealtimes; the answer changes from 2/9 to 4/9.",
+  "variant_question": "Four friends all decide to visit a popular restaurant. If each friend randomly and independently chooses to go to either breakfast, lunch, or dinner, what is the probability that all three mealtimes will be selected?",
+  "solution": "Each of the 4 friends independently picks one of 3 mealtimes, so there are $3^4 = 81$ equally likely outcomes.\n\nCount the outcomes in which all three meals are chosen (i.e., every meal is picked by at least one friend) using inclusion–exclusion on the missing meals.\n\n- Outcomes using at most two specified meals: each friend has 2 choices, giving $2^4 = 16$ outcomes; the omitted meal can be chosen in $\\binom{3}{1} = 3$ ways, contributing $3 \\cdot 16 = 48$ outcomes.\n- Outcomes using only one specified meal: $1^4 = 1$ outcome per meal, and $\\binom{3}{1} = 3$ choices of that meal, contributing $3 \\cdot 1 = 3$ outcomes. (These were subtracted twice above, so add them back.)\n\nBy inclusion–exclusion, the number of outcomes where at least one meal is missing is $48 - 3 = 45$, so the number where all three meals appear is\n$$81 - 45 = 36.$$\nEquivalently, this is the number of onto functions from 4 friends to 3 meals.\n\nTherefore the desired probability is\n$$\\frac{36}{81} = \\frac{4}{9}.$$",
+  "final_answer": "4/9",
+  "answer_numeric": 0.4444444444444444,
+  "sim_result": 0.443488,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/restaurant-meal"
+}

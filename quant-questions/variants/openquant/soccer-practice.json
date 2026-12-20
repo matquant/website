@@ -1,0 +1,14 @@
+{
+  "slug": "soccer-practice",
+  "name": "Soccer Practice",
+  "topic": "Probability",
+  "difficulty": 7,
+  "changed": "Changed the number of penalty kicks from 100 to 60 and the target number of goals from 66 to 25.",
+  "variant_question": "You're practicing soccer by taking 60 penalty kicks. Assume that you have made the first goal but missed the second. For each of the following kicks, the probability that you score is the fraction of goals you've made thus far. For example, if you made 10 goals out of the first 20 attempts, then the probability that you make the 21st goal is $\\frac{10}{20}$. After 60 attempts, including the first two, what is the probability that you score exactly 25 penalty kicks?",
+  "solution": "This is a Pólya's urn process. After the first two kicks, the counts are (1 goal, 1 miss). Each subsequent kick adds 1 to whichever count it lands in.\n\nSuppose the remaining 58 kicks contain exactly $g$ goals and $m$ misses (so $g+m=58$). Consider one particular ordering of these outcomes. Its probability is a product of numerators $1\\cdot 2\\cdots g$ (the running goal counts) times $1\\cdot 2\\cdots m$ (the running miss counts), divided by a denominator of running totals $2\\cdot 3\\cdots 59$. Crucially, this product depends only on $g$ and $m$, not on the order of the outcomes — every ordering with $g$ goals and $m$ misses is equally likely.\n\nHere we want 25 total goals and 35 total misses. Since the first kick is a goal and the second is a miss, the remaining 58 kicks must contain $g=24$ goals and $m=34$ misses.\n\nThere are $\\binom{58}{24}$ orderings of these outcomes, each with probability\n$$\\frac{1\\cdot 2\\cdots 24 \\;\\cdot\\; 1\\cdot 2\\cdots 34}{2\\cdot 3\\cdots 59} = \\frac{24!\\,\\,34!}{59!/1!}.$$\n\nTherefore\n$$P = \\binom{58}{24}\\cdot\\frac{24!\\,34!}{59!} = \\frac{58!}{24!\\,34!}\\cdot\\frac{24!\\,34!}{59!} = \\frac{58!}{59!} = \\frac{1}{59}.$$\n\nIn fact, every final goal total from 1 to 59 is equally likely, a hallmark of Pólya's urn with equal initial counts.",
+  "final_answer": "1/59",
+  "answer_numeric": 0.01694915254237288,
+  "sim_result": 0.016949152542372885,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/soccer-practice"
+}

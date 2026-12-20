@@ -1,0 +1,14 @@
+{
+  "slug": "straight-shooter",
+  "name": "Straight Shooter",
+  "topic": "Probability",
+  "difficulty": 2,
+  "changed": "Replaced the standard 52-card deck with a 36-card short deck (ranks 6,7,8,9,10,J,Q,K,A in 4 suits); hand size of 5 cards and the straight definition (5 consecutive ranks, not all one suit) are unchanged.",
+  "variant_question": "A short-deck poker game uses 36 cards: ranks 6 through Ace, each in 4 suits. If we define a straight to be 5 cards with consecutive rank, not all sharing the same suit, what is the probability of being dealt a straight in a 5-card hand from this deck?",
+  "solution": "**Total hands.** The deck has $36$ cards, so the number of 5-card hands is $\\binom{36}{5} = 376{,}992$.\n\n**Counting straights.** There are $9$ ranks, so the number of runs of $5$ consecutive ranks is $9 - 5 + 1 = 5$: namely 6–10, 7–J, 8–Q, 9–K, and 10–A.\n\nFor a fixed run, each rank can be taken in any of $4$ suits, giving $4^5 = 1024$ suit assignments. Of these, exactly $4$ correspond to all five cards sharing one suit (straight flushes), which are excluded by the definition. So each run yields $1024 - 4 = 1020$ straights.\n\nTotal straights: $5 \\times 1020 = 5100$.\n\n**Probability.**\n$$\nP(\\text{straight}) = \\frac{5100}{376{,}992} = \\frac{25}{1848} \\approx 0.01353.\n$$\n\nSo a straight is dealt roughly $1.35\\%$ of the time — slightly more often than in a standard deck, since fewer rank runs exist but the same per-run count applies to a smaller total.",
+  "final_answer": "25/1848",
+  "answer_numeric": 0.013528138528138528,
+  "sim_result": 0.020260607023677102,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/straight-shooter"
+}

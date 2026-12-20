@@ -1,0 +1,14 @@
+{
+  "slug": "expected-value-of-highest-die",
+  "name": "Expected Value of Highest Die",
+  "topic": "Probability",
+  "difficulty": 2,
+  "changed": "Changed from two dice to three dice (still selecting the highest roll), requiring the max distribution via counting cubes k^3 rather than squares k^2.",
+  "variant_question": "You roll three fair six-sided dice and select the one with the highest roll. What is the expected value of the die you selected?",
+  "solution": "Let $M$ be the maximum of three dice rolls. Use the tail-sum identity:\n\n$$E[M] = \\sum_{k=1}^{6} P(M \\ge k).$$\n\nSince each die is uniform on $\\{1,\\dots,6\\}$, all three rolls are at least $k$ with probability $((7-k)/6)^3$, so\n\n$$P(M \\ge k) = 1 - \\left(\\frac{7-k}{6}\\right)^3 = 1 - \\frac{(7-k)^3}{216}.$$\n\nSumming over $k = 1, \\dots, 6$:\n\n$$E[M] = 6 - \\frac{0^3 + 1^3 + 2^3 + 3^3 + 4^3 + 5^3}{216} = 6 - \\frac{0 + 1 + 8 + 27 + 64 + 125}{216} = 6 - \\frac{225}{216} = 6 - \\frac{25}{24} = \\frac{119}{24}.$$",
+  "final_answer": "$\\dfrac{119}{24} \\approx 4.9583$",
+  "answer_numeric": 4.9583,
+  "sim_result": 4.958333333333333,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/expected-value-of-highest-die"
+}

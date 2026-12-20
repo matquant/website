@@ -1,0 +1,14 @@
+{
+  "slug": "illegible-dice",
+  "name": "Illegible Dice",
+  "topic": "Brainteaser",
+  "difficulty": 2,
+  "changed": "Replaced the two six-sided dice with two four-sided dice; the sum is now uniformly distributed over the integers 1 through 8 instead of 1 through 12.",
+  "variant_question": "You are given two fair four-sided dice: one is a normal four-sided die with faces 1, 2, 3, 4 and the other is an illegible, four-sided die. Whenever you toss the two dice, it is equally likely for the sum of the faces to be any integer between 1 and 8, inclusive. What is the sum of the sides of the illegible die?",
+  "solution": "Let the illegible die have faces $b_1, b_2, b_3, b_4$ (nonnegative integers), tossed against a normal die showing $1,2,3,4$. There are $4 \\times 4 = 16$ equally likely ordered outcomes, and uniformity over the $8$ possible sums means each sum must occur exactly $2$ times.\n\n**Lowest face.** The smallest possible total is $\\min(b_i) + 1 = 1$, so at least one face equals $0$. The sum $1$ can only arise as $0 + 1$, so the number of times sum $1$ occurs equals the number of faces equal to $0$. Since each sum occurs twice, exactly $2$ faces are $0$.\n\n**Highest face.** The largest possible total is $\\max(b_i) + 4 = 8$, so at least one face equals $4$. The sum $8$ can only arise as $4 + 4$, so exactly $2$ faces equal $4$.\n\nThese $2 + 2 = 4$ faces account for the whole die, so the illegible die is $\\{0, 0, 4, 4\\}$.\n\n**Check.** With faces $0, 0$: the sums $1, 2, 3, 4$ each occur twice. With faces $4, 4$: the sums $5, 6, 7, 8$ each occur twice. Every sum from $1$ to $8$ has probability $2/16 = 1/8$, as required.\n\n**Sum of the sides:**\n$$0 + 0 + 4 + 4 = 8.$$",
+  "final_answer": "8",
+  "answer_numeric": 8.0,
+  "sim_result": 8.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/illegible-dice"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "hungry-truck-driver",
+  "name": "Hungry Truck Driver",
+  "topic": "Brainteaser",
+  "difficulty": 5,
+  "changed": "Distance between towns A and B changed from 1000 miles to 1200 miles (all other quantities unchanged: 3000 apples, 1000-apple capacity, 1 apple eaten per mile).",
+  "variant_question": "A truck driver has been tasked with transporting $3000$ apples between towns $A$ and $B$, which are $1200$ miles apart. However, if the truck driver is driving while there are apples in his truck, he will eat them at a rate of $1$ apple per mile. The truck has a maximum capacity of $1000$ apples at any one time. The driver may deposit apples at any point between $A$ and $B$.\n\nHow can he get the maximum possible number of apples from town $A$ to town $B$?",
+  "solution": "## Setup\n\nCapacity is $1000$ apples, so moving a stockpile of more than $1000$ apples requires multiple trips. If the stock at a depot requires $n$ loads, advancing it by one mile costs $n$ forward trips plus $n-1$ return trips, i.e. $2n-1$ apples per mile (returns are eaten from the stock too).\n\n## Phase 1: 3 loads (3000 apples)\n\nWith $3000$ apples, each mile costs $2(3)-1 = 5$ apples. This is worthwhile until the stock drops to $2000$ (when only 2 loads are needed):\n$$\n\\frac{3000-2000}{5} = 200 \\text{ miles}.$$\nAt mile $200$, he has $2000$ apples.\n\n## Phase 2: 2 loads (2000 apples)\n\nNow each mile costs $2(2)-1 = 3$ apples, until the stock drops to $1000$:\n$$\n\\frac{2000-1000}{3} = \\frac{1000}{3} \\text{ miles}.$$\nHis position is now\n$$200 + \\frac{1000}{3} = \\frac{1600}{3} \\approx 533.3 \\text{ miles}.$$\n\n## Phase 3: 1 load (1000 apples)\n\nThe remaining distance is\n$$1200 - \\frac{1600}{3} = \\frac{2000}{3} \\approx 666.7 \\text{ miles}.$$\nHe loads all $1000$ apples and drives straight to $B$, eating $\\frac{2000}{3}$ apples:\n$$1000 - \\frac{2000}{3} = \\frac{1000}{3} \\approx 333.3 \\text{ apples}.$$\n\n## Optimality\n\nWhile more than $2000$ apples remain, at least $3$ loads are unavoidable, costing at least $5$ apples per mile; while more than $1000$ remain, at least $3$ per mile; beyond that, exactly $1$ per mile. The strategy above achieves these minimum costs at every mile, so it is optimal.",
+  "final_answer": "$\\frac{1000}{3} \\approx 333.33$ apples (i.e., 333 whole apples).",
+  "answer_numeric": 333.0,
+  "sim_result": 333.32,
+  "verified": true,
+  "needs_review": false,
+  "model": "glm-5.4",
+  "original_url": "https://openquant.co/questions/hungry-truck-driver"
+}

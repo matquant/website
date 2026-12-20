@@ -1,0 +1,13 @@
+{
+  "name": "Find The Units Digit",
+  "topic": "brainteasers",
+  "difficulty": "8",
+  "changed": "Changed from 100-digit base-10 numbers to 10-digit base-8 numbers (digits 0–7, leading zeros allowed); the digit set and exponent change, so the sum becomes $29^{10}$ instead of $46^{100}$, giving a different units digit.",
+  "variant_question": "Consider every 10-digit number written in base 8 (including those with leading zeros), i.e. all digit strings of length 10 over the digits $0,1,\\dots,7$, representing the integers from $0$ to $8^{10}-1$. For each such number, compute the product of its nonzero digits (and by convention treat the product for the number zero as $1$). Sum these products over all $8^{10}$ numbers. What is the last decimal digit of the sum?\n\nNote: For the one-digit strings $0$ to $7$, this sum is $29$ (not $28$), since the string $0$ contributes $1$ by convention.",
+  "solution": "Write each number as a string of digits $d_1d_2\\cdots d_{10}$. Assign to each digit the weight\n$$g(d)=\\begin{cases}1,& d=0,\\\\ d,& d=1,\\dots,7.\\end{cases}$$\nThe product of the nonzero digits of the string equals $\\prod_{i=1}^{10} g(d_i)$: zero digits contribute the neutral factor $1$, so they drop out, and if all digits are zero the product is $1$, matching the convention for the number zero.\n\nSince every position independently ranges over all $8$ digits, the total sum over all $8^{10}$ strings factorizes:\n$$S=\\Big(\\sum_{d=0}^{7} g(d)\\Big)^{10}=(1+1+2+3+4+5+6+7)^{10}=29^{10}.$$\nSanity check with one digit: $1+(1+2+\\cdots+7)=29$, consistent with the note.\n\nNow compute $29^{10} \\bmod 10$. Since $29\\equiv 9 \\pmod{10}$ and\n$$9^2=81\\equiv 1\\pmod{10},$$\npowers of $9$ alternate: odd exponents give $9$, even exponents give $1$. The exponent $10$ is even, so\n$$29^{10}\\equiv 9^{10}=(9^2)^5\\equiv 1^5=1\\pmod{10}.$$\nHence the last decimal digit of the total sum is $1$.",
+  "final_answer": "1",
+  "answer_numeric": 1.0,
+  "sim_result": 1.0,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/etfoMVgVDRsYWbX5zr9Y"
+}

@@ -1,0 +1,15 @@
+{
+  "slug": "biased-coin-sequence",
+  "name": "Biased Coin Sequence",
+  "topic": "Probability",
+  "difficulty": 5,
+  "variant_question": "You are given a coin with probability $\\frac35$ to land on heads and $\\frac25$ to land on tails. If you flip this coin until you get a tails immediately followed by heads, how many times do you expect to flip the coin?",
+  "solution": "Track progress toward the target pattern T H using two states:\n\n- **State 0**: no pending tail (start, or last flip was H).\n- **State 1**: last flip was T (one step from done).\n\nLet $E_0, E_1$ be expected additional flips from each state.\n\n**State 1:** Flip once. With probability $3/5$ we get H and finish; with probability $2/5$ we get T and remain in state 1:\n$$E_1 = 1 + \\frac{2}{5}E_1 \\implies \\frac{3}{5}E_1 = 1 \\implies E_1 = \\frac{5}{3}.$$\n\n**State 0:** Flip once. With probability $3/5$ (heads) we stay in state 0; with probability $2/5$ (tails) we move to state 1:\n$$E_0 = 1 + \\frac{3}{5}E_0 + \\frac{2}{5}E_1 = 1 + \\frac{3}{5}E_0 + \\frac{2}{5}\\cdot\\frac{5}{3} = 1 + \\frac{3}{5}E_0 + \\frac{2}{3}.$$\nThen\n$$\\frac{2}{5}E_0 = \\frac{5}{3} \\implies E_0 = \\frac{25}{6}.$$\n\n**Sanity check:** For a pattern with no self-overlap, the expected waiting time is $1/(p_T p_H) = 1/\\left(\\frac{2}{5}\\cdot\\frac{3}{5}\\right) = \\frac{25}{6}$, matching our result.",
+  "final_answer": "\\(\\frac{25}{6}\\) (approximately 4.17 flips)",
+  "answer_numeric": 4.17,
+  "sim_result": 4.166152,
+  "verified": true,
+  "needs_review": false,
+  "model": "glm-5.4",
+  "original_url": "https://openquant.co/questions/biased-coin-sequence"
+}

@@ -1,0 +1,15 @@
+{
+  "slug": "message-delivery",
+  "name": "Message Delivery",
+  "topic": "Brainteaser",
+  "difficulty": 3,
+  "variant_question": "You need to communicate with your colleague in Tokyo via a messenger service. Your documents are sent in a padlock box. The messenger service is not secure: anything inside an unlocked box will be stolen (including any loose locks you place inside the box) during delivery. Each high-security padlock has only one key, owned by the person who placed the lock. The box can hold at most two padlocks at once. The messenger charges ¥1,000 per delivery, and each delivery takes 2 days. Describe a protocol that securely gets your document to your colleague, and state the minimum number of deliveries, the total transit time, and the total cost.",
+  "solution": "**Protocol (three-trip lock exchange)**\n\nLet your padlock be $A$ (you hold the only key) and your colleague's padlock be $B$ (Tokyo holds the only key).\n\n1. **Delivery 1 (You → Tokyo):** Put the document in the box, lock it with $A$, and send it. Contents are safe since the box is locked. Tokyo cannot open it (no key to $A$).\n2. **Delivery 2 (Tokyo → You):** Your colleague snaps their own padlock $B$ onto the box (now locked with $A$ and $B$ — allowed, since the box holds at most two locks) and sends it back. Nothing loose is inside; $B$ is locked onto the box, not loose, so nothing can be stolen.\n3. **Delivery 3 (You → Tokyo):** Remove your padlock $A$. The box is still secured by $B$ (so contents are safe in transit) and now carries only one lock. Send it to Tokyo, where your colleague unlocks $B$ and retrieves the document.\n\nAt no point is an unlocked box sent, and no lock ever travels loose inside the box — each lock is attached and closed while in transit. The lock count never exceeds two.\n\n**Why 3 deliveries is minimal**\n\n- The document must reach Tokyo in a box Tokyo can open, so the final trip must end with a lock Tokyo can remove (their own $B$) or no lock at all.\n- An unlocked box is never safe, and a key sent alone or in an unlocked box is stolen; a key locked inside a box is unreachable. So keys can never be transferred — each person can only add/remove their own lock.\n- After Delivery 1, the box sits in Tokyo locked with $A$, which Tokyo cannot remove. The document cannot be opened there, so at least one return trip (to let you remove $A$) and one more outbound trip are forced. Two deliveries suffice for no one.\n\nHence 3 deliveries is optimal.\n\n**Totals**\n\n- Deliveries: $3$\n- Transit time: $3 \\times 2 = 6$ days\n- Cost: $3 \\times ¥1{,}000 = ¥3{,}000$",
+  "final_answer": "Protocol: (1) send document locked with your padlock A; (2) Tokyo adds padlock B and returns the box (two locks, allowed); (3) you remove A and send the box, still locked with B, to Tokyo, who unlocks it. Minimum deliveries: 3; total transit time: 6 days; total cost: ¥3,000.",
+  "answer_numeric": 3000.0,
+  "sim_result": 3000.0,
+  "verified": true,
+  "needs_review": false,
+  "model": "glm-5.4",
+  "original_url": "https://openquant.co/questions/message-delivery"
+}

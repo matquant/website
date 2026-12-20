@@ -1,0 +1,14 @@
+{
+  "slug": "orb-draws",
+  "name": "Orb Draws",
+  "topic": "Probability",
+  "difficulty": 3,
+  "changed": "The urn now starts with 3 red and 2 blue orbs (instead of 2 red and 1 blue); the replacement rule is unchanged.",
+  "variant_question": "An urn containing 3 red and 2 blue orbs is in front of you. At each step, you take out an orb uniformly at random and replace it with a blue orb, regardless of the color selected. Find the expected amount of draws needed until the urn contains only blue orbs.",
+  "solution": "Track the state by the number $r$ of red orbs in the urn ($n=5$ orbs total). Each draw picks a red orb with probability $r/5$, moving the state to $r-1$; otherwise the state stays at $r$. So the draws that actually reduce $r$ occur as a geometric process with success probability $r/5$, and the expected number of draws to go from $r$ reds to $r-1$ reds is\n\n$$E_r = \\frac{1}{r/5} = \\frac{5}{r}.$$\n\nStarting with $r=3$ red orbs, the urn must pass through states $r=3 \\to 2 \\to 1 \\to 0$. By linearity of expectation, the total expected number of draws is the sum of the expected waiting times for each reduction:\n\n$$E = E_3 + E_2 + E_1 = \\frac{5}{3} + \\frac{5}{2} + \\frac{5}{1}.$$\n\nCombining over a common denominator of 6:\n\n$$E = \\frac{10}{6} + \\frac{15}{6} + \\frac{30}{6} = \\frac{55}{6} \\approx 9.167.$$\n\nThus the expected number of draws until the urn is all blue is $\\frac{55}{6}$.",
+  "final_answer": "55/6",
+  "answer_numeric": 9.166666666666666,
+  "sim_result": 9.1765,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/orb-draws"
+}

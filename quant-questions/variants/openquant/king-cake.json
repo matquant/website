@@ -1,0 +1,16 @@
+{
+  "slug": "king-cake",
+  "name": "King Cake",
+  "topic": "Brainteaser",
+  "difficulty": 2,
+  "variant_question": "A king wants to hold a festival, for which he is inviting 2000 guests. As a tradition, each guest will bring the king one mini cake. However, news reaches the king that one of the guests has given the king a poisoned cake. Unfortunately, the king has no idea which cake is the poisoned one.\n\nThe king has 11 prisoners he plans to execute and decides to use them to taste test which cake contains the poison. The poison, when consumed, has no effect on the prisoner until 24 hours later when the infected prisoner suddenly dies. The king needs to determine which cake is poisonous by tomorrow, and has time for one round of testing. How can the king administer the cakes so that in 24 hours he is guaranteed to know which cake is poisoned?",
+  "solution": "Label the cakes $0,1,2,\\dots,1999$ and write each label as an 11-bit binary number (pad with leading zeros if needed). This is possible since $2^{11} = 2048 \\ge 2000$.\n\nAssign each prisoner to one bit position: prisoner $i$ corresponds to bit $i$ (positions $0$ through $10$).\n\n**Administration:** For each cake, look at its 11-bit binary label. Prisoner $i$ eats a small piece of that cake **if and only if bit $i$ of the label is 1**. Each prisoner will end up tasting many cakes (roughly half of them), but every prisoner needs to survive long enough to reveal information only at the 24-hour mark, which is fine since the poison kills exactly at 24 hours and a single taste is enough.\n\n**Reading the result:** After 24 hours, record which prisoners died. Form an 11-bit number by setting bit $i$ to $1$ if prisoner $i$ died and to $0$ if prisoner $i$ is alive. This binary number is exactly the label of the poisoned cake.\n\n**Why it works:** Each prisoner's death is determined solely by whether they ate the poisoned cake, i.e., by one specific bit of the poisoned cake's label. So the pattern of deaths uniquely spells out the poisoned cake's binary label, and the king simply converts it back to decimal to identify the poisoned cake among the 2000. Since every cake has a distinct 11-bit label, no two cakes can produce the same death pattern.\n\n**Why 11 is enough:** With $k$ prisoners there are at most $2^k$ possible death patterns (each prisoner either dies or not), so $k$ prisoners can distinguish at most $2^k$ cakes. Because $2^{10} = 1024 < 2000$ but $2^{11} = 2048 \\ge 2000$, eleven prisoners are necessary and sufficient — and only one round of testing is required, meeting the king's 24-hour deadline.",
+  "final_answer": "Number the cakes 0 to 1999 in 11-bit binary. Each prisoner i tastes exactly those cakes whose binary label has bit i equal to 1. After 24 hours, the pattern of dead (bit = 1) and living (bit = 0) prisoners gives the binary label of the poisoned cake, uniquely identifying it. This works because 2^11 = 2048 ≥ 2000 (while 2^10 = 1024 < 2000, so 11 is the minimum).",
+  "answer_numeric": 11.0,
+  "sim_result": 1.0,
+  "verified": false,
+  "verification": "manual",
+  "needs_review": false,
+  "model": "glm-5.4",
+  "original_url": "https://openquant.co/questions/king-cake"
+}

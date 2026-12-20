@@ -1,0 +1,14 @@
+{
+  "slug": "race-to-ace",
+  "name": "Race to Ace",
+  "topic": "Probability",
+  "difficulty": 5,
+  "changed": "Deck size reduced from 52 to 36 cards (remove all 2s, 3s, 4s, 5s), still 4 aces; answer changes from 53/5 = 10.6 to 37/5 = 7.4.",
+  "variant_question": "A modified deck contains 36 cards (a 52-card deck with all 2s, 3s, 4s, and 5s removed), including all 4 aces. What is the expected number of cards you need to draw from this 36-card deck before you see the first ace?",
+  "solution": "Imagine placing the 4 aces uniformly at random among the 36 positions in the deck. The sorted ace positions split the deck into 5 gaps: the cards before the first ace, the 3 gaps between consecutive aces, and the cards after the last ace. The 32 non-ace cards fill these 5 gaps, and by symmetry every ace arrangement is equally likely, so each gap has the same expected number of non-aces: $32/5 = 6.4$.\n\nTherefore the expected number of non-ace cards appearing before the first ace is $32/5$. Since the draw that reveals the first ace also counts, the expected number of draws needed is $32/5 + 1 = 37/5 = 7.4$.\n\nThis matches the general order-statistic fact: when $k$ marked cards are scattered uniformly among $n$ positions, the expected position of the first marked card is $(n+1)/(k+1)$. Here $n = 36$ and $k = 4$, giving $(36+1)/5 = 37/5$.",
+  "final_answer": "37/5 (i.e., 7.4 draws)",
+  "answer_numeric": 7.4,
+  "sim_result": 7.402345,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/race-to-ace"
+}

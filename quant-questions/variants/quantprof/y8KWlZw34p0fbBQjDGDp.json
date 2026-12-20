@@ -1,0 +1,13 @@
+{
+  "name": "Dice Game VII",
+  "topic": "probability",
+  "difficulty": "6",
+  "changed": "The die is changed from a fair six-sided die (faces 1-6) to a fair ten-sided die with faces numbered 1-10; all probabilities and expected sums change accordingly.",
+  "variant_question": "You roll a fair ten-sided die with faces numbered 1 through 10 once and record that number. Then you continue rolling the same die until you obtain a result different from the first roll. Your payout is the sum of all the numbers rolled, including the first roll and the final roll that differs. What is the expected value of your payout?\n\nEnter your answer rounded to 5 decimal places.",
+  "solution": "Let $X$ be the first roll. $X$ is uniform on $\\{1,\\dots,10\\}$, so $\\mathbb{E}[X]=5.5$.\n\nEach subsequent roll differs from $X$ with probability $9/10$, so the number of additional rolls $N$ (up to and including the first differing roll) is geometric with success probability $9/10$, giving $\\mathbb{E}[N]=10/9$.\n\nWrite the payout as $P = NX + Y$, where the $N-1$ intermediate rolls equal $X$ and $Y$ is the final, differing roll. Given $X=x$, $Y$ is uniform over the other nine faces, so $\\mathbb{E}[Y\\mid X=x]=\\frac{55-x}{9}$; averaging over $X$ yields $\\mathbb{E}[Y]=5.5$.\n\nSince $N$ and $X$ are independent:\n\n$$\\mathbb{E}[P] = \\mathbb{E}[N]\\,\\mathbb{E}[X] + \\mathbb{E}[Y] = \\frac{10}{9}\\cdot 5.5 + 5.5 = 5.5\\cdot\\frac{19}{9} = \\frac{209}{18} \\approx 11.61111.$$\n\nSanity check with the general formula $\\mathbb{E}[P]=\\mu+\\frac{m(m+1)/2}{m-1}$ for an $m$-sided die: $5.5 + \\frac{55}{9} = \\frac{209}{18}$. ✓",
+  "final_answer": "11.61111",
+  "answer_numeric": 11.61111,
+  "sim_result": 11.60413,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/y8KWlZw34p0fbBQjDGDp"
+}

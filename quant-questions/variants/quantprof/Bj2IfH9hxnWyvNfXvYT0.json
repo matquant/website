@@ -1,0 +1,13 @@
+{
+  "name": "Count Regions III",
+  "topic": "combinatorics",
+  "difficulty": "10",
+  "changed": "Changed the value of n from 10 to 12; the structure and recurrence method are unchanged.",
+  "variant_question": "Determine the maximum number of regions into which 3-dimensional space can be divided using $n$ planes.\n\nEnter the answer for n = 12.",
+  "solution": "Let $R(n)$ be the maximum number of regions formed by $n$ planes in general position (no two parallel, no three sharing a line, no four through a point).\n\nWhen the $n$-th plane is added, it cuts each of the previous $n-1$ planes along a line, and these $n-1$ lines lie on the new plane in general position (no two parallel, no three concurrent). A plane with $m$ lines in general position is split into at most $1 + m + \\binom{m}{2}$ regions. With $m = n-1$ lines, the new plane is cut into at most\n$$1 + (n-1) + \\binom{n-1}{2}$$\n2-dimensional pieces. Each such piece splits one existing 3D region into two, increasing the region count by one per piece, so\n$$R(n) = R(n-1) + 1 + (n-1) + \\binom{n-1}{2}, \\quad R(0) = 1.$$\n\nSumming these increments over $n = 1, 2, \\ldots$ telescopes to the closed form\n$$R(n) = \\binom{n}{0} + \\binom{n}{1} + \\binom{n}{2} + \\binom{n}{3} = 1 + n + \\frac{n(n-1)}{2} + \\frac{n(n-1)(n-2)}{6}.$$\n\nFor $n = 12$:\n$$R(12) = 1 + 12 + \\binom{12}{2} + \\binom{12}{3} = 1 + 12 + 66 + 220 = 299.$$\n\nThus 12 planes in general position divide space into at most 299 regions.",
+  "final_answer": "299",
+  "answer_numeric": 299.0,
+  "sim_result": 299.0,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/Bj2IfH9hxnWyvNfXvYT0"
+}

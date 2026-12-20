@@ -1,0 +1,14 @@
+{
+  "slug": "river-crossing",
+  "name": "River Crossing",
+  "topic": "Brainteaser",
+  "difficulty": 2,
+  "changed": "Items renamed (wolf, sheep, sack of barley) and a quantitative element added: each river crossing takes exactly 4 minutes. The question now asks for the safe crossing plan AND the minimum total time.",
+  "variant_question": "A farmer must cross a river with a wolf, a sheep, and a sack of barley. His boat holds only himself plus one item. If the wolf is left alone with the sheep, it will eat it, and if the sheep is left alone with the barley, it will eat it. Every crossing of the river, in either direction, takes exactly 4 minutes. Explain how the farmer can get all three items across, and compute the minimum total time required.",
+  "solution": "## Why the sheep must move first\n\nThe sheep conflicts with **both** other items, while the wolf is safe with the barley. So any first trip carrying the wolf leaves $\\text{sheep}+\\text{barley}$ behind, and any first trip carrying the barley leaves $\\text{wolf}+\\text{sheep}$ behind — both fatal. The sheep must shuttle.\n\n## Crossing plan (7 crossings, 4 minutes each)\n\n1. Take the **sheep** across. Left bank: wolf + barley (safe). — $4$ min\n2. Row back **alone**. — $4$ min\n3. Take the **wolf** across. Left bank: barley alone (safe). — $4$ min\n4. Bring the **sheep back**. Left bank: sheep + barley + farmer (safe); wolf alone on right. — $4$ min\n5. Take the **barley** across. Left bank: sheep alone (safe). — $4$ min\n6. Row back **alone**. Right bank: wolf + barley alone (safe, wolves ignore barley). — $4$ min\n7. Take the **sheep** across. Everyone is now on the far bank. — $4$ min\n\nAt no moment is a forbidden pair left without the farmer.\n\n## Why 7 crossings is minimal\n\nThe first trip is forced (sheep). When the wolf arrives, an empty-handed return would strand wolf + sheep, so the sheep must be ferried back once. That yields $4$ forward trips and $3$ return trips.\n\n## Total time\n\n$$T = 7 \\times 4 = 28 \\text{ minutes}$$",
+  "final_answer": "28 minutes",
+  "answer_numeric": 28.0,
+  "sim_result": 28.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/river-crossing"
+}

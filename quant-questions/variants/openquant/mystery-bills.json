@@ -1,0 +1,15 @@
+{
+  "slug": "mystery-bills",
+  "name": "Mystery Bills",
+  "topic": "Brainteaser",
+  "difficulty": 5,
+  "variant_question": "You and your friend each have a $500 bill. Each bill could be real or fake with some unknown probability. Your friend will buy your bill for $50, or sell his to you for the same price. You can also bet any amount on whether a given bill is real or fake, in either direction, at a 1 to 1 payout. Given this, what is the most amount of money you can guarantee?",
+  "solution": "**Setup.** Your bill is worth $Y\\in\\{500,0\\}$ and your friend's is worth $H\\in\\{500,0\\}$, independently real or fake with unknown probability. Four states are possible, and you must end with the same guaranteed amount in all of them.\n\n**Strategy.** Keep your bill, **buy your friend's bill for \\$50**, then place two even-money bets:\n- Bet \\$250 that **your** bill is **fake**.\n- Bet \\$250 that **his** bill is **fake**.\n\n**Check all four states.**\n\n| State | Bills | Cash flows from bets/purchase | Total |\n|---|---|---|---|\n| Both real | $500+500$ | $-50-250-250$ | $450$ |\n| Yours real, his fake | $500+0$ | $-50-250+250$ | $450$ |\n| Yours fake, his real | $0+500$ | $-50+250-250$ | $450$ |\n| Both fake | $0+0$ | $-50+250+250$ | $450$ |\n\nSo you end with exactly \\$450 no matter what.\n\n**Why \\$450 is optimal.** Let $s\\in\\{0,1\\}$ indicate selling your bill, $c\\in\\{0,1\\}$ buying his, and let $a_1,a_2$ be net amounts bet on each bill being *real* (negative = bet on fake).\n\n- Both real: $W_{RR}=500(1-s)+450c+a_1+a_2$\n- Both fake: $W_{FF}=50s-50c-a_1-a_2$\n\nAny guaranteed amount $G$ satisfies\n$$G \\le \\frac{W_{RR}+W_{FF}}{2}=\\frac{500-450s+400c}{2}.$$\nThis is maximized at $s=0, c=1$ (keep yours, buy his), giving $G\\le 450$. The middle states then force $a_1=a_2=-250$, which is exactly the strategy above. Hence \\$450 is achieved and cannot be beaten.",
+  "final_answer": "$450 — buy your friend's bill for $50, and bet $250 that your bill is fake and $250 that his bill is fake; this guarantees exactly $450 in every case, and no strategy can guarantee more.",
+  "answer_numeric": 450.0,
+  "sim_result": 450.0,
+  "verified": true,
+  "needs_review": false,
+  "model": "glm-5.4",
+  "original_url": "https://openquant.co/questions/mystery-bills"
+}

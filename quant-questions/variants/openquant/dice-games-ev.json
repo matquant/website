@@ -1,0 +1,14 @@
+{
+  "slug": "dice-games-ev",
+  "name": "Dice Games EV",
+  "topic": "Probability",
+  "difficulty": 4,
+  "changed": "Changed the payout rule: even rolls now pay 3× the die value (instead of 2×), while odd rolls pay the face value; the single reroll option is kept.",
+  "variant_question": "You roll one die. If the value of the roll is even, you receive 3 times the value of the roll in dollars. If the value of the roll is odd, you receive just the value of the roll. You are given the chance to reroll the die once. How much money do you expect to make by playing this game with optimal strategy?",
+  "solution": "**Step 1: Value of a single roll (no reroll).**\n\nThe payoff for each face is $n$ if $n$ is odd and $3n$ if $n$ is even:\n\n$$1,\\ 6,\\ 3,\\ 12,\\ 5,\\ 18$$\n\nSo the unconditional expected value of one roll is\n\n$$\\frac{1+6+3+12+5+18}{6} = \\frac{45}{6} = \\$7.50.$$\n\n**Step 2: Optimal reroll strategy.**\n\nAfter seeing the first roll, you should reroll exactly when the payoff from keeping is less than $7.50$, the expected value of a fresh roll. Only the payoffs $12$ (from rolling a 4) and $18$ (from rolling a 6) exceed $7.50$. So the optimal strategy is: keep a 4 or a 6; reroll 1, 2, 3, or 5.\n\n**Step 3: Expected value with the reroll.**\n\nWith probability $\\tfrac{2}{6}$ you keep, earning an average of $\\tfrac{12+18}{2} = 15$ dollars. With probability $\\tfrac{4}{6}$ you reroll, and the reroll is worth $7.50$ in expectation:\n\n$$\\text{EV} = \\frac{2}{6}(15) + \\frac{4}{6}(7.50) = 5 + 5 = \\$10.$$\n\nSince $\\$10 > \\$7.50$, the option to reroll adds $\\$2.50$ of value, and playing the game is clearly profitable.",
+  "final_answer": "$10",
+  "answer_numeric": 10.0,
+  "sim_result": 10.000219,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/dice-games-ev"
+}

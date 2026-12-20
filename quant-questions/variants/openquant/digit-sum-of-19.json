@@ -1,0 +1,14 @@
+{
+  "slug": "digit-sum-of-19",
+  "name": "Digit Sum of 19",
+  "topic": "Discrete Math",
+  "difficulty": 7,
+  "changed": "Changed the target digit sum from 19 to 23 (numbers under 1,000,000 unchanged).",
+  "variant_question": "How many positive integers are there under 1 million whose digits sum to 23?",
+  "solution": "Every positive integer below $1{,}000{,}000$ can be written as a 6-digit string $d_1d_2d_3d_4d_5d_6$ with leading zeros allowed, and leading zeros do not change the digit sum. So we count solutions of\n$$d_1+d_2+d_3+d_4+d_5+d_6 = 23,\\qquad 0\\le d_i\\le 9.$$\nWithout the upper bound, stars and bars gives $\\binom{23+5}{5}=\\binom{28}{5}=98{,}280$ solutions.\n\nSubtract arrangements where some digit exceeds 9 via inclusion–exclusion.\n\n**One digit $\\ge 10$:** pick the digit in $\\binom{6}{1}=6$ ways and set $d_i'=d_i-10$, leaving sum $13$: each choice has $\\binom{13+5}{5}=\\binom{18}{5}=8{,}568$ solutions, giving $6\\cdot 8{,}568=51{,}408$.\n\n**Two digits $\\ge 10$:** pick the pair in $\\binom{6}{2}=15$ ways; the remaining four digits must then sum to $23-20=3$, giving $\\binom{3+5}{5}=\\binom{8}{5}=56$ solutions each, for $15\\cdot 56=840$.\n\n**Three digits $\\ge 10$:** impossible, since $3\\cdot 10=30>23$.\n\nBy inclusion–exclusion, the count is\n$$98{,}280-51{,}408+840=47{,}712.$$\nThe string $000000$ has digit sum $0\\neq 23$, so no non-positive numbers are counted, and every valid string corresponds to exactly one positive integer under one million.",
+  "final_answer": "47712",
+  "answer_numeric": 47712.0,
+  "sim_result": 47712.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/digit-sum-of-19"
+}

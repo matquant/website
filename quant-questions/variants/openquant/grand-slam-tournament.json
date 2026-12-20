@@ -1,0 +1,14 @@
+{
+  "slug": "grand-slam-tournament",
+  "name": "Grand Slam Tournament",
+  "topic": "Probability",
+  "difficulty": 3,
+  "changed": "The number of players was changed from 128 to 64; everything else (structure, 'higher ranking always wins' assumption, asking for the probability the top two meet in the final) is unchanged.",
+  "variant_question": "In Wimbledon, 64 players with distinct rankings compete to win a Grand Slam tennis title in a single-elimination bracket. Assume that the player with the higher ranking always defeats the player with the lower ranking and the winner proceeds to the next round. What is the probability that the highest ranked player plays the second highest ranked player in the final round?",
+  "solution": "Since the higher-ranked player always wins, the highest-ranked player (rank 1) wins every match they play and therefore always reaches the final. The second-ranked player (rank 2) also wins every match except against rank 1, so rank 2 reaches the final if and only if they are placed in the opposite half of the bracket from rank 1. If they are in the same half, they must meet before the final (in an earlier round), so rank 1 wins that meeting and rank 2 cannot reach the final.\n\nWith 64 players, the bracket is split into two halves of 32 players each. Place rank 1 anywhere; this fixes their half to contain 32 spots, of which one is occupied by rank 1. The remaining 63 players, including rank 2, are distributed uniformly at random among the 63 remaining spots. Of these spots, 32 lie in the half opposite rank 1 and 31 lie in rank 1's own half.\n\nThus the probability that rank 2 lands in the opposite half — and hence that the two best players meet in the final — is\n\n$$P = \\frac{32}{63}.$",
+  "final_answer": "32/63",
+  "answer_numeric": 0.5079365079365079,
+  "sim_result": 0.507605,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/grand-slam-tournament"
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "happy-meal-unveiling",
+  "name": "Happy Meal Unveiling",
+  "topic": "Probability",
+  "difficulty": 3,
+  "changed": "Group size increased from 6 people (you + five friends) to 7 people (you + six friends), and the number of unique cards increased from 4 to 5.",
+  "variant_question": "You and six friends go to McDonald's for the new Pokémon Happy Meal. Suppose each Happy Meal comes with one of five unique Pokémon cards, and no card is more likely to appear than another. How many unique cards are you expecting among you and your friends?",
+  "solution": "Let $I_i$ be the indicator random variable that card $i$ (for $i = 1, \\dots, 5$) appears at least once among the $7$ Happy Meals purchased (you plus six friends). By linearity of expectation, the expected number of unique cards is\n\n$$\\mathbb{E}[\\text{unique}] = \\sum_{i=1}^{5} \\mathbb{E}[I_i] = \\sum_{i=1}^{5} \\mathbb{P}(\\text{card } i \\text{ appears at least once}).$$\n\nSince each card is equally likely per meal, card $i$ is absent from any single meal with probability $\\frac{4}{5}$, and meals are independent, so\n\n$$\\mathbb{P}(\\text{card } i \\text{ missing from all 7 meals}) = \\left(\\frac{4}{5}\\right)^7 = \\frac{16384}{78125}.$$\n\nTherefore\n\n$$\\mathbb{P}(\\text{card } i \\text{ appears at least once}) = 1 - \\frac{16384}{78125} = \\frac{61741}{78125},$$\n\nand summing over the $5$ cards gives\n\n$$\\mathbb{E}[\\text{unique}] = 5 \\cdot \\frac{61741}{78125} = \\frac{61741}{15625} \\approx 3.95.$$\n\nSo even after seven Happy Meals, you should expect just under $4$ of the $5$ distinct cards.",
+  "final_answer": "61741/15625 ≈ 3.9514",
+  "answer_numeric": 3.9514,
+  "sim_result": 3.951725,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/happy-meal-unveiling"
+}

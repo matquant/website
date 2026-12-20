@@ -1,0 +1,14 @@
+{
+  "slug": "median-probability",
+  "name": "Median Probability",
+  "topic": "Probability",
+  "difficulty": 3,
+  "changed": "Changed the uniform distribution support from (0,4) to (0,6) and the median threshold from 3 to 2.",
+  "variant_question": "Given three random variables independently and identically distributed from a uniform distribution on 0 to 6, what is the probability that the median of them is greater than 2?",
+  "solution": "Let $X_1, X_2, X_3 \\sim \\text{Uniform}(0,6)$ i.i.d. The median exceeds 2 exactly when at least two of the three variables exceed 2 (so the second-largest value is above 2).\n\nFor a single variable,\n$$p = P(X_i > 2) = \\frac{6-2}{6} = \\frac{2}{3}.$$\n\nThe number of variables exceeding 2 follows a binomial distribution with parameters $n=3$ and $p = 2/3$. The median exceeds 2 precisely when this count is 2 or 3:\n$$P(\\text{median} > 2) = \\binom{3}{2} p^2 (1-p) + p^3.$$\n\nSubstituting $p = 2/3$:\n$$= 3 \\cdot \\left(\\frac{4}{9}\\right)\\left(\\frac{1}{3}\\right) + \\frac{8}{27} = \\frac{12}{27} + \\frac{8}{27} = \\frac{20}{27}.$$\n\nSo the probability is $\\frac{20}{27}$.",
+  "final_answer": "20/27",
+  "answer_numeric": 0.7407407407407407,
+  "sim_result": 0.74145,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/median-probability"
+}

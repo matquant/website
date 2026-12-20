@@ -1,0 +1,13 @@
+{
+  "name": "Direction Change I",
+  "topic": "probability",
+  "difficulty": "5",
+  "changed": "Destination changed from (16,16) to (12,12), so the path consists of 12 east and 12 north moves (24 moves total).",
+  "variant_question": "Alice travels from $(0,0)$ to $(12,12)$ in the coordinate plane by moving one unit in the positive $x$ or $y$ direction at a time. Assume all possible paths are equally likely. What is the probability that she changes her direction an odd number of times in the entire journey?\n\nEnter your answer rounded to 5 decimal places.",
+  "solution": "Encode each path as a word of 12 letters $E$ (east) and 12 letters $N$ (north), so there are $\\binom{24}{12}$ equally likely paths.\n\n**Key observation:** Each direction change toggles the current direction. Starting from the first move, after $k$ changes the final move equals the first move iff $k$ is even. Hence the number of changes is **odd** exactly when the first and last moves are different letters.\n\n**Count favorable words:**\n- Words starting with $E$ and ending with $N$: the middle 22 moves contain 11 $E$'s and 11 $N$'s, giving $\\binom{22}{11}$ words.\n- Words starting with $N$ and ending with $E$: similarly $\\binom{22}{11}$ words.\n\nSo favorable paths total $2\\binom{22}{11}$.\n\n**Probability:**\n$$\nP = \\frac{2\\binom{22}{11}}{\\binom{24}{12}}.\n$$\nUsing $\\dfrac{\\binom{24}{12}}{\\binom{22}{11}} = \\dfrac{24 \\cdot 23}{12 \\cdot 12}$, we get\n$$\nP = \\frac{2 \\cdot 12 \\cdot 12}{24 \\cdot 23} = \\frac{288}{552} = \\frac{12}{23}.\n$$\nNumerically, $\\binom{22}{11} = 705432$ and $\\binom{24}{12} = 2704156$, so\n$$\nP = \\frac{1410864}{2704156} = \\frac{12}{23} \\approx 0.5217391.\n$$\nRounded to 5 decimal places, the probability is $0.52174$.",
+  "final_answer": "0.52174",
+  "answer_numeric": 0.52174,
+  "sim_result": 0.52055,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/gMPfjR3OkoHLA13Oqn2L"
+}

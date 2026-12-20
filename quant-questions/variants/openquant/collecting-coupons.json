@@ -1,0 +1,14 @@
+{
+  "slug": "collecting-coupons",
+  "name": "Collecting Coupons",
+  "topic": "Probability",
+  "difficulty": 2,
+  "changed": "The number of distinct coupons increased from 5 to 6.",
+  "variant_question": "Coupons in cereal boxes are numbered 1 to 6, and a set of one of each is required for a prize. With one coupon per box, how many boxes on the average are required to make a complete set?",
+  "solution": "Let $T_k$ be the number of boxes needed to obtain the $k$-th new coupon once $k-1$ distinct coupons are already held. When $k-1$ coupons are held, each box yields a new coupon with probability $p_k = \\dfrac{6-(k-1)}{6} = \\dfrac{7-k}{6}$, so $T_k$ is geometric with mean $E[T_k] = \\dfrac{1}{p_k} = \\dfrac{6}{7-k}$.\n\nBy linearity of expectation, the total number of boxes is $T = T_1 + \\cdots + T_6$, hence\n\n$$E[T] = \\sum_{k=1}^{6} \\frac{6}{7-k} = 6\\left(1 + \\frac{1}{2} + \\frac{1}{3} + \\frac{1}{4} + \\frac{1}{5} + \\frac{1}{6}\\right).$$\n\nEvaluating term by term:\n\n$$E[T] = 6 + 3 + 2 + \\frac{3}{2} + \\frac{6}{5} + 1 = 14.7.$$\n\nThus on average $147/10$ boxes are needed to complete a set of all six coupons.",
+  "final_answer": "147/10 (14.7)",
+  "answer_numeric": 14.7,
+  "sim_result": 14.698,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/collecting-coupons"
+}

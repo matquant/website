@@ -1,0 +1,14 @@
+{
+  "slug": "dice-game-1",
+  "name": "Dice Game 1",
+  "topic": "Probability",
+  "difficulty": 3,
+  "changed": "Player A's winning sum changed from 6 to 7, and Player B's winning sum changed from 7 to 4.",
+  "variant_question": "Two players take turns rolling two six-sided dice. Player A goes first, followed by player B. If player A rolls a sum of 7, they win. If player B rolls a sum of 4, they win. If neither rolls their desired value, the game continues until someone wins. What is the probability that player A wins?",
+  "solution": "Let $a = P(\\text{A rolls a 7}) = \\frac{6}{36} = \\frac{1}{6}$, since there are 6 pairs out of 36 that sum to 7. Let $b = P(\\text{B rolls a 4}) = \\frac{3}{36} = \\frac{1}{12}$, since only $(1,3),(2,2),(3,1)$ give a sum of 4.\n\nCondition on the first round:\n- A wins immediately with probability $a$.\n- If A misses (probability $1-a$), B wins with probability $b$.\n- If both miss, the game resets to the starting position.\n\nLet $p$ be the probability A wins. Then\n$$p = a + (1-a)(1-b)\\,p.$$\nSolving,\n$$p = \\frac{a}{a + b - ab}.$$\n\nPlugging in:\n$$a + b - ab = \\frac{1}{6} + \\frac{1}{12} - \\frac{1}{6}\\cdot\\frac{1}{12} = \\frac{12}{72} + \\frac{6}{72} - \\frac{1}{72} = \\frac{17}{72},$$\nso\n$$p = \\frac{1/6}{17/72} = \\frac{12}{72} \\cdot \\frac{72}{17} = \\frac{12}{17}.$$",
+  "final_answer": "12/17",
+  "answer_numeric": 0.7058823529411765,
+  "sim_result": 0.70529,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/dice-game-1"
+}

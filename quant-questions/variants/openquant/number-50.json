@@ -1,0 +1,14 @@
+{
+  "slug": "number-50",
+  "name": "Number 50",
+  "topic": "Brainteaser",
+  "difficulty": 4,
+  "changed": "Changed the number length from 10 digits to 12 digits and the target digit product from 100000 (=10^5) to 1000000 (=10^6), so the count becomes C(12,6) instead of C(10,5).",
+  "variant_question": "How many 12 digit numbers are there whose digits are prime and whose product of its digits is exactly $1000000$?",
+  "solution": "The only prime digits are $2, 3, 5, 7$. Since the digit product must equal $1000000 = 10^6 = 2^6 \\cdot 5^6$, no digit $3$ or $7$ can appear: either one would contribute a prime factor $3$ or $7$ that cannot be canceled.\n\nSo every digit must be $2$ or $5$. Writing the digit product as $2^a \\cdot 5^b$ where $a$ is the count of 2s and $b$ is the count of 5s, we need\n$$a = 6, \\quad b = 6, \\quad a + b = 12,$$\nwhich matches the required 12 digits exactly.\n\nThus each valid number is a sequence of six 2s and six 5s, and the count of such sequences is the number of ways to choose the positions of the six 2s among 12 slots:\n$$\\binom{12}{6} = \\frac{12!}{6!\\,6!} = 924.$$\n\nEvery such arrangement has first digit 2 or 5 (both nonzero), so all 924 sequences are genuine 12-digit numbers.",
+  "final_answer": "924",
+  "answer_numeric": 924.0,
+  "sim_result": 924.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/number-50"
+}

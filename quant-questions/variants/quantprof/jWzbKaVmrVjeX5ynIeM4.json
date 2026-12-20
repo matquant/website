@@ -1,0 +1,13 @@
+{
+  "name": "At Least Six I",
+  "topic": "probability",
+  "difficulty": "4",
+  "changed": "The die was changed from fair six-sided (faces 1–6) to fair four-sided (faces 1–4); the target total remains 6, so the same renewal/recursion method must be carried through six states.",
+  "variant_question": "You roll a fair four-sided die (faces 1, 2, 3, 4) repeatedly, keeping a running total of the rolls. Let $T$ be the number of rolls needed for this running total to reach or exceed 6. What is the expected value $E[T]$?\n\nEnter your answer rounded to 5 decimal places.",
+  "solution": "Let $e(s)$ be the expected number of further rolls when $s$ more is still needed to reach 6, with $e(s)=0$ for $s\\le 0$. Each roll adds $1,2,3,$ or $4$ with probability $1/4$, so for $s\\ge 1$:\n$$e(s)=1+\\frac{e(s-1)+e(s-2)+e(s-3)+e(s-4)}{4}.$$\nWorking upward:\n- $e(1)=1$\n- $e(2)=1+\\tfrac14(1)=\\tfrac54$\n- $e(3)=1+\\tfrac14\\big(\\tfrac54+1\\big)=\\tfrac{25}{16}$\n- $e(4)=1+\\tfrac14\\big(\\tfrac{25}{16}+\\tfrac54+1\\big)=\\tfrac{125}{64}$\n- $e(5)=1+\\tfrac14\\big(\\tfrac{125}{64}+\\tfrac{25}{16}+\\tfrac54+1\\big)=\\tfrac{625}{256}$\n- $e(6)=1+\\tfrac14\\big(\\tfrac{625}{256}+\\tfrac{125}{64}+\\tfrac{25}{16}+\\tfrac54\\big)=1+\\tfrac{1845}{1024}=\\tfrac{2869}{1024}$\n\nThe game starts needing $s=6$, so $E[T]=e(6)=\\tfrac{2869}{1024}$.\n\nCross-check via tail sums, $E[T]=\\sum_{n\\ge0}\\Pr(T>n)$: $\\Pr(T>0)=\\Pr(T>1)=1$, $\\Pr(T>2)=\\tfrac{10}{16}$, $\\Pr(T>3)=\\tfrac{10}{64}$, $\\Pr(T>4)=\\tfrac{5}{256}$, $\\Pr(T>5)=\\tfrac{1}{1024}$ (only five straight 1's stay below 6), and $\\Pr(T>n)=0$ for $n\\ge 6$. Summing gives $\\tfrac{2869}{1024}$, confirming the recursion. Numerically, $E[T]\\approx 2.80176$.",
+  "final_answer": "2869/1024 ≈ 2.80176",
+  "answer_numeric": 2.80176,
+  "sim_result": 2.8017578125,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/jWzbKaVmrVjeX5ynIeM4"
+}

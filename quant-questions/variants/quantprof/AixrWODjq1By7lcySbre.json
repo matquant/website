@@ -1,0 +1,13 @@
+{
+  "name": "Chess Tournament III",
+  "topic": "probability",
+  "difficulty": "5",
+  "changed": "The number of participants was changed from 32 to 64.",
+  "variant_question": "Alice and Bob are competing in a chess tournament featuring 64 participants. Each round of the tournament involves randomly pairing the remaining players. In each match, either player has an equal chance of winning, with the loser being eliminated. What is the probability that Alice and Bob will face each other during the course of the tournament?\n\nEnter your answer rounded to 5 decimal places.",
+  "solution": "There are 6 rounds, with $m_j = 64/2^{j-1}$ players at the start of round $j$. Let $a_j$ be the probability both Alice and Bob are still alive entering round $j$; clearly $a_1 = 1$.\n\nIf both are alive among $m$ players, they are paired with probability $\\frac{1}{m-1}$ (Alice has $m-1$ equally likely opponents). If they are not paired, each independently wins with probability $\\frac12$, so\n$$a_{j+1} = a_j\\left(1 - \\frac{1}{m_j - 1}\\right)\\cdot\\frac14.$$\n\nComputing round by round:\n\n- **Round 1** ($m=64$): meet with probability $\\frac{1}{63}$; then $a_2 = \\frac{62}{63}\\cdot\\frac14 = \\frac{31}{126}$.\n- **Round 2** ($m=32$): $\\frac{31}{126}\\cdot\\frac{1}{31} = \\frac{1}{126}$; then $a_3 = \\frac{31}{126}\\cdot\\frac{30}{31}\\cdot\\frac14 = \\frac{15}{252}$.\n- **Round 3** ($m=16$): $\\frac{15}{252}\\cdot\\frac{1}{15} = \\frac{1}{252}$; then $a_4 = \\frac{7}{504}$.\n- **Round 4** ($m=8$): $\\frac{7}{504}\\cdot\\frac{1}{7} = \\frac{1}{504}$; then $a_5 = \\frac{3}{1008}$.\n- **Round 5** ($m=4$): $\\frac{3}{1008}\\cdot\\frac13 = \\frac{1}{1008}$; then $a_6 = \\frac{1}{2016}$.\n- **Round 6** ($m=2$): $\\frac{1}{2016}$.\n\nThe probability of meeting in round $j$ is $\\frac{1}{63\\cdot 2^{j-1}}$, so\n$$P = \\frac{1}{63}\\sum_{j=0}^{5} 2^{-j} = \\frac{1}{63}\\left(2 - \\frac{1}{32}\\right) = \\frac{1}{63}\\cdot\\frac{63}{32} = \\frac{1}{32} = 0.03125.$$\n\n(This equals the general formula $2/N$ for $N$ players.)",
+  "final_answer": "0.03125",
+  "answer_numeric": 0.03125,
+  "sim_result": 0.031053333333333332,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/AixrWODjq1By7lcySbre"
+}

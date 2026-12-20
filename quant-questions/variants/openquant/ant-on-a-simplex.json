@@ -1,0 +1,14 @@
+{
+  "slug": "ant-on-a-simplex",
+  "name": "Ant on a Simplex",
+  "topic": "Probability",
+  "difficulty": 6,
+  "changed": "The generic simplex is replaced by a specific one: a 4-simplex (pentachoron) with 5 vertices, so each move goes to one of 4 equally likely other vertices; the answer changes from (n-1)(H_{n-1}+1) to the concrete value 4(H_4+1) = 37/3.",
+  "variant_question": "An ant is placed on a vertex of a 4-simplex (a pentachoron, which has 5 vertices). At each vertex it chooses uniformly at random among the other 4 vertices and moves there. It stops the first time it is back at its starting vertex AND has already visited all 5 vertices. What is the expected number of steps?",
+  "solution": "**Setup.** Model the walk as a random walk on the complete graph $K_5$: from any vertex the ant jumps to each of the other 4 with probability $1/4$. Let $T$ be the stopping time.\n\n**Phase 1: covering all vertices.** The start counts as visited at time $0$. Suppose $u$ vertices are still unvisited. Each move lands on an unvisited vertex with probability $u/4$, independently of the past, so the expected number of moves to discover one new vertex is $4/u$. Summing as $u$ runs from $4$ down to $1$:\n$$E[C] = 4\\left(1 + \\tfrac12 + \\tfrac13 + \\tfrac14\\right) = 4\\cdot\\tfrac{25}{12} = \\tfrac{25}{3}.$$\n\n**Phase 2: returning to the start.** At the cover time $C$ the ant stands on the last newly discovered vertex. This vertex cannot be the start (the start was visited at time $0$), so the ant is away from home with all vertices visited. From any vertex, every subsequent move hits the start with probability $1/4$, so the additional expected time is geometric with mean $4$.\n\n**Combining.** By the strong Markov property applied at time $C$:\n$$E[T] = E[C] + 4 = \\frac{25}{3} + 4 = \\frac{37}{3} \\approx 12.33.$$\n\nThe stopping event cannot coincide with the cover time itself (the last discovered vertex is never the start), so no correction term is needed.",
+  "final_answer": "37/3",
+  "answer_numeric": 12.333333333333334,
+  "sim_result": 12.344553333333334,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/ant-on-a-simplex"
+}

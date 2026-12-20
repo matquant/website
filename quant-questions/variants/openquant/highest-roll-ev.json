@@ -1,0 +1,14 @@
+{
+  "slug": "highest-roll-ev",
+  "name": "Highest Roll EV",
+  "topic": "Probability",
+  "difficulty": 5,
+  "changed": "Changed the die from six-sided to a fair eight-sided die (faces 1–8) and changed the stopping roll from 4 to 5; the solution method (tail-sum formula with geometric series) is unchanged.",
+  "variant_question": "Kim will roll a fair, eight-sided die (numbered 1 through 8) until she gets a 5. What is the expected value of the highest number she rolls through this process?",
+  "solution": "Let $M$ be the highest number rolled, including the final $5$. Since the process ends on a $5$, $M \\ge 5$ always, and every roll before the terminating $5$ is uniform over the other seven faces $\\{1,2,3,4,6,7,8\\}$.\n\nUse the tail-sum formula $\\mathbb{E}[M] = \\sum_{k\\ge 1} \\Pr(M \\ge k)$. The terms $k = 1,\\dots,5$ each equal $1$, contributing $5$.\n\nFor $k \\in \\{6,7,8\\}$, $\\Pr(M \\ge k) = 1 - \\Pr(\\text{every roll before the first } 5 \\text{ is } \\le k-1)$. If $j$ rolls occur before the first $5$ (probability $(7/8)^j (1/8)$), then conditionally each such roll is uniform on seven faces, of which $k-2$ are at most $k-1$ (values $1,\\dots,k-1$ with $5$ excluded). Thus\n$$\\Pr(\\text{all pre-rolls} \\le k-1) = \\sum_{j=0}^{\\infty} \\left(\\frac{7}{8}\\right)^j \\frac{1}{8} \\left(\\frac{k-2}{7}\\right)^j = \\frac{1}{8}\\sum_{j=0}^{\\infty}\\left(\\frac{k-2}{8}\\right)^j = \\frac{1}{8}\\cdot\\frac{8}{10-k} = \\frac{1}{10-k}.$$\nSo $\\Pr(M \\ge k) = 1 - \\frac{1}{10-k}$:\n- $k=6$: $1 - \\frac14 = \\frac34$\n- $k=7$: $1 - \\frac13 = \\frac23$\n- $k=8$: $1 - \\frac12 = \\frac12$\n\nTherefore\n$$\\mathbb{E}[M] = 5 + \\frac34 + \\frac23 + \\frac12 = 5 + \\frac{23}{12} = \\frac{83}{12}.$$\n\nCheck via first appearances among $\\{5,6,7,8\\}$: $\\Pr(M=8)=\\frac12$, $\\Pr(M=7)=\\frac16$, $\\Pr(M=6)=\\frac{1}{12}$, $\\Pr(M=5)=\\frac14$, giving $8\\cdot\\frac12 + 7\\cdot\\frac16 + 6\\cdot\\frac{1}{12} + 5\\cdot\\frac14 = \\frac{83}{12}$. ✓",
+  "final_answer": "83/12",
+  "answer_numeric": 6.916666666666667,
+  "sim_result": 6.917923333333333,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/highest-roll-ev"
+}

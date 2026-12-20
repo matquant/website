@@ -1,0 +1,13 @@
+{
+  "name": "Letter-envelope Pairing",
+  "topic": "probability",
+  "difficulty": "8",
+  "changed": "The number of glove pairs was changed from 10 to 8 (gloves numbered 1 to 8).",
+  "variant_question": "We have 8 pairs of gloves, with each left glove randomly paired with a right glove. The gloves are numbered from 1 to 8. What is the probability that the gloves are paired such that, for every pair, the absolute difference between the numbers of the left and right gloves is at most 1?\n\nEnter your answer rounded to 5 decimal places.",
+  "solution": "A random pairing is a uniformly random permutation $\\pi$ of $\\{1,\\dots,8\\}$, where left glove $i$ is paired with right glove $\\pi(i)$. We must count permutations with $|\\pi(i)-i|\\le 1$ for all $i$.\n\nLet $a_n$ be the number of such permutations of $\\{1,\\dots,n\\}$. Look at position 1:\n\n- If $\\pi(1)=1$, the rest is any valid permutation of $\\{2,\\dots,n\\}$ shifted by 1, giving $a_{n-1}$ permutations.\n- If $\\pi(1)=2$, then we must have $\\pi(2)=1$ (otherwise 2 is unused or misplaced), and the rest reduces to a valid permutation of $\\{3,\\dots,n\\}$, giving $a_{n-2}$ permutations.\n\nThese are the only cases, so $a_n = a_{n-1}+a_{n-2}$, with $a_1=1$, $a_2=2$. Thus $a_n$ is a Fibonacci number: $a_n = F_{n+1}$.\n\nFor $n=8$:\n$$a_1=1,\\ a_2=2,\\ a_3=3,\\ a_4=5,\\ a_5=8,\\ a_6=13,\\ a_7=21,\\ a_8=34.$$\n\nSo there are $34$ valid pairings out of $8! = 40320$ total pairings:\n$$P = \\frac{34}{40320} = \\frac{17}{20160} \\approx 0.0008432539\\ldots$$\n\nRounded to 5 decimal places, the probability is $0.00084$.",
+  "final_answer": "0.00084",
+  "answer_numeric": 0.00084,
+  "sim_result": 0.0008432539682539683,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/edvspNN4ck9iRbEM31FJ"
+}

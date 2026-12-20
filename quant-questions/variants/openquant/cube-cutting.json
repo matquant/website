@@ -1,0 +1,14 @@
+{
+  "slug": "cube-cutting",
+  "name": "Cube Cutting",
+  "topic": "Brainteaser",
+  "difficulty": 2,
+  "changed": "The block size was changed from a 4 by 4 by 4 block (producing 64 unit cubes) to an 8 by 8 by 8 block (producing 512 unit cubes), which changes the answer from 6 to 9.",
+  "variant_question": "What is the smallest number of cuts required to create 512 unit cubes from an 8 by 8 by 8 unit block of wood?",
+  "solution": "**Lower bound.** Each cut is a single plane. Since every current piece is convex, a plane can split each piece into at most two pieces, so each cut at most doubles the total number of pieces. Starting from one block, after $k$ cuts there are at most $2^k$ pieces. To end with $512 = 2^9$ unit cubes, we need $k \\ge 9$ cuts.\n\n**Construction with 9 cuts.** Process one direction at a time, halving dimensions by stacking pieces between cuts (3 cuts per direction):\n\n1. **First direction:** one cut splits the block into two $8\\times 8\\times 4$ slabs; stack them and cut again to get four $8\\times 8\\times 2$ slabs; stack all four and cut once more to get eight $8\\times 8\\times 1$ slabs. (3 cuts)\n2. **Second direction:** stack the eight slabs and cut to get sixteen $8\\times 4\\times 1$ pieces; restack and cut to get thirty-two $8\\times 2\\times 1$ pieces; restack and cut to get sixty-four $8\\times 1\\times 1$ rods. (3 cuts)\n3. **Third direction:** stack the rods and repeat the halving: three cuts produce $128$, then $256$, and finally $512$ unit cubes. (3 cuts)\n\nTotal: $3 + 3 + 3 = 9$ cuts, which matches the lower bound, so it is optimal.",
+  "final_answer": "9",
+  "answer_numeric": 9.0,
+  "sim_result": 9.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/cube-cutting"
+}

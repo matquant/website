@@ -1,0 +1,13 @@
+{
+  "name": "Frog Return",
+  "topic": "probability",
+  "difficulty": "4",
+  "changed": "The number of jumps was changed from 25 to 26, so the jump lengths are 1 cm through 26 cm; the same parity argument applies.",
+  "variant_question": "A grasshopper jumps along a line. Its first jump is $1 \\text{ cm}$, the second is $2 \\text{ cm}$, and so on up to the 26th jump of $26 \\text{ cm}$. Each jump is equally likely to be to the right or to the left, independently. What is the probability that the grasshopper returns to its starting position on the 26th jump?",
+  "solution": "Let $\\varepsilon_k \\in \\{+1,-1\\}$ denote the direction of the $k$-th jump. The displacement from the starting point after all 26 jumps is\n\n$$S = \\sum_{k=1}^{26} \\varepsilon_k\\, k.$$\n\nThe total distance covered is\n\n$$T = 1 + 2 + \\cdots + 26 = \\frac{26 \\cdot 27}{2} = 351.$$\n\nIf $L$ denotes the sum of the lengths of the leftward jumps, then $S = T - 2L$, so\n\n$$S \\equiv T \\pmod{2}.$$\n\nSince $T = 351$ is odd, every position the grasshopper can occupy after the 26th jump lies at an odd integer number of centimeters from the start. The starting position corresponds to displacement $0$, which is even, so it is unreachable no matter which directions are chosen.\n\nHence the event has probability $0$: the grasshopper can never be back at its starting point on the 26th jump.",
+  "final_answer": "0",
+  "answer_numeric": 0.0,
+  "sim_result": 0.0,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/AYNN1PcYgMs55tgUulO4"
+}

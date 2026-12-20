@@ -1,0 +1,14 @@
+{
+  "slug": "undirected-graph-search",
+  "name": "Undirected Graph Search",
+  "topic": "Statistics",
+  "difficulty": 4,
+  "changed": "N changed from 100 to 50 (round to nearest integer).",
+  "variant_question": "You are given a complete undirected graph with $N \\geq 2$ nodes. You first select a uniformly random node to go to, and then each step after, you select to move to any of the nodes (including the one you are presently on) in the graph uniformly at random. Find the expected number of turns that are performed until you visit all of the nodes with $N=50$ and round to the nearest integer.",
+  "solution": "Each turn independently picks one of the $N$ nodes uniformly at random (the current node included), so the visited nodes evolve exactly like a coupon collector drawing with replacement.\n\nThe first turn always lands on a node not yet visited, so it contributes 1 turn and gives 1 distinct node. Suppose $k$ distinct nodes have been seen. The next turn hits a new node with probability $\\frac{N-k}{N}$, so the expected number of turns to obtain one new node is $\\frac{N}{N-k}$.\n\nSumming over all stages from $k=1$ to $N-1$ and adding the first turn:\n$$E = 1 + \\sum_{k=1}^{N-1}\\frac{N}{N-k} = 1 + N H_{N-1} = N H_N,$$\nwhere $H_m = \\sum_{j=1}^{m}\\frac{1}{j}$ is the $m$-th harmonic number, using $1 + N(H_{N-1} - 1/N) \\cdot$ recombination $1 = N\\left(H_{N-1}+\\tfrac{1}{N}\\right) = NH_N$.\n\nFor $N = 50$: $H_{50} \\approx 4.4992053$, so\n$$E = 50 \\times 4.4992053 \\approx 224.9603.$$\n\nRounding to the nearest integer gives $225$.",
+  "final_answer": "225",
+  "answer_numeric": 225.0,
+  "sim_result": 225.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/undirected-graph-search"
+}

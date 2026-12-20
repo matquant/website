@@ -1,0 +1,14 @@
+{
+  "slug": "free-sundae",
+  "name": "Free Sundae",
+  "topic": "Probability",
+  "difficulty": 6,
+  "changed": "Replaced the 365-day year with a 100-day year (a planet where every year has exactly 100 days), so all birthday computations change; the method (maximizing the probability that the first birthday repeat occurs at your position) stays identical.",
+  "variant_question": "You are in line at an ice cream shop on a planet where each year has exactly 100 days, and birthdays are uniformly distributed over these 100 days. The manager announces that she will give a free sundae to the first person in line whose birthday is the same as someone who has already bought an ice cream. Assuming you do not know anyone else's birthday, what position in line should you choose to maximize your probability of receiving the free sundae?",
+  "solution": "Let $D = 100$ be the number of equally likely birthdays. You win at position $n$ exactly when the first $n-1$ customers all have distinct birthdays and your birthday matches one of theirs:\n\n$$p_n = \\prod_{k=0}^{n-2}\\frac{100-k}{100}\\,\\cdot\\,\\frac{n-1}{100}.$$\n\nTo find where $p_n$ peaks, compare consecutive positions:\n\n$$\\frac{p_{n+1}}{p_n} = \\frac{n}{n-1}\\cdot\\frac{100-(n-1)}{100} = \\frac{n(101-n)}{100(n-1)}.$$\n\nThis ratio exceeds $1$ exactly when $n(101-n) > 100(n-1)$, i.e. $n^2 - n - 100 < 0$, i.e.\n\n$$n < \\frac{1+\\sqrt{401}}{2} \\approx 10.51.$$\n\nSo $p_{n+1} > p_n$ for $n \\le 10$ (probabilities increase up through $p_{11}$) and $p_{n+1} < p_n$ for $n \\ge 11$ (probabilities decrease thereafter). Sanity check: at $n=10$ the ratio is $910/900 > 1$, and at $n=11$ it is $990/1000 = 0.99 < 1$.\n\nTherefore the probability of being the first birthday repeat is maximized at $n = 11$, where $p_{11} = \\frac{100\\cdot 99\\cdots 91}{100^{10}}\\cdot\\frac{10}{100} \\approx 0.063$.",
+  "final_answer": "11th position in line",
+  "answer_numeric": 11.0,
+  "sim_result": 11.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/free-sundae"
+}

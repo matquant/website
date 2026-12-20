@@ -1,0 +1,14 @@
+{
+  "slug": "30-20-game",
+  "name": "30-20 Game",
+  "topic": "Probability",
+  "difficulty": 5,
+  "changed": "Dice sizes changed from 30/20 to 12-sided (Philip) and 10-sided (Brandon); same rules (Brandon wins ties, loser pays winner's roll value).",
+  "variant_question": "Two players, Philip and Brandon, have a 12-sided and 10-sided die, respectively. Each player rolls their die and the player with the highest roll wins (Brandon also wins in the event of a tie). The loser pays the winner an amount equal to the winner's die roll.\n\n**Part 1**\n\nWhat is the expected value of the payoff for Philip?\n\n**Part 2**\n\nHow much does the expected value of the game change for Philip when Brandon can re-roll his die (before Philip's roll is unveiled, keeping the new result)?",
+  "solution": "**Part 1.** Let $P\\sim U\\{1,\\dots,12\\}$, $B\\sim U\\{1,\\dots,10\\}$ ($120$ equally likely outcomes). Philip wins iff $p>b$. For fixed $b$, sum Philip's payoff over all $p$:\n$$S(b)=\\sum_{p=b+1}^{12}p- b\\cdot b = 78-\\tfrac{b(b+1)}{2}-b^2.$$\nThis gives $S(b)=76,71,63,52,38,21,1,-22,-48,-77$ for $b=1,\\dots,10$, summing to $175$. Hence\n$$EV_1=\\frac{175}{120}=\\frac{35}{24}\\approx 1.458.$$\n\n**Part 2.** Brandon keeps his roll $b$ only if keeping beats re-rolling. His EV from keeping $b$ is\n$$V(b)=\\tfrac{1}{12}\\Big(b^2-\\!\\!\\sum_{p=b+1}^{12}p\\Big)=\\frac{3b^2+b-156}{24}.$$\nRe-rolling (then accepting the new roll) has EV $\\tfrac{1}{10}\\sum_b V(b)=-\\tfrac{35}{24}\\approx-1.458$. Since $V(6)=-\\tfrac{7}{4}< -\\tfrac{35}{24}$ but $V(7)=-\\tfrac{1}{12}>-\\tfrac{35}{24}$, Brandon keeps $b\\ge 7$ and re-rolls $b\\le 6$.\n\nPhilip's new EV: with weight $\\tfrac{1}{120}$ on kept rolls $b=7,\\dots,10$ contributing $\\sum_{b=7}^{10}S(b)=-146$, plus the re-roll branch ($6$ of $10$ first rolls) contributing $\\tfrac{6}{10}\\cdot\\tfrac{175}{120}$:\n$$EV_2=\\frac{-146}{120}+\\frac{105}{120}=-\\frac{41}{120}\\approx -0.342.$$\n\nChange for Philip: $\\Delta EV = -\\tfrac{41}{120}-\\tfrac{175}{120}=-\\tfrac{216}{120}=-\\tfrac{9}{5}$. The re-roll option swings the game from favorable to unfavorable for Philip.",
+  "final_answer": "Part 1: 35/24 ≈ 1.458; Part 2: EV decreases by 9/5 = 1.8 (new EV = −41/120 ≈ −0.342)",
+  "answer_numeric": 0.342,
+  "verified": false,
+  "needs_review": true,
+  "original_url": "https://openquant.co/questions/30-20-game"
+}

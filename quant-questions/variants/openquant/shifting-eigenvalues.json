@@ -1,0 +1,14 @@
+{
+  "slug": "shifting-eigenvalues",
+  "name": "Shifting Eigenvalues",
+  "topic": "Discrete Math",
+  "difficulty": 6,
+  "changed": "Eigenvalues changed from 5 and 7 to 3 and 4; the shift changed from $3I_n$ to $2I_n$; the power changed from 3 to 2; matrix specified as $2\\times 2$ so multiplicities are fixed.",
+  "variant_question": "Let $A$ be a $2 \\times 2$ matrix with eigenvalues 3 and 4. Find the sum of the eigenvalues of:\n\n$$\nB = ((A - 2I_2)^{-1})^2\n$$",
+  "solution": "Eigenvalues are preserved under polynomial and inverse transformations: if $\\lambda$ is an eigenvalue of $A$ with eigenvector $v$, then\n\n$$\n(A - 2I_2)v = (\\lambda - 2)v,\n$$\n\nso $\\lambda - 2$ is an eigenvalue of $A - 2I_2$, provided $\\lambda \\neq 2$ (true here since the eigenvalues are 3 and 4). Inverting,\n\n$$\n(A - 2I_2)^{-1}v = \\frac{1}{\\lambda - 2}v,\n$$\n\nand squaring,\n\n$$\nBv = \\frac{1}{(\\lambda - 2)^2}v.\n$$\n\nThus each eigenvalue $\\lambda$ of $A$ maps to $\\frac{1}{(\\lambda-2)^2}$ for $B$.\n\nFor $\\lambda = 3$: $\\dfrac{1}{(3-2)^2} = \\dfrac{1}{1} = 1$.\n\nFor $\\lambda = 4$: $\\dfrac{1}{(4-2)^2} = \\dfrac{1}{4}$.\n\nSince $A$ is $2\\times 2$ with eigenvalues 3 and 4 (each with multiplicity 1), the eigenvalues of $B$ are $1$ and $\\tfrac{1}{4}$, and their sum is the trace of $B$:\n\n$$\n1 + \\frac{1}{4} = \\frac{5}{4}.\n$$",
+  "final_answer": "5/4",
+  "answer_numeric": 1.25,
+  "sim_result": 1.2500000000075095,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/shifting-eigenvalues"
+}

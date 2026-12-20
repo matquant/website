@@ -1,0 +1,14 @@
+{
+  "slug": "trailing-zeros",
+  "name": "Trailing Zeros",
+  "topic": "Brainteaser",
+  "difficulty": 2,
+  "changed": "Changed the factorial from 100! to 500!.",
+  "variant_question": "How many trailing zeros are there in 500! ?",
+  "solution": "Trailing zeros of $n!$ come from factors of $10 = 2 \\times 5$. Since factors of 2 appear far more often than factors of 5 in $n!$, the number of trailing zeros equals the number of times 5 divides $n!$.\n\nTo count factors of 5, use Legendre's formula:\n$$\\sum_{k=1}^{\\infty} \\left\\lfloor \\frac{n}{5^k} \\right\\rfloor$$\n\nEach multiple of 5 contributes a 5, each multiple of 25 contributes an extra 5, each multiple of 125 contributes yet another, and so on.\n\nFor $n = 500$:\n\n- $\\left\\lfloor \\frac{500}{5} \\right\\rfloor = 100$ (multiples of 5)\n- $\\left\\lfloor \\frac{500}{25} \\right\\rfloor = 20$ (multiples of 25)\n- $\\left\\lfloor \\frac{500}{125} \\right\\rfloor = 4$ (multiples of 125)\n- $\\left\\lfloor \\frac{500}{625} \\right\\rfloor = 0$ (stop here since $5^4 > 500$)\n\nTotal: $100 + 20 + 4 + 0 = 124$.\n\nTherefore $500!$ ends in exactly 124 trailing zeros.",
+  "final_answer": "124",
+  "answer_numeric": 124.0,
+  "sim_result": 124.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/trailing-zeros"
+}

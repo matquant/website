@@ -1,0 +1,14 @@
+{
+  "slug": "semi-working-gum-machine",
+  "name": "Semi-Working Gum Machine",
+  "topic": "Probability",
+  "difficulty": 3,
+  "changed": "Changed from 3 sticks drawn on [0,3] to 4 sticks drawn on [0,4], with the shortest-of-4 range of interest being [1,2].",
+  "variant_question": "You and three other friends get gum from a semi-functioning gum machine. This machine pops out a stick of gum with a length drawn independently and uniformly from the interval $[0, 4]$. Of the 4 sticks, you will receive the shortest one. What is the probability that the length of your gum stick is between 1 and 2?",
+  "solution": "Let $M$ be the minimum of the 4 i.i.d. uniform $[0,4]$ lengths $X_1, X_2, X_3, X_4$. Your stick has length $M$, since you receive the shortest.\n\nCompute the survival function of $M$: for any $m \\in [0,4]$,\n$$\nP(M > m) = P(X_1 > m, \\dots, X_4 > m) = \\prod_{i=1}^4 P(X_i > m) = \\left(1 - \\frac{m}{4}\\right)^4,\n$$\nusing independence and $P(X_i > m) = 1 - m/4$.\n\nThen\n$$\nP(1 \\le M \\le 2) = P(M > 1) - P(M > 2) = \\left(1 - \\tfrac{1}{4}\\right)^4 - \\left(1 - \\tfrac{2}{4}\\right)^4 = \\left(\\tfrac{3}{4}\\right)^4 - \\left(\\tfrac{1}{2}\\right)^4.\n$$\n\nEvaluating:\n$$\n\\left(\\tfrac{3}{4}\\right)^4 = \\frac{81}{256}, \\qquad \\left(\\tfrac{1}{2}\\right)^4 = \\frac{16}{256},\n$$\nso\n$$\nP(1 \\le M \\le 2) = \\frac{81 - 16}{256} = \\frac{65}{256}.\n$$",
+  "final_answer": "65/256",
+  "answer_numeric": 0.25390625,
+  "sim_result": 0.25404,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/semi-working-gum-machine"
+}

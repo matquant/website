@@ -1,0 +1,15 @@
+{
+  "name": "Game Of Placing Knights",
+  "topic": "brainteasers",
+  "difficulty": "5",
+  "changed": "Board size changed from 8×8 to 7×7. Because the side length is now odd, the board has a single fixed central square under 180° rotation, which flips the winner from Bob (mirroring second player) to Alice (center-then-mirror first player).",
+  "variant_question": "Alice and Bob take turns placing knights on a $7 \\times 7$ chessboard. A knight cannot be placed on a square that is already occupied, nor can it be placed on a square that is attacked by an existing knight. A player loses if they have no legal move left — meaning there are no safe, unoccupied squares available. Alice moves first. Who has a winning strategy? Enter 1 for Alice and 2 for Bob.",
+  "solution": "**Answer: Alice (player 1) wins.**\n\n**Strategy:** Alice places her first knight on the center square $C = (4,4)$, then mirrors every one of Bob's moves under the $180^\\circ$ rotation $R(r,c) = (8-r,\\, 8-c)$.\n\n**Why this works.** Two facts are needed.\n\n**Lemma 1: A square and its image never attack each other.**\nIf $X = (r,c)$, then the offset from $X$ to $R(X)$ is\n$$(8-2r,\\; 8-2c),$$\nwhose coordinates are both **even**. A knight's move changes the coordinates by $(\\pm 1, \\pm 2)$ or $(\\pm 2, \\pm 1)$, which always has one odd component. Hence $X$ and $R(X)$ are never a knight's move apart, so Alice's reply never attacks Bob's just-placed knight.\n\n**Lemma 2: The mirror reply is always legal.**\nSuppose the position (set of knights) is symmetric under $R$, which holds after each of Alice's moves, since $C$ is fixed by $R$ and she pairs every Bob move with its image. If Bob legally places a knight on $X$, then:\n- $X \\neq C$, since $C$ is occupied; thus $R(X) \\neq X$, so the target square exists and is distinct.\n- $R(X)$ is unoccupied: if some knight sat on $R(X)$, symmetry would put a knight on $X$ before Bob's move, contradicting his move's legality.\n- $R(X)$ is unattacked: if a knight on $Z$ attacked $R(X)$, then by symmetry the knight on $R(Z)$ would attack $X$, contradicting legality again.\n\nSo Alice can always answer. The game is finite (at most $49$ knights total), and Bob is the first player left without a legal move.\n\n**Contrast with the original $8 \\times 8$:** there, no square is fixed by the rotation, so the *second* player could mirror; on $7 \\times 7$ the center square lets Alice seize the mirroring role.\n\n```text\nAlice wins.\n```",
+  "final_answer": "1",
+  "answer_numeric": 1.0,
+  "sim_result": 1.0,
+  "verified": true,
+  "needs_review": false,
+  "model": "glm-5.4",
+  "original_url": "https://quantprof.org/problems/6CtZ2xP3S2xqnChrtu8O"
+}

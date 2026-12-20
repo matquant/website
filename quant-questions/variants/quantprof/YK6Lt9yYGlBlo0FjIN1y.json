@@ -1,0 +1,13 @@
+{
+  "name": "Dice Rolls Product",
+  "topic": "probability",
+  "difficulty": "10",
+  "changed": "The number of die rolls was changed from 10 to 12; the die and the six face-counts are unchanged.",
+  "variant_question": "A fair six-sided die is rolled 12 times. For each face $i \\in \\{1, 2, \\dots, 6\\}$, let $N_i$ be the number of times side $i$ appears. Compute the expectation $\\mathbb{E}[N_1 N_2 N_3 N_4 N_5 N_6]$.\n\nEnter your answer rounded to 5 decimal places.",
+  "solution": "**Setup.** The product $\\prod_{i=1}^6 N_i$ counts the number of ordered 6-tuples $(p_1,\\dots,p_6)$ of *distinct* roll indices such that roll $p_i$ shows face $i$ (i.e., choose one occurrence of each face). By linearity of expectation,\n$$\\mathbb{E}\\Big[\\prod_{i=1}^{6} N_i\\Big] \\;=\\; \\sum_{(p_1,\\dots,p_6)} \\Pr\\big[\\text{roll } p_i \\text{ shows face } i \\ \\forall i\\big].$$\n\n**Counting and probabilities.** For any fixed tuple of distinct indices, the six referenced rolls are six distinct, independent rolls, so the probability that they show faces $1,2,3,4,5,6$ respectively is $(1/6)^6$. The number of ordered tuples of distinct indices chosen from $\\{1,\\dots,12\\}$ is the falling factorial\n$$(12)_6 = 12\\cdot 11\\cdot 10\\cdot 9\\cdot 8\\cdot 7 = 665280.$$\n\n**Compute.**\n$$\\mathbb{E}[N_1 N_2 N_3 N_4 N_5 N_6] \\;=\\; \\frac{665280}{6^6} \\;=\\; \\frac{665280}{46656} \\;=\\; \\frac{385}{27} \\;\\approx\\; 14.25926.$$\n\nEquivalently, $\\mathbb{E}\\big[\\prod_i N_i\\big] = (n)_6/6^6$ for $n \\ge 6$ rolls, which here gives $(12)_6/6^6$.",
+  "final_answer": "14.25926",
+  "answer_numeric": 14.25926,
+  "sim_result": 14.26043,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/YK6Lt9yYGlBlo0FjIN1y"
+}

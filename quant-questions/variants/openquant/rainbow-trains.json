@@ -1,0 +1,14 @@
+{
+  "slug": "rainbow-trains",
+  "name": "Rainbow Trains",
+  "topic": "Probability",
+  "difficulty": 2,
+  "changed": "Expanded from 3 train cars (blue, red, green) to 4 train cars (red, orange, yellow, green), with rainbow order redefined as red, orange, yellow, green; the answer changes from 1/2 to 1/6.",
+  "variant_question": "There are four train cars: a red one, an orange one, a yellow one, and a green one. The train has a conductor whose job is to disconnect the cars at the back of the train and move them to the front, and they may do this as many or as few times as they like. If the four cars start in a uniformly random order, what is the probability that the conductor can rearrange the train into rainbow order? (Note: rainbow order means red, then orange, then yellow, then green.)",
+  "solution": "**Key observation.** Moving any block of cars from the back to the front is exactly a cyclic rotation of the sequence. Every such operation preserves the cyclic order of the cars, so repeated operations can only ever produce cyclic rotations of the starting arrangement. Conversely, every cyclic rotation is reachable: do nothing, or move $k$ cars from back to front for $k = 1, 2, 3$.\n\n**Counting.** There are $4! = 24$ equally likely orderings of the four distinct cars. The conductor can reach rainbow order precisely from those orderings that are cyclic rotations of $R, O, Y, G$, namely:\n\n$$ROYG,\\quad OYGR,\\quad YGRO,\\quad GROY.$$\n\nSince all cars are distinct, these 4 orderings are all different, and the cyclic-rotation classes partition the $24$ orderings into disjoint classes of size $4$. Exactly one class (the one containing rainbow order) is winning, giving $4$ successful starting orders out of $24$.\n\n**Probability.**\n\n$$P = \\frac{4}{24} = \\frac{1}{6}.$$\n\n(As a sanity check on the pattern: with $n$ distinct cars and this operation, exactly $n$ of the $n!$ orderings can be rotated into a fixed target order, so the general answer is $\\frac{n}{n!} = \\frac{1}{(n-1)!}$; here $\\frac{1}{3!} = \\frac{1}{6}$.)",
+  "final_answer": "1/6",
+  "answer_numeric": 0.16666666666666666,
+  "sim_result": 0.16666666666666666,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/rainbow-trains"
+}

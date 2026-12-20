@@ -1,0 +1,14 @@
+{
+  "slug": "sequential-pairs",
+  "name": "Sequential Pairs",
+  "topic": "Probability",
+  "difficulty": 2,
+  "changed": "Replaced the standard 52-card deck with a 32-card deck (ranks 7, 8, 9, 10, J, Q, K, A, four suits each). The structure and solution method are unchanged: condition on the first two cards forming a pair, then count pairs among the remaining cards.",
+  "variant_question": "Sam has a 32-card deck (ranks 7, 8, 9, 10, J, Q, K, A, each in four suits). He pulls two cards and they happen to share the same rank. What is the probability that the next two cards he draws also share the same rank?",
+  "solution": "Condition on the event that Sam's first two cards form a pair. Since all ranks are symmetric, after removing that pair the deck contains 30 cards: the paired rank has $2$ cards left, and each of the other $7$ ranks has $4$ cards.\n\nNow count the ways to draw two more cards from these 30 cards (order irrelevant):\n\nTotal outcomes: $\\binom{30}{2} = 435$.\n\nFavorable outcomes (the two cards share a rank):\n- Pair from one of the 7 untouched ranks: $7\\binom{4}{2} = 7 \\cdot 6 = 42$ ways.\n- Pair from the rank that was already hit (its 2 remaining cards): $\\binom{2}{2} = 1$ way.\n\nSo favorable outcomes $= 42 + 1 = 43$.\n\nTherefore\n$$\nP(\\text{second pair} \\mid \\text{first pair}) = \\frac{43}{\\binom{30}{2}} = \\frac{43}{435} \\approx 0.0989.\n$$",
+  "final_answer": "43/435",
+  "answer_numeric": 0.09885057471264368,
+  "sim_result": 0.0962619231760763,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/sequential-pairs"
+}

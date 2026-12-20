@@ -1,0 +1,14 @@
+{
+  "slug": "society-of-women",
+  "name": "Society of Women",
+  "topic": "Probability",
+  "difficulty": 3,
+  "changed": "Changed the birth probability: a girl is born with probability 1/3 and a boy with probability 2/3 (instead of 1/2 each), keeping the same stop-at-first-girl rule.",
+  "variant_question": "You are off venturing in a rainforest where you suddenly come into contact with an isolated civilization. In this civilization, girls are preferred and couples do not stop having children until they have had a girl. However, due to local genetics, each birth is a girl with probability 1/3 and a boy with probability 2/3. What will the proportion of women in this society be after many years?",
+  "solution": "The key insight is that the stopping rule influences how many children each family has, but not the gender of any individual birth.\n\nEvery birth, independent of the past, is a girl with probability $p = 1/3$ and a boy with probability $2/3$. Consider one family: they have children until the first girl, so they have exactly one girl. The number of boys born before the first girl follows a geometric distribution with success probability $p$, whose expected value is\n$$E[\\text{boys}] = \\frac{1-p}{p} = \\frac{2/3}{1/3} = 2.$$\n\nSo a typical family has, in expectation, $1 + 2 = 3$ children, of which exactly 1 is a girl. The expected fraction of girls per family is therefore\n$$\\frac{1}{3}.$$\n\nEquivalently, view the whole society as one long sequence of births. Since each birth is an independent Bernoulli trial with $P(\\text{girl}) = 1/3$, the law of large numbers guarantees that the empirical fraction of girls among all births converges to $1/3$ as the number of births grows — no matter what rule decides when families stop. The stopping rule only changes the correlation between births within a family, not the marginal probability of each birth's gender.\n\nHence after many years, women make up one third of the population (and men two thirds). The intuition: since boys are twice as likely at each birth, boys outnumber girls two to one even though every family ends with exactly one girl.",
+  "final_answer": "1/3",
+  "answer_numeric": 0.3333333333333333,
+  "sim_result": 0.3329506620390964,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/society-of-women"
+}

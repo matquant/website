@@ -1,0 +1,14 @@
+{
+  "slug": "sitting-birds",
+  "name": "Sitting Birds",
+  "topic": "Probability",
+  "difficulty": 2,
+  "changed": "The number of red birds was changed from 6 to 9, so there are 11 birds total instead of 8; the number of brown birds stays at 2.",
+  "variant_question": "Two brown and nine red birds are flying around the sky and suddenly all land randomly in line on a telephone wire. What is the probability that the two brown birds are side by side?",
+  "solution": "Think of the wire as having $11$ perches, one for each bird. Since birds of the same color are indistinguishable, an outcome is just a choice of which $2$ of the $11$ perch positions are occupied by the brown birds. All such choices are equally likely, so the total number of outcomes is\n\n$$\\binom{11}{2} = \\frac{11 \\cdot 10}{2} = 55.$$\n\nNow count the favorable outcomes, where the two brown birds occupy adjacent perches. The adjacent pairs of positions are\n\n$$(1,2), (2,3), (3,4), \\ldots, (10,11),$$\n\nwhich gives $10$ favorable placements (a line of $11$ spots contains exactly $10$ neighboring pairs).\n\nTherefore the desired probability is\n\n$$P = \\frac{\\text{favorable}}{\\text{total}} = \\frac{10}{55} = \\frac{2}{11}.$$\n\nAs a quick sanity check, this is smaller than $1/4$, the answer for the 8-bird version, which makes sense: with more red birds on the wire, there are relatively more non-adjacent spots available, so the brown birds are less likely to end up next to each other.",
+  "final_answer": "2/11",
+  "answer_numeric": 0.18181818181818182,
+  "sim_result": 0.182205,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/sitting-birds"
+}

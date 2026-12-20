@@ -1,0 +1,14 @@
+{
+  "slug": "find-the-variance",
+  "name": "Find the Variance",
+  "topic": "Statistics",
+  "difficulty": 2,
+  "changed": "The support of the uniform distribution was changed from [0, 1] to [2, 6], so the density is now f(x) = 1/4 on that interval.",
+  "variant_question": "What is the variance of a uniform random variable $X$ with probability density function $f(x) = \\tfrac{1}{4}$ for $2 \\leq x \\leq 6$ and zero elsewhere?",
+  "solution": "The density is flat at height $\\tfrac{1}{4}$ on $[2,6]$, confirming a total probability of $\\tfrac{1}{4}\\cdot 4 = 1$.\n\n**Step 1: Compute $E[X]$.**\n$$E[X] = \\int_2^6 x \\cdot \\tfrac{1}{4}\\,dx = \\tfrac{1}{4}\\left[\\tfrac{x^2}{2}\\right]_2^6 = \\tfrac{1}{8}(36 - 4) = \\tfrac{32}{8} = 4.$$\nThis matches the midpoint of the interval, as expected for a symmetric uniform distribution.\n\n**Step 2: Compute $E[X^2]$.**\n$$E[X^2] = \\int_2^6 x^2 \\cdot \\tfrac{1}{4}\\,dx = \\tfrac{1}{4}\\left[\\tfrac{x^3}{3}\\right]_2^6 = \\tfrac{1}{12}(216 - 8) = \\tfrac{208}{12} = \\tfrac{52}{3}.$$\n\n**Step 3: Compute the variance.**\n$$\\operatorname{Var}(X) = E[X^2] - (E[X])^2 = \\tfrac{52}{3} - 16 = \\tfrac{52}{3} - \\tfrac{48}{3} = \\tfrac{4}{3}.$$\n\n**Sanity check:** For a uniform random variable on $[a,b]$, the variance equals $\\tfrac{(b-a)^2}{12}$. Here $b - a = 4$, giving $\\tfrac{16}{12} = \\tfrac{4}{3}$, which agrees with the direct computation.",
+  "final_answer": "4/3",
+  "answer_numeric": 1.3333333333333333,
+  "sim_result": 1.335261556640648,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/find-the-variance"
+}

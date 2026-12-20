@@ -1,0 +1,14 @@
+{
+  "slug": "variable-swap",
+  "name": "Variable Swap",
+  "topic": "Machine Learning",
+  "difficulty": 2,
+  "changed": "The data points changed from (5,5),(4,0),(6,10) to (3,1),(1,0),(5,2), so the forward slope is 1/2 instead of 5 (points still collinear).",
+  "variant_question": "Consider a simple univariate linear regression with the following $(X,Y)$ points:\n$$\n(3,1),\\ (1,0),\\ (5,2)\n$$\nWe regress $Y$ onto $X$ and obtain some slope $\\beta$. Now we regress $X$ onto $Y$. Without doing any calculation, how does $\\beta$ change?",
+  "solution": "**Forward regression.** The three points satisfy $Y = \\tfrac{1}{2}X - \\tfrac{1}{2}$ exactly, since $\\tfrac12\\cdot 1 - \\tfrac12 = 0$, $\\tfrac12\\cdot 3 - \\tfrac12 = 1$, and $\\tfrac12\\cdot 5 - \\tfrac12 = 2$. Hence the fit is perfect: $R^2 = 1$ and the slope is\n$$\n\\beta = \\frac{S_{xy}}{S_{xx}} = \\frac{1}{2}.\n$$\n\n**Reverse regression.** Regressing $X$ onto $Y$ gives slope\n$$\n\\beta' = \\frac{S_{xy}}{S_{yy}} = \\frac{S_{xy}^2}{S_{xx}S_{yy}}\\cdot\\frac{S_{xx}}{S_{xy}} = R^2\\cdot\\frac{1}{\\beta}.\n$$\nBecause the data are perfectly collinear, $R^2 = 1$, so the reverse slope is exactly the reciprocal of the forward slope:\n$$\n\\beta' = \\frac{1}{\\beta} = 2.\n$$\n\n**Quick sanity check.** With $\\bar X = 3$, $\\bar Y = 1$: $S_{xy} = 0\\cdot 0 + (-2)(-1) + (2)(1) = 4$, $S_{xx} = 8$, $S_{yy} = 2$. Forward slope $= 4/8 = 1/2$; reverse slope $= 4/2 = 2$, consistent with $\\beta' = 1/\\beta$.\n\nSo the slope does not simply stay the same or flip sign — for perfectly fitted data the roles of $X$ and $Y$ swap, and the new slope is the exact reciprocal of the old one.",
+  "final_answer": "It becomes the reciprocal: $\\beta' = 1/\\beta = 2$",
+  "answer_numeric": 2.0,
+  "sim_result": 2.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/variable-swap"
+}

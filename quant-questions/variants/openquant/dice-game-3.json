@@ -1,0 +1,14 @@
+{
+  "slug": "dice-game-3",
+  "name": "Dice Game 3",
+  "topic": "Probability",
+  "difficulty": 3,
+  "changed": "The two dice changed from 6-sided to 8-sided; doubles still end the game and forfeit the accumulated total.",
+  "variant_question": "You are offered a game where you roll 2 fair 8-sided dice and add the sum to your total earnings. You can roll as many times as you'd like; however, if both dice land on the same face, the game stops and you lose everything you gained up to that point. For what values of your current total should you re-roll?",
+  "solution": "**Setup.** Let $S$ be your current accumulated earnings. One more roll: with probability $\\frac{1}{8}$ (the 8 doubles among 64 equally likely outcomes) you lose everything; otherwise you add the dice sum and may continue.\n\n**Expected value of a roll.** A fair 8-sided die has mean $\\frac{1+8}{2}=4.5$, so two dice have expected sum $9$. The doubles outcomes $(2,4,6,8,10,12,14,16)$ also average $9$, so conditioning on non-doubles leaves the expected gain on a surviving roll at $9$.\n\nThe expected change from one re-roll is\n$$\\mathbb{E}[\\Delta S]=\\frac{7}{8}\\cdot 9-\\frac{1}{8}\\cdot S=\\frac{63-S}{8}.$$\n\n**Why a one-step rule suffices.** Every future roll is identical and independent of $S$, so re-rolling is optimal exactly when one more roll has nonnegative expected change; the same threshold test applies at every stage.\n\n**Decision.** Re-roll if and only if\n$$\\frac{63-S}{8}>0 \\iff S<63.$$\nAt $S=63$ you are exactly indifferent; for $S>63$ you should stop and keep your winnings.",
+  "final_answer": "Re-roll whenever your current total is less than 63 ($S < 63$); at $S=63$ you are indifferent, and above it you should stop.",
+  "answer_numeric": 63.0,
+  "sim_result": 63.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/dice-game-3"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Marble Swap II",
+  "topic": "probability",
+  "difficulty": "4",
+  "changed": "Increased the number of marbles from 3 to 4 (red, blue, red, red in that order), keeping the 'pick two distinct marbles uniformly and swap' rule and 10 moves; solution method is the same Markov-chain analysis tracking the position of the unique blue marble.",
+  "variant_question": "You have 4 marbles: red, blue, red, and red, placed in that order. In each move, you randomly select two distinct marbles and swap them. After 10 moves, what is the probability that the marbles are back in their original order (red, blue, red, red)?\n\nEnter your answer rounded to 5 decimal places.",
+  "solution": "Since the three red marbles are indistinguishable, the configuration is fully determined by the blue marble's position $i \\in \\{1,2,3,4\\}$, and it starts at $i = 2$.\n\nEach move chooses one of $\\binom{4}{2} = 6$ pairs uniformly. If the pair is $(i, j)$ with $j \\neq i$ (3 pairs), the blue marble moves to $j$, each with probability $\\tfrac16$. If the pair lies entirely among the other three positions ($\\binom{3}{2} = 3$ pairs), it stays put. Hence the transition matrix is\n\n$$P_{ij} = \\begin{cases} \\tfrac12 & i = j,\\\\ \\tfrac16 & i \\neq j,\\end{cases} \\qquad\\text{i.e.}\\qquad P = \\tfrac13 I + \\tfrac16 J,$$\n\nwhere $J$ is the all-ones matrix. The all-ones vector is an eigenvector of $P$ with eigenvalue $\\tfrac13 + \\tfrac{4}{6} = 1$, and every vector orthogonal to it has eigenvalue $\\tfrac13$. Therefore\n\n$$P^n = \\bigl(1 - (\\tfrac13)^n\\bigr)\\frac{J}{4} + (\\tfrac13)^n I,$$\n\nso the probability of being back at the starting position after $n = 10$ moves is\n\n$$P^{10}_{22} = \\frac14 + \\frac34\\left(\\frac13\\right)^{10} = \\frac14 + \\frac{3}{4 \\cdot 59049} = \\frac14 + \\frac{1}{78732} = \\frac{4921}{19683} \\approx 0.2500127.$$\n\nWhenever the blue marble is at position 2, the red marbles fill the rest and the order is the original one, so this is the desired probability. Rounded to 5 decimal places: $0.25001$.",
+  "final_answer": "0.25001",
+  "answer_numeric": 0.25001,
+  "sim_result": 0.2499957662280479,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/o47TcFdyo7lXGOQ6haQt"
+}

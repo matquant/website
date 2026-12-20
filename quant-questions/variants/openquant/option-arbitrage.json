@@ -1,0 +1,14 @@
+{
+  "slug": "option-arbitrage",
+  "name": "Option Arbitrage",
+  "topic": "Finance",
+  "difficulty": 5,
+  "changed": "Changed S0 from 24 to 40, K from 21 to 35, European call price from 3.21 to 5.70, American call price from 3.15 to 5.20, and bond discount Z0 from 0.9 to 0.95.",
+  "variant_question": "Jamison has two call options on the underlying $S$ with initial price $S_0 = 40$ and strike $K = 35$. One option is European and the other is American. A European option can only be exercised at expiry, while an American option can be exercised at any time.\n\nThe European option is valued at $5.70$ while the American option is valued at $5.20$. You also have access to bonds with discount rate $Z_0 = 0.95$. The underlying pays no dividends.\n\nWhat is the arbitrage? Give the answer in the form of the initial credit you receive.",
+  "solution": "An American call gives every right a European call has, plus the option to exercise early. Therefore, for the same strike and expiry, the American call must be worth **at least** the European call:\n$$C_{AM} \\geq C_{EU}.$$\nHere the market quotes $C_{EU} = 5.70 > C_{AM} = 5.20$, violating this bound, so there is an arbitrage.\n\n**Strategy:** Sell the European call for $5.70$ and buy the American call for $5.20$.\n\n**Initial cash flow:** $5.70 - 5.20 = +0.50$ (a credit, no net investment).\n\n**Check no future liability:** At any time $t$, if the short European position were somehow assigned at expiry, the payoff owed is $(S_T - K)^+$. The long American call pays at least $(S_T - K)^+$ at expiry (and at least $(S_t - K)^+$ at any earlier time, dominating any early-exercise scenario of the short position). Hence the long American call fully covers the short European call in every state and at every date — the hedge is perfect.\n\n(Economically, since the stock pays no dividends, early exercise of the American call is never optimal, so both options should carry the same fair value; the market just mispriced the American one lower.)\n\n**Result:** We receive a riskless credit of $0.50$ today with zero cost and zero future risk. For completeness, the bond with $Z_0 = 0.95$ implies a riskless growth factor of $1/0.95$, so investing the credit grows it to $0.50/0.95$ by expiry, but the arbitrage credit itself is received upfront.\n\nThe initial credit is $5.70 - 5.20 = 0.50$.",
+  "final_answer": "0.50",
+  "answer_numeric": 0.5,
+  "sim_result": 0.5,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/option-arbitrage"
+}

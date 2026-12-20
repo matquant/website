@@ -1,0 +1,13 @@
+{
+  "name": "Chords Forming Quadrilateral",
+  "topic": "probability",
+  "difficulty": "3",
+  "changed": "Changed the number of points on the circle from 8 to 10 (so there are 45 chords instead of 28); still 4 chords are selected.",
+  "variant_question": "Given 10 points on a circle, you draw all possible chords that connect each pair of these points. Then, 4 chords are randomly selected. What is the probability that these 4 chords form a convex quadrilateral?\n\nEnter your answer rounded to 5 decimal places.",
+  "solution": "The 10 points determine $\\binom{10}{2} = 45$ chords, so the total number of ways to choose 4 chords is\n\n$$\\binom{45}{4} = 148995.$$\n\nFor 4 chords to form a convex quadrilateral, every chord must be a *side* of the quadrilateral, so the 4 endpoints involved must be exactly 4 distinct points of the circle, with each point used as the endpoint of exactly two selected chords. This means the 4 chords are precisely the 4 sides connecting consecutive chosen points around the circle.\n\nConversely, any choice of 4 of the 10 points determines exactly one set of 4 chords (the sides of the inscribed quadrilateral). Hence the number of favorable selections is\n\n$$\\binom{10}{4} = 210.$$\n\nTherefore the probability is\n\n$$P = \\frac{\\binom{10}{4}}{\\binom{45}{4}} = \\frac{210}{148995} = \\frac{2}{1419} \\approx 0.0014094,$$",
+  "final_answer": "0.00141",
+  "answer_numeric": 0.00141,
+  "sim_result": 0.0014094432699083862,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/QKKFg6JdOUP701x05Drm"
+}

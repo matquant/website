@@ -1,0 +1,14 @@
+{
+  "slug": "lucky-bubble",
+  "name": "Lucky Bubble",
+  "topic": "Probability",
+  "difficulty": 3,
+  "changed": "The general size n was replaced with a fixed size n = 6, so the question asks for a concrete numerical probability instead of a formula in n.",
+  "variant_question": "Steven received an array of size 6 filled with a random permutation of the numbers $1,2,3,4,5,6$. He performs one pass of the bubble sort algorithm (a single left-to-right scan, swapping adjacent out-of-order pairs) and the array becomes sorted. What is the probability of this happening?",
+  "solution": "During one pass, the running maximum travels right, swapping with each smaller element it meets. Suppose $n$ starts at position $k$. Since nothing exceeds $n$, it swaps right with every element after it and ends at position $n$; each of the $n-k$ elements to its right shifts left by exactly one position. The elements before position $k$ are processed independently of $n$.\n\nFor the final array to be $1,2,\\dots,n$:\n- Positions $k,\\dots,n-1$ must hold exactly the values $k,\\dots,n-1$, so the elements after $n$ must be $k, k+1, \\dots, n-1$ in increasing order.\n- The elements before $n$ are then exactly $\\{1,\\dots,k-1\\}$, and they must themselves be sorted by one pass.\n\nLet $f(m)$ be the number of one-pass-sortable permutations of $\\{1,\\dots,m\\}$, with $f(0)=1$. Summing over the position $k$ of the maximum:\n$$f(n)=\\sum_{k=1}^{n} f(k-1),$$\nso $f(n) = f(n-1) + \\sum_{k=1}^{n-1} f(k-1) = 2f(n-1)$, giving $f(n) = 2^{n-1}$.\n\nFor $n=6$, there are $2^5 = 32$ favorable permutations out of $6! = 720$ equally likely permutations, so the probability is $\\frac{32}{720} = \\frac{2}{45}$.",
+  "final_answer": "2/45",
+  "answer_numeric": 0.044444444444444446,
+  "sim_result": 0.044564,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/lucky-bubble"
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "adjacent-evens",
+  "name": "Adjacent Evens",
+  "topic": "Probability",
+  "difficulty": 4,
+  "changed": "The set size changed from {1,...,7} (3 evens, 4 odds) to {1,...,9} (4 evens, 5 odds), giving a new counting instance with the same gap-placement method.",
+  "variant_question": "How many permutations of $\\{1, 2, \\dots, 9\\}$ have no adjacent even digits?",
+  "solution": "Among the digits $1$ through $9$, the even digits are $\\{2, 4, 6, 8\\}$ (four of them) and the odd digits are $\\{1, 3, 5, 7, 9\\}$ (five of them).\n\nTo ensure no two even digits sit next to each other, first arrange only the five odd digits:\n$$5! = 120 \\text{ ways.}$$\n\nAny arrangement of five odd digits creates six \"slots\" — two end slots and four internal gaps between consecutive odds:\n$$\\_ \\; o_1 \\; \\_ \\; o_2 \\; \\_ \\; o_3 \\; \\_ \\; o_4 \\; \\_ \\; o_5 \\; \\_$$\n\nPlacing each of the four even digits into a distinct slot guarantees that no two evens are adjacent. The number of ways to choose which four of the six slots are occupied is\n$$\\binom{6}{4} = 15,$$\nand the four even digits can then be arranged in those chosen slots in\n$$4! = 24 \\text{ ways.}$$\n\nSince every valid permutation is uniquely determined by (the order of the odds, the choice of slots, the order of the evens), the total count is:\n$$5! \\cdot \\binom{6}{4} \\cdot 4! = 120 \\cdot 15 \\cdot 24 = 43200.$$",
+  "final_answer": "43200",
+  "answer_numeric": 43200.0,
+  "sim_result": 43200.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/adjacent-evens"
+}

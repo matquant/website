@@ -1,0 +1,14 @@
+{
+  "slug": "date-projection",
+  "name": "Date Projection",
+  "topic": "Brainteaser",
+  "difficulty": 3,
+  "changed": "Changed the starting day from Monday to Friday and the elapsed interval from 100 days to 1000 days.",
+  "variant_question": "Let $1, 2, \\ldots, 7$ be the days of the week (Sunday, Monday, ..., Saturday). What day of the week will it be 1000 days after Friday (as an integer)?",
+  "solution": "Days of the week repeat with period 7, so only the elapsed time modulo 7 matters.\n\nFirst compute $1000 \\bmod 7$. Since $1001 = 143 \\times 7$, we have $1000 \\equiv -1 \\equiv 6 \\pmod{7}$.\n\nFriday corresponds to day $6$. Adding $1000$ days gives\n$$6 + 1000 = 1006,$$\nand reducing modulo 7:\n$$1006 = 143 \\times 7 + 5 \\equiv 5 \\pmod{7}.$$\n\nEquivalently, moving $1000 \\equiv 6$ days forward from day $6$ gives $6 + 6 = 12 \\equiv 5 \\pmod{7}$.\n\nDay $5$ corresponds to Thursday. Therefore, 1000 days after Friday is Thursday, which is day $5$.",
+  "final_answer": "5",
+  "answer_numeric": 5.0,
+  "sim_result": 5.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/date-projection"
+}

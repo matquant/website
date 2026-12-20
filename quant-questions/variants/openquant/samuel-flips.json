@@ -1,0 +1,14 @@
+{
+  "slug": "samuel-flips",
+  "name": "Samuel Flips",
+  "topic": "Probability",
+  "difficulty": 2,
+  "changed": "The payoff cap was changed from $64 to $100 (so the payment is min(100, 2^n) instead of min(64, 2^n)).",
+  "variant_question": "Samuel flips a fair coin until he lands a tails. By playing this game, Samuel receives $\\min(100, 2^n)$ dollars, where $n$ is the number of times he flipped the coin. What is Samuel's expected payoff?",
+  "solution": "Let $n$ be the flip on which the first tails appears. Since the coin is fair, $\\Pr(n = k) = 2^{-k}$, since Samuel must flip $k-1$ heads followed by one tails.\n\nThe payoff is $2^n$ for $n \\le 6$ (since $2^6 = 64 \\le 100$, while $2^7 = 128 > 100$), and equals $100$ for all $n \\ge 7$.\n\n**Capped region ($n \\le 6$):** Each term contributes\n$$2^{-n} \\cdot 2^n = 1,$$\nso this part contributes exactly $6$ dollars in total:\n$$\\sum_{n=1}^{6} 2^{-n}\\cdot 2^n = 6.$$\n\n**Tails-never-before-7 region ($n \\ge 7$):** The probability that the first six flips are all heads is $2^{-6} = \\tfrac{1}{64}$. Conditioned on reaching flip 7, the payoff is $100$ regardless of what happens afterward, so this contributes\n$$100 \\cdot 2^{-6} = \\frac{100}{64} = \\frac{25}{16}.$$\nEquivalently, summing directly:\n$$\\sum_{n=7}^{\\infty} 100 \\cdot 2^{-n} = 100 \\cdot \\frac{2^{-7}}{1 - 1/2} = \\frac{25}{16}.$$\n\n**Total expectation:**\n$$\\mathbb{E}[\\text{payoff}] = 6 + \\frac{25}{16} = \\frac{96}{16} + \\frac{25}{16} = \\frac{121}{16} = 7.5625.$$\n\nSo Samuel's expected payoff is $\\frac{121}{16}$ dollars, or $7.5625$ dollars.",
+  "final_answer": "121/16",
+  "answer_numeric": 7.5625,
+  "sim_result": 7.53809,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/samuel-flips"
+}

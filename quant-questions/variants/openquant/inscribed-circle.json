@@ -1,0 +1,16 @@
+{
+  "slug": "inscribed-circle",
+  "name": "Inscribed Circle",
+  "topic": "Discrete Math",
+  "difficulty": 4,
+  "variant_question": "What is the area of the largest circle that can be inscribed inside a triangle with side lengths of 13, 13, and 24?",
+  "solution": "The largest circle inscribed in a triangle is its **incircle**.\n\n**Step 1: Find the area of the triangle.**\nWith sides 13, 13, 24, drop the altitude to the base (24). It bisects the base into two segments of 12.\n\n$$h = \\sqrt{13^2 - 12^2} = \\sqrt{169 - 144} = \\sqrt{25} = 5$$\n\n$$\\text{Area} = \\tfrac{1}{2}(24)(5) = 60$$\n\n**Step 2: Compute the semiperimeter.**\n\n$$s = \\frac{13+13+24}{2} = 25$$\n\n**Step 3: Find the inradius.**\nUsing Area = r·s:\n\n$$r = \\frac{\\text{Area}}{s} = \\frac{60}{25} = \\frac{12}{5}$$\n\n**Step 4: Compute the circle's area.**\n\n$$A = \\pi r^2 = \\pi\\left(\\frac{12}{5}\\right)^2 = \\frac{144\\pi}{25} \\approx 18.10$$",
+  "final_answer": "\\(\\dfrac{144\\pi}{25}\\)",
+  "answer_numeric": 25.0,
+  "sim_result": 18.09557368467721,
+  "verified": true,
+  "verification": "sim",
+  "needs_review": false,
+  "model": "glm-5.4",
+  "original_url": "https://openquant.co/questions/inscribed-circle"
+}

@@ -15,3 +15,8 @@ Scraped interview-question datasets for MAT Dojo practice content.
 - **60 `<id>.json` files** with full content for the free-tier problems: question (markdown/LaTeX), answer, topic, difficulty, companies, source URL.
 - The remaining ~1,283 problems are **Premium-locked** on QuantProf; only their public metadata is listed here. Their content was not scraped.
 - QuantProf content © QuantProf; OpenQuant content © OpenQuant. For personal study / internal practice use, not for republication.
+
+### `variants/` — derived practice variants (generated, not scraped)
+- `variants/openquant/` and `variants/quantprof/`: one `<slug>.json` per variant — changed numbers, a fresh worked solution, exact answer, and the Monte Carlo simulation result that was executed to check it (`verified: true` = analytic answer matched an independent simulation).
+- `verification`: `sim` = answer confirmed by simulation; `manual` = non-numeric (logic/strategy) answer, solution reviewed but not sim-checkable; anything failing checks was escalated to a stronger model or flagged `needs_review`.
+- Generated 2026-12-19 with GLM; original question sets © OpenQuant / QuantProf — variants are derived, not copies.

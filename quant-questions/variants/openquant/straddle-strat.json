@@ -1,0 +1,14 @@
+{
+  "slug": "straddle-strat",
+  "name": "Straddle Strat",
+  "topic": "Finance",
+  "difficulty": 3,
+  "changed": "Stock price changed from $62 to $48, straddle strike from 60 to 45, straddle value from $23 to $15, and the call spread from 60-65 worth $2.2 to 45-50 worth $1.8.",
+  "variant_question": "Spread Definitions:\n1. Straddle = +1 call and +1 put on the same strike with the same time to expiration\n2. Call(Put) Spread = +1 call(put) at the lower strike and -1 call(put) at the higher strike with the same time to expiration.\n\nSuppose the price of stock ABC is $48, interest rates and dividends are 0, and we are analyzing options expiring in one month.\n\n(a) If the straddle on the 45 strike is worth $15, what is the value of the 45 call and the 45 put?\n\n(b) Continuing this example, suppose the value of the 45-50 call spread is $1.8, what is the value of the 50 call?",
+  "solution": "**Part (a):** A straddle at strike 45 is one call plus one put, so\n$$C_{45} + P_{45} = 15.$$\nWith zero interest rates and dividends, put-call parity gives\n$$C_{45} - P_{45} = S - K = 48 - 45 = 3.$$\nAdding the two equations:\n$$2C_{45} = 18 \\implies C_{45} = 9,$$\nand subtracting:\n$$2P_{45} = 12 \\implies P_{45} = 6.$$\nSo the 45 call is worth $9 and the 45 put is worth $6.\n\n**Part (b):** A 45-50 call spread is long the 45 call and short the 50 call:\n$$C_{45} - C_{50} = 1.8.$$\nUsing $C_{45} = 9$ from part (a):\n$$C_{50} = 9 - 1.8 = 7.2.$$\nThe 50 call is worth $7.20.",
+  "final_answer": "(a) 45 call = $9.00, 45 put = $6.00; (b) 50 call = $7.20",
+  "answer_numeric": 7.2,
+  "sim_result": 7.2,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/straddle-strat"
+}

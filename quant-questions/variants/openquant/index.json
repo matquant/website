@@ -1,0 +1,1526 @@
+{
+  "meta": {
+    "scraped_originals": "2026-12-19",
+    "variants_generated": "2026-12-19",
+    "count": 189,
+    "verified_by_simulation": 162,
+    "manual_review": 21,
+    "unverified_needs_review": 6,
+    "model": "GLM variants + solutions; answers cross-checked by executed Monte Carlo simulation",
+    "note": "Derived practice variants (numbers changed, solutions written fresh). Original question sets (c) OpenQuant / QuantProf."
+  },
+  "questions": [
+    {
+      "slug": "dot-placement",
+      "name": "Dot Placement",
+      "topic": "Probability",
+      "difficulty": 1,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "drinking-dan",
+      "name": "Drinking Dan",
+      "topic": "Brainteaser",
+      "difficulty": 1,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "good-grid",
+      "name": "Good Grid",
+      "topic": "Probability",
+      "difficulty": 1,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "ten-topping-sundae",
+      "name": "Ten Topping Sundae",
+      "topic": "Brainteaser",
+      "difficulty": 1,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "100-switches",
+      "name": "100 Switches",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "17-balls",
+      "name": "17 Balls",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "ant-journey",
+      "name": "Ant Journey",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "arabian-sultan",
+      "name": "Arabian Sultan",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "verified": false,
+      "verification": "manual"
+    },
+    {
+      "slug": "ascending-dice-rolls",
+      "name": "Ascending Dice Rolls",
+      "topic": "Probability",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "bank-arbitrage",
+      "name": "Bank Arbitrage",
+      "topic": "Finance",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "bolt-variance",
+      "name": "Bolt Variance",
+      "topic": "Statistics",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "bon-apetit",
+      "name": "Bon Apetit",
+      "topic": "Statistics",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "buy-and-sell-stock",
+      "name": "Buy and Sell Stock",
+      "topic": "Algorithmic Programming",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "closest-median-profit",
+      "name": "Closest Median Profit",
+      "topic": "Data Wrangling",
+      "difficulty": 2,
+      "verified": false,
+      "verification": "manual"
+    },
+    {
+      "slug": "collecting-coupons",
+      "name": "Collecting Coupons",
+      "topic": "Probability",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "color-elimination",
+      "name": "Color Elimination",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "cube-cutting",
+      "name": "Cube Cutting",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "defining-correlation",
+      "name": "Defining Correlation",
+      "topic": "Statistics",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "diverging-roads",
+      "name": "Diverging Roads",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "verified": false,
+      "verification": "manual"
+    },
+    {
+      "slug": "equal-rations",
+      "name": "Equal Rations",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "expected-value-of-highest-die",
+      "name": "Expected Value of Highest Die",
+      "topic": "Probability",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "favorite-color",
+      "name": "Favorite Color",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "filet-mignon",
+      "name": "Filet Mignon",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "find-the-variance",
+      "name": "Find the Variance",
+      "topic": "Statistics",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "four-integers",
+      "name": "Four Integers",
+      "topic": "Discrete Math",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "four-of-a-kind",
+      "name": "Four of a Kind",
+      "topic": "Probability",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "grid-fill",
+      "name": "Grid Fill",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "growing-lily-pad",
+      "name": "Growing Lily Pad",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "heaviest-coin",
+      "name": "Heaviest Coin",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "verified": false,
+      "verification": "manual"
+    },
+    {
+      "slug": "hourglass-timing",
+      "name": "Hourglass Timing",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "illegible-dice",
+      "name": "Illegible Dice",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "inconsistent-bakers",
+      "name": "Inconsistent Bakers",
+      "topic": "Statistics",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "joint-model-evaluation",
+      "name": "Joint Model Evaluation",
+      "topic": "Statistics",
+      "difficulty": 2,
+      "verified": false,
+      "verification": "manual"
+    },
+    {
+      "slug": "king-cake",
+      "name": "King Cake",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "verified": false,
+      "verification": "manual"
+    },
+    {
+      "slug": "most-traded",
+      "name": "Most Traded",
+      "topic": "Algorithmic Programming",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "optionality",
+      "name": "Optionality",
+      "topic": "Finance",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "painted-cube",
+      "name": "Painted Cube",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "pirate-loot",
+      "name": "Pirate Loot",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "quilt-shop",
+      "name": "Quilt Shop",
+      "topic": "Statistics",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "rainbow-trains",
+      "name": "Rainbow Trains",
+      "topic": "Probability",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "restaurant-meal",
+      "name": "Restaurant Meal",
+      "topic": "Probability",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "river-crossing",
+      "name": "River Crossing",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "rubik's-cube-stickers",
+      "name": "Rubik's Cube Stickers",
+      "topic": "Probability",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "same-birthday",
+      "name": "Same Birthday",
+      "topic": "Probability",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "sample-duplication",
+      "name": "Sample Duplication",
+      "topic": "Statistics",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "samuel-flips",
+      "name": "Samuel Flips",
+      "topic": "Probability",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "sequential-pairs",
+      "name": "Sequential Pairs",
+      "topic": "Probability",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "shadow-length",
+      "name": "Shadow Length",
+      "topic": "Discrete Math",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "sitting-birds",
+      "name": "Sitting Birds",
+      "topic": "Probability",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "sly-cat",
+      "name": "Sly Cat",
+      "topic": "Probability",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "soccer-match",
+      "name": "Soccer Match",
+      "topic": "Probability",
+      "difficulty": 2,
+      "verified": false,
+      "verification": "manual"
+    },
+    {
+      "slug": "space-station",
+      "name": "Space Station",
+      "topic": "Discrete Math",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "stamp-collector",
+      "name": "Stamp Collector",
+      "topic": "Probability",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "straight-shooter",
+      "name": "Straight Shooter",
+      "topic": "Probability",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "sumo-wrestlers",
+      "name": "Sumo Wrestlers",
+      "topic": "Statistics",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "the-clumsy-chemist",
+      "name": "The Clumsy Chemist",
+      "topic": "Probability",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "trailing-zeros",
+      "name": "Trailing Zeros",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "triangle-garden",
+      "name": "Triangle Garden",
+      "topic": "Brainteaser",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "variable-swap",
+      "name": "Variable Swap",
+      "topic": "Machine Learning",
+      "difficulty": 2,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "1000-stones",
+      "name": "1000 Stones",
+      "topic": "Brainteaser",
+      "difficulty": 3,
+      "verified": false,
+      "verification": "manual"
+    },
+    {
+      "slug": "8-clubs",
+      "name": "8 Clubs",
+      "topic": "Statistics",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "cards-reordering",
+      "name": "Cards Reordering",
+      "topic": "Discrete Math",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "chess-tournament",
+      "name": "Chess Tournament",
+      "topic": "Brainteaser",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "coin-bundle",
+      "name": "Coin Bundle",
+      "topic": "Brainteaser",
+      "difficulty": 3,
+      "verified": false,
+      "verification": "manual"
+    },
+    {
+      "slug": "curing-the-compulsive-gambler",
+      "name": "Curing the Compulsive Gambler",
+      "topic": "Probability",
+      "difficulty": 3,
+      "verified": false,
+      "verification": "unverified"
+    },
+    {
+      "slug": "date-projection",
+      "name": "Date Projection",
+      "topic": "Brainteaser",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "deconstructed-rubik's-cube",
+      "name": "Deconstructed Rubik's Cube",
+      "topic": "Probability",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "deuces-of-four",
+      "name": "Deuces of Four",
+      "topic": "Discrete Math",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "dice-game-1",
+      "name": "Dice Game 1",
+      "topic": "Probability",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "dice-game-3",
+      "name": "Dice Game 3",
+      "topic": "Probability",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "dice-labeling",
+      "name": "Dice Labeling",
+      "topic": "Probability",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "disease-incidence",
+      "name": "Disease Incidence",
+      "topic": "Statistics",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "door-to-offer",
+      "name": "Door to Offer",
+      "topic": "Brainteaser",
+      "difficulty": 3,
+      "verified": false,
+      "verification": "manual"
+    },
+    {
+      "slug": "even-prime-sum",
+      "name": "Even Prime Sum",
+      "topic": "Probability",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "exactly-6",
+      "name": "Exactly 6",
+      "topic": "Probability",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "expected-couples",
+      "name": "Expected Couples",
+      "topic": "Probability",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "find-the-money-box",
+      "name": "Find the Money Box",
+      "topic": "Probability",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "first-to-50",
+      "name": "First to 50",
+      "topic": "Brainteaser",
+      "difficulty": 3,
+      "verified": false,
+      "verification": "manual"
+    },
+    {
+      "slug": "flipped-in-succession",
+      "name": "Flipped in Succession",
+      "topic": "Probability",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "forgetting-neighbor",
+      "name": "Forgetting Neighbor",
+      "topic": "Discrete Math",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "gone-fishing",
+      "name": "Gone Fishing",
+      "topic": "Probability",
+      "difficulty": 3,
+      "verified": false,
+      "verification": "unverified"
+    },
+    {
+      "slug": "grand-slam-tournament",
+      "name": "Grand Slam Tournament",
+      "topic": "Probability",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "happy-meal-unveiling",
+      "name": "Happy Meal Unveiling",
+      "topic": "Probability",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "infinite-maturity",
+      "name": "Infinite Maturity",
+      "topic": "Finance",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "little-end-of-the-stick",
+      "name": "Little End of the Stick",
+      "topic": "Probability",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "lucky-bubble",
+      "name": "Lucky Bubble",
+      "topic": "Probability",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "median-probability",
+      "name": "Median Probability",
+      "topic": "Probability",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "message-delivery",
+      "name": "Message Delivery",
+      "topic": "Brainteaser",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "multiple-of-six",
+      "name": "Multiple of Six",
+      "topic": "Probability",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "nomadic-manager",
+      "name": "Nomadic Manager",
+      "topic": "Data Wrangling",
+      "difficulty": 3,
+      "verified": false,
+      "verification": "manual"
+    },
+    {
+      "slug": "normal-distributions",
+      "name": "Normal Distributions",
+      "topic": "Probability",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "odd-flips",
+      "name": "Odd Flips",
+      "topic": "Probability",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "orb-draws",
+      "name": "Orb Draws",
+      "topic": "Probability",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "pay-the-meter",
+      "name": "Pay the Meter",
+      "topic": "Probability",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "perfect-samples",
+      "name": "Perfect Samples",
+      "topic": "Statistics",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "philadelphia-zoo",
+      "name": "Philadelphia Zoo",
+      "topic": "Probability",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "portfolio-manager",
+      "name": "Portfolio Manager",
+      "topic": "Brainteaser",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "regression-coefficients",
+      "name": "Regression Coefficients",
+      "topic": "Machine Learning",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "repeated-rolling",
+      "name": "Repeated Rolling",
+      "topic": "Statistics",
+      "difficulty": 3,
+      "verified": false,
+      "verification": "unverified"
+    },
+    {
+      "slug": "royal-card-game",
+      "name": "Royal Card Game",
+      "topic": "Probability",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "safe-codes",
+      "name": "Safe Codes",
+      "topic": "Discrete Math",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "scattered-coins",
+      "name": "Scattered Coins",
+      "topic": "Brainteaser",
+      "difficulty": 3,
+      "verified": false,
+      "verification": "manual"
+    },
+    {
+      "slug": "semi-working-gum-machine",
+      "name": "Semi-Working Gum Machine",
+      "topic": "Probability",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "sequential-six",
+      "name": "Sequential Six",
+      "topic": "Probability",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "shadow-cube",
+      "name": "Shadow Cube",
+      "topic": "Brainteaser",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "society-of-women",
+      "name": "Society of Women",
+      "topic": "Probability",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "spinner-game",
+      "name": "Spinner Game",
+      "topic": "Probability",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "straddle-strat",
+      "name": "Straddle Strat",
+      "topic": "Finance",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "subtree-removal",
+      "name": "Subtree Removal",
+      "topic": "Probability",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "the-dealer's-deck",
+      "name": "The Dealer's Deck",
+      "topic": "Probability",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "the-flippant-juror",
+      "name": "The Flippant Juror",
+      "topic": "Probability",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "the-grand-hotel",
+      "name": "The Grand Hotel",
+      "topic": "Brainteaser",
+      "difficulty": 3,
+      "verified": false,
+      "verification": "manual"
+    },
+    {
+      "slug": "the-lucky-door",
+      "name": "The Lucky Door",
+      "topic": "Probability",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "triple-coin",
+      "name": "Triple Coin",
+      "topic": "Probability",
+      "difficulty": 3,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "2d-grid-game",
+      "name": "2D Grid Game",
+      "topic": "Discrete Math",
+      "difficulty": 4,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "2d-grid-game-ii",
+      "name": "2D Grid Game II",
+      "topic": "Discrete Math",
+      "difficulty": 4,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "adjacent-evens",
+      "name": "Adjacent Evens",
+      "topic": "Probability",
+      "difficulty": 4,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "assign-the-quants",
+      "name": "Assign The Quants",
+      "topic": "Discrete Math",
+      "difficulty": 4,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "brownian-motion",
+      "name": "Brownian Motion",
+      "topic": "Probability",
+      "difficulty": 4,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "burning-ropes",
+      "name": "Burning Ropes",
+      "topic": "Brainteaser",
+      "difficulty": 4,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "chess-club-photo",
+      "name": "Chess Club Photo",
+      "topic": "Discrete Math",
+      "difficulty": 4,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "complete-sets",
+      "name": "Complete Sets",
+      "topic": "Probability",
+      "difficulty": 4,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "conditional-die-rolls",
+      "name": "Conditional Die Rolls",
+      "topic": "Probability",
+      "difficulty": 4,
+      "verified": false,
+      "verification": "unverified"
+    },
+    {
+      "slug": "dice-coin-paradigm",
+      "name": "Dice Coin Paradigm",
+      "topic": "Probability",
+      "difficulty": 4,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "dice-games-ev",
+      "name": "Dice Games EV",
+      "topic": "Probability",
+      "difficulty": 4,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "digit-sum-of-one-million",
+      "name": "Digit Sum of One Million",
+      "topic": "Brainteaser",
+      "difficulty": 4,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "dinner-for-four",
+      "name": "Dinner For Four",
+      "topic": "Discrete Math",
+      "difficulty": 4,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "dollar-cent-confusion",
+      "name": "Dollar Cent Confusion",
+      "topic": "Brainteaser",
+      "difficulty": 4,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "egg-drop",
+      "name": "Egg Drop",
+      "topic": "Brainteaser",
+      "difficulty": 4,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "even-before-odd",
+      "name": "Even Before Odd",
+      "topic": "Probability",
+      "difficulty": 4,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "football-cards",
+      "name": "Football Cards",
+      "topic": "Probability",
+      "difficulty": 4,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "growing-fund",
+      "name": "Growing Fund",
+      "topic": "Data Wrangling",
+      "difficulty": 4,
+      "verified": false,
+      "verification": "manual"
+    },
+    {
+      "slug": "inscribed-circle",
+      "name": "Inscribed Circle",
+      "topic": "Discrete Math",
+      "difficulty": 4,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "last-marble-standing",
+      "name": "Last Marble Standing",
+      "topic": "Probability",
+      "difficulty": 4,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "maximize-the-product",
+      "name": "Maximize the Product",
+      "topic": "Probability",
+      "difficulty": 4,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "most-profitable-strategy",
+      "name": "Most Profitable Strategy",
+      "topic": "Data Wrangling",
+      "difficulty": 4,
+      "verified": false,
+      "verification": "manual"
+    },
+    {
+      "slug": "move-to-the-north",
+      "name": "Move to the North",
+      "topic": "Brainteaser",
+      "difficulty": 4,
+      "verified": false,
+      "verification": "manual"
+    },
+    {
+      "slug": "number-50",
+      "name": "Number 50",
+      "topic": "Brainteaser",
+      "difficulty": 4,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "number-of-turns",
+      "name": "Number of Turns",
+      "topic": "Probability",
+      "difficulty": 4,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "picture-day",
+      "name": "Picture Day",
+      "topic": "Brainteaser",
+      "difficulty": 4,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "r-squared-range",
+      "name": "R Squared Range",
+      "topic": "Machine Learning",
+      "difficulty": 4,
+      "verified": false,
+      "verification": "unverified"
+    },
+    {
+      "slug": "red-rubik's-cube",
+      "name": "Red Rubik's cube",
+      "topic": "Probability",
+      "difficulty": 4,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "see-all-sides",
+      "name": "See All Sides",
+      "topic": "Probability",
+      "difficulty": 4,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "ten-floor-building",
+      "name": "Ten Floor Building",
+      "topic": "Probability",
+      "difficulty": 4,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "tic-tac-toe-sum",
+      "name": "Tic-Tac-Toe Sum",
+      "topic": "Probability",
+      "difficulty": 4,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "tiger-and-sheep",
+      "name": "Tiger and Sheep",
+      "topic": "Brainteaser",
+      "difficulty": 4,
+      "verified": false,
+      "verification": "manual"
+    },
+    {
+      "slug": "top-buyer-and-seller",
+      "name": "Top Buyer and Seller",
+      "topic": "Data Wrangling",
+      "difficulty": 4,
+      "verified": false,
+      "verification": "manual"
+    },
+    {
+      "slug": "undirected-graph-search",
+      "name": "Undirected Graph Search",
+      "topic": "Statistics",
+      "difficulty": 4,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "uniform-quotient",
+      "name": "Uniform Quotient",
+      "topic": "Probability",
+      "difficulty": 4,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "30-20-game",
+      "name": "30-20 Game",
+      "topic": "Probability",
+      "difficulty": 5,
+      "verified": false,
+      "verification": "unverified"
+    },
+    {
+      "slug": "biased-coin-sequence",
+      "name": "Biased Coin Sequence",
+      "topic": "Probability",
+      "difficulty": 5,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "consecutive-heads",
+      "name": "Consecutive Heads",
+      "topic": "Probability",
+      "difficulty": 5,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "dice-game-2",
+      "name": "Dice Game 2",
+      "topic": "Probability",
+      "difficulty": 5,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "divisible-by-37",
+      "name": "Divisible by 37",
+      "topic": "Brainteaser",
+      "difficulty": 5,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "even-flips",
+      "name": "Even Flips",
+      "topic": "Probability",
+      "difficulty": 5,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "forwards-and-futures",
+      "name": "Forwards and Futures",
+      "topic": "Finance",
+      "difficulty": 5,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "fruit-basket",
+      "name": "Fruit Basket",
+      "topic": "Probability",
+      "difficulty": 5,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "german-tanks",
+      "name": "German Tanks",
+      "topic": "Statistics",
+      "difficulty": 5,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "highest-roll-ev",
+      "name": "Highest Roll EV",
+      "topic": "Probability",
+      "difficulty": 5,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "how-many-heads",
+      "name": "How Many Heads",
+      "topic": "Probability",
+      "difficulty": 5,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "hungry-truck-driver",
+      "name": "Hungry Truck Driver",
+      "topic": "Brainteaser",
+      "difficulty": 5,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "king-of-hearts",
+      "name": "King of Hearts",
+      "topic": "Probability",
+      "difficulty": 5,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "last-one-standing",
+      "name": "Last One Standing",
+      "topic": "Brainteaser",
+      "difficulty": 5,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "last-to-discard",
+      "name": "Last to Discard",
+      "topic": "Brainteaser",
+      "difficulty": 5,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "mystery-bills",
+      "name": "Mystery Bills",
+      "topic": "Brainteaser",
+      "difficulty": 5,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "number-of-runs",
+      "name": "Number of Runs",
+      "topic": "Statistics",
+      "difficulty": 5,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "option-arbitrage",
+      "name": "Option Arbitrage",
+      "topic": "Finance",
+      "difficulty": 5,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "place-or-take",
+      "name": "Place or Take",
+      "topic": "Probability",
+      "difficulty": 5,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "race-to-ace",
+      "name": "Race to Ace",
+      "topic": "Probability",
+      "difficulty": 5,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "remainders",
+      "name": "Remainders",
+      "topic": "Brainteaser",
+      "difficulty": 5,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "three-rings",
+      "name": "Three Rings",
+      "topic": "Probability",
+      "difficulty": 5,
+      "verified": false,
+      "verification": "manual"
+    },
+    {
+      "slug": "three-sticks",
+      "name": "Three Sticks",
+      "topic": "Probability",
+      "difficulty": 5,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "uniform-sum-probability",
+      "name": "Uniform Sum Probability",
+      "topic": "Probability",
+      "difficulty": 5,
+      "verified": false,
+      "verification": "manual"
+    },
+    {
+      "slug": "100-yard-dash",
+      "name": "100-Yard Dash",
+      "topic": "Discrete Math",
+      "difficulty": 6,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "ant-on-a-simplex",
+      "name": "Ant on a Simplex",
+      "topic": "Probability",
+      "difficulty": 6,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "free-sundae",
+      "name": "Free Sundae",
+      "topic": "Probability",
+      "difficulty": 6,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "random-subsets",
+      "name": "Random Subsets",
+      "topic": "Probability",
+      "difficulty": 6,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "same-arc",
+      "name": "Same Arc",
+      "topic": "Probability",
+      "difficulty": 6,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "sharing-a-secret",
+      "name": "Sharing a Secret",
+      "topic": "Discrete Math",
+      "difficulty": 6,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "shifting-eigenvalues",
+      "name": "Shifting Eigenvalues",
+      "topic": "Discrete Math",
+      "difficulty": 6,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "spherical-coordinate-variance",
+      "name": "Spherical Coordinate Variance",
+      "topic": "Statistics",
+      "difficulty": 6,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "digit-sum-of-19",
+      "name": "Digit Sum of 19",
+      "topic": "Discrete Math",
+      "difficulty": 7,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "soccer-practice",
+      "name": "Soccer Practice",
+      "topic": "Probability",
+      "difficulty": 7,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "token-tussle",
+      "name": "Token Tussle",
+      "topic": "Probability",
+      "difficulty": 7,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "will-it-stand",
+      "name": "Will It Stand",
+      "topic": "Probability",
+      "difficulty": 7,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "first-steps",
+      "name": "First Steps",
+      "topic": "Probability",
+      "difficulty": 8,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "more-heads",
+      "name": "More Heads",
+      "topic": "Probability",
+      "difficulty": 8,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "3-die-minimum",
+      "name": "3 Die Minimum",
+      "topic": "Statistics",
+      "difficulty": 9,
+      "verified": true,
+      "verification": "sim"
+    },
+    {
+      "slug": "linear-regression-mle",
+      "name": "Linear Regression MLE",
+      "topic": "Machine Learning",
+      "difficulty": 9,
+      "verified": true,
+      "verification": "sim"
+    }
+  ]
+}

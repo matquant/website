@@ -1,0 +1,14 @@
+{
+  "slug": "infinite-maturity",
+  "name": "Infinite Maturity",
+  "topic": "Finance",
+  "difficulty": 3,
+  "changed": "Replaced the vanilla call with a vanilla European put (inverted payoff quantity), stated with explicit parameters S, K, sigma, and r > 0; the solution method is identical: write Black-Scholes and take the limit T -> infinity.",
+  "variant_question": "What is the value of a vanilla European put option of infinite maturity, given a spot price $S$, strike $K$, volatility $\\sigma$, and constant interest rate $r > 0$?",
+  "solution": "**Setup.** For finite maturity $T$, the Black–Scholes price of a European put is\n\n$$P(T) = K e^{-rT} N(-d_2) - S\\, N(-d_1),$$\n\nwhere\n\n$$d_1 = \\frac{\\ln(S/K) + (r + \\tfrac{1}{2}\\sigma^2)T}{\\sigma\\sqrt{T}}, \\qquad d_2 = d_1 - \\sigma\\sqrt{T}.$$\n\n**Taking the limit.** As $T \\to \\infty$, the term $\\sigma\\sqrt{T}$ grows without bound while $\\ln(S/K)$ is fixed, and since $r > 0$ the drift term $(r + \\sigma^2/2)T$ dominates, so\n\n$$d_1 \\to +\\infty, \\qquad d_2 \\to +\\infty.$$\n\nHence $N(-d_1) \\to 0$ and $N(-d_2) \\to 0$. Moreover, $K e^{-rT} \\to 0$ because $r > 0$. Substituting these limits,\n\n$$P(\\infty) = \\lim_{T\\to\\infty} \\left[ K e^{-rT} N(-d_2) - S\\, N(-d_1) \\right] = K \\cdot 0 \\cdot 0 - S \\cdot 0 = 0.$$\n\n**Interpretation.** With unlimited time and positive drift, the probability that the put finishes in the money ($S_T < K$) tends to zero, and the discount factor annihilates any fixed strike payment. An infinitely lived European put is therefore worthless. (Contrast with the infinite-maturity call, which is worth $S$: there $S\\,N(d_1) \\to S$ while the discounted strike term vanishes.)",
+  "final_answer": "0",
+  "answer_numeric": 0.0,
+  "sim_result": 0.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/infinite-maturity"
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "dollar-cent-confusion",
+  "name": "Dollar Cent Confusion",
+  "topic": "Brainteaser",
+  "difficulty": 4,
+  "changed": "The spending changed from a nickel (5 cents) to a dime (10 cents), and the final amount changed from twice the check's value to three times the check's value, yielding the new answer $23.71.",
+  "variant_question": "A man went to his local bank to cash a check. When giving his money to the cashier, by mistake, the cashier gave him dollars as cents and cents as dollars. He didn't examine the money and just walked home and spent a dime on some gum. He then found that he possessed exactly three times as much money as the check was worth. He had no money in his pocket before going to the bank. How much was the check for?",
+  "solution": "Let the check be for $x$ dollars and $y$ cents, where $0 \\le x \\le 99$ and $0 \\le y \\le 99$ are integers. In cents, the check's value is $C = 100x + y$, while the amount the cashier mistakenly handed over is $100y + x$.\n\nAfter spending a dime, he has $100y + x - 10$ cents, and this equals three times the check:\n\n$$100y + x - 10 = 3(100x + y)$$\n\nSimplifying:\n\n$$97y = 299x + 10$$\n\nReduce modulo $97$. Since $299 \\equiv 8 \\pmod{97}$, we need $8x + 10 \\equiv 0 \\pmod{97}$, i.e. $8x \\equiv 87 \\pmod{97}$. The inverse of $8$ modulo $97$ is $85$, since $8 \\cdot 85 = 680 = 7 \\cdot 97 + 1$. Hence\n\n$$x \\equiv 85 \\cdot 87 = 7395 \\equiv 23 \\pmod{97}.$$\n\nWith $0 \\le x \\le 99$, the only possibility is $x = 23$ (the next candidate, $120$, is too large). Then\n\n$$y = \\frac{299 \\cdot 23 + 10}{97} = \\frac{6887}{97} = 71,$$\n\nwhich is a valid number of cents.\n\n**Check:** The check was for $2371$ cents ($\\$23.71$). The cashier gave $7123$ cents ($\\$71.23$). After spending $10$ cents he had $7113$ cents $= 3 \\times 2371$ cents, exactly three times the check's value, as required.",
+  "final_answer": "$23.71",
+  "answer_numeric": 23.71,
+  "sim_result": 23.71,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/dollar-cent-confusion"
+}

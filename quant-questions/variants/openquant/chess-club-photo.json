@@ -1,0 +1,14 @@
+{
+  "slug": "chess-club-photo",
+  "name": "Chess Club Photo",
+  "topic": "Discrete Math",
+  "difficulty": 4,
+  "changed": "The number of club members was changed from 11 to 13; the structure (top 3 in the center, everyone else split on the two sides in sequential order) and solution method are unchanged.",
+  "variant_question": "Your school chess club wants to take a picture with a particular arrangement. They want the three highest rated players in the center and everyone else on the two sides to be in a sequential order (either side could be ascending or descending and they don't have to be the same).\n\nAssuming everyone has a unique ranking, how many ways can we arrange the chess club members for the photo if there are $13$ members?",
+  "solution": "Line the $13$ members up in a row. The center positions are the middle three spots, which must be filled by the three highest-rated players; they can appear in any order, giving $3! = 6$ arrangements.\n\nThe remaining $10$ members must be split between the left side (5 spots) and the right side (5 spots). Choose which $5$ go on the left: $\\binom{10}{5} = 252$ ways; the other $5$ automatically go on the right.\n\nOnce the members of a side are chosen, their internal order is forced by the sequential requirement: reading along the side, the ratings must be monotone, so each side has exactly $2$ choices (ascending or descending), independently. That gives $2 \\times 2 = 4$ possibilities for the directions of the two sides.\n\nMultiplying the independent choices:\n$$3! \\times \\binom{10}{5} \\times 2 \\times 2 = 6 \\times 252 \\times 4 = 6048.$$",
+  "final_answer": "6048",
+  "answer_numeric": 6048.0,
+  "sim_result": 6048.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/chess-club-photo"
+}

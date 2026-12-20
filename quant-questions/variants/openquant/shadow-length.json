@@ -1,0 +1,14 @@
+{
+  "slug": "shadow-length",
+  "name": "Shadow Length",
+  "topic": "Discrete Math",
+  "difficulty": 2,
+  "changed": "Person's height changed from 6 ft to 4 ft, walking speed from 40 ft/min to 36 ft/min, the reference distance from 10 ft to 12 ft with shadow from 15 ft to 16 ft, and the query distance from 40 ft to 45 ft.",
+  "variant_question": "A person who is 4 feet tall is walking away from a lamp post at the rate of 36 feet per minute. When the person is 12 feet from the lamp post, his shadow is 16 feet long. Find the rate at which the shadow's length is increasing (in feet per minute) when he is 45 feet from the lamp post.",
+  "solution": "Let $x$ be the person's distance from the lamp post, $s$ the shadow length, and $H$ the height of the lamp post. The tip of the shadow is $x + s$ from the post. By similar triangles (person and post both standing vertical, sharing the same shadow rays):\n\n$$\\frac{s}{4} = \\frac{x+s}{H}$$\n\n**Find $H$.** At $x = 12$, $s = 16$, so $x + s = 28$:\n\n$$\\frac{16}{4} = \\frac{28}{H} \\implies H = 7 \\text{ ft}$$\n\n**Relate $s$ and $x$.** Substituting $H = 7$:\n\n$$\\frac{s}{4} = \\frac{x+s}{7} \\implies 7s = 4x + 4s \\implies 3s = 4x \\implies s = \\frac{4}{3}x$$\n\n**Differentiate** with respect to time $t$:\n\n$$\\frac{ds}{dt} = \\frac{4}{3}\\frac{dx}{dt}$$\n\nSince $\\frac{dx}{dt} = 36$ ft/min:\n\n$$\\frac{ds}{dt} = \\frac{4}{3}(36) = 48 \\text{ ft/min}$$\n\nThe rate is constant — it does not depend on $x$, so the value when he is 45 feet from the post is the same as at any other distance.\n\n$$\\boxed{\\frac{ds}{dt} = 48 \\text{ ft/min}}$$",
+  "final_answer": "48",
+  "answer_numeric": 48.0,
+  "sim_result": 47.99988019235964,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/shadow-length"
+}

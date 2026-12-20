@@ -1,0 +1,14 @@
+{
+  "slug": "the-clumsy-chemist",
+  "name": "The Clumsy Chemist",
+  "topic": "Probability",
+  "difficulty": 2,
+  "changed": "The rod length was changed from 9 inches to 12 inches; the structure (two random breaks, three pieces, average length of the piece with the blue dot) is unchanged.",
+  "variant_question": "In a laboratory, each of a handful of thin 12-inch glass rods had one tip marked with a blue dot and the other with a red. When the laboratory assistant tripped and dropped them onto the concrete floor, many broke into three pieces. For these, what was the average length of the fragment with the blue dot?",
+  "solution": "Let the rod have length $L = 12$ inches. The two break points are independent uniformly random points on the rod; ordering them gives $X_{(1)} < X_{(2)}$. The fragment carrying the blue dot is the end piece, whose length is $X_{(1)}$.\n\nFor two i.i.d. uniform points on $[0, L]$, the expected minimum is\n$$E[X_{(1)}] = \\frac{L}{2+1} = \\frac{L}{3} = 4 \\text{ inches}.$$\n\nEquivalently, a symmetry argument: the two break points split the rod into three pieces whose joint distribution is exchangeable, so no piece is favored. Since the three lengths must sum to $L$, each piece has the same expected length $L/3$. The blue-dot piece is just one particular piece, so its average length is also $L/3$.\n\nThe answer scales linearly with rod length, so with $L = 12$ the average fragment length is $12/3 = 4$ inches.",
+  "final_answer": "4 inches",
+  "answer_numeric": 4.0,
+  "sim_result": 4.001564728437936,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/the-clumsy-chemist"
+}

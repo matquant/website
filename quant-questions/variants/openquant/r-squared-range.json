@@ -1,0 +1,16 @@
+{
+  "slug": "r-squared-range",
+  "name": "R Squared Range",
+  "topic": "Machine Learning",
+  "difficulty": 4,
+  "changed": "Changed the individual R-squared values from (0.15, 0.20) to (0.25, 0.40); everything else (OLS setup, two single regressions, joint regression, requested ratio max/min) is unchanged.",
+  "variant_question": "Using OLS, we regress $y$ onto $X_1$ and find that the model has an $R^2$ of 0.25. We also regress $y$ onto $X_2$ but this time the model has an $R^2$ of 0.4. Let $[\\text{min}, \\text{max}]$ denote the lower and upper-bound of the $R^2$ of a model which regresses $y$ onto $X_1, X_2$. Express your answer as $\\frac{\\text{max}}{\\text{min}}$.",
+  "solution": "**Setup.** Let $R^2_1 = 0.25$ (regressing $y$ on $X_1$) and $R^2_2 = 0.40$ (regressing $y$ on $X_2$). We bound the $R^2$ of the joint regression of $y$ on $X_1, X_2$.\n\n**Lower bound (min).** The joint model nests both single-regressor models: it contains each of them as the special case where the other coefficient equals $0$. OLS minimizes the residual sum of squares over a larger parameter space, so\n$$\\mathrm{RSS}(X_1,X_2) \\le \\min\\{\\mathrm{RSS}(X_1),\\ \\mathrm{RSS}(X_2)\\}.$$\nSince $R^2 = 1 - \\mathrm{RSS}/\\mathrm{TSS}$ and the total sum of squares $\\mathrm{TSS}$ is identical in all three regressions,\n$$R^2 \\ge \\max\\{R^2_1, R^2_2\\} = 0.40.$$\nThis bound is tight: if $X_1$ adds no new direction beyond $X_2$ (e.g. $X_1$ lies in the span of $X_2$), the joint fit coincides with the $X_2$-only fit. Hence $\\text{min} = 0.40$.\n\n**Upper bound (max).** The joint explained variance splits into a part attributed to $X_1$ and a part attributed to $X_2$. This decomposition is exactly additive when the regressors are orthogonal (uncorrelated); when regressors are correlated, part of the explanatory power overlaps and cannot be double counted, which only lowers the joint $R^2$. Therefore\n$$R^2 \\le R^2_1 + R^2_2 = 0.25 + 0.40 = 0.65,$$\nwith equality attained when $X_1 \\perp X_2$. Hence $\\text{max} = 0.65$.\n\n**Ratio.**\n$$\\frac{\\text{max}}{\\text{min}} = \\frac{0.65}{0.40} = \\frac{65}{40} = \\frac{13}{8} = 1.625.$$",
+  "final_answer": "13/8 = 1.625",
+  "answer_numeric": 1.625,
+  "sim_result": 2.4999671147159686,
+  "verified": false,
+  "needs_review": true,
+  "model": "glm-5.4",
+  "original_url": "https://openquant.co/questions/r-squared-range"
+}

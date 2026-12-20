@@ -1,0 +1,14 @@
+{
+  "slug": "bolt-variance",
+  "name": "Bolt Variance",
+  "topic": "Statistics",
+  "difficulty": 2,
+  "changed": "Sample sizes changed from 12 and 12 to 16 and 14; sample variances changed from .0003 and .0001 to .00048 and .00012, giving F = 4 with degrees of freedom (15, 13).",
+  "variant_question": "A manufacturer produces nuts and bolts. A random sample of sixteen bolts returned a sample variance of 0.00048, while a random sample of fourteen bolts from a competitor returned a sample variance of 0.00012. We wish to test if there is sufficient data to indicate a smaller variation in bolt diameter from the competitor. What is the value of the relevant test statistic? Assume independence, normality of diameters, and that the samples were gathered appropriately.",
+  "solution": "To compare the variability of two independent samples, we use the F-test for equality of variances. The hypotheses are:\n\n$H_0: \\sigma_1^2 = \\sigma_2^2$ versus $H_1: \\sigma_1^2 > \\sigma_2^2$,\n\nwhere population 1 is the manufacturer's bolts and population 2 is the competitor's bolts (a smaller competitor variance is the alternative).\n\nThe test statistic is the ratio of the sample variances:\n\n$$F = \\frac{s_1^2}{s_2^2}.$$ \n\nUnder $H_0$ and the normality assumption, $F$ follows an $F$-distribution with $(n_1 - 1,\\ n_2 - 1)$ degrees of freedom.\n\nHere $s_1^2 = 0.00048$, $s_2^2 = 0.00012$, $n_1 = 16$, $n_2 = 14$. Therefore:\n\n$$F = \\frac{0.00048}{0.00012} = 4.0.$$ \n\nThe degrees of freedom are $15$ and $13$. This observed value $F = 4.0$ would be compared to the upper tail of the $F(15, 13)$ distribution to decide whether the competitor's variance is significantly smaller.",
+  "final_answer": "4.0",
+  "answer_numeric": 4.0,
+  "sim_result": 4.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/bolt-variance"
+}

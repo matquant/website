@@ -1,0 +1,13 @@
+{
+  "slug": "move-to-the-north",
+  "name": "Move to the North",
+  "topic": "Brainteaser",
+  "difficulty": 4,
+  "changed": "Each leg of the walk is changed from 1 km to 2 km (2 km south, 2 km east, 2 km north).",
+  "variant_question": "How many points are there on the globe such that if you walk 2 km south, then 2 km east, and then 2 km north, you end up exactly where you started?",
+  "solution": "We need points where South 2 km, East 2 km, North 2 km returns to the start.\n\n**Case 1: North Pole.** Walk 2 km south (any direction is south), then 2 km east along a circle of latitude, then 2 km north — you return to the North Pole. So the North Pole works.\n\n**Case 2: Near the South Pole.** The trick: if after walking south you land on a circle of latitude so small that walking 2 km east wraps around it an integer number of times, the eastward walk is a closed loop, and the final 2 km north retraces your first leg exactly.\n\nLet $n$ be a positive integer. Suppose after the initial 2 km south you stand at distance $r_n$ from the South Pole (measured along the surface) on the circle whose circumference equals $\\frac{2}{n}$ km, so that 2 km east = exactly $n$ full laps:\n\n$$2\\pi r_n = \\frac{2}{n} \\quad\\Longrightarrow\\quad r_n = \\frac{1}{\\pi n}\\ \\text{km}.$$\n\nThe starting point must then be 2 km north of this circle, i.e., at distance\n\n$$R_n = 2 + \\frac{1}{\\pi n}\\ \\text{km}$$\n\nfrom the South Pole (along a meridian). Every point of that circle of latitude is a valid starting point: south 2 km to the small circle, east 2 km wraps it exactly $n$ times, north 2 km returns to the start.\n\n**Verification of completeness.** For a non-polar start, the eastward leg lies on a circle of latitude; returning to the start requires this leg to be a closed loop, i.e., an integer number $n\\ge 1$ of full laps, forcing the latitude radius $r=1/(\\pi n)$ and start radius $R=2+1/(\\pi n)$. This is only possible near the *South* pole (walking south first must decrease radius); near the North Pole there is no such tiny circle 2 km south of a start. Hence the North Pole plus these circles are all solutions.\n\n**Counting.** There is one such circle for each $n = 1, 2, 3, \\dots$, and each circle contains infinitely many points. So the solution set is the North Pole together with infinitely many concentric circles — an infinite (indeed uncountable) set of points.",
+  "final_answer": "Infinitely many points",
+  "verification": "manual",
+  "needs_review": true,
+  "original_url": "https://openquant.co/questions/move-to-the-north"
+}

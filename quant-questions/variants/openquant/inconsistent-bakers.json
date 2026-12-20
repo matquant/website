@@ -1,0 +1,14 @@
+{
+  "slug": "inconsistent-bakers",
+  "name": "Inconsistent Bakers",
+  "topic": "Statistics",
+  "difficulty": 2,
+  "changed": "Number of bakers changed from 25 to 100, and each baker's standard deviation changed from 10 to 25.",
+  "variant_question": "A donut shop has $100$ different bakers, each of whom bake donuts. Each baker's output is independent from the others. It so happens that the standard deviation in donut output for each baker is $25$. What is the standard deviation in the average number of donuts made by a baker?",
+  "solution": "Let $X_i$ denote the donut output of baker $i$, for $i = 1, \\dots, 100$. Each baker has standard deviation $25$, so the variance of each baker's output is $\\mathrm{Var}(X_i) = 25^2 = 625$.\n\nSince the bakers' outputs are independent, the variance of the total output $S = X_1 + \\cdots + X_{100}$ is the sum of the individual variances:\n$$\\mathrm{Var}(S) = 100 \\cdot 625 = 62500,$$\nso the standard deviation of the total output is $\\sqrt{62500} = 250$.\n\nThe average output is $\\bar{X} = S/100$. Scaling a random variable by a constant $c$ scales its standard deviation by $|c|$, so:\n$$\\mathrm{SD}(\\bar{X}) = \\frac{250}{100} = 2.5.$$\n\nEquivalently, for $n$ independent identically distributed random variables, the standard deviation of the sample mean is $\\sigma/\\sqrt{n}$:\n$$\\mathrm{SD}(\\bar{X}) = \\frac{25}{\\sqrt{100}} = \\frac{25}{10} = 2.5.$$",
+  "final_answer": "2.5",
+  "answer_numeric": 2.5,
+  "sim_result": 2.5014150267672868,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/inconsistent-bakers"
+}

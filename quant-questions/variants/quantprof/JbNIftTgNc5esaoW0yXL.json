@@ -1,0 +1,13 @@
+{
+  "name": "Jumping Frog V",
+  "topic": "combinatorics",
+  "difficulty": "4",
+  "changed": "The target point was changed from 10 to 12; the jump rule (each jump must cover more than 1 point) is unchanged.",
+  "variant_question": "A frog begins at point $0$ and must reach point $12$. The frog can only jump more than $1$ point at a time (each jump has size at least $2$). How many unique ways can the frog travel from point $0$ to point $12$?",
+  "solution": "Let $g(n)$ be the number of ways to travel from $0$ to $n$ using jumps of size at least $2$. The last jump into point $n$ can have any size $k \\ge 2$, so\n\n$$g(n) = g(n-2) + g(n-3) + \\cdots + g(0),$$\n\nwith $g(0) = 1$ (one way to already be there) and $g(1) = 0$ (unreachable in one jump).\n\nNotice that $g(n) - g(n-1) = g(n-2)$ for $n \\ge 3$, because $g(n)$ and $g(n-1)$ share all terms except $g(n-2)$. Hence $g$ satisfies the Fibonacci recurrence:\n\n$$g(n) = g(n-1) + g(n-2).$$\n\nComputing from the base values:\n\n$$g(0)=1,\\; g(1)=0,\\; g(2)=1,\\; g(3)=1,\\; g(4)=2,\\; g(5)=3,\\; g(6)=5,\\; g(7)=8,\\; g(8)=13,\\; g(9)=21,\\; g(10)=34,\\; g(11)=55,\\; g(12)=89.$$\n\nFor example, $g(12) = g(11) + g(10) = 55 + 34 = 89$. In general, the number of compositions of $n$ into parts of size at least $2$ equals $F_{n-1}$ (with $F_1 = F_2 = 1$), so for $n = 12$ the count is $F_{11} = 89$.",
+  "final_answer": "89",
+  "answer_numeric": 89.0,
+  "sim_result": 89.0,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/JbNIftTgNc5esaoW0yXL"
+}

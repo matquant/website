@@ -1,0 +1,14 @@
+{
+  "slug": "portfolio-manager",
+  "name": "Portfolio Manager",
+  "topic": "Brainteaser",
+  "difficulty": 3,
+  "changed": "Fund size changed from $75M to $90M and the minimum per asset class changed from $5M to $6M (still 5 asset classes, $1M increments).",
+  "variant_question": "You are the portfolio manager of a fund worth $90 million. Your fund has 5 possible asset classes it can invest in: Equity Options, Commodity Futures, Fixed Income, Event Contracts, and Cryptocurrencies. How many ways can you allocate the $90M across these five asset classes in increments of $1 million such that each asset class receives a minimum of $6 million?",
+  "solution": "This is a classic stars-and-bars problem. Let $x_i$ be the dollar amount (in millions) allocated to asset class $i$. We need integer solutions to\n\n$$x_1 + x_2 + x_3 + x_4 + x_5 = 90, \\qquad x_i \\ge 6.$$\n\nSince each class must get at least $6M, substitute $y_i = x_i - 6$, so each $y_i \\ge 0$. Then\n\n$$y_1 + y_2 + y_3 + y_4 + y_5 = 90 - 5 \\cdot 6 = 60.$$\n\nThe number of nonnegative integer solutions to this equation is given by stars and bars:\n\n$$\\binom{60 + 5 - 1}{5 - 1} = \\binom{64}{4}.$$\n\nComputing:\n\n$$\\binom{64}{4} = \\frac{64 \\cdot 63 \\cdot 62 \\cdot 61}{4 \\cdot 3 \\cdot 2 \\cdot 1} = \\frac{15{,}249{,}024}{24} = 635{,}376.$$\n\nThus there are $635{,}376$ ways to allocate the fund while guaranteeing each asset class at least $6$ million. (For comparison, with no minimum requirement the count would be $\\binom{94}{4} = 3{,}049{,}501$.)",
+  "final_answer": "635,376",
+  "answer_numeric": 635376.0,
+  "sim_result": 635376.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/portfolio-manager"
+}

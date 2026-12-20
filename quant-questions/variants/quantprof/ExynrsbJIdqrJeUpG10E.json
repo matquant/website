@@ -1,0 +1,13 @@
+{
+  "name": "Fill In The Blanks",
+  "topic": "probability",
+  "difficulty": "4",
+  "changed": "The sequence was changed from 1 through 9 to 2 through 11 (eight blanks instead of the same structure, different numbers); the total 2+3+...+11 = 65 remains odd, so the parity argument of the original still applies.",
+  "variant_question": "Consider the sequence $2 \\_ 3 \\_ 4 \\_ 5 \\_ 6 \\_ 7 \\_ 8 \\_ 9 \\_ 10 \\_ 11$, where each blank can be filled with either a $+$ or a $-$ with equal probability ($\\frac{1}{2}$). What is the probability that the final result, after performing all the operations, equals $0$?",
+  "solution": "Write the result as\n$$S = 2 + \\sum_{k=3}^{11} \\varepsilon_k k, \\qquad \\varepsilon_k \\in \\{+1, -1\\}.$$\nThe sum of all the numbers is\n$$T = 2 + 3 + \\cdots + 11 = \\frac{11 \\cdot 12}{2} - 1 = 65,$$ which is **odd**.\nChanging the sign in front of any term $k$ changes the value of $S$ by $\\pm 2k$, an even number. Therefore $S$ always has the same parity as $T$: regardless of how the blanks are filled,\n$$S \\equiv 65 \\equiv 1 \\pmod{2},$$ so $S$ is odd for every one of the $2^8$ equally likely fillings.\nEquivalently, $S = 0$ would require choosing a subset of $\\{3, 4, \\ldots, 11\\}$ whose members get a minus sign and whose sum is $\\frac{65}{2} = 32.5$, which is impossible since subset sums are integers.\nSince $0$ is even, it can never occur. Hence no assignment of signs produces $0$, and the probability is $0$.",
+  "final_answer": "0",
+  "answer_numeric": 0.0,
+  "sim_result": 0.0,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/ExynrsbJIdqrJeUpG10E"
+}

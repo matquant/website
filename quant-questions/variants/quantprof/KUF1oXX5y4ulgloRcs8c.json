@@ -1,0 +1,13 @@
+{
+  "name": "Bulbs In A Grid",
+  "topic": "probability",
+  "difficulty": "5",
+  "changed": "The grid size was changed from 3×3 (9 bulbs) to 3×4 (12 bulbs); each bulb is still on independently with probability 1/2.",
+  "variant_question": "Consider a $3 \\times 4$ grid of light bulbs, where each bulb is independently turned on with probability $\\frac{1}{2}$. Calculate the probability that no two adjacent bulbs (sharing a common side) are turned on simultaneously. Enter your answer rounded to 5 decimal places.",
+  "solution": "Each of the $2^{12}$ on/off patterns is equally likely, so\n$$P = \\frac{\\#\\{\\text{subsets with no two side-adjacent on-cells}\\}}{2^{12}}.$$\n\nCount independent sets column by column (transfer matrix). A single column (3 cells) admits only masks without vertically adjacent bits: $000, 001, 010, 100, 101$ — five states. Adjacent columns are compatible iff their masks share no bit.\n\nLet $v_j(s)$ be the number of ways to fill the first $j$ columns with column $j$ in state $s$. Initialize $v_1(s)=1$ and update via $v_{j+1}(s) = \\sum_{t:\\, t\\,\\&\\,s=0} v_j(t)$:\n\n- $v_2 = (5, 3, 4, 3, 2)$, total $17$.\n- $v_3 = (17, 12, 13, 12, 9)$, total $63$.\n- $v_4 = (63, 42, 50, 42, 30)$, total $227$.\n\nSo there are $227$ valid patterns, and\n$$P = \\frac{227}{4096} = 0.0554199\\ldots \\approx 0.05542.$$\n\n(Sanity check: the same recurrence gives $5, 17, 63$ for $3\\times1,2,3$ grids, reproducing the classic $3\\times3$ answer $63/512$.)",
+  "final_answer": "227/4096 ≈ 0.05542",
+  "answer_numeric": 0.05542,
+  "sim_result": 0.05542,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/KUF1oXX5y4ulgloRcs8c"
+}

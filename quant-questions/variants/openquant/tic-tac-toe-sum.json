@@ -1,0 +1,14 @@
+{
+  "slug": "tic-tac-toe-sum",
+  "name": "Tic-Tac-Toe Sum",
+  "topic": "Probability",
+  "difficulty": 4,
+  "changed": "The permuted integers were changed from 1–9 to 2–10, flipping the parity counts: now 5 even numbers (2,4,6,8,10) and 4 odd numbers (3,5,7,9) instead of 5 odd and 4 even.",
+  "variant_question": "There is a tic-tac-toe grid in front of you. You permute the integers 2 through 10 to the 9 squares in the grid uniformly at random. Find the probability that the sum of each row and each column is odd.",
+  "solution": "Classify each entry by parity. Among $2,3,\\dots,10$ there are exactly $4$ odd numbers ($3,5,7,9$) and $5$ even numbers ($2,4,6,8,10$).\n\nKey fact: even entries never affect parity, so a row (or column) sum is odd if and only if that row (or column) contains an **odd** number of odd entries, i.e. $1$ or $3$ of them.\n\nSuppose all three row sums are odd, and let $r_1, r_2, r_3$ be the number of odd entries in each row. Then each $r_i \\in \\{1,3\\}$ is odd. The total number of odd entries in the grid is\n$$r_1 + r_2 + r_3,$$\nwhich is a sum of three odd integers and therefore **odd**. But the grid contains exactly $4$ odd entries — an even number. This is a contradiction.\n\nHence no arrangement of $2,\\dots,10$ can make all three row sums odd; the identical argument applies to the columns. The favorable event is empty: counting in the style of the standard solution, the number of valid $0$-$1$ patterns for the positions of the odd numbers is $0$, so the favorable count is\n$$0 \\cdot 4! \\cdot 5! = 0$$\nout of $9!$ equally likely permutations. The probability is $0$, regardless of the randomness.",
+  "final_answer": "0",
+  "answer_numeric": 0.0,
+  "sim_result": 0.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/tic-tac-toe-sum"
+}

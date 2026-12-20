@@ -1,0 +1,14 @@
+{
+  "slug": "will-it-stand",
+  "name": "Will It Stand",
+  "topic": "Probability",
+  "difficulty": 7,
+  "changed": "The number of legs was changed from three to four, on the same circular table.",
+  "variant_question": "Four legs are positioned uniformly and independently on the perimeter of a circular table. What is the probability the table will stand?",
+  "solution": "Parameterize each leg's position by its angle $\\theta_i \\in [0, 2\\pi)$, i.i.d. uniform. The table stands exactly when the center of the circle lies inside the convex hull of the four contact points, which for points on a circle occurs exactly when the four points are **not** all contained in some semicircle.\n\nFor each leg $i$, define the event $E_i$: the other three legs all lie in the clockwise open semicircle of length $\\pi$ starting at leg $i$. Given leg $i$'s position, each other leg independently falls in that semicircle with probability $1/2$, so $P(E_i) = (1/2)^3 = 1/8$.\n\nThe events $E_i$ are mutually exclusive: if $E_i$ holds, then $\\theta_j - \\theta_i \\in (0,\\pi) \\pmod{2\\pi}$ for all $j \\neq i$, so leg $i$ cannot lie in the clockwise semicircle starting at any other leg. Conversely, if all four points fit in some semicircle, take a containing arc of minimal length; its clockwise endpoint is a leg, and all other legs lie within $\\pi$ clockwise of it, so exactly one event $E_i$ occurs. (Ties, e.g. antipodal pairs, have probability $0$.)\n\nTherefore\n$$P(\\text{all in a semicircle}) = \\sum_{i=1}^{4} P(E_i) = 4 \\cdot \\frac{1}{8} = \\frac{1}{2},$$\nand the table stands precisely in the complement:\n$$P(\\text{stand}) = 1 - \\frac{1}{2} = \\frac{1}{2}.$$\n\n(Consistency check: with three legs the same argument gives $1 - 3\\cdot\\frac{1}{4} = \\frac{1}{4}$, matching the classic result.)",
+  "final_answer": "1/2",
+  "answer_numeric": 0.5,
+  "sim_result": 0.500652,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/will-it-stand"
+}

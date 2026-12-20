@@ -1,0 +1,14 @@
+{
+  "slug": "same-birthday",
+  "name": "Same Birthday",
+  "topic": "Probability",
+  "difficulty": 2,
+  "changed": "Replaced the 365-day year with a 100-day year on an imaginary planet and fixed N = 10 people, so the problem asks for numerical probabilities instead of formulas in N.",
+  "variant_question": "On a planet where a year has exactly 100 days, all birthdays are equally likely and independent. (a) If 10 people are in a room, what is the probability that at least two of them share a birthday? (b) What is the probability that at least one of the 10 people has the same birthday as you?",
+  "solution": "**Setup.** Model birthdays as independent uniform draws from $D = 100$ equally likely days.\n\n**(a) At least two of $N=10$ share a birthday.** Compute the complement: all 10 birthdays are distinct. The first person takes any day; the second must avoid 1 day, the third must avoid 2 days, and so on, so\n\n$$P(\\text{all distinct}) = \\frac{100}{100}\\cdot\\frac{99}{100}\\cdot\\frac{98}{100}\\cdots\\frac{91}{100} = \\frac{99\\cdot 98\\cdots 91}{100^{10}} = \\frac{99!}{90!\\,100^{10}} \\approx 0.62816.$$\n\nTherefore\n\n$$P(\\text{at least one match}) = 1 - \\frac{99!}{90!\\,100^{10}} \\approx 1 - 0.62816 = 0.37184.$$\n\n**(b) Someone shares your birthday.** Your birthday is one fixed day. Each of the 10 people independently misses it with probability $99/100$, so\n\n$$P(\\text{some match with you}) = 1 - \\left(\\frac{99}{100}\\right)^{10} \\approx 1 - 0.90438 = 0.09562.$$\n\n**Why (a) $\\gg$ (b).** In (a) there are $\\binom{10}{2} = 45$ pairs that could collide, while in (b) only 10 people compete against your single fixed day, so a match is far rarer.",
+  "final_answer": "(a) $1 - \\frac{99!}{90!\\,100^{10}} \\approx 0.3718$;  (b) $1 - 0.99^{10} \\approx 0.0956$",
+  "answer_numeric": 0.0956,
+  "sim_result": 0.09568,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/same-birthday"
+}

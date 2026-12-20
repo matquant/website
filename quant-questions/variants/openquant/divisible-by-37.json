@@ -1,0 +1,14 @@
+{
+  "slug": "divisible-by-37",
+  "name": "Divisible by 37",
+  "topic": "Brainteaser",
+  "difficulty": 5,
+  "changed": "The two-digit prefix and the divisor were both changed from 37 to 27 (the trick still works since $999 = 27 \\times 37$, so $10^3 \\equiv 1 \\pmod{27}$). The count changes from 28 to 38.",
+  "variant_question": "Let $x$ be a 5 digit integer in the form $27abc$ such that $27abc$, $27bca$, and $27cab$ are all divisible by 27. How many possible values of $x$ are there?",
+  "solution": "Let $\\overline{abc} = 100a + 10b + c$ denote the number formed by the last three digits. Since $10^3 = 1000 \\equiv 1 \\pmod{27}$ (as $999 = 27 \\cdot 37$), we get $10^4 \\equiv 10 \\pmod{27}$. Therefore\n\n$$27abc = 2\\cdot 10^4 + 7\\cdot 10^3 + 100a + 10b + c \\equiv 20 + 7 + 100a + 10b + c = 27 + \\overline{abc} \\equiv \\overline{abc} \\pmod{27}.$$\n\nNext, rotating the digits multiplies the value by 10 modulo 27:\n\n$$10\\,\\overline{abc} = 1000a + 100b + 10c \\equiv a + 100b + 10c = \\overline{bca} \\pmod{27},$$\n\nso $27bca \\equiv \\overline{bca} \\equiv 10\\,\\overline{abc} \\pmod{27}$, and similarly $27cab \\equiv \\overline{cab} \\equiv 100\\,\\overline{abc} \\pmod{27}$.\n\nThus if $27 \\mid \\overline{abc}$, then automatically $27$ divides $\\overline{bca}$ and $\\overline{cab}$ as well (they are multiples of $\\overline{abc}$ mod 27), so all three five-digit numbers are divisible by 27. Conversely, if all three are divisible by 27, then in particular $27 \\mid \\overline{abc}$. So the condition is exactly $27 \\mid \\overline{abc}$.\n\nThe digits $a, b, c$ each range over $\\{0, 1, \\dots, 9\\}$, and $a$ may equal 0 since it is an interior digit of the 5-digit number $x$. Hence $\\overline{abc}$ can be any integer from $0$ to $999$. The multiples of 27 in this range are\n\n$$0, 27, 54, \\dots, 999,$$\n\nand since $999 = 37 \\cdot 27$, there are $37 + 1 = 38$ of them. Each choice gives a distinct value $x = 27000 + \\overline{abc}$, so there are $38$ possible values of $x$.",
+  "final_answer": "38",
+  "answer_numeric": 38.0,
+  "sim_result": 38.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/divisible-by-37"
+}

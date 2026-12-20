@@ -1,0 +1,16 @@
+{
+  "slug": "coin-bundle",
+  "name": "Coin Bundle",
+  "topic": "Brainteaser",
+  "difficulty": 3,
+  "variant_question": "You are given a pile of 101 coins. You may arrange these coins into however many stacks you want and you may put as many coins into each stack as you would like. Your payout is the product of the number of coins among all of the stacks. The optimal arrangement gives a payout of $a \\cdot b^c$, where $a$ and $b$ are relatively prime. Find $a$, $b$, and $c$.",
+  "solution": "We wish to split 101 into positive integers with maximum product. First, no part should be 1: replacing a part equal to 1 and another part $m$ by a single part $m+1$ multiplies the product by $\frac{m+1}{m} > 1$. Also no part should exceed 4: if some part is $m \\ge 5$, splitting it into parts $3$ and $m-3$ changes the product by a factor of $\\frac{3(m-3)}{m}$, and $3m - 9 > m$ exactly when $m > 4.5$, so the product strictly increases. Hence an optimal arrangement uses only parts 2, 3, and 4. Note $4 = 2+2$ with $2\\cdot 2 = 4$, so parts of size 4 may be replaced by two 2s without changing the product; we may assume parts are only 2s and 3s. Now three 2s sum to 6 with product 8, while two 3s sum to 6 with product 9, so at most two 2s should be used; equivalently, we should use as many 3s as possible. Since $101 = 3 \\cdot 33 + 2$, we take thirty-three 3s and one 2. (A remainder of 1 would be fixed by replacing $3+1$ with $2+2$.) The maximal payout is $2 \\cdot 3^{33}$. Here $a = 2$, $b = 3$ are relatively prime, and $c = 33$.",
+  "final_answer": "a = 2, b = 3, c = 33 (optimal payout 2·3^33)",
+  "answer_numeric": 33.0,
+  "sim_result": 16.0,
+  "verified": false,
+  "verification": "manual",
+  "needs_review": false,
+  "model": "glm-5.4",
+  "original_url": "https://openquant.co/questions/coin-bundle"
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "how-many-heads",
+  "name": "How Many Heads",
+  "topic": "Probability",
+  "difficulty": 5,
+  "changed": "Coin head probabilities changed from 1/3, 2/3, 1 to 1/4, 3/4, 1; number of additional flips changed from 12 to 16 (still two initial flips, both heads).",
+  "variant_question": "There are three coins in a hat. One has probability $\\frac14$ of landing heads, another has probability $\\frac34$ of heads, and the last coin always lands on heads. I take one out and flip it twice, getting heads both times. If I flip this coin sixteen more times, how many heads do you expect among those sixteen flips?",
+  "solution": "Each coin is initially equally likely. Given two heads, the likelihoods are $\\left(\\frac14\\right)^2 = \\frac{1}{16}$, $\\left(\\frac34\\right)^2 = \\frac{9}{16}$, and $1^2 = \\frac{16}{16}$. By Bayes' rule, the posterior probabilities are proportional to $1, 9, 16$, which sum to $26$. So the chosen coin is the $\\frac14$-coin with probability $\\frac{1}{26}$, the $\\frac34$-coin with probability $\\frac{9}{26}$, and the certain-heads coin with probability $\\frac{16}{26}$.\n\nThe expected number of heads on a single further flip is\n\n$$\\frac{1}{26}\\cdot\\frac14 + \\frac{9}{26}\\cdot\\frac34 + \\frac{16}{26}\\cdot 1 = \\frac{1}{104} + \\frac{27}{104} + \\frac{64}{104} = \\frac{92}{104} = \\frac{23}{26}.$$\n\nBy linearity of expectation, over the sixteen remaining flips the expected number of heads is\n\n$$16 \\cdot \\frac{23}{26} = \\frac{368}{26} = \\frac{184}{13} \\approx 14.15.$$\n\nThe heavy likelihood of two heads under the sure-coin hypothesis pulls most posterior weight onto it, so the expected heads per flip ($\\approx 0.885$) is close to 1.",
+  "final_answer": "184/13",
+  "answer_numeric": 14.153846153846153,
+  "sim_result": 14.153846153846153,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/how-many-heads"
+}

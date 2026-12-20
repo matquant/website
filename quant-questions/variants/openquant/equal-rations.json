@@ -1,0 +1,14 @@
+{
+  "slug": "equal-rations",
+  "name": "Equal Rations",
+  "topic": "Brainteaser",
+  "difficulty": 2,
+  "changed": "Bushels changed from 5 and 3 to 6 and 4, and Michael's payment changed from $8 to $15.",
+  "variant_question": "Josiah, Charles, and Michael live together in a cottage and share everything equally. Today, Josiah has brought home six bushels of wheat, Charles has brought home four bushels of wheat, and Michael has brought home none. To compensate, Michael gives \\$15 instead for Josiah and Charles to share. How much more money did Josiah receive than Charles?",
+  "solution": "The total wheat brought home is $6 + 4 = 10$ bushels. Since the three roommates share everything equally, each is entitled to $\\frac{10}{3}$ bushels.\n\nCount each person's net contribution (bushels provided minus bushels consumed):\n\n- Josiah contributed $6 - \\frac{10}{3} = \\frac{18}{3} - \\frac{10}{3} = \\frac{8}{3}$ bushels.\n- Charles contributed $4 - \\frac{10}{3} = \\frac{12}{3} - \\frac{10}{3} = \\frac{2}{3}$ bushels.\n- Michael contributed $0 - \\frac{10}{3} = -\\frac{10}{3}$ bushels, i.e., he consumed $\\frac{10}{3}$ bushels he never provided.\n\nSo Josiah and Charles together supplied exactly the wheat Michael consumed ($\\frac{8}{3} + \\frac{2}{3} = \\frac{10}{3}$), and they did so in the ratio\n\n$$\\frac{8}{3} : \\frac{2}{3} = 4 : 1.$$\n\nTherefore Michael's $\\$15$ payment should be divided in that same ratio. Josiah receives\n\n$$\\frac{4}{4+1} \\cdot 15 = \\$12,$$\n\nand Charles receives\n\n$$\\frac{1}{4+1} \\cdot 15 = \\$3.$$\n\nCheck: $12 + 3 = 15$, and the split ratio $12 : 3 = 4 : 1$ matches the wheat contributions.\n\nThe difference between what Josiah and Charles receive is\n\n$$12 - 3 = \\$9.$$",
+  "final_answer": "$9",
+  "answer_numeric": 9.0,
+  "sim_result": 9.000000000000002,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/equal-rations"
+}

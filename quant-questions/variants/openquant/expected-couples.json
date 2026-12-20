@@ -1,0 +1,14 @@
+{
+  "slug": "expected-couples",
+  "name": "Expected Couples",
+  "topic": "Probability",
+  "difficulty": 3,
+  "changed": "Changed four married couples (8 people) to five married couples (10 people) around the round table.",
+  "variant_question": "Ten people from five married couples are randomly assigned to seats around a round table. What is the expected number of couples that are seated next to each other?",
+  "solution": "Let $X_i$ be the indicator random variable that equals $1$ if couple $i$ sits in adjacent seats and $0$ otherwise, for $i = 1, \\dots, 5$. Then the total number of adjacent couples is $X = X_1 + \\cdots + X_5$, and by linearity of expectation,\n\n$$E[X] = \\sum_{i=1}^{5} E[X_i] = \\sum_{i=1}^{5} P(\\text{couple } i \\text{ is adjacent}).$$\n\nTo compute the probability for a fixed couple, consider one member of the couple. Fix their seat; the table's rotational symmetry means we may place them anywhere. The spouse is then equally likely to occupy any of the remaining $9$ seats. Exactly $2$ of these $9$ seats are adjacent to the fixed seat (one on each side), so\n\n$$P(\\text{couple } i \\text{ adjacent}) = \\frac{2}{9}.$$\n\nTherefore,\n\n$$E[X] = 5 \\cdot \\frac{2}{9} = \\frac{10}{9}.$$\n\nNote that the couples' placements are not independent, but linearity of expectation does not require independence, so the computation is valid regardless.",
+  "final_answer": "10/9",
+  "answer_numeric": 1.1111111111111112,
+  "sim_result": 1.113545,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/expected-couples"
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "linear-regression-mle",
+  "name": "Linear Regression MLE",
+  "topic": "Machine Learning",
+  "difficulty": 9,
+  "changed": "Replaced the abstract derivation prompt with a concrete instance: a 1-D no-intercept Gaussian model $y_i = \\theta x_i + \\epsilon_i$, $\\epsilon_i \\sim \\mathcal{N}(0,\\sigma^2)$, on the three points (1,2), (2,3), (3,5). The solution method (log-likelihood to normal equations) is unchanged, but the solver must also evaluate the exact numeric MLE.",
+  "variant_question": "Consider the linear regression setting in which you are given a training set $\\mathcal{D} := \\{(x_1,y_1), \\dots, (x_N,y_N)\\}$ where $y_i$ and $y_j$ are conditionally independent given $x_i, x_j$. Suppose the model is $y_i = \\theta x_i + \\epsilon_i$ with i.i.d. noise $\\epsilon_i \\sim \\mathcal{N}(0, \\sigma^2)$, and the data are $(1,2), (2,3), (3,5)$. As before, $\\theta_{MLE} \\in \\arg\\max_{\\theta} p(\\mathcal{Y} \\mid \\mathcal{X}, \\theta)$. Derive the closed-form solution for $\\theta_{MLE}$ (normal equations) and compute its exact value.\n\n_**Hint**: Instead of maximizing the likelihood directly, think about how the log transformation simplifies this derivation._",
+  "solution": "### Step 1: Likelihood\nBy conditional independence and Gaussian noise,\n$$p(\\mathcal{Y} \\mid \\mathcal{X}, \\theta) = \\prod_{i=1}^{3} \\mathcal{N}(y_i;\\ \\theta x_i, \\sigma^2).$$\n\n### Step 2: Log transform\nTaking logs, constants drop out:\n$$\\log p = -\\frac{1}{2\\sigma^2}\\sum_{i=1}^{3}(y_i - \\theta x_i)^2 + C,$$\nso maximizing the log-likelihood is equivalent to minimizing $\\sum_i (y_i - \\theta x_i)^2$.\n\n### Step 3: Closed form (normal equations)\nSet the gradient to zero:\n$$-2\\sum_i x_i (y_i - \\theta x_i) = 0 \\quad\\Rightarrow\\quad \\theta_{MLE} = \\frac{\\sum_i x_i y_i}{\\sum_i x_i^2},$$\nwhich is the scalar version of $\\theta = (X^\\top X)^{-1}X^\\top y$.\n\n### Step 4: Evaluate on the data\n$$\\sum_i x_i y_i = 1\\cdot 2 + 2\\cdot 3 + 3\\cdot 5 = 23, \\qquad \\sum_i x_i^2 = 1 + 4 + 9 = 14.$$\n\nTherefore $\\theta_{MLE} = 23/14 \\approx 1.643$.",
+  "final_answer": "23/14",
+  "answer_numeric": 1.6428571428571428,
+  "sim_result": 1.6428571428571428,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/linear-regression-mle"
+}

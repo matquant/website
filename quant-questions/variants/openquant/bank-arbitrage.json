@@ -1,0 +1,14 @@
+{
+  "slug": "bank-arbitrage",
+  "name": "Bank Arbitrage",
+  "topic": "Finance",
+  "difficulty": 2,
+  "changed": "Bond rate changed from 5% to 8%, bank rate from 3% to 4%, horizon from 11 years to 10 years, and initial capital from $200 to $500.",
+  "variant_question": "You have a bond and bank account that pay 8% and 4% compounded annually. You are allowed to buy or borrow the bond (needing to repay it back later). Similarly, you are able to borrow money from the bank (needing to pay the principal and interest at the end) or deposit money into the bank. There is an arbitrage opportunity. How much profit will you receive at the end of 10 years if you have $500 total?",
+  "solution": "**Setup.** The bond grows at $r_B = 8\\%$ per year and the bank account at $r_b = 4\\%$, both compounded annually. The horizon is $T = 10$ years and you start with $P = \\$500$.\n\n**Arbitrage.** The bank account represents the risk-free way of holding money, so the benchmark for \"doing nothing clever\" is depositing the $\\$500$ at $4\\%$. Since the bond yields strictly more than the funding rate, the arbitrage is to put your money in the bond rather than the bank (equivalently, one can borrow at $4\\%$ and invest at $8\\%$, since every borrowed dollar earns $1.08^{10} - 1.04^{10} > 0$). The locked-in excess profit over the bank alternative, using your $\\$500$ of capital, is\n\n$$\\Pi = P\\left[(1+r_B)^T - (1+r_b)^T\\right] = 500\\left(1.08^{10} - 1.04^{10}\\right).$$\n\n**Computation.**\n\n$$1.08^{10} \\approx 2.158925, \\qquad 1.04^{10} \\approx 1.480244.$$\n\nTheir difference is\n\n$$2.158925 - 1.480244 = 0.678681.$$\n\nTherefore\n\n$$\\Pi = 500 \\times 0.678681 \\approx 339.34.$$\n\nSo investing the $\\$500$ in the bond beats the bank deposit by about $\\$339.34$ after 10 years (the bond position is worth about $\\$1{,}079.46$ versus $\\$740.12$ in the bank).",
+  "final_answer": "≈ $339.34",
+  "answer_numeric": 339.34,
+  "sim_result": 339.3403561772219,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/bank-arbitrage"
+}

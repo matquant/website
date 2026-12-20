@@ -1,0 +1,14 @@
+{
+  "slug": "first-steps",
+  "name": "First Steps",
+  "topic": "Probability",
+  "difficulty": 8,
+  "changed": "Probabilities changed: forward step 0.15, stand still 0.55, step back 0.30 (at couch: forward 0.15, stay 0.85).",
+  "variant_question": "A baby is learning to walk with the assistance of its living room couch. The baby starts at the couch and at each given time the baby will make a decision. It will either take a brave step forward, stand in place not knowing what to do, or fearfully take a step back towards the couch with probabilities $0.15$, $0.55$, and $0.30$ respectively. The baby will never go behind the couch (so when at the couch the baby has probability $0.15$ of moving forward and probability $0.85$ of staying at the couch). If you were to observe this baby for an extremely long amount of time, what proportion of the time would the baby be at the couch?",
+  "solution": "Let $\\pi_0$ denote the long-run fraction of time the baby spends at the couch, and $\\pi_k$ the fraction of time spent $k$ steps away from the couch. In steady state, the expected rate of transitions out of the couch toward step 1 must equal the rate of transitions from step 1 back to the couch:\n\n$$\\pi_0 (0.15) = \\pi_1 (0.30) \\implies \\pi_1 = \\tfrac{1}{2}\\pi_0.$$\n\nThe same balance argument applies between consecutive states: for each $k \\ge 1$, the rate of moves from state $k$ to $k+1$ equals the rate of moves from $k+1$ back to $k$:\n\n$$\\pi_k (0.15) = \\pi_{k+1} (0.30) \\implies \\pi_{k+1} = \\tfrac{1}{2}\\pi_k.$$\n\nHence the stationary distribution is geometric:\n\n$$\\pi_k = \\left(\\tfrac{0.15}{0.30}\\right)^k \\pi_0 = \\left(\\tfrac{1}{2}\\right)^k \\pi_0.$$\n\nNormalizing over all states:\n\n$$1 = \\sum_{k=0}^{\\infty} \\pi_k = \\pi_0 \\sum_{k=0}^{\\infty} \\left(\\tfrac{1}{2}\\right)^k = \\frac{\\pi_0}{1 - \\tfrac{1}{2}} = 2\\pi_0,$$\n\nso $\\pi_0 = \\tfrac{1}{2}$. (The condition $0.15 < 0.30$ guarantees the geometric series converges, so the baby drifts back toward the couch and a stationary distribution exists.)",
+  "final_answer": "1/2",
+  "answer_numeric": 0.5,
+  "sim_result": 0.5001866666666667,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/first-steps"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Hard Grid Arrangement",
+  "topic": "combinatorics",
+  "difficulty": "8",
+  "changed": "Changed the grid size from n = 10 to n = 8 (still an n x n binary grid with every 2x2 sub-grid summing to 2).",
+  "variant_question": "Consider an $8 \\times 8$ grid where each cell can be filled with either 0 or 1. How many such arrangements are there such that the sum of the cells in every $2 \\times 2$ sub-grid is equal to 2? Express your answer as a closed-form formula in terms of $n$, then evaluate it for $n = 8$.",
+  "solution": "Let the rows be binary vectors $r_1, \\dots, r_n$. For two consecutive rows $r, s$, define $t_j = r_j + s_j \\in \\{0,1,2\\}$. The requirement that every $2 \\times 2$ block sums to 2 says $t_j + t_{j+1} = 2$ for all $j$, i.e. $t_{j+1} = 2 - t_j$. Hence either:\n\n- all $t_j = 1$, meaning $s = \\bar r$ (the bitwise complement), or\n- $t$ alternates $0, 2, 0, 2, \\dots$, which forces $r = s$ to be an alternating pattern $0101\\cdots$ or $1010\\cdots$.\n\n**Case 1: some row is not alternating.** Each of its neighbors must be its complement, which is also non-alternating, so the whole grid alternates between a row and its complement. The first row is free among the $2^n - 2$ non-alternating rows, giving $2^n - 2$ grids.\n\n**Case 2: every row is alternating,** equal to $p = 0101\\cdots$ or $\\bar p$. Any succession of such rows works, since $s = r$ or $s = \\bar r$ both satisfy the condition: $2^n$ grids.\n\nThe cases are disjoint (Case 1 contains a non-alternating row), so the total is\n\n$$2^n - 2 + 2^n = 2^{n+1} - 2.$$\n\nSanity check: for $n = 2$ this gives $6 = \\binom{4}{2}$, the number of $2 \\times 2$ binary grids with sum 2, as expected.\n\nFor $n = 8$: $2^{9} - 2 = 512 - 2 = 510$.",
+  "final_answer": "510",
+  "answer_numeric": 510.0,
+  "sim_result": 510.0,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/YEnNX7eZV5DaXNmSPz4P"
+}

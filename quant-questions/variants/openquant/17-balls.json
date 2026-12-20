@@ -1,0 +1,14 @@
+{
+  "slug": "17-balls",
+  "name": "17 Balls",
+  "topic": "Brainteaser",
+  "difficulty": 2,
+  "changed": "The number of beans changed from 18 to 40 (the minimum number of weighings becomes 4 instead of 3).",
+  "variant_question": "There are 40 beans, 39 of which are identical and one is heavier. What is the minimum number of weighings using a balance scale to guarantee finding the heavier bean?",
+  "solution": "Each weighing on a balance scale has three possible outcomes: left pan heavier, right pan heavier, or balanced. Therefore $k$ weighings can distinguish at most $3^k$ scenarios, so we need $3^k \\ge 40$.\n\nSince $3^3 = 27 < 40 \\le 81 = 3^4$, at least 4 weighings are necessary.\n\nFour weighings suffice. Strategy: repeatedly split the candidate beans into three groups as evenly as possible and place two of the groups on the scale.\n\n- Weighing 1: split $40 = 13 + 13 + 14$. Weigh $13$ vs $13$. If they balance, the heavy bean is among the $14$; otherwise it is in the heavier group of $13$.\n- Weighing 2: split the candidate group as $4 + 4 + 5$ or $4 + 4 + 6$. Weigh $4$ vs $4$, leaving a candidate pool of at most $6$.\n- Weighing 3: split the pool as evenly as possible into thirds (at most $2+2+2$ or $2+2+1$). Weigh two equal groups; the pool shrinks to at most $2$.\n- Weighing 4: weigh the remaining two beans one against one (or against a known-good bean if only one suspect plus known-good beans remain). The heavier bean is identified.\n\nEvery step keeps the number of suspects within the $3^{\\text{remaining weighings}}$ bound, so the process always terminates in 4 weighings, and the information-theoretic bound shows 3 is impossible.",
+  "final_answer": "4",
+  "answer_numeric": 4.0,
+  "sim_result": 4.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/17-balls"
+}

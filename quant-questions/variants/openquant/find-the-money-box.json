@@ -1,0 +1,14 @@
+{
+  "slug": "find-the-money-box",
+  "name": "Find the Money Box",
+  "topic": "Probability",
+  "difficulty": 3,
+  "changed": "Changed 5 boxes with $150 to 7 boxes with $280 total prize.",
+  "variant_question": "There are seven boxes: one with $280, the rest are empty. At any time, you may pay $X$ dollars to open one of the boxes and keep the contents. Assuming you continue paying until you find the box with the money, what is the value $X$ (in dollars) that makes the game fair?",
+  "solution": "Let the position of the prize box among the seven boxes be uniformly distributed on $\\{1,\\dots,7\\}$, since each box is equally likely to contain the money. If the prize is in position $k$, you pay to open boxes until you reach it, so you open exactly $k$ boxes and pay $kX$ dollars total.\n\nThe expected number of boxes opened is\n$$\\mathbb{E}[k] = \\frac{1+2+3+4+5+6+7}{7} = \\frac{28}{7} = 4.$$\n\nEquivalently, opening boxes in random order without replacement, the expected position of the prize in a random permutation of 7 items is $\\frac{7+1}{2} = 4$.\n\nYour expected payoff equals the guaranteed prize of $280$ (you will find it with certainty), and your expected cost is $4X$. The game is fair when expected cost equals expected gain:\n$$4X = 280 \\quad\\Longrightarrow\\quad X = 70.$$\n\nSo paying $\\$70$ per box opening makes the game fair.",
+  "final_answer": "70",
+  "answer_numeric": 70.0,
+  "sim_result": 70.05026106231222,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/find-the-money-box"
+}

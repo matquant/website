@@ -1,0 +1,13 @@
+{
+  "name": "Moving The Piece I",
+  "topic": "brainteasers",
+  "difficulty": "7",
+  "changed": "Grid dimensions changed from 183 rows × 181 columns to 201 rows × 199 columns (both still odd, preserving the parity structure and the pairing-strategy solution method).",
+  "variant_question": "Given a grid with 201 rows and 199 columns, Alice and Bob take turns moving a piece to an adjacent square (diagonally connected squares are also considered adjacent). Once a square is visited, it cannot be visited again. The piece starts on the top-left square, which cannot be revisited either. The loser is the player that does not have a legal move to make. If Alice goes first, which player has a winning strategy? Enter 1 for Alice and 2 for Bob.",
+  "solution": "Bob (the second player) wins via a pairing strategy. Every pair of orthogonally adjacent squares is a legal king move apart, so partners are always reachable.\n\nPair up all squares except the starting square $(1,1)$:\n\n- **Row 1:** pair $(1,2)$–$(1,3)$, $(1,4)$–$(1,5)$, $\\dots$, $(1,198)$–$(1,199)$ — $99$ horizontal pairs covering the $198$ remaining squares of the top row.\n- **Rows 2 through 201:** in each of the $199$ columns, pair vertically $(2,j)$–$(3,j)$, $(4,j)$–$(5,j)$, $\\dots$, $(200,j)$–$(201,j)$ — $100$ pairs per column, $19900$ vertical pairs total.\n\nThese $9999$ pairs cover exactly $201\\cdot 199 - 1 = 39998$ squares, i.e., every square except the start, and each pair consists of adjacent squares.\n\n**Bob's strategy:** whenever Alice moves onto a square $x$, Bob moves to $x$'s partner $p$. This is legal because $p$ is adjacent to $x$. It is always available: by induction, after each of Bob's replies the set of visited squares is the start plus complete pairs, so an unvisited $x$ implies its partner $p$ is also unvisited.\n\nThus Bob can always answer Alice's moves. Since the board is finite, the game must end, and it can only end on Alice's turn — the first player unable to move. Therefore Bob has a winning strategy.",
+  "final_answer": "2",
+  "answer_numeric": 2.0,
+  "sim_result": 2.0,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/0RMlz7xCnMaOFyVAuWnz"
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "dinner-for-four",
+  "name": "Dinner For Four",
+  "topic": "Discrete Math",
+  "difficulty": 4,
+  "changed": "Seating four out of ten people becomes seating five out of nine people; the circular-table equivalence condition (same left and right neighbors) is unchanged.",
+  "variant_question": "How many ways are there to seat five of a group of nine people around a circular table where two seatings are considered the same when everyone has the same immediate left and immediate right neighbor?",
+  "solution": "**Step 1: Choose the diners.**\nFirst choose which $5$ of the $9$ people will be seated. The number of ways is\n$$\\binom{9}{5} = \\frac{9!}{5!\\,4!} = 126.$$\n\n**Step 2: Arrange them around the table.**\nFor a fixed set of $5$ distinct people, count seatings up to rotation. The condition \"same immediate left and immediate right neighbor\" identifies seatings that differ only by a rotation of the table — so the cyclic order matters, and there are $(5-1)!$ rotation classes for a linear arrangement of $5$ people:\n$$(5-1)! = 4! = 24.$$\n\n*Why this works concretely:* to avoid overcounting rotations, seat the alphabetically-first chosen person at a fixed reference chair; the remaining $4$ chosen people can then be placed in the other chairs in $4!$ ways, and each equivalence class is counted exactly once. (Note that mirror images are *not* identified by the given condition, since reversing direction swaps left and right neighbors — so no division by $2$ is needed. With distinct people, a clockwise order and its reversal genuinely give different neighbor relations.)\n\n**Step 3: Combine.**\n$$\\binom{9}{5}\\cdot 4! = 126 \\times 24 = 3024.$$\n\nEquivalently, the number of ways to seat $k$ people chosen from $n$ around a round table is $\\binom{n}{k}(k-1)!$.",
+  "final_answer": "3024",
+  "answer_numeric": 3024.0,
+  "sim_result": 3024.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/dinner-for-four"
+}

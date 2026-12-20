@@ -1,0 +1,14 @@
+{
+  "slug": "egg-drop",
+  "name": "Egg Drop",
+  "topic": "Brainteaser",
+  "difficulty": 4,
+  "changed": "The building height was changed from 100 stories to 120 stories; the number of eggs and the structure of the problem are unchanged.",
+  "variant_question": "You have two identical eggs in a 120-story building, and you don't know the highest floor from which an egg can be dropped without breaking. If an egg is dropped from at or below story $X$, the egg survives; otherwise, it breaks. What is the minimum number of drops required to determine $X$ in the worst-case scenario?",
+  "solution": "With two eggs and a budget of $n$ drops in the worst case, drop the first egg from floors spaced $n, n-1, n-2, \\ldots, 1$ apart: floor $n$, then $n+(n-1)$, then $n+(n-1)+(n-2)$, and so on. If the first egg ever breaks, use the second egg to linearly scan the floors between the last safe drop and the break floor, which takes at most (spacing $-1$) extra drops. The total number of floors that can be covered with $n$ worst-case drops is\n\n$$n + (n-1) + \\cdots + 1 = \\frac{n(n+1)}{2}.$$\n\nWe need the smallest $n$ such that $\\frac{n(n+1)}{2} \\geq 120$. Testing: $n=14$ gives $\\frac{14 \\cdot 15}{2} = 105 < 120$, which is insufficient. But $n = 15$ gives $\\frac{15 \\cdot 16}{2} = 120$, exactly covering the building.\n\nThe concrete strategy: drop the first egg at floors\n$$15,\\ 29,\\ 42,\\ 54,\\ 65,\\ 75,\\ 84,\\ 92,\\ 99,\\ 105,\\ 110,\\ 114,\\ 117,\\ 119,\\ 120,$$\nwith gaps of $15, 14, 13, \\ldots, 1$. If the first egg breaks at some drop, at most $k-1$ additional drops with the second egg pinpoint $X$ within the preceding gap of size $k$, so the total never exceeds 15 drops. Since 14 drops can cover at most 105 floors, 15 is minimal.",
+  "final_answer": "15",
+  "answer_numeric": 15.0,
+  "sim_result": 15.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/egg-drop"
+}

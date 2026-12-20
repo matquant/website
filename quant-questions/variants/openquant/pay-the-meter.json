@@ -1,0 +1,14 @@
+{
+  "slug": "pay-the-meter",
+  "name": "Pay the Meter",
+  "topic": "Probability",
+  "difficulty": 3,
+  "changed": "The parking fee was raised from $1.00 (4 quarters) to $2.00 (8 quarters), and the fake-coin fraction was changed from 40% to 50% (so each coin is real with probability 1/2).",
+  "variant_question": "You are attempting to pay 2 dollars for parking at a parking meter that only accepts real quarters. Upon inserting a fake quarter, the meter will reset back to $0.00. If you have an infinitely packed pouch where 50% of the coins are fake quarters, how many coins do you expect to insert before the meter has been fully paid?",
+  "solution": "Let state $k \\in \\{0,1,\\dots,8\\}$ be the number of consecutive real quarters currently registered on the meter, and let $E_k$ be the expected number of additional insertions starting from state $k$. Each coin is real with probability $1/2$ (moving to state $k+1$) and fake with probability $1/2$ (resetting to state 0). Since 8 real quarters complete the payment, $E_8 = 0$, and for $0 \\le k \\le 7$:\n\n$$E_k = 1 + \\tfrac{1}{2}E_{k+1} + \\tfrac{1}{2}E_0.$$\n\nLet $x = E_0$. Rearranging, $E_{k+1} = 2E_k - x - 2$. This affine recursion has fixed point $x + 2$, so its solution is $E_k = (x+2) + C\\cdot 2^k$ for some constant $C$.\n\nApplying the boundary condition $E_0 = x$ gives $x = (x+2) + C$, so $C = -2$. Applying $E_8 = 0$ gives\n\n$$0 = (x+2) - 2\\cdot 2^8 = x + 2 - 512 \\implies x = 510.$$\n\n(Equivalently, the expected number of trials to obtain $n$ consecutive successes with success probability $1/2$ is $\\sum_{k=1}^{n} 2^k = 2^{n+1}-2$, which for $n = 8$ gives $2^9 - 2 = 510$.)\n\nTherefore, the expected number of coins inserted before the meter is fully paid is $510$.",
+  "final_answer": "510",
+  "answer_numeric": 510.0,
+  "sim_result": 509.25181,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/pay-the-meter"
+}

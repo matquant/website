@@ -1,0 +1,14 @@
+{
+  "slug": "forgetting-neighbor",
+  "name": "Forgetting Neighbor",
+  "topic": "Discrete Math",
+  "difficulty": 3,
+  "changed": "The age bounds were changed: oldest at most $18$ (instead of $15$) and youngest at least $5$ (instead of $7$), keeping $3$ children with all distinct ages.",
+  "variant_question": "Your neighbor has $3$ children and you always forget how old they are. However, you know their ages are all different, and the oldest is at most $18$ years old while the youngest is at least $5$. How many possibilities are there for their ages?",
+  "solution": "Let the three ages be $a < b < c$ (they are all distinct, so we can order them). The conditions say:\n- $c \\le 18$ (oldest at most $18$),\n- $a \\ge 5$ (youngest at least $5$).\n\nSince $a < b < c$, every age automatically lies in the set $\\{5, 6, \\dots, 18\\}$, which contains $18 - 5 + 1 = 14$ possible values.\n\nConversely, any choice of $3$ distinct values from this set of $14$ determines exactly one valid triple of ages: label the smallest as the youngest child's age, the middle as the middle child's age, and the largest as the oldest child's age. This automatically satisfies $a \\ge 5$, $c \\le 18$, and distinctness.\n\nSo the count is simply the number of $3$-element subsets of a $14$-element set:\n\n$$\\binom{14}{3} = \\frac{14 \\cdot 13 \\cdot 12}{3 \\cdot 2 \\cdot 1} = 364.$$\n\nEquivalently, using the standard \"gap\" trick, write $a = a'$, $b = b' - 1$, $c = c' - 2$ with $5 \\le a' \\le b' \\le c' \\le 20$; the number of weakly increasing triples is $\\binom{14}{3} = 364$, confirming the count.\n\nTherefore there are $364$ possible age triples.",
+  "final_answer": "364",
+  "answer_numeric": 364.0,
+  "sim_result": 364.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/forgetting-neighbor"
+}

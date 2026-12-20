@@ -1,0 +1,14 @@
+{
+  "slug": "disease-incidence",
+  "name": "Disease Incidence",
+  "topic": "Statistics",
+  "difficulty": 3,
+  "changed": "Sample size changed from 20 to 16, claimed cure rate from 80% to 75%, rejection region from X ≤ 12 to X ≤ 10, and the true rate at which power is evaluated from 0.6 to 0.5.",
+  "variant_question": "A medical research lab has concocted a new drug that they claim will cure 75% of people suffering from a novel disease. After examining the drug, the FDA believes that their claims regarding the efficacy of the drug are inflated. To validate their hypothesis, the FDA administers the drug to 16 people with the novel disease and observes $X$, the number of individuals cured by the drug. More formally, the FDA is conducting the following test:\n\n$H_0: p = 0.75$ and $H_a: p < 0.75$.\n\nAssuming a rejection region of $X \\leq 10$, what is the power of the test when $p = 0.5$?",
+  "solution": "Under the alternative $p = 0.5$, the number of cures satisfies $X \\sim \\text{Binomial}(16, 0.5)$. The power of the test is the probability of rejecting $H_0$ when the true cure rate is $0.5$, i.e., the probability of falling in the rejection region:\n\n$$\\text{Power} = P_{p=0.5}(X \\leq 10) = \\sum_{k=0}^{10} \\binom{16}{k}\\left(\\tfrac{1}{2}\\right)^{16}.$$\n\nSince the distribution is symmetric when $p = 0.5$, it is easier to use the complement:\n\n$$P(X \\leq 10) = 1 - P(X \\geq 11) = 1 - \\frac{1}{2^{16}}\\sum_{j=0}^{5}\\binom{16}{j}.$$\n\nUsing $\\binom{16}{0}=1$, $\\binom{16}{1}=16$, $\\binom{16}{2}=120$, $\\binom{16}{3}=560$, $\\binom{16}{4}=1820$, $\\binom{16}{5}=4368$, the upper-tail sum is\n\n$$1 + 16 + 120 + 560 + 1820 + 4368 = 6885,$$\n\nand $2^{16} = 65536$. Therefore\n\n$$\\text{Power} = 1 - \\frac{6885}{65536} = \\frac{58651}{65536} \\approx 0.8949.$$\n\nSo if the drug truly cures only 50% of patients, the study rejects the lab's 75% claim in about 89.5% of repeated experiments.",
+  "final_answer": "58651/65536 ≈ 0.8949",
+  "answer_numeric": 0.8949,
+  "sim_result": 0.895546,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/disease-incidence"
+}

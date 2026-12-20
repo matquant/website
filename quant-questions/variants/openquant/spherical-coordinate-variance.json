@@ -1,0 +1,14 @@
+{
+  "slug": "spherical-coordinate-variance",
+  "name": "Spherical Coordinate Variance",
+  "topic": "Statistics",
+  "difficulty": 6,
+  "changed": "The sphere radius changed from 1 to 3, and the queried coordinate changed from z to x.",
+  "variant_question": "A point (x, y, z) is chosen uniformly at random on the surface of a sphere of radius 3 centered at the origin. What is the variance of the x-coordinate?",
+  "solution": "By symmetry, the mean of the x-coordinate is $E[X] = 0$: every point $(x,y,z)$ on the sphere can be paired with $(-x,y,z)$, also on the sphere.\n\n**Distribution of a coordinate.** For a point chosen uniformly on a sphere of radius $R = 3$, the area of the band of the sphere with $x$ between $u$ and $u + du$ is proportional to the width of the projection onto the $x$-axis. Parametrize by $x = 3\\cos\\theta$: the area element is $9\\sin\\theta\\, d\\theta\\, d\\phi = 3\\,dx\\, d\\phi$, which is constant in $dx$. Hence $X$ is uniform on $[-3, 3]$.\n\n**Variance.** For a uniform random variable on $[-a, a]$ with $a = 3$:\n\n$$\\mathrm{Var}(X) = \\int_{-3}^{3} \\frac{x^2}{6}\\, dx = \\frac{1}{6}\\cdot\\frac{2\\cdot 3^3}{3} = \\frac{3^2}{3} = 3.$$\n\n**Check via moments on the sphere.** We have $x^2 + y^2 + z^2 = 9$ everywhere on the sphere, so $E[X^2] + E[Y^2] + E[Z^2] = 9$. By symmetry each equals $E[X^2]$, giving $3E[X^2] = 9$, i.e. $E[X^2] = 3$. Since $E[X] = 0$, the variance is $\\mathrm{Var}(X) = 3$.",
+  "final_answer": "3",
+  "answer_numeric": 3.0,
+  "sim_result": 3.0115535658248755,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/spherical-coordinate-variance"
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "exactly-6",
+  "name": "Exactly 6",
+  "topic": "Probability",
+  "difficulty": 3,
+  "changed": "Replaced 36 rolls with 18 rolls and required each face to appear exactly 3 times instead of 6 times.",
+  "variant_question": "If I roll a fair six-sided die 18 times, what is the probability that each number appears exactly 3 times?",
+  "solution": "Treat the 18 rolls as independent draws, each uniformly distributed over $\\{1,2,3,4,5,6\\}$.\n\n**Count favorable sequences.** Any particular ordering of the 18 outcomes in which each face occurs exactly 3 times has probability $(1/6)^{18}$. The number of such orderings is the multinomial coefficient\n$$\n\\binom{18}{3,3,3,3,3,3} = \\frac{18!}{3!\\,3!\\,3!\\,3!\\,3!\\,3!} = \\frac{18!}{(3!)^6}.\n$$\n\n**Compute the probability.** Summing over all favorable orderings,\n$$\nP = \\frac{18!}{(3!)^6}\\left(\\frac{1}{6}\\right)^{18}.\n$$\nSince $3! = 6$, we have $(3!)^6 = 6^6$, so\n$$\nP = \\frac{18!}{6^6 \\cdot 6^{18}} = \\frac{18!}{6^{24}}.\n$$\n\n**Numerical value.** Using $18! = 6{,}402{,}373{,}705{,}728{,}000$ and $6^{24} = 4{,}738{,}381{,}338{,}321{,}616{,}896$,\n$$\nP = \\frac{6{,}402{,}373{,}705{,}728{,}000}{4{,}738{,}381{,}338{,}321{,}616{,}896} \\approx 0.0013512.\n$$\nSo the probability is about $0.135\\%$.",
+  "final_answer": "$\\dfrac{18!}{6^{24}} \\approx 0.001351$",
+  "answer_numeric": 0.001351,
+  "sim_result": 0.00137,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/exactly-6"
+}

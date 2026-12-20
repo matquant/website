@@ -1,0 +1,13 @@
+{
+  "name": "Dice Game III",
+  "topic": "probability",
+  "difficulty": "6",
+  "changed": "Number of players and die sides changed from 6 to 10 (10 players numbered 1–10, fair 10-sided die).",
+  "variant_question": "There are 10 players numbered 1 through 10. Player 1 rolls a fair 10-sided die numbered 1 through 10. If he rolls a 1, he wins, and the game ends. If he rolls any other number, the die is passed to the player whose number matches the die roll. That player then rolls the die. The game continues with each player passing the die to the player corresponding to the rolled number. If a player rolls his own number, he wins, and the game ends. Calculate the probability that Player 1 wins. Enter your answer rounded to 5 decimal places.",
+  "solution": "Let $p_i$ be the probability that Player 1 wins given the die is currently held by Player $i$; we need $p_1$.\n\nBy symmetry of the rules, every state other than Player 1's turn is identical: $p_2 = p_3 = \\cdots = p_{10} = q$.\n\n**Player 1's turn:** He wins immediately with probability $\\frac{1}{10}$; each of the other 9 outcomes sends the die to a distinct non-1 player:\n$$p_1 = \\frac{1}{10} + \\frac{9}{10}\\,q.$$\n\n**Player $i$'s turn ($i \\ne 1$):** Rolling his own number ends the game with Player $i$ winning (contributes 0 to Player 1's chances). Rolling a 1 contributes $p_1$; each of the other 8 outcomes contributes $q$:\n$$q = \\frac{1}{10}\\left(p_1 + 8q\\right).$$\n\nFrom the second equation, $10q = p_1 + 8q$, so $q = \\frac{p_1}{2}$. Substituting into the first equation:\n$$p_1 = \\frac{1}{10} + \\frac{9}{10}\\cdot\\frac{p_1}{2} = \\frac{1}{10} + \\frac{9p_1}{20},$$\nso $p_1\\left(1 - \\frac{9}{20}\\right) = \\frac{1}{10}$, i.e. $p_1 \\cdot \\frac{11}{20} = \\frac{1}{10}$, giving\n$$p_1 = \\frac{2}{11}.$$\n\nSanity check: $p_1 + 9q = \\frac{2}{11} + \\frac{9}{11} = 1$, so the game ends with some winner with certainty, as expected. Since $\\frac{2}{11} = 0.18181\\ldots$, rounded to 5 decimal places the probability is $0.18182$.",
+  "final_answer": "2/11 ≈ 0.18182",
+  "answer_numeric": 0.18182,
+  "sim_result": 0.18213,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/TEgMMpbVu74PugKzBxci"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Monster Escape II",
+  "topic": "probability",
+  "difficulty": "5",
+  "changed": "The grid was enlarged from 4x4 to 5x5: Mario starts at (0,0) and the monster at (5,5), changing the meeting-time condition and the binomial parameters from n=4 to n=5.",
+  "variant_question": "Mario starts at $(0,0)$ and a monster starts at $(5,5)$. Every second, Mario moves either up or right with equal probability, but if he reaches the border of the $5\\times5$ grid, he moves in the only direction that keeps him within the border. Similarly, the monster moves down or left, with the same border constraint. What is the probability that Mario and the monster meet before reaching the opposite corners?\n\nEnter your answer rounded to 5 decimal places.",
+  "solution": "Let $t$ be the elapsed time. After $t$ seconds Mario has made $R$ right-moves and $U$ up-moves, so he is at $(R,U)$ with $R+U=t$; the monster is at $(5-L,\\,5-D)$ with $L+D=t$.\n\nThey meet iff $R=5-L$ and $U=5-D$. Adding these together and using $R+U=t$, $L+D=t$ gives $2t=10$, so a meeting can occur **only at $t=5$** — strictly before time $10$, when each reaches the opposite corner.\n\nDuring the first $5$ seconds the border never forces a move: Mario only gets pinned after arriving at $x=5$ or $y=5$, which happens exactly at $t=5$, not earlier. So the first five moves of each character are unrestricted fair coin flips, making $R$ and $L$ independent $\\mathrm{Binomial}(5,\\tfrac12)$ variables.\n\nAt $t=5$ Mario is at $(R,5-R)$ and the monster at $(5-L,L)$; they coincide exactly when $R+L=5$ (then $U+D=5$ holds automatically). Therefore\n\n$$P(\\text{meet})=\\sum_{r=0}^{5}\\frac{\\binom{5}{r}}{2^5}\\cdot\\frac{\\binom{5}{5-r}}{2^5}=\\frac{1}{2^{10}}\\sum_{r=0}^{5}\\binom{5}{r}^2=\\frac{\\binom{10}{5}}{1024}=\\frac{252}{1024}=\\frac{63}{256}=0.24609375.$$\n\nRounded to five decimal places, the probability is $0.24609$.",
+  "final_answer": "0.24609",
+  "answer_numeric": 0.24609,
+  "sim_result": 0.24585,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/o4qVwvMnII8PdAC6RLuv"
+}

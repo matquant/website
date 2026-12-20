@@ -1,0 +1,13 @@
+{
+  "name": "Scary Permutation",
+  "topic": "combinatorics",
+  "difficulty": "8",
+  "changed": "The set of numbers changed from $\\{1,2,\\dots,9\\}$ to $\\{1,2,\\dots,10\\}$ (so $n$ went from 9 to 10); the condition and structure are identical.",
+  "variant_question": "How many permutations of the numbers $\\{1, 2, \\dots, 10\\}$ are there such that every number after the first has at least one number to its left with a difference of exactly $1$?\n\nIn other words, for each number from the 2nd position onward, there exists at least one number to its left whose absolute difference from it is $1$. This preceding number need not be immediately adjacent; it only needs to appear somewhere earlier in the sequence.",
+  "solution": "**Key observation.** Let $S_t$ be the set of the first $t$ placed values. The first element makes $S_1 = [x,x]$, a contiguous interval. Suppose $S_t = [a,b]$. A new value $v$ must satisfy $|v-w| = 1$ for some $w \\in [a,b]$, which forces $v \\in [a-1, b+1]$. But every value in $[a,b]$ is already placed, so $v$ must be $a-1$ or $b+1$. By induction, every placed set is a contiguous interval, and each step after the first extends the interval by exactly one position — either to the left or to the right.\n\n**Counting.** Fix the first element $x \\in \\{1,\\dots,10\\}$. Over the remaining $9$ steps, the interval must grow from $[x,x]$ to cover all of $[1,10]$, so we need exactly $x-1$ left-extensions and $10-x$ right-extensions. A valid permutation is determined entirely by choosing which of the $9$ steps are left-extensions, giving $\\binom{9}{x-1}$ valid permutations starting with $x$.\n\nSumming over all possible first elements:\n$$\\sum_{x=1}^{10} \\binom{9}{x-1} = \\sum_{k=0}^{9} \\binom{9}{k} = 2^9 = 512.$$\n\nFor instance, $5,6,4,7,3,8,2,9,1,10$ is valid: each new term is adjacent in value to the current interval, which grows $[5,5] \\to [5,6] \\to [4,6] \\to \\cdots \\to [1,10]$.\n\nIn general the answer is $2^{n-1}$, here $2^9$.",
+  "final_answer": "512",
+  "answer_numeric": 512.0,
+  "sim_result": 512.0,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/oEhBkc828kHy9h0glUG8"
+}

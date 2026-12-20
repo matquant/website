@@ -1,0 +1,16 @@
+{
+  "slug": "sumo-wrestlers",
+  "name": "Sumo Wrestlers",
+  "topic": "Statistics",
+  "difficulty": 2,
+  "changed": "Changed p from 0.63 to 0.58, sigma from 0.025 to 0.03, the target interval from [0.57, 0.69] to [0.52, 0.64] (still p +/- 0.06), and the required probability from 0.88 to 0.90. Clarified that sigma is the standard deviation of the sample mean.",
+  "variant_question": "Two Sumo wrestlers (A and B) have one wrestling match each day for $N$ days. Let $X_i$ denote the outcome of a wrestling match on day $i$ for A (0 if A lost and 1 if A won) and let $\\bar{X}_n$ denote the fraction of matches that A won. \n\nAssume that each match is independent of the other matches and let $p$ denote the probability that sumo A wins the match. If $p = 0.58$, and $\\sigma = 0.03$ (the standard deviation of $\\bar{X}_n$), how many matches must the sumo wrestlers have in order for $P(0.52 \\leq \\bar{X}_n \\leq 0.64) \\gt 0.90$?",
+  "solution": "## Setup\nEach $X_i \\sim \\mathrm{Bernoulli}(p)$ with $p = 0.58$, so $E[X_i] = 0.58$ and $\\mathrm{Var}(X_i) = p(1-p) = 0.58 \\times 0.42 = 0.2436$.\n\n## Step 1: Match the given standard deviation\n$E[\\bar{X}_n] = 0.58$ and $\\mathrm{SD}(\\bar{X}_n) = \\sqrt{p(1-p)/n}$. Setting this equal to the given $\\sigma = 0.03$:\n$$\\sqrt{\\frac{0.2436}{n}} = 0.03 \\;\\Rightarrow\\; n = \\frac{0.2436}{(0.03)^2} = \\frac{0.2436}{0.0009} = 270.67$$\nRounding up: $n = 271$. Then $\\mathrm{SD}(\\bar{X}_n) = \\sqrt{0.2436/271} \\approx 0.02998$.\n\n## Step 2: Verify the probability via the CLT\nBy the Central Limit Theorem, $\\bar{X}_n \\approx N(0.58,\\, 0.02998^2)$, hence\n$$P(0.52 \\le \\bar{X}_n \\le 0.64) = P\\left(-\\frac{0.06}{0.02998} \\le Z \\le \\frac{0.06}{0.02998}\\right) = P(-2.001 \\le Z \\le 2.001)$$\n$$\\approx 2\\Phi(2) - 1 = 2(0.9772) - 1 = 0.9545 > 0.90 \\;\\checkmark$$\n\n## Remarks\nThe probability condition alone would require $0.06/\\sigma_{\\bar{X}} \\ge z_{0.95} = 1.645$, i.e. $n \\ge 184$; the given $\\sigma = 0.03$ is the binding constraint, forcing $n = 271$. With $n = 271$ matches, A's winning fraction falls in $[0.52, 0.64]$ with probability $\\approx 0.955$, comfortably exceeding the required $0.90$.",
+  "final_answer": "n = 271 matches",
+  "answer_numeric": 271.0,
+  "sim_result": 271.0,
+  "verified": true,
+  "needs_review": false,
+  "model": "glm-5.4",
+  "original_url": "https://openquant.co/questions/sumo-wrestlers"
+}

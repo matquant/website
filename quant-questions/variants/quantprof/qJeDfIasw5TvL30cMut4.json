@@ -1,0 +1,13 @@
+{
+  "name": "Jumping Frog IV",
+  "topic": "combinatorics",
+  "difficulty": "4",
+  "changed": "The target point was changed from 10 to 12; the odd-jump rule and solution method (counting compositions into odd parts via a Fibonacci recurrence) are unchanged.",
+  "variant_question": "A frog begins at point 0. The frog is allowed to jump an odd number of points with each move, always jumping forward. How many unique ways can the frog reach point 12 from the starting position?",
+  "solution": "**Setup.** A 'way' is an ordered sequence of odd positive jump lengths summing to 12 (a composition of 12 into odd parts). Let $a(n)$ count such sequences summing to $n$, with $a(0)=1$ for the empty sequence.\n\n**Recurrence.** Conditioning on the first jump $k$ (which must be odd), the remaining jumps must sum to $n-k$:\n\n$$a(n) = a(n-1) + a(n-3) + a(n-5) + \\cdots$$\n\nFor $n \\ge 3$, split off the first term: $a(n) = a(n-1) + \\big[a(n-3) + a(n-5) + \\cdots\\big]$. The bracket equals $a(n-2)$, since $a(n-2) = a(n-3) + a(n-5) + \\cdots$. Hence\n\n$$a(n) = a(n-1) + a(n-2),$$\n\nthe Fibonacci recurrence, with $a(1) = a(2) = 1$, so $a(n) = F_n$.\n\n**Computation.**\n\n$a(1)=1$, $a(2)=1$, $a(3)=2$, $a(4)=3$, $a(5)=5$, $a(6)=8$, $a(7)=13$, $a(8)=21$, $a(9)=34$, $a(10)=55$, $a(11)=89$, $a(12)=144$.\n\n**Check.** For $n=4$, direct enumeration gives $1+1+1+1$, $1+3$, $3+1$ — exactly 3 ways, matching $a(4)=3$, confirming the recurrence. Note 12 is even, so every valid sequence uses an even number of odd jumps (1, 2, 4, 6, ... parts), all accounted for by the recurrence.\n\nTherefore the frog can reach point 12 in $a(12) = 144$ unique ways.",
+  "final_answer": "144",
+  "answer_numeric": 144.0,
+  "sim_result": 144.0,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/qJeDfIasw5TvL30cMut4"
+}

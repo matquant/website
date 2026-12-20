@@ -1,0 +1,13 @@
+{
+  "name": "Same Arc I",
+  "topic": "probability",
+  "difficulty": "8",
+  "changed": "Changed N from 10 to 7 (the answer for N = 7 rounded to 5 decimal places is requested instead).",
+  "variant_question": "N points are selected independently and uniformly at random on the circumference of a circle. What is the probability that all N points lie within some semicircular arc of the circle, given that N > 2?\n\nEnter the answer for N = 7 rounded to 5 decimal places.",
+  "solution": "For each point $P_i$, define the event $E_i$: every other point lies in the clockwise semicircular arc of length $\\pi$ starting at $P_i$. Since the other $N-1$ points are independent and uniform, each falls in this fixed arc with probability $\\tfrac{1}{2}$, so\n$$\\Pr(E_i) = \\left(\\frac{1}{2}\\right)^{N-1}.$$\n\nThe events $E_i$ are mutually exclusive: if $E_i$ holds, then every point lies in the arc from $P_i$ clockwise to the antipodal point of $P_i$, so no point $P_j \\neq P_i$ can have all points in its clockwise semicircle (that would require $P_i$ to lie outside it). With probability 1 (continuous distribution, no ties or exact antipodal points), at most one $E_i$ occurs.\n\nEvery configuration where all $N$ points fit inside some semicircle belongs to exactly one event $E_i$, namely the one whose point $P_i$ is the clockwise-most point of the containing arc (one of the extreme points of the configuration). Hence the desired probability is the sum:\n$$\\Pr(\\text{all in some semicircle}) = \\sum_{i=1}^{N} \\Pr(E_i) = N\\left(\\frac{1}{2}\\right)^{N-1}.$$\n\nFor $N = 7$:\n$$\\Pr = 7 \\cdot \\left(\\frac{1}{2}\\right)^{6} = \\frac{7}{64} = 0.109375 \\approx 0.10938.$$",
+  "final_answer": "0.10938",
+  "answer_numeric": 0.10938,
+  "sim_result": 0.10968,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/qb5p2f7OejdhswMqyk2r"
+}

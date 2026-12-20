@@ -1,0 +1,14 @@
+{
+  "slug": "token-tussle",
+  "name": "Token Tussle",
+  "topic": "Probability",
+  "difficulty": 7,
+  "changed": "Starting tokens changed from 12 each to 6 each (12 total); the stopping sums changed from 11/14 to 10/13, with sum 10 favoring A and sum 13 favoring B.",
+  "variant_question": "Two players each start with 6 tokens. They roll three dice until the sum is either 10 or 13. If the sum is 13, player A gives a token to player B; if the sum is 10, player B gives a token to player A. They repeat this process until one player, the winner, has all the tokens. What is the probability that player A wins?",
+  "solution": "Since rolls not equal to 10 or 13 are simply repeated, each round ends with sum 10 or 13 with probabilities proportional to their counts on three dice. There are $27$ ordered triples summing to 10 and $21$ summing to 13, so\n$$p = P(\\text{A gains a token}) = \\frac{27}{48} = \\frac{9}{16}, \\qquad q = \\frac{21}{48} = \\frac{7}{16}.$$\n\nThis is gambler's ruin. Let $u_i$ be the probability A wins when holding $i$ of the 12 tokens, with $u_0 = 0$, $u_{12} = 1$, and\n$$u_i = p\\,u_{i+1} + q\\,u_{i-1}.$$\nThe general solution is $u_i = \\alpha + \\beta r^i$ with $r = q/p = 7/9$. Applying the boundary conditions gives\n$$u_i = \\frac{1 - r^i}{1 - r^{12}}.$$\nA starts with $i = 6$, so\n$$u_6 = \\frac{1 - (7/9)^6}{1 - (7/9)^{12}} = \\frac{1}{1 + (7/9)^6} = \\frac{9^6}{9^6 + 7^6} = \\frac{531441}{531441 + 117649} = \\frac{531441}{649090} \\approx 0.8187.$$\nThe 6-token start (half the fortune) makes the formula collapse to $1/(1+r^6)$, and A's favorable odds $9/16$ push the win probability well above $1/2$.",
+  "final_answer": "531441/649090",
+  "answer_numeric": 0.818747785361044,
+  "sim_result": 0.818755,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/token-tussle"
+}

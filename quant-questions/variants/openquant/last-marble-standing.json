@@ -1,0 +1,14 @@
+{
+  "slug": "last-marble-standing",
+  "name": "Last Marble Standing",
+  "topic": "Probability",
+  "difficulty": 4,
+  "changed": "Changed the counts from r=10, b=20, g=30 to r=6, b=9, g=12.",
+  "variant_question": "Josephine has $r$ red marbles, $b$ blue marbles, and $g$ green marbles in an urn. She draws out the marbles one at a time without replacement. Find the probability there is at least one green and one blue marble left in the urn right after the last red marble is selected. Find the probability when $r=6, b=9, g=12$.",
+  "solution": "Consider the full random ordering of all $r+b+g$ marbles. The condition fails exactly when, after the last red marble, there is no green or no blue left.\n\nLet $A$ be the event that every green marble comes before the last red (so no green remains), and $B$ the event that every blue marble comes before the last red. Then\n$$P(\\text{success}) = 1 - P(A) - P(B) + P(A\\cap B).$$\n\nTo find $P(A)$, ignore the blue marbles: among the $g+r$ green and red marbles, all relative orders are equally likely, and $A$ holds exactly when the last of these is red, giving $P(A) = \\frac{r}{r+g}$. By the same argument with colors swapped, $P(B) = \\frac{r}{r+b}$.\n\nFor $A\\cap B$, every green and every blue must precede the last red, which happens exactly when the red marble is last in the entire ordering, so $P(A\\cap B) = \\frac{r}{r+b+g}$.\n\nHence\n$$P(\\text{success}) = 1 - \\frac{r}{r+g} - \\frac{r}{r+b} + \\frac{r}{r+b+g}.$$\n\nWith $r=6$, $b=9$, $g=12$:\n$$P = 1 - \\frac{6}{18} - \\frac{6}{15} + \\frac{6}{27} = 1 - \\frac{1}{3} - \\frac{2}{5} + \\frac{2}{9}.$$\n\nUsing a common denominator of $45$: $\\frac{45}{45} - \\frac{15}{45} - \\frac{18}{45} + \\frac{10}{45} = \\frac{22}{45}$.",
+  "final_answer": "22/45",
+  "answer_numeric": 0.4888888888888889,
+  "sim_result": 0.489105,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/last-marble-standing"
+}

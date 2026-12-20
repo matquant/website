@@ -1,0 +1,13 @@
+{
+  "slug": "uniform-sum-probability",
+  "name": "Uniform Sum Probability",
+  "topic": "Probability",
+  "difficulty": 5,
+  "changed": "Changed the dice from two 6-sided dice (sums 2-12, probability 1/11) to two 4-sided dice numbered 1-4 (sums 2-8, probability 1/7 each); the proof structure via generating functions and roots of unity is preserved.",
+  "variant_question": "Is it possible to have two non-fair 4-sided dice, with sides numbered 1 through 4, such that the probability of every sum from 2 through 8 is the same (1/7)?",
+  "solution": "Let die 1 have face probabilities $a_1,a_2,a_3,a_4\\ge 0$ (sum 1) and die 2 have $b_1,\\dots,b_4$, with generating functions $A(x)=a_1x+a_2x^2+a_3x^3+a_4x^4$ and $B(x)$ similarly. A uniform distribution on sums $2,\\dots,8$ is equivalent to\n$$A(x)B(x)=\\frac{x^2+x^3+\\cdots+x^8}{7}=\\frac{x^2(1+x+\\cdots+x^6)}{7}=\\frac{x^2(x^7-1)}{7(x-1)}.$$\n\n**Both dice use faces 1 and 4.** The coefficient of $x^2$ gives $a_1b_1=1/7$ and the coefficient of $x^8$ gives $a_4b_4=1/7$, so $a_1,a_4,b_1,b_4>0$. In particular $A$ and $B$ each have degree exactly 4 and lowest exponent exactly 1.\n\nWrite $A(x)=x\\,\\tilde A(x)$, $B(x)=x\\,\\tilde B(x)$, where $\\tilde A,\\tilde B$ are **real cubics** (constant terms $a_1,b_1>0$). Then\n$$\\tilde A(x)\\,\\tilde B(x)=\\frac{1+x+\\cdots+x^6}{7}.$$\n\n**Contradiction.** Every real polynomial of odd degree has a real root. Let $r\\in\\mathbb{R}$ be a root of $\\tilde A$. Then $1+r+r^2+\\cdots+r^6=0$, i.e. $\\dfrac{r^7-1}{r-1}=0$ (for $r\\neq 1$), so $r^7=1$ with $r\\neq 1$. But the only real 7th root of unity is $r=1$, which is excluded (indeed $\\Phi_7(1)=7\\neq0$). So $\\tilde A$ has no real root — impossible for a real cubic.\n\nHence no such pair of dice exists — even if we allow arbitrary real-valued probabilities. (For rational probabilities one can also argue via irreducibility of the cyclotomic polynomial $\\Phi_7(x)$ over $\\mathbb{Q}$: $\\tilde A$ would have to be $\\Phi_7$ or 1, neither a cubic.) The obstruction is purely algebraic: the sum polynomial is $\\frac{x^2}{7}\\Phi_7(x)$, whose degree-6 part cannot split into two real cubics.",
+  "final_answer": "No — it is impossible",
+  "verification": "manual",
+  "needs_review": true,
+  "original_url": "https://openquant.co/questions/uniform-sum-probability"
+}

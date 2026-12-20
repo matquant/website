@@ -1,0 +1,13 @@
+{
+  "name": "Ant On A Cube I",
+  "topic": "probability",
+  "difficulty": "5",
+  "changed": "The destination vertex changed: instead of the vertex opposite the starting corner across the space diagonal (graph distance 3), the ant now stops at a particular vertex across a face diagonal (graph distance 2), so the walk begins two edges from the goal instead of three.",
+  "variant_question": "An ant starts at one corner of a cube and can only move along the cube's edges. The ant is disoriented and chooses a random edge to follow each time. What is the expected number of edges the ant will traverse before reaching a particular vertex that lies across a face diagonal from its starting corner (i.e., a vertex reachable through exactly two edges, such as the corner diagonally opposite on one adjoining face)?",
+  "solution": "Classify the cube's vertices by their graph distance to the target vertex $T$: one vertex at distance $0$ ($T$ itself), three at distance $1$, three at distance $2$ (one of which is the ant's starting corner $S$), and one at distance $3$ (the vertex opposite $T$). Let $E_k$ be the expected number of edge traversals to reach $T$ from a vertex at distance $k$; clearly $E_0 = 0$.\n\nFrom a distance-$1$ vertex, one of three edges leads to $T$ and the other two lead to distance $2$:\n$$E_1 = 1 + \\tfrac{2}{3}E_2.$$\n\nFrom a distance-$2$ vertex (the ant's start), two edges lead to distance $1$ and one leads to distance $3$:\n$$E_2 = 1 + \\tfrac{2}{3}E_1 + \\tfrac{1}{3}E_3.$$\n\nFrom the distance-$3$ vertex, all three edges lead to distance $2$:\n$$E_3 = 1 + E_2.$$\n\nSubstituting the third equation into the second gives $E_2 = 1 + \\tfrac{2}{3}E_1 + \\tfrac{1}{3}(1 + E_2)$, so $\\tfrac{2}{3}E_2 = \\tfrac{4}{3} + \\tfrac{2}{3}E_1$, i.e. $E_2 = 2 + E_1$. Plugging into the first equation: $E_1 = 1 + \\tfrac{2}{3}(2 + E_1) = \\tfrac{7}{3} + \\tfrac{2}{3}E_1$, so $E_1 = 7$ and $E_2 = 9$.\n\nSince the ant starts at a vertex at distance $2$ from the target, the expected number of edges traversed is $E_2 = 9$.",
+  "final_answer": "9",
+  "answer_numeric": 9.0,
+  "sim_result": 9.00356,
+  "verified": true,
+  "original_url": "https://quantprof.org/problems/WwInzW03EaILF5FJU0Sn"
+}

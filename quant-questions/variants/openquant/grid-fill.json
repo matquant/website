@@ -1,0 +1,14 @@
+{
+  "slug": "grid-fill",
+  "name": "Grid Fill",
+  "topic": "Brainteaser",
+  "difficulty": 2,
+  "changed": "The set of numbers changed from 1–9 (five odd, four even) to 0–8 (five even: 0,2,4,6,8 and four odd: 1,3,5,7), which makes the counting non-degenerate.",
+  "variant_question": "You are given a $3 \\times 3$ grid upon which the numbers 0 through 8 are placed. Each number can only be used once and each grid cell only has one number. How many ways can you place the numbers so that the sum of every row and column is even?",
+  "solution": "Only parities matter for row/column sums. The numbers $0$–$8$ contain five evens ($0,2,4,6,8$) and four odds ($1,3,5,7$), so exactly $4$ cells must hold odd numbers, and each row and each column must contain an even number of odd entries (i.e., $0$ or $2$).\n\n**Step 1: Count valid parity patterns.** Each row holds $0$ or $2$ odds. Since there are $4$ odds total, exactly two rows contain $2$ odds each. Similarly each column holds $0$ or $2$ odds. With two rows each containing two odds, a column gets $0$, $1$, or $2$ odds; it is even only if it gets $0$ or $2$, which forces both rows to place their odds in exactly the same pair of columns. Choose the two rows: $\\binom{3}{2}=3$ ways; choose the two columns: $\\binom{3}{2}=3$ ways. Hence there are $3 \\times 3 = 9$ valid parity patterns (no other configuration gives four odds with all row and column counts even).\n\n**Step 2: Assign the actual numbers.** Once a pattern is fixed, the four odd numbers can be arranged in the four odd cells in $4! = 24$ ways, and the five even numbers in the remaining five cells in $5! = 120$ ways.\n\n**Step 3: Total.**\n$$9 \\times 4! \\times 5! = 9 \\times 24 \\times 120 = 25920.$$\n\nEvery such placement automatically has all three row sums and all three column sums even, so the count is complete.",
+  "final_answer": "25920",
+  "answer_numeric": 25920.0,
+  "sim_result": 25920.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/grid-fill"
+}

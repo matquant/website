@@ -1,0 +1,14 @@
+{
+  "slug": "pirate-loot",
+  "name": "Pirate Loot",
+  "topic": "Brainteaser",
+  "difficulty": 2,
+  "changed": "Increased the number of pirates from 5 to 7 (loot stays 100 coins, same at-least-50% approval rule), which changes the answer from 98 to 97.",
+  "variant_question": "7 pirates have looted 100 coins from a tropical island. They must vote on how to divide these coins amongst each other. The voting process is as follows:\n\n- The oldest pirate proposes a split\n- If the oldest pirate's plan gets at least 50% approval (he can vote for himself), the plan is passed. Otherwise he is executed and the process repeats itself with the next oldest pirate.\n\nThe process will continue until a plan is approved. How many gold coins will the oldest pirate get?\n\nAssume the following:\n\n- All pirates are perfectly rational and place the highest priority on staying alive\n- After staying alive, all pirates seek to maximize earnings",
+  "solution": "Label pirates 1 (youngest) through 7 (oldest). Solve backwards: each pirate accepts only if the offer beats what they would get if the proposer dies.\n\n- 1 pirate: keeps all 100.\n- 2 pirates: needs $\\lceil 1 \\rceil$ vote; his own suffices, so $(100, 0)$.\n- 3 pirates: needs 2 votes. Pirate 1 would get 0, so buy him with 1: $(99, 0, 1)$.\n- 4 pirates: needs 2 votes. Pirate 2 would get 0, so buy him with 1: $(99, 0, 1, 0)$.\n- 5 pirates: needs 3 votes. Pirates 3 and 1 would get 0, so buy each with 1: $(98, 0, 1, 0, 1)$.\n- 6 pirates: needs 3 votes. Pirates 4 and 2 would get 0, so buy each with 1: $(98, 0, 1, 0, 1, 0)$.\n- 7 pirates: 50% of 7 means at least 4 votes. Under the 6-pirate split, pirates 5, 3, and 1 each get 0. The oldest pirate offers each of them 1 coin: accepting yields 1 instead of 0, so all three vote yes. With his own vote, he passes the plan with 4 of 7 votes.\n\nThe split is $(97, 0, 1, 0, 1, 0, 1)$ from oldest to youngest, so the oldest pirate keeps $100 - 3 = 97$ coins.",
+  "final_answer": "97",
+  "answer_numeric": 97.0,
+  "sim_result": 97.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/pirate-loot"
+}

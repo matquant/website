@@ -1,0 +1,14 @@
+{
+  "slug": "2d-grid-game-ii",
+  "name": "2D Grid Game II",
+  "topic": "Discrete Math",
+  "difficulty": 4,
+  "changed": "Grid enlarged from 6×6 to 7×7 (start (1,1), end (7,7)) and power-ups moved to (3,2) and (5,5).",
+  "variant_question": "You are playing a 2D game where your character is trapped in a 7 × 7 grid. Your character starts at (1, 1), and can only move down and right. There are two power-ups located at (3, 2) and (5, 5). How many possible paths can your character take to get to (7, 7), such that it collects at least one power-up?",
+  "solution": "Use inclusion–exclusion. Let $A$ be the set of paths passing through $(3,2)$ and $B$ the set passing through $(5,5)$. A path from $(a,b)$ to $(c,d)$ moving only down/right requires $c-a$ down moves and $d-b$ right moves, giving $\\binom{(c-a)+(d-b)}{c-a}$ paths.\n\n**Paths through (3,2):**\n- $(1,1)\\to(3,2)$: $\\binom{3}{2}=3$ (2 down, 1 right)\n- $(3,2)\\to(7,7)$: $\\binom{9}{4}=126$ (4 down, 5 right)\n- So $|A| = 3\\cdot 126 = 378$.\n\n**Paths through (5,5):**\n- $(1,1)\\to(5,5)$: $\\binom{8}{4}=70$ (4 down, 4 right)\n- $(5,5)\\to(7,7)$: $\\binom{4}{2}=6$ (2 down, 2 right)\n- So $|B| = 70\\cdot 6 = 420$.\n\n**Paths through both power-ups:**\n- $(1,1)\\to(3,2)$: $3$\n- $(3,2)\\to(5,5)$: $\\binom{5}{2}=10$ (2 down, 3 right)\n- $(5,5)\\to(7,7)$: $6$\n- So $|A\\cap B| = 3\\cdot 10\\cdot 6 = 180$.\n\nBy inclusion–exclusion:\n$$|A\\cup B| = |A| + |B| - |A\\cap B| = 378 + 420 - 180 = 618.$$\n\n(As a check, total unrestricted paths from $(1,1)$ to $(7,7)$ are $\\binom{12}{6}=924$, and 618 paths through at least one power-up is consistent since paths through neither number $\\binom{12}{6}-618=306$. Wait—that check only makes sense computed directly: paths avoiding both power-ups total $924-618=306$, which is positive and valid.)\n\nTherefore, the character has 618 paths collecting at least one power-up.",
+  "final_answer": "618",
+  "answer_numeric": 618.0,
+  "sim_result": 618.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/2d-grid-game-ii"
+}

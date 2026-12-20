@@ -1,0 +1,14 @@
+{
+  "slug": "buy-and-sell-stock",
+  "name": "Buy and Sell Stock",
+  "topic": "Algorithmic Programming",
+  "difficulty": 2,
+  "changed": "Replaced the example price arrays with new ones: [3,8,2,10,6,1] (max profit 8) and [9,7,5,3,2] (no profit, return 0). Problem structure, function signature, and solution method (single-pass min-tracking) are unchanged.",
+  "variant_question": "You are given an array of stock prices where $\\textrm{prices}[i]$ is the price of a given stock on the $\\textrm{ith}$ day.\n\nYou want to maximize your profit by choosing a single day to buy one stock and choosing a different day in the future to sell that stock.\n\nWrite a python program that will return the maximum profit you can achieve from this transaction. If you cannot achieve any profit, return 0.\n\n Example 1:\n\n```python\nInput: prices = [3,8,2,10,6,1]\nOutput: 8\n# Explanation: Buy on day 3 (price = 2) and sell on day 4 (price = 10), profit = 10-2 = 8.\n# Note that buying on day 4 and selling on day 3 is not allowed because you must buy before you sell.\n```\n\nExample 2:\n\n```python\nInput: prices = [9,7,5,3,2]\nOutput: 0\n# Explanation: In this case, prices only decrease, so no transactions are done and the max profit = 0.\n```\n\nFill in the function below to complete your program:\n\n```python\nfrom typing import List\n\ndef buy_and_sell_stock(prices: List[int]) -> int:\n   \"\"\"Write your code here\"\"\"\n   return None\n```",
+  "solution": "The key insight is that for each day, the best profit if we sell that day is $\\textrm{prices}[i]$ minus the minimum price seen on any earlier day. So we sweep through the array once, maintaining two values:\n\n- $\\texttt{min\\_price}$: the smallest price seen so far (best day to have bought).\n- $\\texttt{max\\_profit}$: the largest $\\texttt{price} - \\texttt{min\\_price}$ found so far.\n\nFor each price we first update the profit candidate (sell today after buying at the running minimum), then update the running minimum with today's price. Updating the minimum after checking the profit correctly enforces the \"buy before you sell\" constraint.\n\nThis runs in $O(n)$ time and $O(1)$ space.\n\n```python\nfrom typing import List\n\ndef buy_and_sell_stock(prices: List[int]) -> int:\n    min_price = float('inf')\n    max_profit = 0\n    for price in prices:\n        max_profit = max(max_profit, price - min_price)\n        min_price = min(min_price, price)\n    return max_profit\n```\n\nTrace for $[3,8,2,10,6,1]$: min goes $3 \\to 3 \\to 2 \\to 2 \\to 2 \\to 1$; profit candidates $0, 5, 0, 8, 4, 0$, so the maximum is $8$ (buy at 2, sell at 10).\n\nTrace for $[9,7,5,3,2]$: every candidate is negative, so $\\texttt{max\\_profit}$ stays $0$.",
+  "final_answer": "8",
+  "answer_numeric": 8.0,
+  "sim_result": 8.0,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/buy-and-sell-stock"
+}

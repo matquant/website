@@ -1,0 +1,14 @@
+{
+  "slug": "forwards-and-futures",
+  "name": "Forwards and Futures",
+  "topic": "Finance",
+  "difficulty": 5,
+  "changed": "Reversed the correlation from strongly positive to strongly negative, and added concrete numbers (spot $100, r = 5%, 1-year contract) so the forward price can be computed numerically.",
+  "variant_question": "What is the difference between futures and forwards? A trader compares a 1-year forward and a 1-year futures contract on the same asset, whose spot price is $100 and whose continuously compounded risk-free rate is currently 5%. Interest rates are stochastic, and the asset price is strongly negatively correlated with interest rates. Which contract has the higher price: the future or the forward? Why, and what is the forward price numerically?",
+  "solution": "**Difference:** A forward is a single OTC trade settled entirely at maturity; a future is exchange-traded, standardized, and **marked to market daily**, so gains and losses are credited/debited to a margin account each day.\n\n**Which is worth more?** Daily settlement makes the timing of cash flows matter. For the long position:\n\n- Under **negative correlation**, the asset price tends to be **high when rates are low** and **low when rates are high**.\n- So daily gains on the future occur when rates are low — the trader **reinvests them at poor rates**.\n- Daily losses occur when rates are high — the trader must **finance them at expensive rates**.\n\nThis timing is unfavorable to the long, so the futures contract is worth less. Equivalently, a higher futures price would force the long to post larger losses precisely when financing is costly, so no one would hold it at parity with the forward. Hence:\n\n$$\\text{Futures price} < \\text{Forward price when corr}(S, r) < 0.$$\n\n(The reverse holds for strong positive correlation, where marking-to-market lets the long reinvest gains at high rates.)\n\n**Numerical forward price:** With no dividends, the forward price is\n\n$$F_0 = S_0 e^{rT} = 100\\,e^{0.05 \\times 1} \\approx 105.13.$$\n\nThe 1-year futures price on the same asset would be **slightly below $105.13** (the exact gap depends on the covariance between the asset and rates, but its sign is determined by the negative correlation).",
+  "final_answer": "The forward has the higher price; the futures price is strictly below it. Numerically, the forward price is $100e^{0.05} \\approx \\$105.13$, with the futures price slightly lower.",
+  "answer_numeric": 105.13,
+  "sim_result": 105.1189417350057,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/forwards-and-futures"
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "maximize-the-product",
+  "name": "Maximize the Product",
+  "topic": "Probability",
+  "difficulty": 4,
+  "changed": "Replaced the two 6-sided dice with two fair 8-sided dice; the re-roll rule (you may re-roll one die once after seeing both) and solution method are unchanged.",
+  "variant_question": "Suppose you roll two fair 8-sided dice. What is the expected value of the product of the two dice?\n\nSuppose you have the two fair 8-sided dice and you are trying to maximize the product with an optional re-roll (you may re-roll one die once after seeing both). What is the expected value with optimal play?",
+  "solution": "**Part 1:** By independence,\n$$E[XY] = E[X]\\,E[Y] = 4.5 \\times 4.5 = 20.25.$$\n\n**Part 2:** After seeing rolls $a \\ge b$, the only sensible re-roll is the smaller die, which yields expected value $4.5a$. This beats keeping both ($ab$) exactly when $4.5a > ab$, i.e. $b \\le 4$. Optimal play: re-roll the smaller die if it shows $1$–$4$; keep both otherwise. Thus\n$$E = \\frac{1}{64}\\Big(\\sum_{\\min \\le 4} 4.5\\max(a,b) + \\sum_{\\min \\ge 5} ab\\Big).$$\n\nSince $P(\\max = k) = \\frac{2k-1}{64}$,\n$$\\sum_{\\text{all 64 pairs}} \\max(a,b) = \\sum_{k=1}^{8} k(2k-1) = 2(204) - 36 = 372.$$\n\nFor the 16 ordered pairs with both dice in $\\{5,\\dots,8\\}$, the sum of the maxima is $5+12+14+16+6+14+16+7+16+8 = 114$, so the sum of maxima over pairs with $\\min \\le 4$ is $372 - 114 = 258$, contributing $4.5 \\times 258 = 1161$.\n\nThe sum of products over pairs with both dice $\\ge 5$ is\n$$25 + 2(30+35+40+42+48+56) + 36 + 49 + 64 = 676.$$\n\nTherefore\n$$E = \\frac{1161 + 676}{64} = \\frac{1837}{64} \\approx 28.70,$$\nwhich exceeds keeping both dice always ($E[XY]=20.25$), confirming the re-roll adds value.",
+  "final_answer": "20.25; with optimal re-roll: 1837/64 ≈ 28.70",
+  "answer_numeric": 28.7,
+  "sim_result": 28.696543333333334,
+  "verified": true,
+  "original_url": "https://openquant.co/questions/maximize-the-product"
+}
