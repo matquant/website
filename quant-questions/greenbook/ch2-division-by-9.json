@@ -1,0 +1,24 @@
+{
+  "slug": "ch2-division-by-9",
+  "name": "Division by 9",
+  "topic": "Brain Teasers",
+  "subtopics": [
+    "Modular Arithmetic"
+  ],
+  "difficulty": "Easy",
+  "question": "Prove the rule: an integer is divisible by 9 if and only if the sum of its digits is divisible by 9.",
+  "solution": "Write $a = a_n 10^n + a_{n-1}10^{n-1} + \\cdots + a_1 10 + a_0$. Note $10^k - 1 = \\underbrace{99\\cdots9}_{k}$ is divisible by 9 for all $k$.\n\nLet $b = a - (a_n + a_{n-1} + \\cdots + a_0)$ (the number minus its digit sum). Then\n$$b = a_n(10^n - 1) + a_{n-1}(10^{n-1} - 1) + \\cdots + a_1(10 - 1),$$\nand every term is divisible by 9, so $b$ is divisible by 9. Therefore $a$ is divisible by 9 **iff** the digit sum is. (Similarly, alternating digit sums give the divisibility rule for 11.)",
+  "key_idea": "Since $10 \\equiv 1 \\pmod 9$, every power of ten is $\\equiv 1$, so a number is congruent to its digit sum mod 9.",
+  "hint": "Each power of 10 leaves remainder 1 when divided by 9.",
+  "tags": [
+    "number theory",
+    "modular"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

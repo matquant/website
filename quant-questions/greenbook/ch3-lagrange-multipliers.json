@@ -1,0 +1,24 @@
+{
+  "slug": "ch3-lagrange-multipliers",
+  "name": "Lagrange Multipliers",
+  "topic": "Calculus & Linear Algebra",
+  "subtopics": [
+    "Important Calculus Methods"
+  ],
+  "difficulty": "Hard",
+  "question": "How do Lagrange multipliers solve constrained optimization? Maximize $xy$ subject to $x + y = 10$.",
+  "solution": "**The principle:** to optimize $f(x,y)$ subject to $g(x,y) = c$, note that at the constrained optimum the objective's gradient must be **parallel** to the constraint's gradient (otherwise you could slide along the constraint to improve). That gives $\\nabla f = \\lambda\\nabla g$ for some multiplier $\\lambda$ — combine with the constraint and solve.\n\n**Maximize $f = xy$ subject to $g = x + y = 10$:**\n$$\\nabla f = (y, x), \\quad \\nabla g = (1,1) \\;\\Rightarrow\\; y = \\lambda,\\; x = \\lambda \\;\\Rightarrow\\; x = y.$$\nPlug into the constraint $x + y = 10$: $x = y = 5$. Maximum value $xy = 25$.\n\nIntuition check: among all rectangles with fixed perimeter, the **square** has the largest area — exactly what we found ($x = y$). The multiplier $\\lambda$ also has meaning: it's the rate at which the optimum improves as you relax the constraint (the 'shadow price').",
+  "key_idea": "Set $\\nabla f = \\lambda\\nabla g$ plus the constraint. $\\lambda$ is the shadow price — how much the optimum improves per unit of loosened constraint.",
+  "hint": "At the optimum, the gradient of the objective is parallel to the gradient of the constraint: $\\nabla f = \\lambda\\nabla g$.",
+  "tags": [
+    "constrained optimization",
+    "Lagrange"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

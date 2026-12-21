@@ -1,0 +1,17 @@
+{
+  "slug": "puzzle-9",
+  "name": "The Plane in the Wind",
+  "topic": "General",
+  "subtopics": [],
+  "difficulty": "Easy",
+  "question": "An airplane flies in a straight line from airport AAA to airport BBB, and then back in a straight line from BBB to AAA. It travels with a constant engine speed and there is no wind. Will the total travel time for the same round trip be greater, less or the same if, throughout both the flights a constant wind blows from AAA to BBB?\n\nHint\n\nWind will always slow down the journey!",
+  "solution": "The more the wind blows, the total time will be higher even though one of the journeys is faster.\n\nSolution\n\nIntuition\nThe time during which the plane's speed is boosted is shorter than the time during which it is slowed down, so the over all effect is of slow-down.\n\nMaths\nSuppose the wind blows at a speed of www from AAA to BBB, and the plane's engine is capable of a steady speed of sss (without any wind). Ignore acceleration and de-acceleration.\n\nSuppose the distance is ddd, the total time will be 2d/s2d/s2d/s without any wind.\n\nSpeed from AAA to BBB is (s+w)(s + w)(s+w) and BBB to AAA is (s−w)(s - w)(s−w)\n\nt=ds+w+ds−wt = \\dfrac{d}{s+w} + \\dfrac{d}{s-w}t=s+wd​+s−wd​\n\n=d(2ss2−w2)= d ( \\dfrac{2 s}{s^2 - w^2})=d(s2−w22s​)\n\n=2ds−(w2/s)>2ds= \\dfrac{2d}{s - (w^2/s) } > \\dfrac{2d}{s}=s−(w2/s)2d​>s2d​\n\nFor 0<w<s0 < w < s0<w<s, the denominator in the first term is less than sss, and therefore the total time is greater than the time without the wind.\n\nFootnotes\n\nConsider the edge case, where the plane's speed is the same as the wind. In one direction, the plane's speed is doubled, while in the other, it becomes zero! (i.e. it takes an infinite amount of time to finish the journey!)",
+  "hint": null,
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source_id": 9,
+  "url": "https://brainstellar.com/puzzles/9"
+}

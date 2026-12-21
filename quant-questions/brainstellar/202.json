@@ -1,0 +1,17 @@
+{
+  "slug": "puzzle-202",
+  "name": "Drunk Ant",
+  "topic": "Probability",
+  "subtopics": [],
+  "difficulty": "Hard",
+  "question": "An ant is standing on one corner of a cube & can only walk on the edges. The ant is drunk and from any corner, it moves randomly by choosing any edge! What is the expected number of edges the ant travels, to reach the opposite corner?\n\nHint\n\nTry to find the equivalent vertices for the distance yet to travel. This should give 444 equivalent merged vertices, with 111st being the start & the 444th being the destination.",
+  "solution": "101010\n\nSolution\n\nWe can define 444 equivalent states, based on the corner the Ant is at:\n\nStarting corner.\n\nCorner adjacent to the starting corner.\n\nCorner that shares an edge with the opposite corner.\n\nThe opposite corner.\n\n      \n  \n    \n\nWe can represent the expected number of steps EiE_iEi​ from each state as follows:\n\nE0=1+13(E1+E1+E1)E_0 = 1 + \\dfrac{1}{3}(E_1 + E_1 + E_1)E0​=1+31​(E1​+E1​+E1​)\n\nE1=1+13(E0+E2+E2)E_1 = 1 + \\dfrac{1}{3} (E_0 + E_2 + E_2)E1​=1+31​(E0​+E2​+E2​)\n\nE2=1+13(E1+E1+E3)E_2 = 1 + \\dfrac{1}{3}(E_1 + E_1 + E_3)E2​=1+31​(E1​+E1​+E3​)\n\nE3=0E_3 = 0E3​=0 (already reached the destination)\n\nSolving this we find E0=10E_0 = 10E0​=10\n\nCalculations:\n\n  ⟹  E0=1+E1  &  E2=1+2/3⋅E1\\implies E_0 = 1 + E_1  ~~\\&~~ E_2 = 1 + 2/3 \\cdot E_1⟹E0​=1+E1​  &  E2​=1+2/3⋅E1​\n\nSubstitute E0E_0E0​ and E2E_2E2​ in the middle equation.\n\n  ⟹  3E1=3+(1+E1)+2(1+2/3E1)\\implies 3E_1 = 3 + (1 + E_1) + 2 (1 + 2/3 E_1)⟹3E1​=3+(1+E1​)+2(1+2/3E1​)\n\n  ⟹  3E1=4+E1+2+4/3E1\\implies 3E_1 = 4 + E_1 + 2 + 4/3 E_1⟹3E1​=4+E1​+2+4/3E1​\n\n  ⟹  2/3E1=6  ⟹  E1=9  ⟹  E0=10\\implies 2/3 E_1 = 6 \\implies E_1=9 \\implies E_0 = 10⟹2/3E1​=6⟹E1​=9⟹E0​=10",
+  "hint": null,
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source_id": 202,
+  "url": "https://brainstellar.com/puzzles/202"
+}

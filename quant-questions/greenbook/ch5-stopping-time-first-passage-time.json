@@ -1,0 +1,25 @@
+{
+  "slug": "ch5-stopping-time-first-passage-time",
+  "name": "Stopping Time / First Passage Time",
+  "topic": "Stochastic Process & Calculus",
+  "subtopics": [
+    "Brownian Motion & Stochastic Calculus"
+  ],
+  "difficulty": "Hard",
+  "question": "Part A: Mean stopping time for a Brownian motion to first reach +1 or −1? Part B: For first passage to level $x>0$, what is the density of the passage time $\\tau_x$ and its expected value? Part C: $dX = dW$; if $X$ starts at 0, what is the probability it hits 3 before −5?",
+  "solution": "**Part A — expected time to hit $\\pm1$.** Use the martingale $B_t^2 - t$. Optional stopping gives $E[B_T^2 - T] = 0$, so $E[T] = E[B_T^2]$. At the stopping time the process is at $+1$ or $-1$, so $B_T^2 = 1$ either way. Hence\n$$E[T] = 1.$$\n\n**Part B — distribution of the first-passage time to level $x$.** The **reflection principle** says the chance of having *touched* level $x$ by time $t$ is twice the chance of being above $x$ at time $t$:\n$$P(\\tau_x \\le t) = 2\\,P\\big(W(t) \\ge x\\big) = 2\\big(1 - \\Phi(x/\\sqrt t)\\big).$$\nDifferentiate in $t$ to get the density:\n$$f_{\\tau_x}(t) = \\frac{x}{\\sqrt{2\\pi}\\,t^{3/2}}\\,e^{-x^2/(2t)}.$$\nStriking fact: this tail is so heavy that $E[\\tau_x] = \\infty$ — Brownian motion reaches *any* level with probability 1, yet the **average** time to do so is infinite.\n\n**Part C — hit 3 before −5.** With no drift, $X = B$ is a martingale, so by optional stopping its expected stopping value equals its start, 0:\n$$3\\,p + (-5)(1-p) = 0 \\;\\Rightarrow\\; p = \\frac{5}{8}.$$\n(Same $\\frac{\\beta}{\\alpha+\\beta}$ rule as the discrete random walk — the continuous limit gives the identical boundary-hitting probability.)",
+  "key_idea": "$B_t^2 - t$ gives expected hitting times; the reflection principle gives the first-passage density; optional stopping of $B_t$ itself gives boundary-hitting probabilities $\\frac{\\beta}{\\alpha+\\beta}$.",
+  "hint": "$B_t^2 - t$ is a martingale (Part A). For Part C, use that $B_t$ is a martingale and apply optional stopping; the exponential martingale gives passage probabilities.",
+  "tags": [
+    "stopping time",
+    "martingale",
+    "reflection"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

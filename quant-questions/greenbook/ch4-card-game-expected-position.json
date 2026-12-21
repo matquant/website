@@ -1,0 +1,25 @@
+{
+  "slug": "ch4-card-game-expected-position",
+  "name": "Card Game (Expected Position)",
+  "topic": "Probability Theory",
+  "subtopics": [
+    "Expected Value, Variance & Covariance"
+  ],
+  "difficulty": "Medium",
+  "question": "In a 52-card deck with 4 aces and 48 non-aces, what is the expected number of cards you turn over to see the **first ace**?",
+  "solution": "**The slick move:** instead of summing over 'where is the first ace,' count, for each *non-ace*, whether it sits before all the aces. The number of cards you flip to reach the first ace is\n$$1 \\text{ (the ace itself)} + \\#\\{\\text{non-aces ahead of all 4 aces}\\}.$$\n\nFor non-ace $i$, define $X_i = 1$ if it lands before every ace. Here's the symmetry: look only at the relative order of the 5 cards {non-ace $i$ + the 4 aces}. That non-ace is equally likely to be in any of the 5 positions, and we want it *first*, so\n$$P(X_i = 1) = \\frac{1}{5}.$$\n\nNow **linearity of expectation** (which ignores the messy dependence between the $X_i$):\n$$E[\\text{cards flipped}] = 1 + \\sum_{i=1}^{48} E[X_i] = 1 + 48\\cdot\\frac{1}{5} = 1 + 9.6 = 10.6.$$\n\n(General rule: the first of $n$ special cards among $m$ ordinary ones appears at expected position $1 + \\frac{m}{n+1}$.)",
+  "key_idea": "Indicator variables + symmetry: each non-ace precedes all aces with probability $1/5$; linearity of expectation finishes it without messy counting.",
+  "hint": "Use indicator variables for each non-ace: is it turned before all 4 aces?",
+  "tags": [
+    "indicator variables",
+    "expectation",
+    "symmetry"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

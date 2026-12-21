@@ -1,0 +1,25 @@
+{
+  "slug": "ch4-screwy-pirates-2",
+  "name": "Screwy Pirates 2",
+  "topic": "Probability Theory",
+  "subtopics": [
+    "Combinatorial Analysis"
+  ],
+  "difficulty": "Hard",
+  "question": "11 pirates protect treasure in a safe. Any majority (≥6) must be able to open it, but any group of ≤5 must not. Each lock can have several keys; each key opens only its lock. What is the minimum number of locks, and how many keys does each pirate carry?",
+  "solution": "**Translate the requirement into locks.** \"Any 5 pirates must be *stuck*\" means: for every group of 5, there's at least one lock **none of them can open**. \"Any 6 can open everything\" means that whenever you add a 6th pirate, that missing key appears.\n\n**Step 1 — one lock per 5-pirate group.** For each possible group of 5 pirates, create a dedicated lock and give its key to the **other 6** pirates (everyone outside that group). Then those 5 are blocked by exactly that lock, but any 6th pirate is outside the group, so they hold the key — the blockade vanishes the moment the group grows to 6.\n\n**Step 2 — count the locks.** One lock per 5-pirate subset of 11:\n$$\\binom{11}{5} = 462 \\text{ locks}.$$\n\n**Step 3 — keys per pirate.** Each lock's key goes to 6 pirates, so there are $462 \\times 6$ key-copies total, shared equally among 11 pirates:\n$$\\frac{462 \\times 6}{11} = 252 \\text{ keys each}.$$\n\n(This is the spirit of Shamir's *How to Share a Secret* — threshold access built from combinatorics.)",
+  "key_idea": "Map each minimal 'forbidden' coalition to a lock; the complement holds its key. Threshold access = a combinatorial design problem.",
+  "hint": "Every subgroup of 6 should share a key to some lock that the other 5 pirates don't have.",
+  "tags": [
+    "combinations",
+    "cryptography",
+    "inclusion"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

@@ -1,0 +1,24 @@
+{
+  "slug": "ch6-american-vs-european-options",
+  "name": "American vs. European Options",
+  "topic": "Finance",
+  "subtopics": [
+    "Option Pricing"
+  ],
+  "difficulty": "Hard",
+  "question": "An American and a European call on the *same* non-dividend stock should be worth the same — it's never optimal to exercise the American call early. Why?",
+  "solution": "Claim: on a non-dividend stock you should **never exercise an American call early**, so it's worth exactly the European call. Three ways to see it:\n\n**1) Intrinsic vs. market value.** Exercising early hands you only the *intrinsic* value $S - K$. But a live call is always worth *at least* $S - Ke^{-r\\tau} > S - K$ (since $Ke^{-r\\tau} < K$), plus extra time value. So you'd always do better **selling** the option than exercising it.\n\n**2) Hold-and-invest strategy.** Instead of exercising at time $t$, keep the call and invest $K$ at rate $r$. At maturity you have an outcome that **dominates** exercising early in every scenario (you earned interest on $K$ and kept the downside protection if the stock fell below $K$). Dominance ⇒ never exercise early.\n\n**3) Parity decomposition.** From European parity, $c = (S - K) + (K - Ke^{-r\\tau}) + p$ — the call equals intrinsic value **plus** the interest saved on the strike **plus** the put's downside insurance. The last two terms are positive, so a live call beats its intrinsic value; throwing them away by exercising is strictly worse.\n\n(For *puts*, or calls on *dividend-paying* stocks, early exercise **can** be optimal — those terms can flip.)",
+  "key_idea": "Exercising early throws away time value and the interest earned on the unpaid strike. Without dividends, holding always dominates, so American call = European call.",
+  "hint": "Compare exercising now (you get the intrinsic value $S-K$) against selling the option, or hold the call + invest $K$ and compare cash flows at maturity.",
+  "tags": [
+    "early exercise",
+    "no-arbitrage"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

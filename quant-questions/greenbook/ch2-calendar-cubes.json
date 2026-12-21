@@ -1,0 +1,24 @@
+{
+  "slug": "ch2-calendar-cubes",
+  "name": "Calendar Cubes",
+  "topic": "Brain Teasers",
+  "subtopics": [
+    "Thinking Out of the Box"
+  ],
+  "difficulty": "Medium",
+  "question": "You have two cubes (dice). You place a single digit on each of the 6 faces of each cube so that, by arranging the two cubes side by side, you can show every day of the month from 01 to 31. You may flip cubes. What digits go on each cube?",
+  "solution": "To show 11 and 22, **both** cubes must carry a **1** and a **2**. To show single-digit days as 0X, both cubes must also carry a **0**.\n\nThat uses 3 faces on each cube (0, 1, 2), leaving 3 faces per cube (6 total) for the digits 3, 4, 5, 6, 7, 8, 9 — that's 7 digits for 6 faces. The trick: **a 6 can be flipped to serve as a 9!** So you only need to place 3,4,5,6,7,8 and reuse 6 as 9.\n\n- **Cube 1:** 0, 1, 2, 3, 4, 5\n- **Cube 2:** 0, 1, 2, 6, 7, 8 (with 6 also used as 9)",
+  "key_idea": "Out-of-the-box move: a physical 6 rotated 180° becomes a 9, freeing up a face. Forced constraints (need two 0s, 1s, 2s) come first; then exploit symmetry.",
+  "hint": "You need to display 11 and 22, so both cubes need a 1 and a 2. You have only 12 faces for 10 digits — be clever.",
+  "tags": [
+    "combinatorics",
+    "lateral thinking"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

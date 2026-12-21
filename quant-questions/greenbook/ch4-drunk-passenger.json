@@ -1,0 +1,24 @@
+{
+  "slug": "ch4-drunk-passenger",
+  "name": "Drunk Passenger",
+  "topic": "Probability Theory",
+  "subtopics": [
+    "Basic Probability & Set Operations"
+  ],
+  "difficulty": "Hard",
+  "question": "100 passengers board a plane with 100 assigned seats. The first (drunk) passenger sits in a uniformly random seat. Each later passenger takes their own seat if free, otherwise a random free seat. What is the probability that the **last** passenger gets their own seat (#100)?",
+  "solution": "**The clever reframing:** ignore all 98 people in the middle and watch only **two special seats** — seat #1 (the drunk's own seat) and seat #100 (the last passenger's seat). The whole drama is decided by which of these two gets taken first.\n\nWhy those two? Trace what happens to the last passenger:\n- If **seat #100** gets occupied at some point before they board, they're out of luck — displaced.\n- If **seat #1** gets occupied first, then everyone else could sit in their own seat, and #100 is guaranteed free for the last passenger.\n\nSo the last passenger gets their seat **iff seat #1 is taken before seat #100**.\n\nNow the symmetry: every time *anyone* sits randomly (the drunk, or a later displaced passenger), seats #1 and #100 are just two of the available options with **equal** chance of being picked. Neither is ever favored over the other. So whichever gets grabbed first is a coin flip:\n$$P(\\text{last passenger gets seat \\#100}) = \\tfrac{1}{2}.$$\n\nStriking detail: this is $\\tfrac12$ whether there are 100 passengers or 2 — the count never matters.",
+  "key_idea": "Collapse a 100-step process to a race between two equally-likely seats. Symmetry gives $1/2$ with no recursion needed.",
+  "hint": "Focus only on seats #1 and #100. By symmetry, which gets taken first?",
+  "tags": [
+    "symmetry",
+    "recursion"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

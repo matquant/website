@@ -1,0 +1,24 @@
+{
+  "slug": "ch5-dice-game-up-to-3-rolls",
+  "name": "Dice Game (Up to 3 Rolls)",
+  "topic": "Stochastic Process & Calculus",
+  "subtopics": [
+    "Dynamic Programming"
+  ],
+  "difficulty": "Medium",
+  "question": "You may roll a die up to 3 times. After the 1st or 2nd roll you may either take \\$$x$ (the face value) or roll again; you forgo the previous number. On the 3rd roll you must take whatever you get. What is your optimal strategy and the game's value?",
+  "solution": "**Backward induction:**\n- **3rd roll** (must accept): expected value $3.5$.\n- **After 2nd roll:** keep if face $> 3.5$, i.e. keep 4,5,6; else roll. Expected payoff $= \\tfrac{1}{6}(4+5+6) + \\tfrac{3}{6}(3.5) = \\tfrac{15}{6} + 1.75 = 4.25$.\n- **After 1st roll:** keep if face $> 4.25$, i.e. keep 5 or 6; else roll. Expected payoff $= \\tfrac{1}{6}(5+6) + \\tfrac{4}{6}(4.25) = \\tfrac{11}{6} + \\tfrac{17}{6} = \\tfrac{28}{6} = \\tfrac{14}{3} \\approx 4.67$.\n\n**Value of the game = \\$$14/3 \\approx 4.67$**: keep 5–6 on roll 1, keep 4–6 on roll 2, accept roll 3.",
+  "key_idea": "Compute each stage's continuation value first; accept only when the current face beats the expected value of rolling on.",
+  "hint": "Work backward from the last roll.",
+  "tags": [
+    "dynamic programming",
+    "expected value"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

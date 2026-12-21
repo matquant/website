@@ -1,0 +1,718 @@
+{
+  "meta": {
+    "source": "https://brainstellar.com",
+    "scraped": "2026-12-19",
+    "count": 101,
+    "difficulty_scale": "Easy / Medium / Hard (Brainstellar's own labels)",
+    "note": "Classic quant puzzles with worked answers. askedIn/author/upvotes are null — Brainstellar does not publish them. Content (c) Brainstellar, for personal study use."
+  },
+  "problems": [
+    {
+      "slug": "puzzle-1",
+      "name": "Rolling the bullet",
+      "topic": "Probability",
+      "difficulty": "Easy",
+      "url": "https://brainstellar.com/puzzles/1"
+    },
+    {
+      "slug": "puzzle-10",
+      "name": "Burning Cords",
+      "topic": "General",
+      "difficulty": "Easy",
+      "url": "https://brainstellar.com/puzzles/10"
+    },
+    {
+      "slug": "puzzle-1002",
+      "name": "To Begin or Not to begin?",
+      "topic": "Probability",
+      "difficulty": "Medium",
+      "url": "https://brainstellar.com/puzzles/1002"
+    },
+    {
+      "slug": "puzzle-1003",
+      "name": "Crazy Postman",
+      "topic": "Probability",
+      "difficulty": "Medium",
+      "url": "https://brainstellar.com/puzzles/1003"
+    },
+    {
+      "slug": "puzzle-1004",
+      "name": "Single Bid",
+      "topic": "Probability",
+      "difficulty": "Medium",
+      "url": "https://brainstellar.com/puzzles/1004"
+    },
+    {
+      "slug": "puzzle-1005",
+      "name": "Waiting for a Truck",
+      "topic": "Probability",
+      "difficulty": "Medium",
+      "url": "https://brainstellar.com/puzzles/1005"
+    },
+    {
+      "slug": "puzzle-1006",
+      "name": "The Blind Archer",
+      "topic": "Probability",
+      "difficulty": "Medium",
+      "url": "https://brainstellar.com/puzzles/1006"
+    },
+    {
+      "slug": "puzzle-1008",
+      "name": "Bullets of Fate",
+      "topic": "Probability",
+      "difficulty": "Deadly",
+      "url": "https://brainstellar.com/puzzles/1008"
+    },
+    {
+      "slug": "puzzle-1009",
+      "name": "Clan Size",
+      "topic": "Probability",
+      "difficulty": "Deadly",
+      "url": "https://brainstellar.com/puzzles/1009"
+    },
+    {
+      "slug": "puzzle-101",
+      "name": "Drunk Passenger",
+      "topic": "Probability",
+      "difficulty": "Medium",
+      "url": "https://brainstellar.com/puzzles/101"
+    },
+    {
+      "slug": "puzzle-1011",
+      "name": "Min & Max",
+      "topic": "Strategy",
+      "difficulty": "Medium",
+      "url": "https://brainstellar.com/puzzles/1011"
+    },
+    {
+      "slug": "puzzle-1012",
+      "name": "Prisoner's Hat (Infinity)",
+      "topic": "Strategy",
+      "difficulty": "Deadly",
+      "url": "https://brainstellar.com/puzzles/1012"
+    },
+    {
+      "slug": "puzzle-1013",
+      "name": "Crazy Clock",
+      "topic": "Discrete",
+      "difficulty": "Medium",
+      "url": "https://brainstellar.com/puzzles/1013"
+    },
+    {
+      "slug": "puzzle-1014",
+      "name": "Candy Game",
+      "topic": "Discrete",
+      "difficulty": "Medium",
+      "url": "https://brainstellar.com/puzzles/1014"
+    },
+    {
+      "slug": "puzzle-1015",
+      "name": "Overlapping Coins",
+      "topic": "Discrete",
+      "difficulty": "Medium",
+      "url": "https://brainstellar.com/puzzles/1015"
+    },
+    {
+      "slug": "puzzle-1016",
+      "name": "Scaling a Square",
+      "topic": "Discrete",
+      "difficulty": "Medium",
+      "url": "https://brainstellar.com/puzzles/1016"
+    },
+    {
+      "slug": "puzzle-1017",
+      "name": "Consecutive sums",
+      "topic": "Discrete",
+      "difficulty": "Hard",
+      "url": "https://brainstellar.com/puzzles/1017"
+    },
+    {
+      "slug": "puzzle-1018",
+      "name": "Intersecting Pillars",
+      "topic": "Discrete",
+      "difficulty": "Hard",
+      "url": "https://brainstellar.com/puzzles/1018"
+    },
+    {
+      "slug": "puzzle-1019",
+      "name": "Weird Sequences",
+      "topic": "General",
+      "difficulty": "Medium",
+      "url": "https://brainstellar.com/puzzles/1019"
+    },
+    {
+      "slug": "puzzle-102",
+      "name": "Stick to Triangle",
+      "topic": "Probability",
+      "difficulty": "Medium",
+      "url": "https://brainstellar.com/puzzles/102"
+    },
+    {
+      "slug": "puzzle-1020",
+      "name": "Color Switches",
+      "topic": "Probability",
+      "difficulty": "Hard",
+      "url": "https://brainstellar.com/puzzles/1020"
+    },
+    {
+      "slug": "puzzle-103",
+      "name": "Rabbit on the Staircase",
+      "topic": "Discrete",
+      "difficulty": "Medium",
+      "url": "https://brainstellar.com/puzzles/103"
+    },
+    {
+      "slug": "puzzle-104",
+      "name": "Sharing Wood",
+      "topic": "Discrete",
+      "difficulty": "Medium",
+      "url": "https://brainstellar.com/puzzles/104"
+    },
+    {
+      "slug": "puzzle-105",
+      "name": "Infinity & Beyond",
+      "topic": "Strategy",
+      "difficulty": "Medium",
+      "url": "https://brainstellar.com/puzzles/105"
+    },
+    {
+      "slug": "puzzle-106",
+      "name": "Chuck a Luck",
+      "topic": "Probability",
+      "difficulty": "Medium",
+      "url": "https://brainstellar.com/puzzles/106"
+    },
+    {
+      "slug": "puzzle-107",
+      "name": "MULTILINGUAL",
+      "topic": "Discrete",
+      "difficulty": "Medium",
+      "url": "https://brainstellar.com/puzzles/107"
+    },
+    {
+      "slug": "puzzle-108",
+      "name": "Guess the Toss",
+      "topic": "Probability",
+      "difficulty": "Medium",
+      "url": "https://brainstellar.com/puzzles/108"
+    },
+    {
+      "slug": "puzzle-109",
+      "name": "Pattern on Snowflakes",
+      "topic": "Probability",
+      "difficulty": "Medium",
+      "url": "https://brainstellar.com/puzzles/109"
+    },
+    {
+      "slug": "puzzle-11",
+      "name": "Pair of Socks",
+      "topic": "Discrete",
+      "difficulty": "Easy",
+      "url": "https://brainstellar.com/puzzles/11"
+    },
+    {
+      "slug": "puzzle-110",
+      "name": "King's Salary",
+      "topic": "Strategy",
+      "difficulty": "Medium",
+      "url": "https://brainstellar.com/puzzles/110"
+    },
+    {
+      "slug": "puzzle-111",
+      "name": "Counting on friends",
+      "topic": "Discrete",
+      "difficulty": "Medium",
+      "url": "https://brainstellar.com/puzzles/111"
+    },
+    {
+      "slug": "puzzle-112",
+      "name": "Random Ratio",
+      "topic": "Probability",
+      "difficulty": "Medium",
+      "url": "https://brainstellar.com/puzzles/112"
+    },
+    {
+      "slug": "puzzle-114",
+      "name": "Second Chance",
+      "topic": "Probability",
+      "difficulty": "Medium",
+      "url": "https://brainstellar.com/puzzles/114"
+    },
+    {
+      "slug": "puzzle-115",
+      "name": "Innocent Monkey",
+      "topic": "Probability",
+      "difficulty": "Medium",
+      "url": "https://brainstellar.com/puzzles/115"
+    },
+    {
+      "slug": "puzzle-116",
+      "name": "Consecutive Heads",
+      "topic": "Probability",
+      "difficulty": "Medium",
+      "url": "https://brainstellar.com/puzzles/116"
+    },
+    {
+      "slug": "puzzle-117",
+      "name": "Chess Tournament",
+      "topic": "Probability",
+      "difficulty": "Medium",
+      "url": "https://brainstellar.com/puzzles/117"
+    },
+    {
+      "slug": "puzzle-118",
+      "name": "Number of Double Heads",
+      "topic": "Probability",
+      "difficulty": "Medium",
+      "url": "https://brainstellar.com/puzzles/118"
+    },
+    {
+      "slug": "puzzle-119",
+      "name": "Breaking Stick",
+      "topic": "Probability",
+      "difficulty": "Medium",
+      "url": "https://brainstellar.com/puzzles/119"
+    },
+    {
+      "slug": "puzzle-12",
+      "name": "Antipodal points",
+      "topic": "Discrete",
+      "difficulty": "Easy",
+      "url": "https://brainstellar.com/puzzles/12"
+    },
+    {
+      "slug": "puzzle-120",
+      "name": "Prisoner's Hat (multicolor)",
+      "topic": "Strategy",
+      "difficulty": "Medium",
+      "url": "https://brainstellar.com/puzzles/120"
+    },
+    {
+      "slug": "puzzle-121",
+      "name": "Rainbow Hats",
+      "topic": "Strategy",
+      "difficulty": "Medium",
+      "url": "https://brainstellar.com/puzzles/121"
+    },
+    {
+      "slug": "puzzle-122",
+      "name": "2 Equations & 3 Unknowns ",
+      "topic": "General",
+      "difficulty": "Medium",
+      "url": "https://brainstellar.com/puzzles/122"
+    },
+    {
+      "slug": "puzzle-123",
+      "name": "Domino Covering",
+      "topic": "Discrete",
+      "difficulty": "Medium",
+      "url": "https://brainstellar.com/puzzles/123"
+    },
+    {
+      "slug": "puzzle-124",
+      "name": "Fruit Magic",
+      "topic": "Discrete",
+      "difficulty": "Medium",
+      "url": "https://brainstellar.com/puzzles/124"
+    },
+    {
+      "slug": "puzzle-125",
+      "name": "Catching Ants",
+      "topic": "Discrete",
+      "difficulty": "Medium",
+      "url": "https://brainstellar.com/puzzles/125"
+    },
+    {
+      "slug": "puzzle-126",
+      "name": "Color Complex",
+      "topic": "Discrete",
+      "difficulty": "Medium",
+      "url": "https://brainstellar.com/puzzles/126"
+    },
+    {
+      "slug": "puzzle-127",
+      "name": "Light Bulbs in circle",
+      "topic": "Discrete",
+      "difficulty": "Medium",
+      "url": "https://brainstellar.com/puzzles/127"
+    },
+    {
+      "slug": "puzzle-128",
+      "name": "Chocolate Bar",
+      "topic": "Discrete",
+      "difficulty": "Medium",
+      "url": "https://brainstellar.com/puzzles/128"
+    },
+    {
+      "slug": "puzzle-129",
+      "name": "Dead Men Walking",
+      "topic": "Discrete",
+      "difficulty": "Medium",
+      "url": "https://brainstellar.com/puzzles/129"
+    },
+    {
+      "slug": "puzzle-13",
+      "name": "Half Time",
+      "topic": "Probability",
+      "difficulty": "Easy",
+      "url": "https://brainstellar.com/puzzles/13"
+    },
+    {
+      "slug": "puzzle-130",
+      "name": "Square Infection",
+      "topic": "Discrete",
+      "difficulty": "Medium",
+      "url": "https://brainstellar.com/puzzles/130"
+    },
+    {
+      "slug": "puzzle-14",
+      "name": "Monty Hall Problem",
+      "topic": "Probability",
+      "difficulty": "Easy",
+      "url": "https://brainstellar.com/puzzles/14"
+    },
+    {
+      "slug": "puzzle-15",
+      "name": "Prisoner's Hat",
+      "topic": "Strategy",
+      "difficulty": "Easy",
+      "url": "https://brainstellar.com/puzzles/15"
+    },
+    {
+      "slug": "puzzle-16",
+      "name": "Knight and Knave",
+      "topic": "Strategy",
+      "difficulty": "Easy",
+      "url": "https://brainstellar.com/puzzles/16"
+    },
+    {
+      "slug": "puzzle-17",
+      "name": "Water & Wine",
+      "topic": "General",
+      "difficulty": "Easy",
+      "url": "https://brainstellar.com/puzzles/17"
+    },
+    {
+      "slug": "puzzle-18",
+      "name": "100 Light bulbs",
+      "topic": "General",
+      "difficulty": "Easy",
+      "url": "https://brainstellar.com/puzzles/18"
+    },
+    {
+      "slug": "puzzle-19",
+      "name": "UnBiased coin",
+      "topic": "Probability",
+      "difficulty": "Easy",
+      "url": "https://brainstellar.com/puzzles/19"
+    },
+    {
+      "slug": "puzzle-2",
+      "name": "Pirates & The Treasure",
+      "topic": "Strategy",
+      "difficulty": "Easy",
+      "url": "https://brainstellar.com/puzzles/2"
+    },
+    {
+      "slug": "puzzle-20",
+      "name": "You have a train to catch!",
+      "topic": "Probability",
+      "difficulty": "Easy",
+      "url": "https://brainstellar.com/puzzles/20"
+    },
+    {
+      "slug": "puzzle-201",
+      "name": "Colored Runs of Cards",
+      "topic": "Probability",
+      "difficulty": "Hard",
+      "url": "https://brainstellar.com/puzzles/201"
+    },
+    {
+      "slug": "puzzle-202",
+      "name": "Drunk Ant",
+      "topic": "Probability",
+      "difficulty": "Hard",
+      "url": "https://brainstellar.com/puzzles/202"
+    },
+    {
+      "slug": "puzzle-203",
+      "name": "Distance from North Pole",
+      "topic": "Probability",
+      "difficulty": "Hard",
+      "url": "https://brainstellar.com/puzzles/203"
+    },
+    {
+      "slug": "puzzle-204",
+      "name": "Expected Breakup Length",
+      "topic": "Probability",
+      "difficulty": "Hard",
+      "url": "https://brainstellar.com/puzzles/204"
+    },
+    {
+      "slug": "puzzle-205",
+      "name": "Messing with Envelops",
+      "topic": "Probability",
+      "difficulty": "Hard",
+      "url": "https://brainstellar.com/puzzles/205"
+    },
+    {
+      "slug": "puzzle-206",
+      "name": "Collecting Lucky coupons",
+      "topic": "Probability",
+      "difficulty": "Hard",
+      "url": "https://brainstellar.com/puzzles/206"
+    },
+    {
+      "slug": "puzzle-207",
+      "name": "The Noodles",
+      "topic": "Probability",
+      "difficulty": "Hard",
+      "url": "https://brainstellar.com/puzzles/207"
+    },
+    {
+      "slug": "puzzle-208",
+      "name": "Distinct Number Draws",
+      "topic": "Probability",
+      "difficulty": "Hard",
+      "url": "https://brainstellar.com/puzzles/208"
+    },
+    {
+      "slug": "puzzle-209",
+      "name": "Greed for an ACE",
+      "topic": "Probability",
+      "difficulty": "Hard",
+      "url": "https://brainstellar.com/puzzles/209"
+    },
+    {
+      "slug": "puzzle-21",
+      "name": "2 Eggs",
+      "topic": "Strategy",
+      "difficulty": "Easy",
+      "url": "https://brainstellar.com/puzzles/21"
+    },
+    {
+      "slug": "puzzle-210",
+      "name": "Random point on disk",
+      "topic": "Probability",
+      "difficulty": "Hard",
+      "url": "https://brainstellar.com/puzzles/210"
+    },
+    {
+      "slug": "puzzle-211",
+      "name": "Enclosing The Center",
+      "topic": "Probability",
+      "difficulty": "Hard",
+      "url": "https://brainstellar.com/puzzles/211"
+    },
+    {
+      "slug": "puzzle-213",
+      "name": "Sum To One",
+      "topic": "Probability",
+      "difficulty": "Hard",
+      "url": "https://brainstellar.com/puzzles/213"
+    },
+    {
+      "slug": "puzzle-215",
+      "name": "Random Walk",
+      "topic": "Probability",
+      "difficulty": "Hard",
+      "url": "https://brainstellar.com/puzzles/215"
+    },
+    {
+      "slug": "puzzle-216",
+      "name": "Left Some Candies",
+      "topic": "Probability",
+      "difficulty": "Hard",
+      "url": "https://brainstellar.com/puzzles/216"
+    },
+    {
+      "slug": "puzzle-217",
+      "name": "Catching the Submarine",
+      "topic": "Strategy",
+      "difficulty": "Hard",
+      "url": "https://brainstellar.com/puzzles/217"
+    },
+    {
+      "slug": "puzzle-218",
+      "name": "Catching the Spy",
+      "topic": "Strategy",
+      "difficulty": "Hard",
+      "url": "https://brainstellar.com/puzzles/218"
+    },
+    {
+      "slug": "puzzle-22",
+      "name": "e^Pi or Pi^e",
+      "topic": "General",
+      "difficulty": "Hard",
+      "url": "https://brainstellar.com/puzzles/22"
+    },
+    {
+      "slug": "puzzle-220",
+      "name": "Pure Gold",
+      "topic": "Strategy",
+      "difficulty": "Hard",
+      "url": "https://brainstellar.com/puzzles/220"
+    },
+    {
+      "slug": "puzzle-221",
+      "name": "Game of Divisors",
+      "topic": "Strategy",
+      "difficulty": "Deadly",
+      "url": "https://brainstellar.com/puzzles/221"
+    },
+    {
+      "slug": "puzzle-222",
+      "name": "Counter Strike",
+      "topic": "Strategy",
+      "difficulty": "Hard",
+      "url": "https://brainstellar.com/puzzles/222"
+    },
+    {
+      "slug": "puzzle-223",
+      "name": "Sharing a Secret",
+      "topic": "Discrete",
+      "difficulty": "Hard",
+      "url": "https://brainstellar.com/puzzles/223"
+    },
+    {
+      "slug": "puzzle-224",
+      "name": "Weights Reckoning",
+      "topic": "Discrete",
+      "difficulty": "Hard",
+      "url": "https://brainstellar.com/puzzles/224"
+    },
+    {
+      "slug": "puzzle-225",
+      "name": "Gas Stations on Circular Trek",
+      "topic": "Discrete",
+      "difficulty": "Hard",
+      "url": "https://brainstellar.com/puzzles/225"
+    },
+    {
+      "slug": "puzzle-226",
+      "name": "Bricking Box",
+      "topic": "Discrete",
+      "difficulty": "Hard",
+      "url": "https://brainstellar.com/puzzles/226"
+    },
+    {
+      "slug": "puzzle-23",
+      "name": "Shooting in Circle",
+      "topic": "General",
+      "difficulty": "Easy",
+      "url": "https://brainstellar.com/puzzles/23"
+    },
+    {
+      "slug": "puzzle-24",
+      "name": "Invisible Dice",
+      "topic": "Probability",
+      "difficulty": "Easy",
+      "url": "https://brainstellar.com/puzzles/24"
+    },
+    {
+      "slug": "puzzle-25",
+      "name": "Daughter or Son",
+      "topic": "Probability",
+      "difficulty": "Easy",
+      "url": "https://brainstellar.com/puzzles/25"
+    },
+    {
+      "slug": "puzzle-26",
+      "name": "Dark Room Deck",
+      "topic": "General",
+      "difficulty": "Easy",
+      "url": "https://brainstellar.com/puzzles/26"
+    },
+    {
+      "slug": "puzzle-27",
+      "name": "Cheating Husbands",
+      "topic": "Strategy",
+      "difficulty": "Easy",
+      "url": "https://brainstellar.com/puzzles/27"
+    },
+    {
+      "slug": "puzzle-28",
+      "name": "Father of lies",
+      "topic": "Probability",
+      "difficulty": "Easy",
+      "url": "https://brainstellar.com/puzzles/28"
+    },
+    {
+      "slug": "puzzle-29",
+      "name": "Devil's Penny",
+      "topic": "General",
+      "difficulty": "Easy",
+      "url": "https://brainstellar.com/puzzles/29"
+    },
+    {
+      "slug": "puzzle-3",
+      "name": "The Returning Explorer",
+      "topic": "Discrete",
+      "difficulty": "Easy",
+      "url": "https://brainstellar.com/puzzles/3"
+    },
+    {
+      "slug": "puzzle-30",
+      "name": "Witches at the coffee shop",
+      "topic": "Probability",
+      "difficulty": "Easy",
+      "url": "https://brainstellar.com/puzzles/30"
+    },
+    {
+      "slug": "puzzle-31",
+      "name": "Poisonous wine",
+      "topic": "Strategy",
+      "difficulty": "Easy",
+      "url": "https://brainstellar.com/puzzles/31"
+    },
+    {
+      "slug": "puzzle-32",
+      "name": "Half Heads",
+      "topic": "Probability",
+      "difficulty": "Easy",
+      "url": "https://brainstellar.com/puzzles/32"
+    },
+    {
+      "slug": "puzzle-4",
+      "name": "Which Switch?",
+      "topic": "General",
+      "difficulty": "Easy",
+      "url": "https://brainstellar.com/puzzles/4"
+    },
+    {
+      "slug": "puzzle-5",
+      "name": "Lucky Candy",
+      "topic": "Probability",
+      "difficulty": "Easy",
+      "url": "https://brainstellar.com/puzzles/5"
+    },
+    {
+      "slug": "puzzle-6",
+      "name": "All Girls World?",
+      "topic": "Probability",
+      "difficulty": "Easy",
+      "url": "https://brainstellar.com/puzzles/6"
+    },
+    {
+      "slug": "puzzle-7",
+      "name": "Tigers & The Sheep",
+      "topic": "Strategy",
+      "difficulty": "Easy",
+      "url": "https://brainstellar.com/puzzles/7"
+    },
+    {
+      "slug": "puzzle-8",
+      "name": "Duck & Fox",
+      "topic": "Strategy",
+      "difficulty": "Easy",
+      "url": "https://brainstellar.com/puzzles/8"
+    },
+    {
+      "slug": "puzzle-9",
+      "name": "The Plane in the Wind",
+      "topic": "General",
+      "difficulty": "Easy",
+      "url": "https://brainstellar.com/puzzles/9"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "slug": "ch4-meeting-probability",
+  "name": "Meeting Probability",
+  "topic": "Probability Theory",
+  "subtopics": [
+    "Discrete & Continuous Distributions"
+  ],
+  "difficulty": "Medium",
+  "question": "Two bankers each arrive at the station at a uniformly random time between 5:00 and 6:00. Each waits 5 minutes for the other. What is the probability they meet?",
+  "solution": "**Turn the two arrival times into a point in a square.** Let $X, Y \\sim U[0,60]$ (minutes after 5:00) be the two arrival times. Every possible pair $(X,Y)$ is a point in a $60\\times60$ square, all equally likely — so 'probability' becomes 'area / total area'.\n\nThey **meet** exactly when their arrivals are within 5 minutes: $|X - Y| \\le 5$. That's a diagonal band through the square. The **non-meeting** region is the two corner triangles where $|X-Y| > 5$; each is a right triangle with legs $60 - 5 = 55$.\n\n$$P(\\text{meet}) = 1 - \\frac{2\\cdot \\tfrac12 (55)^2}{60^2} = 1 - \\frac{55^2}{60^2} = 1 - \\frac{121}{144} = \\frac{23}{144} \\approx 16\\%.$$",
+  "key_idea": "Geometric probability: map the joint uniform pair to area in a square; the meeting band's area over the total gives the probability.",
+  "hint": "Plot arrival times $X, Y$ on a $60\\times60$ square; they meet iff $|X - Y| \\le 5$.",
+  "tags": [
+    "geometric probability",
+    "uniform"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

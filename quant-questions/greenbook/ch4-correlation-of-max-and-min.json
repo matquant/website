@@ -1,0 +1,25 @@
+{
+  "slug": "ch4-correlation-of-max-and-min",
+  "name": "Correlation of Max and Min",
+  "topic": "Probability Theory",
+  "subtopics": [
+    "Order Statistics"
+  ],
+  "difficulty": "Hard",
+  "question": "$X_1, X_2$ i.i.d. $U[0,1]$. Let $Y = \\min(X_1,X_2)$ and $Z = \\max(X_1,X_2)$. What is the correlation of $Y$ and $Z$?",
+  "solution": "Plan: get the means and variances of the min $Y$ and max $Z$, then their covariance, then divide. The one clever shortcut is for $E[YZ]$.\n\n**Densities for $n=2$** (from the max/min cdfs): $f_Y(y) = 2(1-y)$ and $f_Z(z) = 2z$. So $E[Y]=\\tfrac13$, $E[Z]=\\tfrac23$, and\n$$E[Y^2] = \\int_0^1 y^2\\cdot 2(1-y)\\,dy = \\tfrac16 \\Rightarrow \\mathrm{Var}(Y) = \\tfrac16 - \\tfrac19 = \\tfrac{1}{18},$$\n$$E[Z^2] = \\int_0^1 z^2\\cdot 2z\\,dz = \\tfrac12 \\Rightarrow \\mathrm{Var}(Z) = \\tfrac12 - \\tfrac49 = \\tfrac{1}{18}.$$\n\n**The shortcut for $E[YZ]$:** the min times the max equals the product of the *original* two values — $\\min\\cdot\\max = X_1 X_2$ — so no integral is needed:\n$$E[YZ] = E[X_1]E[X_2] = \\tfrac12\\cdot\\tfrac12 = \\tfrac14.$$\n\nThen $\\mathrm{Cov}(Y,Z) = \\tfrac14 - \\tfrac13\\cdot\\tfrac23 = \\tfrac{1}{36}$, and\n$$\\mathrm{corr}(Y,Z) = \\frac{1/36}{\\sqrt{(1/18)(1/18)}} = \\frac{1}{2}.$$\n\nThe positive $+\\tfrac12$ makes sense: a large minimum drags the maximum up with it, so they move together.",
+  "key_idea": "Use $\\min\\cdot\\max = X_1X_2$ to get $E[YZ]$ for free; the positive correlation ($1/2$) reflects that a large min forces a large max.",
+  "hint": "Get the marginal densities of $Y$ and $Z$ for $n=2$, then compute $E[YZ]$ using $YZ = X_1 X_2$.",
+  "tags": [
+    "order statistics",
+    "covariance",
+    "correlation"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

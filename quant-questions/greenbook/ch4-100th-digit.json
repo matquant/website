@@ -1,0 +1,24 @@
+{
+  "slug": "ch4-100th-digit",
+  "name": "100th Digit",
+  "topic": "Probability Theory",
+  "subtopics": [
+    "Combinatorial Analysis"
+  ],
+  "difficulty": "Hard",
+  "question": "What is the 100th digit to the right of the decimal point in the decimal expansion of $(1 + \\sqrt2)^{3000}$?",
+  "solution": "**The trick:** you can't compute $(1+\\sqrt2)^{3000}$ directly, but you don't need to — pair it with its **conjugate** $(1-\\sqrt2)^{3000}$, because together they behave nicely.\n\n**Step 1 — the conjugate kills the irrational part.** Expand both with the binomial theorem. In $(1+\\sqrt2)^n$ the odd powers of $\\sqrt2$ are irrational; in $(1-\\sqrt2)^n$ those same terms appear with **opposite sign**. Add the two and every $\\sqrt2$ term cancels, leaving a whole number:\n$$\\underbrace{(1+\\sqrt2)^{3000} + (1-\\sqrt2)^{3000}}_{\\text{some integer } K}.$$\n\n**Step 2 — the conjugate term is microscopic.** Note $|1-\\sqrt2| = \\sqrt2 - 1 \\approx 0.414 < 1$. Raising a number below 1 to the 3000th power makes it *unimaginably* tiny:\n$$0 < (\\sqrt2-1)^{3000} \\ll 10^{-100}.$$\n\n**Step 3 — read off the digit.** Rearranging Step 1, $(1+\\sqrt2)^{3000} = K - (\\sqrt2-1)^{3000}$ — an integer minus a sliver smaller than $10^{-100}$. A number *just barely* below a whole number looks like $K{-}1.999\\ldots9\\ldots$, with a long run of 9s. Since the sliver is below $10^{-100}$, the 9s extend well past the 100th place.\n\nSo the **100th digit after the decimal point is 9**.",
+  "key_idea": "Add the conjugate to manufacture an integer; the conjugate's tiny magnitude forces a long run of 9s just below an integer.",
+  "hint": "$(1+\\sqrt2)^n + (1-\\sqrt2)^n$ is an integer. What happens to $(1-\\sqrt2)^n$ as $n$ grows?",
+  "tags": [
+    "binomial theorem",
+    "conjugate"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

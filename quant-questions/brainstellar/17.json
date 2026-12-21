@@ -1,0 +1,17 @@
+{
+  "slug": "puzzle-17",
+  "name": "Water & Wine",
+  "topic": "General",
+  "subtopics": [],
+  "difficulty": "Easy",
+  "question": "There are two jars, one contains water, and the other contains wine (equal volumes). A certain amount of water is transferred to the wine, then the same amount of the mixture is transferred back to the water beaker. Is there now more water in the wine than there is wine in the water?\n\nAssume there is no expansion, compression, spillage or any chemical reaction.\n\nHint\n\nIf the two jars contain the same volume of liquids initially and finally, then why would be one more impure?",
+  "solution": "Equal!\n\nSolution\n\nThe final volumes of both the mixture-liquids are equal. This means in the first jars, the combined volume of water & wine is the same as that of jar B. Assume that the original volume is LLL. Suppose the final volume in the first jar is xxx for water and (L−x)(L-x)(L−x) for wine. This implies that the second jar has xxx amount of wine and (L−x)(L-x)(L−x) of water. This proves that there are equal amounts of water in the wine jar and wine in the water jar.",
+  "hint": null,
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source_id": 17,
+  "url": "https://brainstellar.com/puzzles/17"
+}

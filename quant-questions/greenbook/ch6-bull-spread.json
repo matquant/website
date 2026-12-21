@@ -1,0 +1,24 @@
+{
+  "slug": "ch6-bull-spread",
+  "name": "Bull Spread",
+  "topic": "Finance",
+  "subtopics": [
+    "Option Portfolios & Exotic Options"
+  ],
+  "difficulty": "Medium",
+  "question": "What is a bull call spread, what view does it express, and what are the price bounds on it?",
+  "solution": "**Construction:** **long a call at strike $K_1$** and **short a call at strike $K_2$**, with $K_1 < K_2$ (same maturity). Net you pay a premium upfront ($c_1 > c_2$, so initial cash flow is negative).\n\n**Payoff at maturity** (rises with the stock, then caps out):\n- $S_T \\le K_1$: both calls expire worthless → payoff 0.\n- $K_1 < S_T < K_2$: payoff $S_T - K_1$ (the long call is in the money).\n- $S_T \\ge K_2$: payoff $K_2 - K_1$ (both in the money; capped).\n\n**View:** moderately **bullish** — you profit if the stock rises, but you cap your upside at $K_2$ in exchange for a cheaper position than an outright call (the short call subsidizes it).\n\n**Price bounds:** the spread's value is bounded by the discounted max payoff, $0 \\le c_1 - c_2 \\le e^{-r\\tau}(K_2 - K_1)$, and the payoff itself never exceeds $\\frac{K_2-K_1}{K_2}S$ — useful sanity checks.",
+  "key_idea": "Long low-strike + short high-strike call: a capped bullish bet that's cheaper than a naked call. Payoff ramps from 0 to $K_2-K_1$ between the strikes.",
+  "hint": "It's long a low-strike call and short a high-strike call. Sketch the payoff between the two strikes.",
+  "tags": [
+    "option portfolios",
+    "spreads"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

@@ -1,0 +1,24 @@
+{
+  "slug": "ch6-put-call-parity",
+  "name": "Put-Call Parity",
+  "topic": "Finance",
+  "subtopics": [
+    "Option Pricing"
+  ],
+  "difficulty": "Medium",
+  "question": "State put-call parity for European options on a non-dividend-paying stock and prove it. How does it change for dividend-paying stocks, and for American options?",
+  "solution": "**The relation:** for European options (same $K$, same $T$) on a non-dividend stock,\n$$c + Ke^{-r\\tau} = p + S.$$\n\n**Proof by two portfolios with identical payoffs.**\n- Portfolio A: one call + cash $Ke^{-r\\tau}$ (which grows to exactly $K$ at $T$). At maturity it's worth $\\max(S_T - K, 0) + K = \\max(S_T,\\,K)$.\n- Portfolio B: one put + one share. At maturity: $\\max(K - S_T, 0) + S_T = \\max(S_T,\\,K)$.\n\nBoth portfolios pay the *same* amount in every scenario, so by no-arbitrage they must cost the same **today** — giving the parity. (If they didn't, you'd short the dearer and buy the cheaper for a riskless profit.)\n\n**With dividends $D$** (present value of dividends before $T$): the stock 'leaks' $D$, so\n$$c + Ke^{-r\\tau} = p + S - D.$$\n\n**American options:** early exercise breaks the clean equality; parity becomes a pair of inequalities, $S - K \\le C - P \\le S - Ke^{-r\\tau}$ (non-dividend case).",
+  "key_idea": "Two portfolios that pay identically at maturity must cost the same today. Put-call parity is the cleanest no-arbitrage relation and a constant interview staple.",
+  "hint": "Build two portfolios with identical payoffs at maturity; no-arbitrage forces equal prices today.",
+  "tags": [
+    "no-arbitrage",
+    "replication"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

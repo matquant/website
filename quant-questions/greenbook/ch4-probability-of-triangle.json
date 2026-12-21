@@ -1,0 +1,24 @@
+{
+  "slug": "ch4-probability-of-triangle",
+  "name": "Probability of Triangle",
+  "topic": "Probability Theory",
+  "subtopics": [
+    "Discrete & Continuous Distributions"
+  ],
+  "difficulty": "Hard",
+  "question": "A stick of length 1 is cut at two independent uniformly random points. What is the probability the three pieces can form a triangle?",
+  "solution": "**Translate the geometry into a condition.** Three lengths form a triangle iff no single piece is $\\ge$ half the total (the triangle inequality). With a stick of length 1, that means **every piece must be $< \\tfrac12$**.\n\nLet the two cut points be $x, y \\sim U[0,1]$, a random point in the unit square. Split on which cut is to the left:\n- If $x < y$, the pieces are $x$, $y - x$, $1 - y$. Requiring all three $< \\tfrac12$ gives $x < \\tfrac12$, $\\;y > \\tfrac12$, $\\;y - x < \\tfrac12$ — a small triangle of area $\\tfrac18$.\n- The case $x > y$ is the mirror image — another area-$\\tfrac18$ triangle.\n\nTotal favorable area $= \\tfrac18 + \\tfrac18 = \\tfrac14$ out of the unit square, so\n$$P(\\text{triangle}) = \\frac{1}{4}.$$",
+  "key_idea": "Triangle inequality ⇔ every piece below $1/2$; the favorable set is $1/4$ of the $(x,y)$ unit square.",
+  "hint": "Let the cut points be $x$ and $y$; the three pieces form a triangle iff no piece exceeds $1/2$.",
+  "tags": [
+    "geometric probability",
+    "uniform"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

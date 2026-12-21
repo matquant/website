@@ -1,0 +1,24 @@
+{
+  "slug": "ch2-counterfeit-coins-i",
+  "name": "Counterfeit Coins I",
+  "topic": "Brain Teasers",
+  "subtopics": [
+    "Series Summation"
+  ],
+  "difficulty": "Medium",
+  "question": "There are 10 bags with 100 identical-looking coins each. In all but one bag, each coin weighs 10 g. In the counterfeit bag every coin weighs either 9 g or 11 g (all the same, you're told only that they differ). Using a **digital scale** just **once**, identify the counterfeit bag.",
+  "solution": "**The idea:** you only get *one* number from the scale, so you need to make each bag leave a *different fingerprint* on that number. Do it by taking a different quantity from each bag.\n\nTake **1 coin from bag 1, 2 from bag 2, 3 from bag 3, …, 10 from bag 10** — that's $1+2+\\cdots+10 = 55$ coins. If every coin were genuine (10 g), they'd weigh $550$ g exactly.\n\nNow suppose bag $i$ is the counterfeit one. You took $i$ of its coins, and each is off by $\\pm 1$ g, so the total is off by exactly $\\pm i$ grams:\n$$\\text{reading} = 550 \\pm i.$$\n\nRead the deviation: $|\\text{reading} - 550|$ **is the bag number**, and the **sign** tells you whether that bag's coins are light (9 g) or heavy (11 g). One weighing, fully solved.",
+  "key_idea": "Encode each bag with a unique multiplier (distinct coin counts) so a single measurement carries a recoverable signature of which bag deviated.",
+  "hint": "Take a different number of coins from each bag so the deviation reveals which bag.",
+  "tags": [
+    "weighing",
+    "encoding"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

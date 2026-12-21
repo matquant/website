@@ -1,0 +1,25 @@
+{
+  "slug": "ch5-dynamic-card-game",
+  "name": "Dynamic Card Game",
+  "topic": "Stochastic Process & Calculus",
+  "subtopics": [
+    "Dynamic Programming"
+  ],
+  "difficulty": "Hard",
+  "question": "A 52-card deck (26 red, 26 black) is shuffled; cards are drawn without replacement. For each **red** drawn you win \\$1, for each **black** you lose \\$1. You may tell the dealer to **stop** at any time. What is the optimal stopping rule and the game's value?",
+  "solution": "Let $(b,r)$ be the black/red cards remaining. Note the payoff so far = (reds drawn − blacks drawn) = $b - r$ (since 26 of each total). At each state you choose the max of stopping or continuing:\n$$E[f(b,r)] = \\max\\!\\Big(\\,b - r,\\ \\tfrac{b}{b+r}E[f(b-1,r)] + \\tfrac{r}{b+r}E[f(b,r-1)]\\Big),$$\nwith boundaries $f(0,r) = 0$ and $f(b,0) = b$. Solving this recursion gives the value at the start:\n$$E[f(26,26)] \\approx \\$2.62.$$\nThis is precisely the valuation of an **American option** — at each state you decide whether to exercise (stop) now.",
+  "key_idea": "An optimal-stopping DP identical in form to American-option pricing: at every state, take the larger of immediate exercise (stop) and continuation value.",
+  "hint": "Let $f(b,r)$ be the value with $b$ black and $r$ red cards left in the deck. Compare stopping (current payoff) vs. continuing.",
+  "tags": [
+    "dynamic programming",
+    "optimal stopping",
+    "American option"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

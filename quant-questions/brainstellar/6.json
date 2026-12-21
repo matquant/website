@@ -1,0 +1,17 @@
+{
+  "slug": "puzzle-6",
+  "name": "All Girls World?",
+  "topic": "Probability",
+  "subtopics": [],
+  "difficulty": "Easy",
+  "question": "In a world where everyone wants a girl child, each family continues having babies till they have a girl. What do you think will the boy-to-girl ratio be eventually?\n\nAssuming probability of having a boy or a girl is the same and there is no other gender at the time of birth.\n\nHint",
+  "solution": "1:1\n\nSolution\n\nSuppose there are NNN couples. First time, N/2N/2N/2 girls and N/2N/2N/2 boys are born. N/2N/2N/2 couples retire, and rest half try for another child.\n\nNext time, N/4N/4N/4 couples give birth to N/4N/4N/4 girls and N/4N/4N/4 boys. Thus, even in the second iteration, the ratio is 1:11:11:1. It can now be seen that this ratio will always remain the same, no matter how many times people try to give birth to a favored gender.",
+  "hint": null,
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source_id": 6,
+  "url": "https://brainstellar.com/puzzles/6"
+}

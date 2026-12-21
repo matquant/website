@@ -1,0 +1,24 @@
+{
+  "slug": "ch5-it-s-lemma",
+  "name": "Itô's Lemma",
+  "topic": "Stochastic Process & Calculus",
+  "subtopics": [
+    "Brownian Motion & Stochastic Calculus"
+  ],
+  "difficulty": "Hard",
+  "question": "Itô's lemma: $df = \\big(\\partial_t f + \\mu\\,\\partial_x f + \\tfrac12\\sigma^2 \\partial_{xx} f\\big)dt + \\sigma\\,\\partial_x f\\,dW$. Use it: (A) Is $Z_t = \\sqrt{t}\\,B_t$ a martingale? (B) Is $W(t)^3$ a martingale?",
+  "solution": "**The test to remember:** a process is a martingale **iff its drift — the $dt$ coefficient — is identically zero.** So apply Itô's lemma, read off the $dt$ term, and check whether it vanishes. (The extra $\\tfrac12\\sigma^2\\partial_{xx}f\\,dt$ term is the one ordinary calculus misses and the usual reason a 'nice-looking' process *fails* to be a martingale.)\n\n**(A) $Z_t = \\sqrt t\\,B_t$.** Here $f(B,t) = \\sqrt t\\,B$, so $\\partial_t f = \\tfrac{1}{2}t^{-1/2}B$, $\\partial_B f = \\sqrt t$, $\\partial_{BB}f = 0$. Itô gives\n$$dZ_t = \\underbrace{\\tfrac{1}{2}t^{-1/2}B_t}_{\\text{drift}}\\,dt + \\sqrt t\\,dB_t.$$\nThe drift is $\\tfrac12 t^{-1/2}B_t$, which is nonzero whenever $B_t \\ne 0$ (i.e. with probability 1). **Not a martingale.**\n\n**(B) $W(t)^3$.** Here $f = W^3$, so $\\partial_t f = 0$, $\\partial_W f = 3W^2$, $\\partial_{WW}f = 6W$. The crucial second-order term is $\\tfrac12(6W) = 3W$:\n$$d(W^3) = \\underbrace{3W_t}_{\\text{drift}}\\,dt + 3W_t^2\\,dW_t.$$\nDrift $3W_t \\ne 0$ (prob 1). **Not a martingale** — even though $W^3$ 'looks' centered, that Itô second-order term tilts it.",
+  "key_idea": "Itô's lemma adds a $\\tfrac12 f''\\,dt$ term beyond the ordinary chain rule. Zero drift ⇔ martingale; both $\\sqrt t\\,B_t$ and $W^3$ have nonzero drift, so neither qualifies.",
+  "hint": "A process is a martingale iff its drift (the $dt$ coefficient) is zero. Apply Itô's lemma and inspect the drift.",
+  "tags": [
+    "Ito's lemma",
+    "martingale"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

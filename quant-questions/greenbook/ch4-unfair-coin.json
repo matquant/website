@@ -1,0 +1,23 @@
+{
+  "slug": "ch4-unfair-coin",
+  "name": "Unfair Coin",
+  "topic": "Probability Theory",
+  "subtopics": [
+    "Conditional Probability & Bayes' Formula"
+  ],
+  "difficulty": "Medium",
+  "question": "Among 1000 coins, 1 is double-headed; the other 999 are fair. You pick a coin at random and toss it 10 times — all 10 come up heads. What's the probability you picked the unfair coin?",
+  "solution": "**Bayes updates a prior with evidence.** Let $A$ = 'picked the double-headed coin' and $B$ = 'saw 10 heads in a row'.\n\n- **Priors:** $P(A) = \\tfrac{1}{1000}$, $P(A^c) = \\tfrac{999}{1000}$.\n- **Likelihoods:** the trick coin *always* shows heads, $P(B \\mid A) = 1$; a fair coin shows 10 heads with $P(B \\mid A^c) = (\\tfrac12)^{10} = \\tfrac{1}{1024}$.\n\nApply Bayes (the denominator is the total probability of seeing 10 heads):\n$$P(A \\mid B) = \\frac{P(B\\mid A)P(A)}{P(B\\mid A)P(A) + P(B\\mid A^c)P(A^c)} = \\frac{1\\cdot\\tfrac{1}{1000}}{1\\cdot\\tfrac{1}{1000} + \\tfrac{1}{1024}\\cdot\\tfrac{999}{1000}} \\approx 0.506.$$\n\n**Why it lands near 50/50:** ten straight heads is about a 1-in-1024 fluke for a fair coin — almost exactly as rare as the 1-in-1000 chance of grabbing the trick coin. The two rarities nearly cancel, so the evidence pulls a tiny prior all the way up to roughly even odds.",
+  "key_idea": "Strong evidence (10 heads) updates a tiny prior (1/1000) to roughly even odds — because 10 heads is itself ~1/1000 likely for a fair coin.",
+  "hint": "Bayes: combine the prior 1/1000 with the likelihood of 10 heads under each hypothesis.",
+  "tags": [
+    "Bayes"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

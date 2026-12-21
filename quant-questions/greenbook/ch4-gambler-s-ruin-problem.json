@@ -1,0 +1,24 @@
+{
+  "slug": "ch4-gambler-s-ruin-problem",
+  "name": "Gambler's Ruin Problem",
+  "topic": "Probability Theory",
+  "subtopics": [
+    "Conditional Probability & Bayes' Formula"
+  ],
+  "difficulty": "Hard",
+  "question": "A gambler starts with \\$$i$, bets \\$1 each round, winning with prob $p$ (losing with $q = 1-p$). He stops at \\$0 (ruin) or \\$$N$ (goal). What is the probability he reaches \\$$N$?",
+  "solution": "**Set up a recurrence on the state.** Let $P_i$ = probability of reaching the goal \\$$N$ starting from \\$$i$. One bet later you're at $i{+}1$ (prob $p$) or $i{-}1$ (prob $q$), so\n$$P_i = pP_{i+1} + qP_{i-1}, \\qquad P_0 = 0,\\; P_N = 1.$$\n\n**The trick to solve it:** rewrite using $p + q = 1$ so that consecutive *gaps* relate. It rearranges to\n$$P_{i+1} - P_i = \\frac{q}{p}\\,(P_i - P_{i-1}),$$\nso each gap is $\\tfrac{q}{p}$ times the previous one — the gaps form a **geometric sequence**. Summing the gaps from $0$ to $i$ and using the boundary conditions:\n$$P_i = \\begin{cases} \\dfrac{1 - (q/p)^i}{1 - (q/p)^N}, & p \\ne \\tfrac12 \\quad(\\text{biased}),\\\\[2mm] \\dfrac{i}{N}, & p = \\tfrac12 \\quad(\\text{fair}). \\end{cases}$$\n\n**Reading it:** in a fair game your chance of hitting the goal is just your fraction of the way there, $i/N$. With even a small edge against you ($q>p$), the $(q/p)^N$ term explodes and ruin becomes nearly certain — the mathematics behind why 'the house always wins.'",
+  "key_idea": "A linear difference equation with boundary conditions. The ratio $q/p$ drives a geometric solution; the fair case degenerates to the linear $i/N$.",
+  "hint": "Let $P_i$ be the win probability from state $i$; set up the recurrence $P_i = pP_{i+1} + qP_{i-1}$.",
+  "tags": [
+    "difference equations",
+    "random walk"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

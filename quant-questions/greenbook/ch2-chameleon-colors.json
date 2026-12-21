@@ -1,0 +1,24 @@
+{
+  "slug": "ch2-chameleon-colors",
+  "name": "Chameleon Colors",
+  "topic": "Brain Teasers",
+  "subtopics": [
+    "Modular Arithmetic"
+  ],
+  "difficulty": "Medium",
+  "question": "An island has 13 red, 15 green, and 17 blue chameleons. When two chameleons of different colors meet, both change to the **third** color. Can they ever all become the same color?",
+  "solution": "**Answer: No.** When something *can't* happen, look for an invariant — a quantity the move never changes. Here, watch the counts **modulo 3**.\n\nStart: $(R, G, B) = (13, 15, 17) \\equiv (1, 0, 2) \\pmod 3$. Notice the three residues are **all different**.\n\nNow look at one meeting: two colors each lose one chameleon and the third gains two. So the changes are $(-1, -1, +2)$ in some order. But mod 3, $-1 \\equiv +2 \\equiv 2$, so *every* count changes by the **same** amount ($+2$) mod 3:\n$$(1,0,2) \\to (1{+}2,\\,0{+}2,\\,2{+}2) = (0, 2, 1) \\pmod 3 \\;-\\; \\text{still all different.}$$\n\nBecause all three shift equally, the *gaps* between the residues never change — they stay all-distinct forever. But 'all one color' means two counts are 0 and equal mod 3 — residues **not** all distinct. That state is unreachable. So the chameleons can **never** all become the same color.",
+  "key_idea": "Invariant mod 3: the operation preserves the differences of the counts modulo 3, so an all-same configuration (impossible from distinct residues) is unreachable.",
+  "hint": "Consider the counts modulo 3.",
+  "tags": [
+    "invariant",
+    "modular"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

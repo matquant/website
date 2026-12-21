@@ -1,0 +1,17 @@
+{
+  "slug": "puzzle-114",
+  "name": "Second Chance",
+  "topic": "Probability",
+  "subtopics": [],
+  "difficulty": "Medium",
+  "question": "Roll a die, and you get paid what the dice shows. But if you want, you can request a second chance & roll the die again; get paid what the second roll shows instead of the first. What is the expected value?\n\nHint\n\nWe only roll the die again if the expected value of the second roll is higher than the first.",
+  "solution": "4.25\n\nSolution\n\nLet's compute the expected value of a single roll first.\n\nA fair six-sided die has outcomes 1 through 6 each with probability 1/61/61/6. So the expected value of a single roll is:\n\n16⋅1+16⋅2+16⋅3+16⋅4+16⋅5+16⋅6=3.5\\dfrac{1}{6} \\cdot 1 + \\dfrac{1}{6} \\cdot 2 + \\dfrac{1}{6} \\cdot 3 + \\dfrac{1}{6} \\cdot 4 + \\dfrac{1}{6} \\cdot 5 + \\dfrac{1}{6} \\cdot 6 = 3.561​⋅1+61​⋅2+61​⋅3+61​⋅4+61​⋅5+61​⋅6=3.5\n\nNow, for the strategy where we can roll a second time, the optimal strategy is to roll again when the first roll is below the expected value (i.e., 1, 2, or 3) because on average, the second roll should be higher.\n\nSo, if we roll a 1, 2, or 3, we should roll again, and the expected value of that roll is again 3.5. If we roll a 4, 5, or 6, we should keep it.\n\nTherefore, the expected value of the game under this optimal strategy is:\n\n16⋅3.5+16⋅3.5+16⋅3.5+16⋅4+16⋅5+16⋅6\\dfrac{1}{6} \\cdot 3.5 + \\dfrac{1}{6} \\cdot 3.5 + \\dfrac{1}{6} \\cdot 3.5 + \\dfrac{1}{6} \\cdot 4 + \\dfrac{1}{6} \\cdot 5 + \\dfrac{1}{6} \\cdot 661​⋅3.5+61​⋅3.5+61​⋅3.5+61​⋅4+61​⋅5+61​⋅6\n\n=25.56=4.25=\\dfrac{25.5}{6} = 4.25=625.5​=4.25\n\nSo, the expected payout under the optimal strategy of re-rolling when the first roll is 1, 2, or 3 is $4.25.\n\nFollow up question: What if you are allowed to roll the dice as many times as you want? What is the expected value of the game?\n\nAnswer: 6\n\nSolution: If the number is not 6, you can request a retry. Stop only when the value is equal to 6.",
+  "hint": null,
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source_id": 114,
+  "url": "https://brainstellar.com/puzzles/114"
+}

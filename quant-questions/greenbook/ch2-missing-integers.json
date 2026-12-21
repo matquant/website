@@ -1,0 +1,24 @@
+{
+  "slug": "ch2-missing-integers",
+  "name": "Missing Integers",
+  "topic": "Brain Teasers",
+  "subtopics": [
+    "Series Summation"
+  ],
+  "difficulty": "Medium",
+  "question": "You have 98 distinct integers from 1 to 100. What's a good way to find the two missing integers?",
+  "solution": "**The idea:** two unknowns ($x$ and $y$, the missing numbers) need two independent equations. You can manufacture them by comparing what the totals *should* be against what they *actually* are.\n\nLet $z_i$ be the 98 numbers you have. Use the known closed forms for $1$ to $100$:\n\n**Equation 1 (the sum):**\n$$x + y = \\frac{100\\cdot 101}{2} - \\sum_i z_i.$$\n\n**Equation 2 (the sum of squares):**\n$$x^2 + y^2 = \\frac{100\\cdot 101\\cdot 201}{6} - \\sum_i z_i^2.$$\n\nNow you have $x+y$ (call it $S$) and $x^2+y^2$ (call it $Q$). From $x+y=S$ get $y = S - x$, substitute into the second equation, and you get a single quadratic in $x$ — solve it for the two missing numbers.\n\nThis only sweeps the list a couple of times: **$O(n)$ time, $O(1)$ extra memory** — no sorting, no marking array needed.",
+  "key_idea": "Two unknowns need two independent equations; the sum and the sum of squares (first two power sums) suffice.",
+  "hint": "Compare both the sum and the sum of squares against their known totals.",
+  "tags": [
+    "series",
+    "power sums"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

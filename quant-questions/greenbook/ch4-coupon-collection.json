@@ -1,0 +1,24 @@
+{
+  "slug": "ch4-coupon-collection",
+  "name": "Coupon Collection",
+  "topic": "Probability Theory",
+  "subtopics": [
+    "Expected Value, Variance & Covariance"
+  ],
+  "difficulty": "Medium",
+  "question": "There are $N$ distinct coupon types, each equally likely per box. Part A: expected number of coupons to collect a complete set? Part B: among $n$ collected coupons, the expected number of **distinct** types?",
+  "solution": "**Part A — break the wait into stages.** Collecting a full set happens one *new* type at a time. Suppose you already hold $i-1$ distinct types; each new box is a brand-new type with probability $\\frac{N-(i-1)}{N}$. The number of boxes $X_i$ to get that next new type is therefore **geometric**, with mean $\\frac{1}{\\text{success prob}} = \\frac{N}{N-i+1}$.\n\nAdd the stages (linearity of expectation):\n$$E[X] = \\sum_{i=1}^{N}\\frac{N}{N-i+1} = N\\Big(1 + \\tfrac12 + \\tfrac13 + \\cdots + \\tfrac1N\\Big) \\approx N\\ln N.$$\nThe harmonic sum is why the *last* few coupons take so painfully long.\n\n**Part B — use one indicator per type.** Let $I_i = 1$ if type $i$ shows up at least once in $n$ boxes. It's *missing* if all $n$ boxes avoid it: $P(I_i = 0) = \\big(\\tfrac{N-1}{N}\\big)^n$, so $P(I_i = 1) = 1 - \\big(\\tfrac{N-1}{N}\\big)^n$. Summing:\n$$E[\\#\\text{distinct types}] = N\\Big(1 - \\big(\\tfrac{N-1}{N}\\big)^n\\Big).$$",
+  "key_idea": "Part A: sum of geometrics → harmonic number ($N\\ln N$). Part B: indicators + linearity, with each type missing with prob $((N-1)/N)^n$.",
+  "hint": "Part A: after collecting $i-1$ types, the wait for a new type is geometric. Part B: use an indicator for each type.",
+  "tags": [
+    "geometric distribution",
+    "expectation"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

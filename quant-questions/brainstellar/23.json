@@ -1,0 +1,17 @@
+{
+  "slug": "puzzle-23",
+  "name": "Shooting in Circle",
+  "topic": "General",
+  "subtopics": [],
+  "difficulty": "Easy",
+  "question": "1024 pirates stand in a circle. They start shooting alternately in a cycle such that the 1st pirate shoots the 2nd, the 3rd shoots the 4th and so on. The pirates who got shot are eliminated from the game. They continue in circles, shooting the next standing pirate, till only one pirate is left. Which position should someone stand to survive?\n\nHint\n\n1024 is a power of 2. Try to find a pattern using smaller powers of 2.",
+  "solution": "1\n\nSolution\n\nLet us try a few numbers.\n\nFor n=2n=2n=2, the 1st1^{\\text{st}}1st person survives by shooting the 2nd2^{\\text{nd}}2nd.\n\nFor n=4n=4n=4, the 1st1^{\\text{st}}1st person survives again.\n\nLet us define \"round\" as one complete circle of shootings. Logically it makes sense that the first person always survives as the number of people keeps halving evenly in each round. Let us prove this by induction.\n\nLet S(n)S(n)S(n) be the safe position for a given n=2kn = 2^{k}n=2k\n\nBase Case: When k=0k = 0k=0, we have one pirate (20=1)(2^0 = 1)(20=1). The only pirate, which is the first, is the last to survive, so S(1)=1S(1) = 1S(1)=1.\n\nInductive Step: Assume our hypothesis is true for k=mk = mk=m. That is, S(2m)=1S(2^m) = 1S(2m)=1.\n\nWe need to prove this holds for k=m+1k = m + 1k=m+1, i.e. for n=2m+1n=2^{m+1}n=2m+1 pirates.\n\nIn the first round of shooting, all pirates in even-numbered positions are eliminated. Therefore, at the end of the first round, there are 2m2^m2m pirates left, all in odd-numbered positions.\n\nNow, the pirates' positions are reset, and the first pirate (who was initially in position 1) is still in position 1.\n\nTherefore, we now have a circle of 2m2^m2m pirates, starting from the first pirate. The inductive hypothesis states that the first pirate will survive till the end.\n\nThus, S(2k)=1S(2^k) = 1S(2k)=1 is true for any integer k≥0k\\ge 0k≥0.\n\nFor n=1024=210n = 1024 = 2^{10}n=1024=210, the position of the surviving pirate would still be the 1st1^{\\text{st}}1st position. Therefore, someone should stand in the first position to survive.\n\nTrivia\n\nThis problem is called \"Josephus problem\", named after Flavius Josephus, a Jewish historian living in the 1st1^{\\text{st}}1st century. Allegedly, he and his 40 soldiers were trapped in a cave by Roman soldiers. Preferring suicide instead of being captured, they decided to form a circle and, kill every third soldier until none remained. Josephus, who preferred to surrender, managed to arrange the order of the soldiers in the circle so that he and another man were the last two survivors. At this point, they surrendered to the Romans rather than killing themselves.\n\nIf nnn is not a power of 222, then we can use a formula. Find the largest mmm such that 2m<n2^m < n2m<n.\n\nTake l=n−2ml = n-2^ml=n−2m.\nThen the safe position is 2⋅l+12 \\cdot l + 12⋅l+1.\n\nFor example, in the case of 100 pirates (the original puzzle), N=100,2m=64,m=6,l=36  ⟹  2⋅l+1=73N=100, 2^m=64, m=6, l = 36 \\implies 2 \\cdot l + 1 = 73N=100,2m=64,m=6,l=36⟹2⋅l+1=73\n\nThe formal proof for this formula can be found here (Wikipedia).",
+  "hint": null,
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source_id": 23,
+  "url": "https://brainstellar.com/puzzles/23"
+}

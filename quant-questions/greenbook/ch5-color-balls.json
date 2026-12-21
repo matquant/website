@@ -1,0 +1,25 @@
+{
+  "slug": "ch5-color-balls",
+  "name": "Color Balls",
+  "topic": "Stochastic Process & Calculus",
+  "subtopics": [
+    "Markov Chain"
+  ],
+  "difficulty": "Hard",
+  "question": "A box has $n$ balls of $n$ different colors. Repeatedly pick a random pair, repaint the first to match the second, and return both. What is the expected number of steps until all balls are the same color?",
+  "solution": "**Cut the state space down with symmetry.** All colors are interchangeable, so condition on the final color being color 1 and just track $c$ = the number of color-1 balls. The states are $0,1,\\dots,n$, and only $c = n$ (all color 1) is absorbing.\n\n**Find the step probabilities.** A step changes $c$ only when you pick one color-1 ball and one non-color-1 ball, then repaint:\n- $c$ goes **up by 1** if the repainted (first) ball is a non-color-1 made to match a color-1 model,\n- $c$ goes **down by 1** in the mirror case,\n- otherwise $c$ is unchanged.\n\nBoth the up and down moves have the *same* probability $\\frac{c(n-c)}{n(n-1)}$, so this is a **symmetric** birth–death chain — like an unbiased random walk that pauses sometimes.\n\nSetting up and solving the expected-steps-to-absorption equations (with the relevant boundary) collapses to the clean closed form\n$$E[\\text{steps}] = (n-1)^2.$$",
+  "key_idea": "Symmetry collapses the state to a single count; the up/down transition probabilities are equal, yielding the clean closed form $(n-1)^2$.",
+  "hint": "By symmetry, condition on the final color being color 1, and track only the count of color-1 balls as a Markov chain.",
+  "tags": [
+    "Markov chain",
+    "symmetry",
+    "expected value"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

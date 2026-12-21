@@ -1,0 +1,24 @@
+{
+  "slug": "ch2-wise-men-50-in-a-dungeon",
+  "name": "Wise Men (50 in a Dungeon)",
+  "topic": "Brain Teasers",
+  "subtopics": [
+    "Application of Symmetry"
+  ],
+  "difficulty": "Hard",
+  "question": "A sultan holds 50 wise men. A glass starts bottom-down. Each minute the sultan randomly calls one wise man (possibly infinitely often), who may flip the glass over or not. When a wise man correctly declares that **all 50 have been called at least once**, everyone goes free; if wrong, all die. Wise men can't see or communicate except via the glass. Design a strategy.",
+  "solution": "**The problem:** the glass is the *only* channel of communication, and it holds just one bit (up or down). You need to turn that single bit into a reliable **counter** of how many distinct people have been called. The fix is to make one person the dedicated tally-keeper and have everyone else 'raise a flag' exactly once.\n\nAppoint one **spokesman** (the counter). Because the other 49 are interchangeable, they all follow the *same* rule:\n\n- **Each ordinary man:** the **first time** he's called and finds the glass **down**, he flips it **up** — this is him signalling \"I've been here\" exactly once. After he's done that one time, he never touches the glass again (and if it's already up when he's called, he leaves it).\n- **The spokesman:** whenever he's called and finds the glass **up**, he flips it back **down** and adds **1** to his private count. (If it's down, he does nothing.)\n\nWhy it works: each ordinary man can raise the glass *at most once ever*, and only the spokesman lowers it. So every 'up → down' the spokesman performs corresponds to a **distinct new person** having been called. When his count reaches **49**, all 49 others have signalled — plus himself — so all 50 have been called. He safely declares everyone free.",
+  "key_idea": "Break symmetry by electing a single counter; make every other agent identical and able to signal 'I've been here' exactly once. The counter tallies unique signals.",
+  "hint": "Designate one special 'counter' (spokesman) who is the only one allowed to count. The other 49 are symmetric.",
+  "tags": [
+    "protocol",
+    "symmetry"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

@@ -1,0 +1,24 @@
+{
+  "slug": "ch2-river-crossing",
+  "name": "River Crossing",
+  "topic": "Brain Teasers",
+  "subtopics": [
+    "Logic Reasoning"
+  ],
+  "difficulty": "Easy",
+  "question": "Four people A, B, C, D must cross a river over a bridge that holds at most 2 people at a time. It's dark and they share one torch, which must travel with every crossing. A pair walks at the slower person's speed. Crossing times: A = 10 min, B = 5 min, C = 2 min, D = 1 min. What is the minimum time to get everyone across?",
+  "solution": "**The key realization:** the 10-minute person is the bottleneck. You never want to waste a whole trip on them alone — instead send the **two slowest people (10 and 5) together**, so the 5-minute trip hides *inside* the 10-minute one and you only pay for it once. To set that up, use the two fastest people (C and D) as the shuttle drivers.\n\n1. **C & D cross** → 2 min  *(now C, D are on the far side)*\n2. **D comes back** with the torch → 1 min\n3. **A & B cross together** → 10 min  *(the two slow ones, in a single trip)*\n4. **C comes back** with the torch → 2 min\n5. **C & D cross** → 2 min\n\nTotal: 2 + 1 + 10 + 2 + 2 = **17 minutes** — and that's the minimum. *(Swapping who returns in steps 2/4 also gives 17.)*",
+  "key_idea": "Pair the two slowest travelers so you only 'pay' for the 10-minute crossing once. Use the fastest people as torch-bearers/ferries.",
+  "hint": "The key is to make the two slowest people (A and B) cross together.",
+  "tags": [
+    "logic",
+    "optimization"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

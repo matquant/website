@@ -1,0 +1,24 @@
+{
+  "slug": "ch4-candies-in-a-jar",
+  "name": "Candies in a Jar",
+  "topic": "Probability Theory",
+  "subtopics": [
+    "Conditional Probability & Bayes' Formula"
+  ],
+  "difficulty": "Hard",
+  "question": "A jar has 10 red, 20 blue, 30 green candies. Drawing one at a time without replacement, what's the probability that at least 1 blue and 1 green remain when the **last red** is drawn?",
+  "solution": "**Reframe around the *last* candy of each color.** 'At least one blue and one green remain when the last red is drawn' simply means the reds are used up **before** the blues and **before** the greens. In terms of the positions $T_r, T_b, T_g$ of each color's *final* candy, we want $T_r < T_b$ **and** $T_r < T_g$ — i.e. red finishes first.\n\nRed finishing first means the overall last candy is blue or green, and so on. Split into the two orders where red is first:\n$$P = P(T_r < T_b < T_g) + P(T_r < T_g < T_b).$$\n\n**Use a slick symmetry:** the very last candy among all 60 is equally likely to be any individual candy, so it's green with prob $\\tfrac{30}{60}$, blue with $\\tfrac{20}{60}$, etc. Then, *given* the last one's color, the last among the remaining two colors is again proportional to their counts.\n\n- **Green last, then blue:** $\\tfrac{30}{60}\\cdot\\tfrac{20}{20+10} = \\tfrac{30}{60}\\cdot\\tfrac{20}{30}$.\n- **Blue last, then green:** $\\tfrac{20}{60}\\cdot\\tfrac{30}{30+10} = \\tfrac{20}{60}\\cdot\\tfrac{30}{40}$.\n\n$$P = \\frac{30}{60}\\cdot\\frac{20}{30} + \\frac{20}{60}\\cdot\\frac{30}{40} = \\frac{1}{3} + \\frac{1}{4} = \\frac{7}{12}.$$",
+  "key_idea": "Translate 'reds run out first' into orderings of the *last* candy of each color; each color is equally likely to be last among any subset.",
+  "hint": "Reframe via the *last* candy of each color. You want the red color to be exhausted before blue and before green.",
+  "tags": [
+    "conditional probability",
+    "symmetry"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

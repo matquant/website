@@ -1,0 +1,24 @@
+{
+  "slug": "ch6-interest-rate-models",
+  "name": "Interest Rate Models",
+  "topic": "Finance",
+  "subtopics": [
+    "Other Finance Questions"
+  ],
+  "difficulty": "Hard",
+  "question": "Describe the main families of interest-rate models and how they differ.",
+  "solution": "Two cross-cutting classifications:\n\n**(1) What do they model?**\n- **Short-rate models** describe the instantaneous rate $r(t)$ as a stochastic process — e.g. **Vasicek**, **Cox-Ingersoll-Ross (CIR)**, **Ho-Lee**, **Hull-White**. Simple and tractable.\n- **Forward-rate (curve) models** describe the dynamics of the *entire* yield curve — e.g. **Heath-Jarrow-Morton (HJM)**. Richer but heavier.\n\n**(2) Do they fit today's market?**\n- **Equilibrium models** derive rates from economic assumptions and need **not** match the current term structure (Vasicek, CIR).\n- **Arbitrage-free models** take today's observed curve as input and reproduce it exactly (Ho-Lee, Hull-White) — essential for consistent derivative pricing.\n\n**Two key short-rate examples:**\n- **Vasicek:** $dr = a(b - r)\\,dt + \\sigma\\,dW$ — **mean-reverting** to long-run level $b$ (a desirable feature), but with constant $\\sigma$ it allows **negative rates** (historically seen as a flaw).\n- **CIR:** $dr = a(b - r)\\,dt + \\sigma\\sqrt{r}\\,dW$ — the $\\sqrt{r}$ term shrinks volatility as rates approach zero, keeping rates **non-negative** while preserving mean reversion.",
+  "key_idea": "Classify by scope (short-rate vs. whole-curve) and by calibration (equilibrium vs. arbitrage-free). Vasicek mean-reverts but allows negative rates; CIR's $\\sqrt{r}$ diffusion keeps rates positive.",
+  "hint": "Split by what they model (the short rate vs. the whole curve) and by whether they fit today's curve exactly (arbitrage-free vs. equilibrium).",
+  "tags": [
+    "interest rates",
+    "term structure"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

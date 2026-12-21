@@ -1,0 +1,24 @@
+{
+  "slug": "ch4-property-of-poisson-process",
+  "name": "Property of Poisson Process",
+  "topic": "Probability Theory",
+  "subtopics": [
+    "Discrete & Continuous Distributions"
+  ],
+  "difficulty": "Hard",
+  "question": "Buses arrive as a Poisson process with mean inter-arrival time 10 min ($\\lambda = 0.1$/min). You arrive at a random time. What is your expected waiting time for the next bus? On average, how long ago did the last bus leave?",
+  "solution": "In a Poisson process the gaps between buses are **exponential** with mean $1/\\lambda = 10$ min, and the exponential is **memoryless**: the distribution of 'time until the next event' doesn't depend on how long you've already waited.\n\nSo when you show up at a random time, the wait for the **next** bus is still exponential with mean **10 minutes** — it doesn't matter that a bus may have left moments ago. By the identical (time-reversed) argument, the time **since the last** bus also averages **10 minutes**.\n\n**The apparent paradox:** forward 10 + backward 10 = **20 minutes** for the gap you landed in — twice the 'average' gap of 10! Both are correct. The resolution is the **inspection paradox**: a randomly chosen instant is more likely to fall inside a *long* gap than a short one, so the gap you sample is biased long. (For a general distribution the expected forward wait is $\\frac{E[X^2]}{2E[X]}$, which exceeds $\\frac{E[X]}{2}$ whenever the gaps have any variance.)",
+  "key_idea": "Memorylessness makes forward and backward waiting times each ~10 min; the apparent contradiction (20-min straddled interval) is the inspection paradox.",
+  "hint": "Use the memorylessness of the exponential inter-arrival distribution.",
+  "tags": [
+    "Poisson process",
+    "memorylessness"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

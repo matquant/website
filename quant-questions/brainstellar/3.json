@@ -1,0 +1,17 @@
+{
+  "slug": "puzzle-3",
+  "name": "The Returning Explorer",
+  "topic": "Discrete",
+  "subtopics": [],
+  "difficulty": "Easy",
+  "question": "An explorer walks:\n\n1 mile South\n\n1 mile East\n\n1 mile North.\n\nAnd finds themselves back at the starting point. The explorer spots a bear, what is the color of the bear?\n\nHint\n\nThe surface of the Earth is curved, not flat.",
+  "solution": "White\n\nSolution\n\nIt is not possible to reach the starting point by taking three straight lines, at right angles.\nThe directions North, East, West or South are defined by movement along latitudes and longitudes. Latitudes are all parallel, but longitudes converge at the poles, due to the spherical shape of the Earth. We can investigate the movement near these poles.\n\nIf the explorer is initially standing at the North Pole:\n\nEvery direction from the North Pole is due South. The explorer walks 1 mile South, i.e. away from the North Pole.\n\nWalking due East keeps the same distance (one mile) from the North Pole. In other words, the explorer walks along the circumference of a circle with a radius of 1 mile, centered at the North Pole.\n\nWalking due north takes them back to the North Pole again.\n\n      \n  \n    \n\nAnd a bear living at the North Pole must be a polar bear, which is white.\n\nFollow-up Question\nThe North Pole is not the only point on Earth to satisfy this criterion. How many such points are there?\n\nFollow-up Solution\nImagine if 111 mile was the circumference of the circle along which the explorer walked East, then there can be more points that satisfy the condition.\n\nCan this happen in reality - Yes!\n\nConsider a circle C1C_1C1​ of circumference 1 mile, centered at the south pole, with a radius of 1/(2π)1/(2 \\pi)1/(2π) miles. If the explorer could start from 1 mile north of this circle, they will reach the starting point after moving 1 mile south, 1 mile east (entire circle) and 1 mile north.\nHence, any point located at about 1+1/(2π)1 + 1/{(2 \\pi)}1+1/(2π) miles away from the south pole satisfies this condition (infinite points).\n\n      \n  \n    \n\nBut wait, there is more! We can also have a circle C1/2C_{1/2}C1/2​ of circumference 1/21/21/2 miles, such that the explorer makes two turns around this circle while moving East. In general, the explorer can start from any point with the radius (1+12πn)(1 + \\dfrac{1}{2\\pi n})(1+2πn1​) for any natural number nnn.\n\nThe curious case near the South Pole\nIn the above formula, as nnn increases, the latitude circles keep shrinking. Eventually down to the South Pole itself. Incidentally, moving East while standing on the South Pole is either impossible or equivalent to spinning. But if standing still is a valid movement towards the East, then the explorer can start anywhere on the latitude (circle) with a radius of 1 mile, centered at the South Pole, and reach the starting point after traveling for three miles, although it is debatable that the explorer only traveled for two miles.",
+  "hint": null,
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source_id": 3,
+  "url": "https://brainstellar.com/puzzles/3"
+}

@@ -1,0 +1,25 @@
+{
+  "slug": "ch6-theta",
+  "name": "Theta",
+  "topic": "Finance",
+  "subtopics": [
+    "The Greeks"
+  ],
+  "difficulty": "Medium",
+  "question": "What is theta, and what is its relationship to gamma for a delta-hedged position?",
+  "solution": "**Definition:** $\\Theta = \\dfrac{\\partial V}{\\partial t}$ — how the option's value changes as time passes (with everything else fixed). For a long option, $\\Theta$ is usually **negative**: all else equal, an option loses value as expiration approaches (time decay), because there's less time for favorable moves.\n\n**The deep link to gamma.** Take a **delta-hedged** position ($\\Delta = 0$). The Black-Scholes PDE then collapses to\n$$\\Theta + \\tfrac12\\sigma^2 S^2\\,\\Gamma = rV.$$\nSo **theta and gamma have opposite signs** (up to the small $rV$ term): a long-option book has positive gamma (good — you profit from big moves in either direction) but pays for it with negative theta (you bleed value each day the stock sits still). That trade-off *is* the economics of options — you're betting realized volatility will exceed the time decay you're paying.",
+  "key_idea": "Theta = time decay (usually negative for longs). Via the BS PDE, a delta-hedged book trades positive gamma against negative theta — you pay daily decay to own convexity.",
+  "hint": "Theta is the option's time decay. For a delta-neutral book, theta and gamma trade off through the Black-Scholes PDE.",
+  "tags": [
+    "Greeks",
+    "theta",
+    "time decay"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

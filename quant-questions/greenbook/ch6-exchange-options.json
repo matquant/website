@@ -1,0 +1,24 @@
+{
+  "slug": "ch6-exchange-options",
+  "name": "Exchange Options",
+  "topic": "Finance",
+  "subtopics": [
+    "Option Portfolios & Exotic Options"
+  ],
+  "difficulty": "Hard",
+  "question": "Price an exchange option paying $\\max(S_{1,T} - S_{2,T}, 0)$ at maturity, where $S_1, S_2$ are non-dividend GBM stocks with correlation $\\rho$.",
+  "solution": "**The trick — change of numeraire.** Normally we price in dollars. But you can measure value in units of *another asset* as long as it's always positive. Here, use **$S_2$ as the numeraire**: divide the payoff by $S_{2,T}$,\n$$\\frac{\\max(S_{1,T} - S_{2,T}, 0)}{S_{2,T}} = \\max\\!\\Big(\\frac{S_{1,T}}{S_{2,T}} - 1,\\, 0\\Big).$$\nIn these units the payoff is just a **standard call with strike 1** on the single ratio $X = S_1/S_2$. Two correlated Brownian motions collapse into one.\n\n**Result (Margrabe's formula).** The ratio $X$ is itself lognormal with volatility\n$$\\hat\\sigma = \\sqrt{\\sigma_1^2 - 2\\rho\\sigma_1\\sigma_2 + \\sigma_2^2},$$\nso applying Black-Scholes (strike 1, no drift in the numeraire, zero rate) gives\n$$V = S_1 N(d_1) - S_2 N(d_2), \\quad d_1 = \\frac{\\ln(S_1/S_2) + \\tfrac12\\hat\\sigma^2\\tau}{\\hat\\sigma\\sqrt\\tau}, \\quad d_2 = d_1 - \\hat\\sigma\\sqrt\\tau.$$\nNote correlation enters only through $\\hat\\sigma$: more correlated assets move together, shrinking $\\hat\\sigma$ and the option's value.",
+  "key_idea": "Switch the numeraire to stock 2, turning a two-asset payoff into a one-asset call on the price ratio. Margrabe's formula uses the combined volatility $\\sqrt{\\sigma_1^2 - 2\\rho\\sigma_1\\sigma_2 + \\sigma_2^2}$.",
+  "hint": "Use a change of numeraire: measure everything in units of stock 2 instead of dollars. The two-asset problem collapses to one.",
+  "tags": [
+    "exotic options",
+    "change of numeraire"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

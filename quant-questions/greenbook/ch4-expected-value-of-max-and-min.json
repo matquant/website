@@ -1,0 +1,24 @@
+{
+  "slug": "ch4-expected-value-of-max-and-min",
+  "name": "Expected Value of Max and Min",
+  "topic": "Probability Theory",
+  "subtopics": [
+    "Order Statistics"
+  ],
+  "difficulty": "Medium",
+  "question": "$X_1,\\dots,X_n$ are i.i.d. $U[0,1]$. Find the expected value of the maximum $Z = \\max(X_i)$ and the minimum $W = \\min(X_i)$.",
+  "solution": "**The cdf trick for extremes.** The maximum is $\\le x$ **iff every** sample is $\\le x$, so its cdf is $F(x)^n$. The minimum is $> x$ **iff every** sample is $> x$, giving the min cdf $1 - (1-F(x))^n$. For $U[0,1]$, $F(x) = x$.\n\n**Maximum.** cdf $F_Z(x) = x^n$ → density $f_Z(x) = nx^{n-1}$:\n$$E[Z] = \\int_0^1 x\\cdot nx^{n-1}\\,dx = \\frac{n}{n+1}.$$\n\n**Minimum.** cdf $1-(1-x)^n$ → density $n(1-x)^{n-1}$:\n$$E[W] = \\int_0^1 x\\cdot n(1-x)^{n-1}\\,dx = \\frac{1}{n+1}.$$\n\n**Sanity check with a nice picture:** $n$ random points drop $[0,1]$ into $n+1$ gaps, and by symmetry each gap averages $\\frac{1}{n+1}$. So the min sits at $\\frac{1}{n+1}$ and the max at $1 - \\frac{1}{n+1} = \\frac{n}{n+1}$ — exactly what the integrals gave.",
+  "key_idea": "Max cdf is $F^n$, min cdf is $1-(1-F)^n$; for the uniform the expectations are $\\frac{n}{n+1}$ and $\\frac{1}{n+1}$.",
+  "hint": "Find the cdf of the max ($F(x)^n$), differentiate to a density, then integrate.",
+  "tags": [
+    "order statistics",
+    "uniform"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

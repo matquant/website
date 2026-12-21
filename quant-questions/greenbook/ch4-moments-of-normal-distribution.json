@@ -1,0 +1,24 @@
+{
+  "slug": "ch4-moments-of-normal-distribution",
+  "name": "Moments of Normal Distribution",
+  "topic": "Probability Theory",
+  "subtopics": [
+    "Discrete & Continuous Distributions"
+  ],
+  "difficulty": "Hard",
+  "question": "If $X \\sim N(0,1)$, find $E[X^n]$ for $n = 1, 2, 3, 4$.",
+  "solution": "**Two shortcuts do all the work:** symmetry kills the odd moments, and the moment generating function (MGF) cranks out the even ones.\n\n**Odd moments ($n=1,3$):** the standard-normal density is symmetric about 0, so $x^n$ (for odd $n$) integrates to zero by cancellation. Hence $E[X] = E[X^3] = 0$.\n\n**Even moments via the MGF.** The standard normal has $M(t) = E[e^{tX}] = e^{t^2/2}$, and the $n$-th derivative at 0 gives the $n$-th moment, $M^{(n)}(0) = E[X^n]$. Differentiate:\n- $M'(t) = t\\,e^{t^2/2}$, so $M'(0) = 0$ → $E[X] = 0$.\n- $M''(t) = (1 + t^2)e^{t^2/2}$, so $M''(0) = 1$ → $E[X^2] = 1$.\n- $M'''(0) = 0$ → $E[X^3] = 0$.\n- $M^{(4)}(0) = 3$ → $E[X^4] = 3$.\n\nSo the first four moments are $\\mathbf{0,\\,1,\\,0,\\,3}$ — i.e. mean 0, variance 1, zero skew, and kurtosis 3 (the benchmark all other distributions' 'fat tails' are measured against). In general $E[X^{2k}] = (2k-1)!! = 1\\cdot3\\cdots(2k-1)$.",
+  "key_idea": "MGF differentiation generates moments; for $N(0,1)$, $E[X^{2k}] = (2k-1)!!$, giving $E[X^4] = 3$.",
+  "hint": "Odd moments vanish by symmetry. For even moments use the moment generating function $M(t) = e^{t^2/2}$.",
+  "tags": [
+    "normal distribution",
+    "moment generating function"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

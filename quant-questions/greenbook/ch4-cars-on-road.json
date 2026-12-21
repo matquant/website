@@ -1,0 +1,24 @@
+{
+  "slug": "ch4-cars-on-road",
+  "name": "Cars on Road",
+  "topic": "Probability Theory",
+  "subtopics": [
+    "Conditional Probability & Bayes' Formula"
+  ],
+  "difficulty": "Medium",
+  "question": "On a highway the probability of seeing at least one car in 20 minutes is $609/625$. Assuming a constant arrival rate and independence across disjoint intervals, what is the probability of seeing at least one car in **5 minutes**?",
+  "solution": "**Work with the 'nothing happens' probability** — it multiplies cleanly across independent intervals, whereas 'at least one' does not.\n\nA 20-minute window is four independent 5-minute windows. Let $p$ = prob of seeing a car in 5 minutes, so $1-p$ = prob of *no* car in 5 minutes. Seeing no car for the whole 20 minutes means no car in all four sub-intervals:\n$$(1-p)^4 = P(\\text{no car in 20 min}) = 1 - \\frac{609}{625} = \\frac{16}{625}.$$\n\nNotice $\\tfrac{16}{625} = \\left(\\tfrac{2}{5}\\right)^4$, so take the 4th root:\n$$1 - p = \\frac{2}{5} \\;\\Rightarrow\\; p = \\frac{3}{5}.$$",
+  "key_idea": "Multiply 'nothing happens' probabilities across independent sub-intervals; take the 4th root to scale 20 min down to 5 min.",
+  "hint": "20 minutes = four independent 5-minute intervals. Work with the no-car probabilities.",
+  "tags": [
+    "independence",
+    "complement"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

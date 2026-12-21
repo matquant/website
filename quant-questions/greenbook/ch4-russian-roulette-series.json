@@ -1,0 +1,23 @@
+{
+  "slug": "ch4-russian-roulette-series",
+  "name": "Russian Roulette Series",
+  "topic": "Probability Theory",
+  "subtopics": [
+    "Conditional Probability & Bayes' Formula"
+  ],
+  "difficulty": "Medium",
+  "question": "A 6-chamber revolver, one bullet, barrel spun once so each chamber is equally likely. Two players take turns pulling the trigger (no re-spin). Would you go first or second? Variant: re-spin before every pull. Variant: two bullets in consecutive chambers, opponent survives the first pull — should you spin before your turn?",
+  "solution": "The whole answer hinges on one distinction: **is the bullet's position fixed, or re-randomized each pull?**\n\n**Variant 1 — spin once, no re-spin.** The bullet is locked into one of chambers 1–6, all equally likely. Player 1 pulls chambers 1, 3, 5; player 2 pulls 2, 4, 6 — each owns exactly 3 of the 6 chambers, so each loses with probability $\\tfrac36 = \\tfrac12$. **Order doesn't matter.**\n\n**Variant 2 — re-spin before every pull.** Now each pull is an independent $\\tfrac16$ risk. Player 1 loses with prob $\\tfrac16$ on pull 1; player 2 only ever pulls if player 1 survived, etc. Summing player 2's loss over the rounds gives total loss probability $\\tfrac{5}{11} < \\tfrac{6}{11}$. **So go second.** (Re-spinning lets the first player 'use up' the risk first.)\n\n**Variant 3 — two bullets in *consecutive* chambers, opponent already survived pull 1.** The fired chamber was empty, so it was one of the 4 empties. Lay them out: of those 4 empty chambers, exactly **1** is immediately followed by a bullet (the empty right before the bullet-pair) and **3** are followed by another empty. So **without spinning**, your survival is $\\tfrac34$. If you **spin**, you reset to 4 empty chambers out of 6, survival $\\tfrac46 = \\tfrac23 < \\tfrac34$. **Don't spin.**",
+  "key_idea": "Distinguish independent (re-spin) from dependent (fixed bullet) trials. Conditioning on the survived chamber reshapes the odds.",
+  "hint": "Once spun, the bullet's position is fixed — count which trigger pulls hit it.",
+  "tags": [
+    "conditional probability"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

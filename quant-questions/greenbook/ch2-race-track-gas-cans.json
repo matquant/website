@@ -1,0 +1,23 @@
+{
+  "slug": "ch2-race-track-gas-cans",
+  "name": "Race Track (Gas Cans)",
+  "topic": "Brain Teasers",
+  "subtopics": [
+    "Math Induction"
+  ],
+  "difficulty": "Hard",
+  "question": "On a one-way circular track, $N$ gas cans are placed at various points; the total gas in them is exactly enough for one full loop. Your car starts empty and can hold unlimited gas, picking up cans as it passes. Prove there's always a starting position from which you can complete the full loop.",
+  "solution": "**Prove it by induction on the number of cans $N$.**\n\n**Base case ($N = 1$):** the single can holds all the gas needed for the loop, so start there — done.\n\n**Inductive step:** assume any arrangement of $N-1$ cans (with just-enough total gas) has a valid start. Now take $N$ cans. \n\n*First, a key fact:* there must be **some** can that holds enough gas to reach the **next** can. Why? If every can fell short of its neighbor, then summed around the loop the total gas would be less than the total distance — but we're told they're exactly equal. Contradiction. So such a can, call it $i$, exists.\n\nNow **merge**: pour can $i+1$'s gas back into can $i$ and delete can $i+1$ (we know the car can cover that gap anyway). This is a legal $N-1$-can arrangement with the same total gas, so by the inductive hypothesis it has a valid starting point. **That same starting point works for the original $N$ cans** — when the car reaches $x_i$ it has at least as much gas as in the merged version, so it sails past $x_{i+1}$ and finishes the loop. ∎\n\n*(Quick alternative: track your running gas balance around the loop and start at the can right after the point where that balance hits its lowest value.)*",
+  "key_idea": "Inductive merging: there's always a 'self-sufficient' can that can absorb its successor, shrinking $N$ while preserving feasibility.",
+  "hint": "Start with N = 1, 2 and induct. Or: merge two adjacent cans.",
+  "tags": [
+    "induction"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

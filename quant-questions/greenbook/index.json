@@ -1,0 +1,1524 @@
+{
+  "meta": {
+    "source": "https://github.com/ellenzishanli/quant_interview_trainer",
+    "scraped": "2026-12-19",
+    "count": 147,
+    "book": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou, 'Green Book')",
+    "difficulty_scale": "easy / medium / hard (trainer's labels)",
+    "note": "askedIn/author/upvotes are null — the book and trainer site do not tag firms. Problems (c) Xinfeng Zhou / trainer authors; for personal study use."
+  },
+  "problems": [
+    {
+      "slug": "ch2-screwy-pirates",
+      "name": "Screwy Pirates",
+      "topic": "Brain Teasers",
+      "difficulty": "Hard",
+      "tags": [
+        "game theory",
+        "backward induction",
+        "simplification"
+      ]
+    },
+    {
+      "slug": "ch2-tiger-and-sheep",
+      "name": "Tiger and Sheep",
+      "topic": "Brain Teasers",
+      "difficulty": "Medium",
+      "tags": [
+        "game theory",
+        "parity",
+        "induction"
+      ]
+    },
+    {
+      "slug": "ch2-river-crossing",
+      "name": "River Crossing",
+      "topic": "Brain Teasers",
+      "difficulty": "Easy",
+      "tags": [
+        "logic",
+        "optimization"
+      ]
+    },
+    {
+      "slug": "ch2-birthday-problem-cheryl-s-birthday",
+      "name": "Birthday Problem (Cheryl's Birthday)",
+      "topic": "Brain Teasers",
+      "difficulty": "Medium",
+      "tags": [
+        "logic",
+        "deduction",
+        "knowledge"
+      ]
+    },
+    {
+      "slug": "ch2-card-game",
+      "name": "Card Game",
+      "topic": "Brain Teasers",
+      "difficulty": "Medium",
+      "tags": [
+        "symmetry",
+        "expected value"
+      ]
+    },
+    {
+      "slug": "ch2-burning-ropes",
+      "name": "Burning Ropes",
+      "topic": "Brain Teasers",
+      "difficulty": "Easy",
+      "tags": [
+        "logic",
+        "time measurement"
+      ]
+    },
+    {
+      "slug": "ch2-defective-ball-12-balls",
+      "name": "Defective Ball (12 Balls)",
+      "topic": "Brain Teasers",
+      "difficulty": "Hard",
+      "tags": [
+        "weighing",
+        "information",
+        "search"
+      ]
+    },
+    {
+      "slug": "ch2-trailing-zeros",
+      "name": "Trailing Zeros",
+      "topic": "Brain Teasers",
+      "difficulty": "Easy",
+      "tags": [
+        "number theory",
+        "factorials"
+      ]
+    },
+    {
+      "slug": "ch2-horse-race-25-horses",
+      "name": "Horse Race (25 Horses)",
+      "topic": "Brain Teasers",
+      "difficulty": "Medium",
+      "tags": [
+        "logic",
+        "tournament",
+        "sorting"
+      ]
+    },
+    {
+      "slug": "ch2-infinite-sequence",
+      "name": "Infinite Sequence",
+      "topic": "Brain Teasers",
+      "difficulty": "Medium",
+      "tags": [
+        "algebra",
+        "limits"
+      ]
+    },
+    {
+      "slug": "ch2-box-packing-53-bricks",
+      "name": "Box Packing (53 Bricks)",
+      "topic": "Brain Teasers",
+      "difficulty": "Hard",
+      "tags": [
+        "coloring",
+        "parity",
+        "3D"
+      ]
+    },
+    {
+      "slug": "ch2-calendar-cubes",
+      "name": "Calendar Cubes",
+      "topic": "Brain Teasers",
+      "difficulty": "Medium",
+      "tags": [
+        "combinatorics",
+        "lateral thinking"
+      ]
+    },
+    {
+      "slug": "ch2-door-to-offer",
+      "name": "Door to Offer",
+      "topic": "Brain Teasers",
+      "difficulty": "Easy",
+      "tags": [
+        "logic",
+        "self-reference"
+      ]
+    },
+    {
+      "slug": "ch2-message-delivery",
+      "name": "Message Delivery",
+      "topic": "Brain Teasers",
+      "difficulty": "Easy",
+      "tags": [
+        "logic",
+        "lateral",
+        "protocol"
+      ]
+    },
+    {
+      "slug": "ch2-last-ball",
+      "name": "Last Ball",
+      "topic": "Brain Teasers",
+      "difficulty": "Medium",
+      "tags": [
+        "invariant",
+        "parity"
+      ]
+    },
+    {
+      "slug": "ch2-light-switches",
+      "name": "Light Switches",
+      "topic": "Brain Teasers",
+      "difficulty": "Easy",
+      "tags": [
+        "information",
+        "lateral"
+      ]
+    },
+    {
+      "slug": "ch2-quant-salary",
+      "name": "Quant Salary",
+      "topic": "Brain Teasers",
+      "difficulty": "Easy",
+      "tags": [
+        "protocol",
+        "privacy",
+        "lateral"
+      ]
+    },
+    {
+      "slug": "ch2-coin-piles",
+      "name": "Coin Piles",
+      "topic": "Brain Teasers",
+      "difficulty": "Medium",
+      "tags": [
+        "symmetry",
+        "invariant"
+      ]
+    },
+    {
+      "slug": "ch2-mislabeled-bags",
+      "name": "Mislabeled Bags",
+      "topic": "Brain Teasers",
+      "difficulty": "Easy",
+      "tags": [
+        "logic",
+        "deduction"
+      ]
+    },
+    {
+      "slug": "ch2-wise-men-50-in-a-dungeon",
+      "name": "Wise Men (50 in a Dungeon)",
+      "topic": "Brain Teasers",
+      "difficulty": "Hard",
+      "tags": [
+        "protocol",
+        "symmetry"
+      ]
+    },
+    {
+      "slug": "ch2-clock-pieces",
+      "name": "Clock Pieces",
+      "topic": "Brain Teasers",
+      "difficulty": "Easy",
+      "tags": [
+        "series",
+        "sum"
+      ]
+    },
+    {
+      "slug": "ch2-missing-integers",
+      "name": "Missing Integers",
+      "topic": "Brain Teasers",
+      "difficulty": "Medium",
+      "tags": [
+        "series",
+        "power sums"
+      ]
+    },
+    {
+      "slug": "ch2-counterfeit-coins-i",
+      "name": "Counterfeit Coins I",
+      "topic": "Brain Teasers",
+      "difficulty": "Medium",
+      "tags": [
+        "weighing",
+        "encoding"
+      ]
+    },
+    {
+      "slug": "ch2-glass-balls-egg-drop",
+      "name": "Glass Balls (Egg Drop)",
+      "topic": "Brain Teasers",
+      "difficulty": "Medium",
+      "tags": [
+        "optimization",
+        "search",
+        "series"
+      ]
+    },
+    {
+      "slug": "ch2-matching-socks",
+      "name": "Matching Socks",
+      "topic": "Brain Teasers",
+      "difficulty": "Easy",
+      "tags": [
+        "pigeonhole"
+      ]
+    },
+    {
+      "slug": "ch2-handshakes",
+      "name": "Handshakes",
+      "topic": "Brain Teasers",
+      "difficulty": "Easy",
+      "tags": [
+        "pigeonhole"
+      ]
+    },
+    {
+      "slug": "ch2-have-we-met-before",
+      "name": "Have We Met Before?",
+      "topic": "Brain Teasers",
+      "difficulty": "Hard",
+      "tags": [
+        "pigeonhole",
+        "Ramsey"
+      ]
+    },
+    {
+      "slug": "ch2-ants-on-a-square",
+      "name": "Ants on a Square",
+      "topic": "Brain Teasers",
+      "difficulty": "Medium",
+      "tags": [
+        "pigeonhole",
+        "geometry"
+      ]
+    },
+    {
+      "slug": "ch2-counterfeit-coins-ii",
+      "name": "Counterfeit Coins II",
+      "topic": "Brain Teasers",
+      "difficulty": "Hard",
+      "tags": [
+        "weighing",
+        "encoding"
+      ]
+    },
+    {
+      "slug": "ch2-prisoner-problem-100-hats",
+      "name": "Prisoner Problem (100 Hats)",
+      "topic": "Brain Teasers",
+      "difficulty": "Hard",
+      "tags": [
+        "parity",
+        "modular",
+        "protocol"
+      ]
+    },
+    {
+      "slug": "ch2-division-by-9",
+      "name": "Division by 9",
+      "topic": "Brain Teasers",
+      "difficulty": "Easy",
+      "tags": [
+        "number theory",
+        "modular"
+      ]
+    },
+    {
+      "slug": "ch2-chameleon-colors",
+      "name": "Chameleon Colors",
+      "topic": "Brain Teasers",
+      "difficulty": "Medium",
+      "tags": [
+        "invariant",
+        "modular"
+      ]
+    },
+    {
+      "slug": "ch2-coin-split-problem",
+      "name": "Coin Split Problem",
+      "topic": "Brain Teasers",
+      "difficulty": "Medium",
+      "tags": [
+        "induction",
+        "invariant"
+      ]
+    },
+    {
+      "slug": "ch2-chocolate-bar-problem",
+      "name": "Chocolate Bar Problem",
+      "topic": "Brain Teasers",
+      "difficulty": "Easy",
+      "tags": [
+        "induction",
+        "invariant"
+      ]
+    },
+    {
+      "slug": "ch2-race-track-gas-cans",
+      "name": "Race Track (Gas Cans)",
+      "topic": "Brain Teasers",
+      "difficulty": "Hard",
+      "tags": [
+        "induction"
+      ]
+    },
+    {
+      "slug": "ch2-irrational-number-2",
+      "name": "Irrational Number (√2)",
+      "topic": "Brain Teasers",
+      "difficulty": "Easy",
+      "tags": [
+        "proof",
+        "contradiction",
+        "number theory"
+      ]
+    },
+    {
+      "slug": "ch2-rainbow-hats-7-prisoners",
+      "name": "Rainbow Hats (7 Prisoners)",
+      "topic": "Brain Teasers",
+      "difficulty": "Hard",
+      "tags": [
+        "modular",
+        "protocol",
+        "contradiction"
+      ]
+    },
+    {
+      "slug": "ch3-basics-of-derivatives",
+      "name": "Basics of Derivatives",
+      "topic": "Calculus & Linear Algebra",
+      "difficulty": "Medium",
+      "tags": [
+        "derivatives",
+        "logarithmic differentiation"
+      ]
+    },
+    {
+      "slug": "ch3-maximum-and-minimum",
+      "name": "Maximum and Minimum",
+      "topic": "Calculus & Linear Algebra",
+      "difficulty": "Easy",
+      "tags": [
+        "optimization",
+        "calculus"
+      ]
+    },
+    {
+      "slug": "ch3-l-hospital-s-rule",
+      "name": "L'Hospital's Rule",
+      "topic": "Calculus & Linear Algebra",
+      "difficulty": "Medium",
+      "tags": [
+        "limits",
+        "L'Hospital"
+      ]
+    },
+    {
+      "slug": "ch3-basics-of-integration",
+      "name": "Basics of Integration",
+      "topic": "Calculus & Linear Algebra",
+      "difficulty": "Medium",
+      "tags": [
+        "integration",
+        "by parts"
+      ]
+    },
+    {
+      "slug": "ch3-applications-of-integration",
+      "name": "Applications of Integration",
+      "topic": "Calculus & Linear Algebra",
+      "difficulty": "Medium",
+      "tags": [
+        "integration",
+        "area",
+        "average"
+      ]
+    },
+    {
+      "slug": "ch3-expected-value-using-integration",
+      "name": "Expected Value Using Integration",
+      "topic": "Calculus & Linear Algebra",
+      "difficulty": "Medium",
+      "tags": [
+        "integration",
+        "expectation",
+        "probability"
+      ]
+    },
+    {
+      "slug": "ch3-partial-derivatives-multiple-integrals",
+      "name": "Partial Derivatives & Multiple Integrals",
+      "topic": "Calculus & Linear Algebra",
+      "difficulty": "Hard",
+      "tags": [
+        "multiple integrals",
+        "polar coordinates",
+        "Gaussian"
+      ]
+    },
+    {
+      "slug": "ch3-taylor-s-series",
+      "name": "Taylor's Series",
+      "topic": "Calculus & Linear Algebra",
+      "difficulty": "Medium",
+      "tags": [
+        "Taylor series",
+        "approximation",
+        "Euler's formula"
+      ]
+    },
+    {
+      "slug": "ch3-newton-s-method",
+      "name": "Newton's Method",
+      "topic": "Calculus & Linear Algebra",
+      "difficulty": "Medium",
+      "tags": [
+        "root finding",
+        "iteration"
+      ]
+    },
+    {
+      "slug": "ch3-lagrange-multipliers",
+      "name": "Lagrange Multipliers",
+      "topic": "Calculus & Linear Algebra",
+      "difficulty": "Hard",
+      "tags": [
+        "constrained optimization",
+        "Lagrange"
+      ]
+    },
+    {
+      "slug": "ch3-separable-differential-equations",
+      "name": "Separable Differential Equations",
+      "topic": "Calculus & Linear Algebra",
+      "difficulty": "Easy",
+      "tags": [
+        "ODE",
+        "separable"
+      ]
+    },
+    {
+      "slug": "ch3-first-order-linear-differential-equations",
+      "name": "First-Order Linear Differential Equations",
+      "topic": "Calculus & Linear Algebra",
+      "difficulty": "Medium",
+      "tags": [
+        "ODE",
+        "integrating factor"
+      ]
+    },
+    {
+      "slug": "ch3-homogeneous-linear-equations",
+      "name": "Homogeneous Linear Equations",
+      "topic": "Calculus & Linear Algebra",
+      "difficulty": "Medium",
+      "tags": [
+        "ODE",
+        "characteristic equation"
+      ]
+    },
+    {
+      "slug": "ch3-nonhomogeneous-linear-equations",
+      "name": "Nonhomogeneous Linear Equations",
+      "topic": "Calculus & Linear Algebra",
+      "difficulty": "Medium",
+      "tags": [
+        "ODE",
+        "particular solution"
+      ]
+    },
+    {
+      "slug": "ch3-vectors",
+      "name": "Vectors",
+      "topic": "Calculus & Linear Algebra",
+      "difficulty": "Easy",
+      "tags": [
+        "vectors",
+        "dot product"
+      ]
+    },
+    {
+      "slug": "ch3-qr-decomposition",
+      "name": "QR Decomposition",
+      "topic": "Calculus & Linear Algebra",
+      "difficulty": "Hard",
+      "tags": [
+        "linear algebra",
+        "orthogonalization",
+        "regression"
+      ]
+    },
+    {
+      "slug": "ch3-determinant-eigenvalue-eigenvector",
+      "name": "Determinant, Eigenvalue & Eigenvector",
+      "topic": "Calculus & Linear Algebra",
+      "difficulty": "Hard",
+      "tags": [
+        "linear algebra",
+        "eigenvalues"
+      ]
+    },
+    {
+      "slug": "ch3-positive-semidefinite-definite-matrix",
+      "name": "Positive Semidefinite/Definite Matrix",
+      "topic": "Calculus & Linear Algebra",
+      "difficulty": "Hard",
+      "tags": [
+        "linear algebra",
+        "covariance"
+      ]
+    },
+    {
+      "slug": "ch3-lu-and-cholesky-decomposition",
+      "name": "LU and Cholesky Decomposition",
+      "topic": "Calculus & Linear Algebra",
+      "difficulty": "Hard",
+      "tags": [
+        "linear algebra",
+        "factorization",
+        "Monte Carlo"
+      ]
+    },
+    {
+      "slug": "ch4-coin-toss-game",
+      "name": "Coin Toss Game",
+      "topic": "Probability Theory",
+      "difficulty": "Medium",
+      "tags": [
+        "symmetry",
+        "probability"
+      ]
+    },
+    {
+      "slug": "ch4-card-game",
+      "name": "Card Game",
+      "topic": "Probability Theory",
+      "difficulty": "Medium",
+      "tags": [
+        "symmetry",
+        "expected value",
+        "counting"
+      ]
+    },
+    {
+      "slug": "ch4-drunk-passenger",
+      "name": "Drunk Passenger",
+      "topic": "Probability Theory",
+      "difficulty": "Hard",
+      "tags": [
+        "symmetry",
+        "recursion"
+      ]
+    },
+    {
+      "slug": "ch4-n-points-on-a-circle",
+      "name": "N Points on a Circle",
+      "topic": "Probability Theory",
+      "difficulty": "Hard",
+      "tags": [
+        "geometry",
+        "mutually exclusive events"
+      ]
+    },
+    {
+      "slug": "ch4-poker-hands",
+      "name": "Poker Hands",
+      "topic": "Probability Theory",
+      "difficulty": "Medium",
+      "tags": [
+        "combinations",
+        "counting"
+      ]
+    },
+    {
+      "slug": "ch4-hopping-rabbit",
+      "name": "Hopping Rabbit",
+      "topic": "Probability Theory",
+      "difficulty": "Easy",
+      "tags": [
+        "recursion",
+        "Fibonacci",
+        "induction"
+      ]
+    },
+    {
+      "slug": "ch4-screwy-pirates-2",
+      "name": "Screwy Pirates 2",
+      "topic": "Probability Theory",
+      "difficulty": "Hard",
+      "tags": [
+        "combinations",
+        "cryptography",
+        "inclusion"
+      ]
+    },
+    {
+      "slug": "ch4-chess-tournament",
+      "name": "Chess Tournament",
+      "topic": "Probability Theory",
+      "difficulty": "Medium",
+      "tags": [
+        "counting",
+        "probability",
+        "recursion"
+      ]
+    },
+    {
+      "slug": "ch4-application-letters",
+      "name": "Application Letters",
+      "topic": "Probability Theory",
+      "difficulty": "Medium",
+      "tags": [
+        "inclusion-exclusion",
+        "derangement"
+      ]
+    },
+    {
+      "slug": "ch4-birthday-problem",
+      "name": "Birthday Problem",
+      "topic": "Probability Theory",
+      "difficulty": "Medium",
+      "tags": [
+        "counting",
+        "complement"
+      ]
+    },
+    {
+      "slug": "ch4-100th-digit",
+      "name": "100th Digit",
+      "topic": "Probability Theory",
+      "difficulty": "Hard",
+      "tags": [
+        "binomial theorem",
+        "conjugate"
+      ]
+    },
+    {
+      "slug": "ch4-cubic-of-integer",
+      "name": "Cubic of Integer",
+      "topic": "Probability Theory",
+      "difficulty": "Medium",
+      "tags": [
+        "binomial theorem",
+        "modular"
+      ]
+    },
+    {
+      "slug": "ch4-boys-and-girls",
+      "name": "Boys and Girls",
+      "topic": "Probability Theory",
+      "difficulty": "Medium",
+      "tags": [
+        "conditional probability",
+        "sample space"
+      ]
+    },
+    {
+      "slug": "ch4-all-girl-world",
+      "name": "All-Girl World?",
+      "topic": "Probability Theory",
+      "difficulty": "Medium",
+      "tags": [
+        "expectation",
+        "intuition"
+      ]
+    },
+    {
+      "slug": "ch4-unfair-coin",
+      "name": "Unfair Coin",
+      "topic": "Probability Theory",
+      "difficulty": "Medium",
+      "tags": [
+        "Bayes"
+      ]
+    },
+    {
+      "slug": "ch4-fair-probability-from-an-unfair-coin",
+      "name": "Fair Probability from an Unfair Coin",
+      "topic": "Probability Theory",
+      "difficulty": "Medium",
+      "tags": [
+        "symmetry",
+        "algorithm"
+      ]
+    },
+    {
+      "slug": "ch4-dart-game",
+      "name": "Dart Game",
+      "topic": "Probability Theory",
+      "difficulty": "Medium",
+      "tags": [
+        "symmetry",
+        "order",
+        "independence"
+      ]
+    },
+    {
+      "slug": "ch4-birthday-line",
+      "name": "Birthday Line",
+      "topic": "Probability Theory",
+      "difficulty": "Hard",
+      "tags": [
+        "optimization",
+        "conditional probability"
+      ]
+    },
+    {
+      "slug": "ch4-dice-order",
+      "name": "Dice Order",
+      "topic": "Probability Theory",
+      "difficulty": "Easy",
+      "tags": [
+        "conditional probability",
+        "permutations"
+      ]
+    },
+    {
+      "slug": "ch4-monty-hall-problem",
+      "name": "Monty Hall Problem",
+      "topic": "Probability Theory",
+      "difficulty": "Medium",
+      "tags": [
+        "conditional probability",
+        "Bayes"
+      ]
+    },
+    {
+      "slug": "ch4-amoeba-population",
+      "name": "Amoeba Population",
+      "topic": "Probability Theory",
+      "difficulty": "Hard",
+      "tags": [
+        "law of total probability",
+        "branching process"
+      ]
+    },
+    {
+      "slug": "ch4-candies-in-a-jar",
+      "name": "Candies in a Jar",
+      "topic": "Probability Theory",
+      "difficulty": "Hard",
+      "tags": [
+        "conditional probability",
+        "symmetry"
+      ]
+    },
+    {
+      "slug": "ch4-coin-toss-game-a-b",
+      "name": "Coin Toss Game (A & B)",
+      "topic": "Probability Theory",
+      "difficulty": "Hard",
+      "tags": [
+        "conditional probability",
+        "symmetry"
+      ]
+    },
+    {
+      "slug": "ch4-russian-roulette-series",
+      "name": "Russian Roulette Series",
+      "topic": "Probability Theory",
+      "difficulty": "Medium",
+      "tags": [
+        "conditional probability"
+      ]
+    },
+    {
+      "slug": "ch4-aces",
+      "name": "Aces",
+      "topic": "Probability Theory",
+      "difficulty": "Medium",
+      "tags": [
+        "conditional probability",
+        "counting"
+      ]
+    },
+    {
+      "slug": "ch4-gambler-s-ruin-problem",
+      "name": "Gambler's Ruin Problem",
+      "topic": "Probability Theory",
+      "difficulty": "Hard",
+      "tags": [
+        "difference equations",
+        "random walk"
+      ]
+    },
+    {
+      "slug": "ch4-basketball-scores",
+      "name": "Basketball Scores",
+      "topic": "Probability Theory",
+      "difficulty": "Hard",
+      "tags": [
+        "induction",
+        "law of total probability"
+      ]
+    },
+    {
+      "slug": "ch4-cars-on-road",
+      "name": "Cars on Road",
+      "topic": "Probability Theory",
+      "difficulty": "Medium",
+      "tags": [
+        "independence",
+        "complement"
+      ]
+    },
+    {
+      "slug": "ch4-meeting-probability",
+      "name": "Meeting Probability",
+      "topic": "Probability Theory",
+      "difficulty": "Medium",
+      "tags": [
+        "geometric probability",
+        "uniform"
+      ]
+    },
+    {
+      "slug": "ch4-probability-of-triangle",
+      "name": "Probability of Triangle",
+      "topic": "Probability Theory",
+      "difficulty": "Hard",
+      "tags": [
+        "geometric probability",
+        "uniform"
+      ]
+    },
+    {
+      "slug": "ch4-property-of-poisson-process",
+      "name": "Property of Poisson Process",
+      "topic": "Probability Theory",
+      "difficulty": "Hard",
+      "tags": [
+        "Poisson process",
+        "memorylessness"
+      ]
+    },
+    {
+      "slug": "ch4-moments-of-normal-distribution",
+      "name": "Moments of Normal Distribution",
+      "topic": "Probability Theory",
+      "difficulty": "Hard",
+      "tags": [
+        "normal distribution",
+        "moment generating function"
+      ]
+    },
+    {
+      "slug": "ch4-connecting-noodles",
+      "name": "Connecting Noodles",
+      "topic": "Probability Theory",
+      "difficulty": "Medium",
+      "tags": [
+        "expectation",
+        "recursion",
+        "induction"
+      ]
+    },
+    {
+      "slug": "ch4-optimal-hedge-ratio",
+      "name": "Optimal Hedge Ratio",
+      "topic": "Probability Theory",
+      "difficulty": "Medium",
+      "tags": [
+        "variance",
+        "covariance",
+        "optimization"
+      ]
+    },
+    {
+      "slug": "ch4-dice-game",
+      "name": "Dice Game",
+      "topic": "Probability Theory",
+      "difficulty": "Medium",
+      "tags": [
+        "law of total expectation",
+        "recursion"
+      ]
+    },
+    {
+      "slug": "ch4-card-game-expected-position",
+      "name": "Card Game (Expected Position)",
+      "topic": "Probability Theory",
+      "difficulty": "Medium",
+      "tags": [
+        "indicator variables",
+        "expectation",
+        "symmetry"
+      ]
+    },
+    {
+      "slug": "ch4-sum-of-random-variables",
+      "name": "Sum of Random Variables",
+      "topic": "Probability Theory",
+      "difficulty": "Hard",
+      "tags": [
+        "uniform",
+        "induction",
+        "geometry"
+      ]
+    },
+    {
+      "slug": "ch4-coupon-collection",
+      "name": "Coupon Collection",
+      "topic": "Probability Theory",
+      "difficulty": "Medium",
+      "tags": [
+        "geometric distribution",
+        "expectation"
+      ]
+    },
+    {
+      "slug": "ch4-joint-default-probability",
+      "name": "Joint Default Probability",
+      "topic": "Probability Theory",
+      "difficulty": "Hard",
+      "tags": [
+        "covariance",
+        "correlation",
+        "bounds"
+      ]
+    },
+    {
+      "slug": "ch4-expected-value-of-max-and-min",
+      "name": "Expected Value of Max and Min",
+      "topic": "Probability Theory",
+      "difficulty": "Medium",
+      "tags": [
+        "order statistics",
+        "uniform"
+      ]
+    },
+    {
+      "slug": "ch4-correlation-of-max-and-min",
+      "name": "Correlation of Max and Min",
+      "topic": "Probability Theory",
+      "difficulty": "Hard",
+      "tags": [
+        "order statistics",
+        "covariance",
+        "correlation"
+      ]
+    },
+    {
+      "slug": "ch4-random-ants",
+      "name": "Random Ants",
+      "topic": "Probability Theory",
+      "difficulty": "Hard",
+      "tags": [
+        "symmetry",
+        "order statistics",
+        "expectation"
+      ]
+    },
+    {
+      "slug": "ch5-gambler-s-ruin-problem",
+      "name": "Gambler's Ruin Problem",
+      "topic": "Stochastic Process & Calculus",
+      "difficulty": "Medium",
+      "tags": [
+        "Markov chain",
+        "absorbing states"
+      ]
+    },
+    {
+      "slug": "ch5-dice-question",
+      "name": "Dice Question",
+      "topic": "Stochastic Process & Calculus",
+      "difficulty": "Medium",
+      "tags": [
+        "Markov chain",
+        "conditional probability"
+      ]
+    },
+    {
+      "slug": "ch5-coin-triplets",
+      "name": "Coin Triplets",
+      "topic": "Stochastic Process & Calculus",
+      "difficulty": "Hard",
+      "tags": [
+        "Markov chain",
+        "expected value",
+        "non-transitive"
+      ]
+    },
+    {
+      "slug": "ch5-color-balls",
+      "name": "Color Balls",
+      "topic": "Stochastic Process & Calculus",
+      "difficulty": "Hard",
+      "tags": [
+        "Markov chain",
+        "symmetry",
+        "expected value"
+      ]
+    },
+    {
+      "slug": "ch5-drunk-man",
+      "name": "Drunk Man",
+      "topic": "Stochastic Process & Calculus",
+      "difficulty": "Hard",
+      "tags": [
+        "random walk",
+        "martingale",
+        "optional stopping"
+      ]
+    },
+    {
+      "slug": "ch5-dice-game-wald-s-equality",
+      "name": "Dice Game (Wald's Equality)",
+      "topic": "Stochastic Process & Calculus",
+      "difficulty": "Medium",
+      "tags": [
+        "Wald's equality",
+        "stopping time"
+      ]
+    },
+    {
+      "slug": "ch5-ticket-line",
+      "name": "Ticket Line",
+      "topic": "Stochastic Process & Calculus",
+      "difficulty": "Hard",
+      "tags": [
+        "reflection principle",
+        "ballot problem",
+        "counting"
+      ]
+    },
+    {
+      "slug": "ch5-coin-sequence",
+      "name": "Coin Sequence",
+      "topic": "Stochastic Process & Calculus",
+      "difficulty": "Hard",
+      "tags": [
+        "martingale",
+        "expected value",
+        "induction"
+      ]
+    },
+    {
+      "slug": "ch5-dynamic-programming-dp-algorithm",
+      "name": "Dynamic Programming (DP) Algorithm",
+      "topic": "Stochastic Process & Calculus",
+      "difficulty": "Medium",
+      "tags": [
+        "dynamic programming",
+        "concept"
+      ]
+    },
+    {
+      "slug": "ch5-dice-game-up-to-3-rolls",
+      "name": "Dice Game (Up to 3 Rolls)",
+      "topic": "Stochastic Process & Calculus",
+      "difficulty": "Medium",
+      "tags": [
+        "dynamic programming",
+        "expected value"
+      ]
+    },
+    {
+      "slug": "ch5-world-series",
+      "name": "World Series",
+      "topic": "Stochastic Process & Calculus",
+      "difficulty": "Hard",
+      "tags": [
+        "dynamic programming",
+        "replication",
+        "binomial tree"
+      ]
+    },
+    {
+      "slug": "ch5-dynamic-dice-game",
+      "name": "Dynamic Dice Game",
+      "topic": "Stochastic Process & Calculus",
+      "difficulty": "Hard",
+      "tags": [
+        "dynamic programming",
+        "optimal stopping"
+      ]
+    },
+    {
+      "slug": "ch5-dynamic-card-game",
+      "name": "Dynamic Card Game",
+      "topic": "Stochastic Process & Calculus",
+      "difficulty": "Hard",
+      "tags": [
+        "dynamic programming",
+        "optimal stopping",
+        "American option"
+      ]
+    },
+    {
+      "slug": "ch5-brownian-motion-definition-properties",
+      "name": "Brownian Motion (Definition & Properties)",
+      "topic": "Stochastic Process & Calculus",
+      "difficulty": "Medium",
+      "tags": [
+        "Brownian motion",
+        "martingale",
+        "covariance"
+      ]
+    },
+    {
+      "slug": "ch5-stopping-time-first-passage-time",
+      "name": "Stopping Time / First Passage Time",
+      "topic": "Stochastic Process & Calculus",
+      "difficulty": "Hard",
+      "tags": [
+        "stopping time",
+        "martingale",
+        "reflection"
+      ]
+    },
+    {
+      "slug": "ch5-it-s-lemma",
+      "name": "Itô's Lemma",
+      "topic": "Stochastic Process & Calculus",
+      "difficulty": "Hard",
+      "tags": [
+        "Ito's lemma",
+        "martingale"
+      ]
+    },
+    {
+      "slug": "ch6-price-direction-of-options",
+      "name": "Price Direction of Options",
+      "topic": "Finance",
+      "difficulty": "Medium",
+      "tags": [
+        "option pricing",
+        "comparative statics"
+      ]
+    },
+    {
+      "slug": "ch6-put-call-parity",
+      "name": "Put-Call Parity",
+      "topic": "Finance",
+      "difficulty": "Medium",
+      "tags": [
+        "no-arbitrage",
+        "replication"
+      ]
+    },
+    {
+      "slug": "ch6-american-vs-european-options",
+      "name": "American vs. European Options",
+      "topic": "Finance",
+      "difficulty": "Hard",
+      "tags": [
+        "early exercise",
+        "no-arbitrage"
+      ]
+    },
+    {
+      "slug": "ch6-black-scholes-merton-differential-equation",
+      "name": "Black-Scholes-Merton Differential Equation",
+      "topic": "Finance",
+      "difficulty": "Hard",
+      "tags": [
+        "Black-Scholes",
+        "Ito's lemma",
+        "hedging"
+      ]
+    },
+    {
+      "slug": "ch6-black-scholes-formula",
+      "name": "Black-Scholes Formula",
+      "topic": "Finance",
+      "difficulty": "Hard",
+      "tags": [
+        "Black-Scholes",
+        "risk-neutral pricing"
+      ]
+    },
+    {
+      "slug": "ch6-delta",
+      "name": "Delta",
+      "topic": "Finance",
+      "difficulty": "Medium",
+      "tags": [
+        "Greeks",
+        "delta",
+        "hedging"
+      ]
+    },
+    {
+      "slug": "ch6-gamma",
+      "name": "Gamma",
+      "topic": "Finance",
+      "difficulty": "Medium",
+      "tags": [
+        "Greeks",
+        "gamma",
+        "convexity"
+      ]
+    },
+    {
+      "slug": "ch6-theta",
+      "name": "Theta",
+      "topic": "Finance",
+      "difficulty": "Medium",
+      "tags": [
+        "Greeks",
+        "theta",
+        "time decay"
+      ]
+    },
+    {
+      "slug": "ch6-vega",
+      "name": "Vega",
+      "topic": "Finance",
+      "difficulty": "Medium",
+      "tags": [
+        "Greeks",
+        "vega",
+        "volatility"
+      ]
+    },
+    {
+      "slug": "ch6-bull-spread",
+      "name": "Bull Spread",
+      "topic": "Finance",
+      "difficulty": "Medium",
+      "tags": [
+        "option portfolios",
+        "spreads"
+      ]
+    },
+    {
+      "slug": "ch6-straddle",
+      "name": "Straddle",
+      "topic": "Finance",
+      "difficulty": "Medium",
+      "tags": [
+        "option portfolios",
+        "volatility"
+      ]
+    },
+    {
+      "slug": "ch6-binary-options",
+      "name": "Binary Options",
+      "topic": "Finance",
+      "difficulty": "Hard",
+      "tags": [
+        "exotic options",
+        "binary",
+        "hedging"
+      ]
+    },
+    {
+      "slug": "ch6-exchange-options",
+      "name": "Exchange Options",
+      "topic": "Finance",
+      "difficulty": "Hard",
+      "tags": [
+        "exotic options",
+        "change of numeraire"
+      ]
+    },
+    {
+      "slug": "ch6-portfolio-optimization",
+      "name": "Portfolio Optimization",
+      "topic": "Finance",
+      "difficulty": "Medium",
+      "tags": [
+        "Markowitz",
+        "mean-variance",
+        "diversification"
+      ]
+    },
+    {
+      "slug": "ch6-value-at-risk",
+      "name": "Value at Risk",
+      "topic": "Finance",
+      "difficulty": "Medium",
+      "tags": [
+        "risk",
+        "VaR",
+        "tail risk"
+      ]
+    },
+    {
+      "slug": "ch6-duration-and-convexity",
+      "name": "Duration and Convexity",
+      "topic": "Finance",
+      "difficulty": "Medium",
+      "tags": [
+        "fixed income",
+        "duration",
+        "convexity"
+      ]
+    },
+    {
+      "slug": "ch6-forward-and-futures",
+      "name": "Forward and Futures",
+      "topic": "Finance",
+      "difficulty": "Medium",
+      "tags": [
+        "forwards",
+        "futures",
+        "mark-to-market"
+      ]
+    },
+    {
+      "slug": "ch6-interest-rate-models",
+      "name": "Interest Rate Models",
+      "topic": "Finance",
+      "difficulty": "Hard",
+      "tags": [
+        "interest rates",
+        "term structure"
+      ]
+    },
+    {
+      "slug": "ch7-number-swap",
+      "name": "Number Swap",
+      "topic": "Algorithms & Numerical Methods",
+      "difficulty": "Easy",
+      "tags": [
+        "bit manipulation",
+        "in-place"
+      ]
+    },
+    {
+      "slug": "ch7-unique-elements",
+      "name": "Unique Elements",
+      "topic": "Algorithms & Numerical Methods",
+      "difficulty": "Easy",
+      "tags": [
+        "arrays",
+        "one pass"
+      ]
+    },
+    {
+      "slug": "ch7-horner-s-algorithm",
+      "name": "Horner's Algorithm",
+      "topic": "Algorithms & Numerical Methods",
+      "difficulty": "Easy",
+      "tags": [
+        "polynomials",
+        "efficiency"
+      ]
+    },
+    {
+      "slug": "ch7-moving-average",
+      "name": "Moving Average",
+      "topic": "Algorithms & Numerical Methods",
+      "difficulty": "Easy",
+      "tags": [
+        "arrays",
+        "sliding window"
+      ]
+    },
+    {
+      "slug": "ch7-sorting-algorithm",
+      "name": "Sorting Algorithm",
+      "topic": "Algorithms & Numerical Methods",
+      "difficulty": "Medium",
+      "tags": [
+        "sorting",
+        "complexity"
+      ]
+    },
+    {
+      "slug": "ch7-random-permutation",
+      "name": "Random Permutation",
+      "topic": "Algorithms & Numerical Methods",
+      "difficulty": "Medium",
+      "tags": [
+        "randomization",
+        "shuffling"
+      ]
+    },
+    {
+      "slug": "ch7-search-algorithm",
+      "name": "Search Algorithm",
+      "topic": "Algorithms & Numerical Methods",
+      "difficulty": "Easy",
+      "tags": [
+        "binary search",
+        "divide and conquer"
+      ]
+    },
+    {
+      "slug": "ch7-fibonacci-numbers",
+      "name": "Fibonacci Numbers",
+      "topic": "Algorithms & Numerical Methods",
+      "difficulty": "Medium",
+      "tags": [
+        "recursion",
+        "dynamic programming"
+      ]
+    },
+    {
+      "slug": "ch7-maximum-contiguous-subarray",
+      "name": "Maximum Contiguous Subarray",
+      "topic": "Algorithms & Numerical Methods",
+      "difficulty": "Medium",
+      "tags": [
+        "dynamic programming",
+        "one pass"
+      ]
+    },
+    {
+      "slug": "ch7-power-of-2",
+      "name": "Power of 2?",
+      "topic": "Algorithms & Numerical Methods",
+      "difficulty": "Easy",
+      "tags": [
+        "bit manipulation"
+      ]
+    },
+    {
+      "slug": "ch7-multiplication-by-7",
+      "name": "Multiplication by 7",
+      "topic": "Algorithms & Numerical Methods",
+      "difficulty": "Easy",
+      "tags": [
+        "bit manipulation"
+      ]
+    },
+    {
+      "slug": "ch7-probability-simulation",
+      "name": "Probability Simulation",
+      "topic": "Algorithms & Numerical Methods",
+      "difficulty": "Hard",
+      "tags": [
+        "randomization",
+        "binary expansion"
+      ]
+    },
+    {
+      "slug": "ch7-poisonous-wine",
+      "name": "Poisonous Wine",
+      "topic": "Algorithms & Numerical Methods",
+      "difficulty": "Hard",
+      "tags": [
+        "binary encoding",
+        "search"
+      ]
+    },
+    {
+      "slug": "ch7-monte-carlo-simulation",
+      "name": "Monte Carlo Simulation",
+      "topic": "Algorithms & Numerical Methods",
+      "difficulty": "Medium",
+      "tags": [
+        "Monte Carlo",
+        "random number generation"
+      ]
+    },
+    {
+      "slug": "ch7-finite-difference-method",
+      "name": "Finite Difference Method",
+      "topic": "Algorithms & Numerical Methods",
+      "difficulty": "Hard",
+      "tags": [
+        "finite differences",
+        "PDE"
+      ]
+    }
+  ]
+}

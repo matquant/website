@@ -1,0 +1,24 @@
+{
+  "slug": "ch4-poker-hands",
+  "name": "Poker Hands",
+  "topic": "Probability Theory",
+  "subtopics": [
+    "Combinatorial Analysis"
+  ],
+  "difficulty": "Medium",
+  "question": "From a 52-card deck (13 values × 4 suits), a hand is 5 cards. Count the hands that are **four-of-a-kind**, a **full house**, and **two pairs**.",
+  "solution": "Total possible hands: $\\binom{52}{5} = 2{,}598{,}960$.\n\n**Four-of-a-kind:** choose the quad's value (13 ways), the 5th card is any of the other 48 → $13 \\times 48 = 624$.\n\n**Full house:** value of the triple (13), suits of the triple $\\binom{4}{3}$, value of the pair (12), suits of the pair $\\binom{4}{2}$:\n$$13 \\times \\binom{4}{3} \\times 12 \\times \\binom{4}{2} = 13 \\times 4 \\times 12 \\times 6 = 3{,}744.$$\n\n**Two pairs:** choose 2 values for the pairs $\\binom{13}{2}$, suits of each pair $\\binom{4}{2}\\binom{4}{2}$, and the 5th card from the remaining $44$ cards:\n$$\\binom{13}{2}\\binom{4}{2}\\binom{4}{2} \\times 44 = 78 \\times 6 \\times 6 \\times 44 = 123{,}552.$$\n\nDivide each by $\\binom{52}{5}$ for probabilities.",
+  "key_idea": "Always count in the order 'choose values → choose suits → choose remaining cards', being careful not to double-count the leftover card's value.",
+  "hint": "Total hands = $\\binom{52}{5}$. Build each hand by choosing values first, then suits.",
+  "tags": [
+    "combinations",
+    "counting"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

@@ -1,0 +1,25 @@
+{
+  "slug": "ch3-expected-value-using-integration",
+  "name": "Expected Value Using Integration",
+  "topic": "Calculus & Linear Algebra",
+  "subtopics": [
+    "Integration"
+  ],
+  "difficulty": "Medium",
+  "question": "For a continuous random variable with density $f(x)$, how do you compute $E[X]$ and $E[g(X)]$? Find $E[X]$ for $X \\sim \\text{Unif}[0,1]$ and for an exponential with rate $\\lambda$.",
+  "solution": "For a continuous variable, expectation is an integral against the density:\n$$E[X] = \\int_{-\\infty}^{\\infty} x\\,f(x)\\,dx, \\qquad E[g(X)] = \\int_{-\\infty}^{\\infty} g(x)\\,f(x)\\,dx.$$\n\n**Uniform $[0,1]$** ($f(x) = 1$ on $[0,1]$):\n$$E[X] = \\int_0^1 x\\,dx = \\tfrac12.$$\n\n**Exponential rate $\\lambda$** ($f(x) = \\lambda e^{-\\lambda x}$, $x\\ge 0$): integrate by parts,\n$$E[X] = \\int_0^\\infty x\\,\\lambda e^{-\\lambda x}\\,dx = \\frac{1}{\\lambda}.$$\n\nA useful alternative for non-negative variables (avoids by-parts): $E[X] = \\int_0^\\infty P(X > x)\\,dx$ — integrate the survival function. For the exponential, $\\int_0^\\infty e^{-\\lambda x}dx = 1/\\lambda$ immediately.",
+  "key_idea": "Expectation is $\\int x f(x)\\,dx$ (and $E[g(X)] = \\int g\\,f$). For non-negative variables, $E[X] = \\int_0^\\infty P(X>x)\\,dx$ is often faster.",
+  "hint": "$E[X] = \\int x f(x)\\,dx$; $E[g(X)] = \\int g(x) f(x)\\,dx$ over the support.",
+  "tags": [
+    "integration",
+    "expectation",
+    "probability"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

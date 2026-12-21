@@ -1,0 +1,17 @@
+{
+  "slug": "puzzle-21",
+  "name": "2 Eggs",
+  "topic": "Strategy",
+  "subtopics": [],
+  "difficulty": "Easy",
+  "question": "An Egg breaks only if dropped from above a threshold floor, within a 100-story building. Every time you drop an egg, it is counted as an attempt. You are given 2 eggs to deduce the threshold floor, with a minimum number of attempts in the worst case!\n\nHint\n\nIf we had only 1 egg, we would go linearly from 1 to 100. Having an extra egg allows for skipping some floors. When 1st egg breaks, the second egg can move linearly.",
+  "solution": "It can be done in 14 steps in the worst case.\n\nSolution\n\nWe can skip some floors and jump ahead when testing with the first egg (egg1). Whenever egg1 breaks, egg2 has to scan linearly from the last safe floor to the floor where egg1 broke.\n\nFor example, we can test floors 10, 15, 20 and so on. Suppose egg1 broke at the 20th20^{\\text{th}}20th floor, now we need to test from 16 to 19, which can be done one by one using the second egg (egg2). But this is suboptimal, because regardless of when egg1 breaks, egg2 is always taking 4 attempts. We can improve this algorithm by reducing the length of the gap on each attempt of egg1.\n\nFor instance, if we test at floor 10, 10+9, 10+9+8, and so on, then in the worst case, the number of attempts will be at-most (1+9)=10 or (2+8)=10 and so on... But, there's a problem, this sequence ends at 10+9+8...=n⋅(n+1)/2=5510+9+8... = n \\cdot (n+1)/2 = 5510+9+8...=n⋅(n+1)/2=55 and does not span the entire range of 100 floors. But the idea is in the right direction.\n\nA solution for minimum steps in the worst case is the smallest integer greater than or equal to the positive solution of x⋅(x+1)/2=100  ⟹  x=13.651x \\cdot (x+1)/2=100 \\implies x=13.651x⋅(x+1)/2=100⟹x=13.651\n\nStart at floor 14, if the egg breaks start linearly from 1, if it does not break then drop the egg from 14+13=27th14+13 = 27^{\\text{th}}14+13=27th floor, and so on. The following table can be constructed.\n\nEgg1 Attempt\nJumpSize\nEgg1 Floor\nEgg2 max attempts\nTotal Attempts\n\n1\n14\n14\n13\n14\n\n2\n13\n27\n12\n14\n\n3\n12\n39\n11\n14\n\n4\n11\n50\n10\n14\n\n5\n10\n60\n9\n14\n\n6\n9\n69\n8\n14\n\n7\n8\n77\n7\n14\n\n8\n7\n84\n6\n14\n\n9\n6\n90\n5\n14\n\n10\n5\n95\n4\n14\n\n11\n4\n99\n3\n14\n\n12\n1\n100\n0\n12\n\nThis ensures at-most 14 attempts.",
+  "hint": null,
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source_id": 21,
+  "url": "https://brainstellar.com/puzzles/21"
+}

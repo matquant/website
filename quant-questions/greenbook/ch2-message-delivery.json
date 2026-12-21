@@ -1,0 +1,25 @@
+{
+  "slug": "ch2-message-delivery",
+  "name": "Message Delivery",
+  "topic": "Brain Teasers",
+  "subtopics": [
+    "Thinking Out of the Box"
+  ],
+  "difficulty": "Easy",
+  "question": "You must send a document to a colleague via an insecure messenger. Anything in an **unlocked** box gets stolen. You both have padlocks and keys, but you can only send a key inside an unlocked box (which would be stolen). How do you securely deliver the document?",
+  "solution": "1. **You** put the document in a box, lock it with **your** padlock, and send it.\n2. **Colleague** adds **their own** padlock and sends it back (now double-locked).\n3. **You** remove **your** lock and send it again (still locked by your colleague's padlock).\n4. **Colleague** removes their lock and opens the box.\n\nNo key ever travels in an unlocked box.",
+  "key_idea": "Layered locking — the box is never unprotected in transit. (This is the intuition behind Diffie–Hellman-style key exchange.)",
+  "hint": "You can put more than one lock on the box.",
+  "tags": [
+    "logic",
+    "lateral",
+    "protocol"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

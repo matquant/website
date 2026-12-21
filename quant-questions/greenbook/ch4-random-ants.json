@@ -1,0 +1,25 @@
+{
+  "slug": "ch4-random-ants",
+  "name": "Random Ants",
+  "topic": "Probability Theory",
+  "subtopics": [
+    "Order Statistics"
+  ],
+  "difficulty": "Hard",
+  "question": "500 ants are placed uniformly at random on a 1-foot string, each facing a random direction, all moving at 1 ft/min. Colliding ants instantly reverse direction. What is the expected time for all ants to fall off the string?",
+  "solution": "**The trick that dissolves the whole mess:** when two ants collide and reverse, picture them as two identical tokens *passing straight through* each other instead. Nothing observable changes — same set of positions and directions, just with the labels swapped. So you can pretend collisions **never happen**: every ant marches straight at 1 ft/min until it walks off an end.\n\nNow it's easy. The last ant to leave is whichever one has the **farthest to travel** in its (random) direction — the *maximum* distance-to-fall over all 500 ants. With ants placed uniformly on the 1-foot string and (by symmetry) each effectively needing to cover up to a $U[0,1]$ distance, the time for *all* of them to be gone is the expected maximum of 500 i.i.d. $U[0,1]$ values:\n$$E[\\text{time}] = \\frac{n}{n+1} = \\frac{500}{501} \\approx 0.998 \\text{ minutes}.$$\n\nSo despite 500 ants frantically bouncing off each other, they're all gone in just under a minute.",
+  "key_idea": "Pass-through relabeling removes collisions entirely; the answer becomes the expected max of i.i.d. uniforms, $\\frac{n}{n+1}$.",
+  "hint": "When two ants collide and reverse, it's the same as if they passed through each other — just swap labels.",
+  "tags": [
+    "symmetry",
+    "order statistics",
+    "expectation"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

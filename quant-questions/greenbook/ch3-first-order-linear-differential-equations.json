@@ -1,0 +1,24 @@
+{
+  "slug": "ch3-first-order-linear-differential-equations",
+  "name": "First-Order Linear Differential Equations",
+  "topic": "Calculus & Linear Algebra",
+  "subtopics": [
+    "Ordinary Differential Equations"
+  ],
+  "difficulty": "Medium",
+  "question": "Solve a first-order linear ODE $\\frac{dy}{dx} + P(x)y = Q(x)$.",
+  "solution": "A first-order linear ODE has the form $\\frac{dy}{dx} + P(x)y = Q(x)$. The trick is the **integrating factor** $\\mu(x) = e^{\\int P(x)\\,dx}$. Multiply through by $\\mu$ and the left side becomes exactly the derivative of a product:\n$$\\mu\\frac{dy}{dx} + \\mu P y = \\frac{d}{dx}\\big(\\mu y\\big) = \\mu Q.$$\nNow integrate both sides:\n$$\\mu(x)\\,y = \\int \\mu(x) Q(x)\\,dx + C \\;\\Rightarrow\\; y = \\frac{1}{\\mu(x)}\\left(\\int \\mu Q\\,dx + C\\right).$$\n\nThe whole method exists to engineer the left-hand side into a single $\\frac{d}{dx}(\\mu y)$ so you can just integrate.",
+  "key_idea": "Multiply by $\\mu = e^{\\int P\\,dx}$ to collapse the left side into $\\frac{d}{dx}(\\mu y)$, then integrate. The integrating factor is the whole game.",
+  "hint": "Multiply by an integrating factor $\\mu(x) = e^{\\int P\\,dx}$ so the left side becomes a perfect derivative.",
+  "tags": [
+    "ODE",
+    "integrating factor"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

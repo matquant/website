@@ -1,0 +1,25 @@
+{
+  "slug": "ch2-rainbow-hats-7-prisoners",
+  "name": "Rainbow Hats (7 Prisoners)",
+  "topic": "Brain Teasers",
+  "subtopics": [
+    "Proof by Contradiction"
+  ],
+  "difficulty": "Hard",
+  "question": "7 prisoners each get a hat in one of 7 rainbow colors (repeats allowed). Each sees the other 6 hats but not their own; they can't communicate. All write down a guess simultaneously. If **at least one** guesses correctly, all go free. Find a strategy that guarantees freedom.",
+  "solution": "**The idea:** we only need *one* prisoner to be right, so spread their guesses across all 7 possibilities of one hidden quantity — the total. Then whatever the truth is, exactly one prisoner 'bet' on it.\n\nCode the colors $0, 1, \\dots, 6$. Each prisoner $i$ assumes *\"the sum of all 7 hats is $\\equiv i \\pmod 7$\"* and guesses his own hat accordingly: he sees the other six, so he picks $g_i$ making\n$$g_i + (\\text{sum of the six he sees}) \\equiv i \\pmod 7.$$\nSo prisoner 0 bets the total is $\\equiv 0$, prisoner 1 bets $\\equiv 1$, …, prisoner 6 bets $\\equiv 6$ — covering **all** residues.\n\nNow the *real* total $S = \\sum_j x_j$ has some actual residue $r = S \\bmod 7$, and $r$ is one of $0,\\dots,6$. **Prisoner $r$ bet on exactly the right total**, so his guess for his own hat is correct. Since $r$ always exists, at least one prisoner is always right → everyone goes free.\n\n*(Why it can't fail: if everyone were wrong, the true sum would have to dodge all 7 residues mod 7 at once — impossible, there are only 7.)*",
+  "key_idea": "Cover all residues: each prisoner bets on a different value of the total sum mod 7, so whatever the real sum is, exactly the prisoner betting on that residue is correct.",
+  "hint": "Code the colors 0–6. Make prisoner i guess so the total sum ≡ i (mod 7).",
+  "tags": [
+    "modular",
+    "protocol",
+    "contradiction"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

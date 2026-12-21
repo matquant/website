@@ -1,0 +1,24 @@
+{
+  "slug": "ch7-moving-average",
+  "name": "Moving Average",
+  "topic": "Algorithms & Numerical Methods",
+  "subtopics": [
+    "Algorithms"
+  ],
+  "difficulty": "Easy",
+  "question": "Compute the moving average of a stream over a window of size $w$ efficiently (don't re-sum the whole window each step).",
+  "solution": "Keep a **running sum** of the current window. Each time the window slides by one, you don't re-add $w$ numbers — you just **add the entering element and subtract the leaving one**:\n```\nsum += x[i] - x[i-w];   // i >= w\naverage = sum / w;\n```\nThat's $O(1)$ work per step and $O(n)$ overall, versus the naive $O(nw)$ of summing the window from scratch each time. (Numerically, for very long streams, occasionally recompute the sum to avoid floating-point drift.)",
+  "key_idea": "Maintain a running window sum; a slide is one addition and one subtraction — $O(1)$ per step instead of $O(w)$.",
+  "hint": "When the window slides, only one element enters and one leaves.",
+  "tags": [
+    "arrays",
+    "sliding window"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

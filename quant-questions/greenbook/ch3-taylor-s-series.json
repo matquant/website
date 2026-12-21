@@ -1,0 +1,25 @@
+{
+  "slug": "ch3-taylor-s-series",
+  "name": "Taylor's Series",
+  "topic": "Calculus & Linear Algebra",
+  "subtopics": [
+    "Important Calculus Methods"
+  ],
+  "difficulty": "Medium",
+  "question": "Write the Taylor series and use it to compute $i^i$ (where $i = \\sqrt{-1}$).",
+  "solution": "**Taylor series** expands $f$ near $x_0$ as a polynomial built from its derivatives:\n$$f(x) = f(x_0) + f'(x_0)(x-x_0) + \\frac{f''(x_0)}{2!}(x-x_0)^2 + \\cdots$$\nThe famous expansions (about 0): $e^x = \\sum \\frac{x^n}{n!}$, $\\sin x = x - \\frac{x^3}{3!} + \\cdots$, $\\cos x = 1 - \\frac{x^2}{2!} + \\cdots$.\n\n**Euler's formula falls out:** substitute $x = i\\theta$ into the $e^x$ series and group real/imaginary terms — they reassemble into $\\cos\\theta$ and $\\sin\\theta$:\n$$e^{i\\theta} = \\cos\\theta + i\\sin\\theta.$$\n\n**Now compute $i^i$.** Write $i$ in exponential form: $i = e^{i\\pi/2}$. Then\n$$i^i = \\big(e^{i\\pi/2}\\big)^i = e^{i^2\\pi/2} = e^{-\\pi/2} \\approx 0.208.$$\nStrikingly, $i^i$ is a **real** number. (There are other values $e^{-\\pi/2 + 2\\pi k}$ from the multivaluedness of the complex log, but the principal one is $e^{-\\pi/2}$.)",
+  "key_idea": "Taylor series of $e^x$ gives Euler's formula $e^{i\\theta}=\\cos\\theta+i\\sin\\theta$; writing $i = e^{i\\pi/2}$ makes $i^i = e^{-\\pi/2}$, a real number.",
+  "hint": "Taylor-expand $e^x$, $\\sin x$, $\\cos x$ to derive Euler's formula, then take logs.",
+  "tags": [
+    "Taylor series",
+    "approximation",
+    "Euler's formula"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

@@ -1,0 +1,24 @@
+{
+  "slug": "ch2-card-game",
+  "name": "Card Game",
+  "topic": "Brain Teasers",
+  "subtopics": [
+    "Logic Reasoning"
+  ],
+  "difficulty": "Medium",
+  "question": "A casino offers a game with a normal 52-card deck. You flip two cards at a time. If both are black they go to the dealer's pile; if both red, to your pile; if mixed, discarded. After all 52 cards, whoever has more cards wins \\$100; otherwise you get nothing. How much would you pay to play?",
+  "solution": "**Intuition:** instead of tracking every shuffle, look for something that *never changes* no matter how the cards fall. Here it's the colors — a discarded 'mixed' pair always throws away **one red and one black together**.\n\nSo follow the two colors:\n- Your pile only ever gains **reds**; the dealer's pile only ever gains **blacks**.\n- The deck starts with **26 red and 26 black**, and every removal (your pair, the dealer's pair, or a discard) takes them in a way that keeps the *leftover* reds and blacks marching down in lockstep.\n\nThe upshot: the number of cards you collect always **exactly equals** the number the dealer collects. **Every game is a tie.**\n\nSince you can never come out ahead, the game is worth exactly **\\$0 — don't pay anything to play.**",
+  "key_idea": "A symmetry/invariant argument: a mixed pair removes one of each color, so red-count and black-count remaining are always equal. The game is always a tie.",
+  "hint": "Use symmetry: every discarded pair removes one red and one black card.",
+  "tags": [
+    "symmetry",
+    "expected value"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

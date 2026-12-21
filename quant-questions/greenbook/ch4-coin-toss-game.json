@@ -1,0 +1,24 @@
+{
+  "slug": "ch4-coin-toss-game",
+  "name": "Coin Toss Game",
+  "topic": "Probability Theory",
+  "subtopics": [
+    "Basic Probability & Set Operations"
+  ],
+  "difficulty": "Medium",
+  "question": "Gambler A has $n+1$ fair coins; gambler B has $n$ fair coins. Both flip all their coins. What is the probability that A ends up with **strictly more** heads than B?",
+  "solution": "**The setup looks lopsided** (A has an extra coin), so summing binomial probabilities would be ugly. Instead, hide the extra coin and exploit symmetry.\n\n**Step 1 — make it symmetric.** Set A's extra coin aside, so A and B each flip $n$ coins. Comparing those, exactly one of three things happens:\n- $E_1$: A leads, $E_2$: they tie, $E_3$: B leads.\n\nSince A and B are now identical, $P(E_1) = P(E_3)$. Call that $y$ each, and let $P(E_2) = x$. They sum to 1: $\\;2y + x = 1$.\n\n**Step 2 — bring back the extra coin** and ask when A ends up *strictly ahead overall*:\n- If A was **already leading** ($E_1$, prob $y$): A wins no matter what the extra coin does.\n- If they were **tied** ($E_2$, prob $x$): the extra coin breaks the tie in A's favor exactly half the time → contributes $x/2$.\n- If A was **behind** ($E_3$): one extra head can at best tie, never overtake → contributes 0.\n\n**Step 3 — add up:**\n$$P(\\text{A wins}) = y + \\tfrac{x}{2} = y + \\tfrac{1}{2}(1 - 2y) = \\tfrac{1}{2}.$$\n\n**Exactly $\\tfrac12$ — and notice $n$ never appeared.** The extra coin is precisely what's needed to overcome A's disadvantage of having to *strictly* beat B.",
+  "key_idea": "Strip away the asymmetry (the extra coin) to expose a symmetric core, then let the tie-breaking coin do the rest. The clean answer $1/2$ falls out without summing binomials.",
+  "hint": "Remove one coin from A so both have $n$ coins and the situation is symmetric. What can happen with A's extra coin?",
+  "tags": [
+    "symmetry",
+    "probability"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

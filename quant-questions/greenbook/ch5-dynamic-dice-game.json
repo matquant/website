@@ -1,0 +1,24 @@
+{
+  "slug": "ch5-dynamic-dice-game",
+  "name": "Dynamic Dice Game",
+  "topic": "Stochastic Process & Calculus",
+  "subtopics": [
+    "Dynamic Programming"
+  ],
+  "difficulty": "Hard",
+  "question": "A casino lets you roll a die repeatedly: after each roll you've accumulated \\$(face value of 1→\\$1, 2→\\$2, …, 5→\\$5); but if you ever roll a **6**, you lose everything and stop. After each roll you decide to keep the money or roll again. How much would you pay to play (risk-neutral)?",
+  "solution": "From an accumulated \\$$n$, rolling again has expected payoff\n$$\\tfrac{1}{6}(n+1) + \\tfrac{1}{6}(n+2) + \\cdots + \\tfrac{1}{6}(n+5) + \\tfrac{1}{6}(0) = \\tfrac{5}{6}n + 2.5.$$\nYou should roll again while this exceeds $n$, i.e. while $\\tfrac{5}{6}n + 2.5 > n \\Rightarrow n < 15$. So **stop once you reach \\$15 or more**. Define $E[f(n)]$ as the value given the stopping rule; for $n \\le 14$, $E[f(n)] = \\tfrac{1}{6}\\sum_{i=1}^{5} E[f(n+i)]$. Solving backward from the boundary gives $E[f(0)] \\approx 6.15$.\n\n**Pay at most \\$6.15.**",
+  "key_idea": "Optimal stopping: continue while the expected gain from another roll beats the sure amount; the threshold (\\$15) gives a backward recursion for the game's value.",
+  "hint": "If you have \\$$n$, compare the expected value of one more roll against keeping \\$$n$. There's a threshold.",
+  "tags": [
+    "dynamic programming",
+    "optimal stopping"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

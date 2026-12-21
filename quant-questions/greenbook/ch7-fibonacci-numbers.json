@@ -1,0 +1,24 @@
+{
+  "slug": "ch7-fibonacci-numbers",
+  "name": "Fibonacci Numbers",
+  "topic": "Algorithms & Numerical Methods",
+  "subtopics": [
+    "Algorithms"
+  ],
+  "difficulty": "Medium",
+  "question": "Compute the $n$-th Fibonacci number efficiently. Why is naive recursion bad?",
+  "solution": "**Why naive recursion is terrible:** `fib(n) = fib(n-1) + fib(n-2)` recomputes the same values over and over — the call tree has $\\approx \\phi^n$ nodes, so it's **exponential** $O(\\phi^n)$.\n\n**Fix 1 — bottom-up iteration** ($O(n)$ time, $O(1)$ space): keep just the last two values.\n```\na = 0; b = 1;\nfor (k = 2; k <= n; ++k) { c = a + b; a = b; b = c; }\nreturn b;\n```\n\n**Fix 2 — matrix exponentiation** ($O(\\log n)$): since $\\begin{pmatrix}F_{n+1}\\\\F_n\\end{pmatrix} = \\begin{pmatrix}1&1\\\\1&0\\end{pmatrix}^{n}\\begin{pmatrix}1\\\\0\\end{pmatrix}$, raise the matrix by fast exponentiation (repeated squaring).\n\n**Fix 3 — closed form** (Binet): $F_n = \\frac{\\phi^n - \\psi^n}{\\sqrt5}$ with $\\phi = \\frac{1+\\sqrt5}{2}$ — $O(1)$ but suffers floating-point error for large $n$.",
+  "key_idea": "Naive recursion is exponential because it recomputes subproblems. Memoize / iterate for $O(n)$, or use matrix power for $O(\\log n)$.",
+  "hint": "Naive recursion recomputes the same subproblems exponentially many times.",
+  "tags": [
+    "recursion",
+    "dynamic programming"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

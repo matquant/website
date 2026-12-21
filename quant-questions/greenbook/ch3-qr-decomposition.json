@@ -1,0 +1,25 @@
+{
+  "slug": "ch3-qr-decomposition",
+  "name": "QR Decomposition",
+  "topic": "Calculus & Linear Algebra",
+  "subtopics": [
+    "Linear Algebra"
+  ],
+  "difficulty": "Hard",
+  "question": "What is the QR decomposition, how is it computed, and what is it used for?",
+  "solution": "**What it is:** any matrix $A$ (with independent columns) factors as\n$$A = QR,$$\nwhere $Q$ has **orthonormal columns** ($Q^\\top Q = I$) and $R$ is **upper-triangular**.\n\n**How:** apply **Gram–Schmidt** to the columns of $A$ — take each column, subtract its projections onto the already-orthonormalized earlier columns, and normalize. Those orthonormal vectors form $Q$; the projection coefficients fill $R$. (In practice, numerically stable variants like Householder reflections are used.)\n\n**Why it matters:** QR is the workhorse for **least-squares regression**. To solve $A x \\approx b$, substituting $A = QR$ reduces the normal equations to $R x = Q^\\top b$ — an easy triangular back-substitution, and far more numerically stable than forming $A^\\top A$ directly. It's also the engine of the **QR algorithm** for computing eigenvalues.",
+  "key_idea": "$A = QR$ (orthonormal $Q$ × triangular $R$) via Gram–Schmidt. It makes least-squares stable ($Rx = Q^\\top b$) and underlies eigenvalue algorithms.",
+  "hint": "Factor $A = QR$ with $Q$ orthonormal and $R$ upper-triangular — think Gram–Schmidt.",
+  "tags": [
+    "linear algebra",
+    "orthogonalization",
+    "regression"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

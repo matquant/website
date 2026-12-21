@@ -1,0 +1,17 @@
+{
+  "slug": "puzzle-16",
+  "name": "Knight and Knave",
+  "topic": "Strategy",
+  "subtopics": [],
+  "difficulty": "Easy",
+  "question": "A traveler meets a pair of twins at a fork in the road: one path is correct and one incorrect. One of the twins always tells the truth (knight), and the other one always lies (knave). Which single question can the traveler ask one of the twins to determine the correct path?\n\nHint\n\nAsk one twin about the other twin's knowledge!",
+  "solution": "Solution\n\nThis can be constructed in many ways.\n\nThe traveler can ask, \"Would the other twin agree that the road on the left is correct?\" The answer is guaranteed to be 'Yes' if and only if the road on the right is correct.\n\nThe traveler can also ask, \"If I were to ask you whether the road on the right is correct, would you say 'Yes'?\", both the twins tell yes only if the right path is indeed correct.",
+  "hint": null,
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source_id": 16,
+  "url": "https://brainstellar.com/puzzles/16"
+}

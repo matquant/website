@@ -1,0 +1,17 @@
+{
+  "slug": "puzzle-4",
+  "name": "Which Switch?",
+  "topic": "General",
+  "subtopics": [],
+  "difficulty": "Easy",
+  "question": "There is a light bulb inside a room and three switches outside. All switches are currently in off state and only one switch controls the light bulb. You may turn any number of switches on or off any number of times you want. How many times do you need to go into the room to figure out which switch controls the light bulb?\n\nHint\n\nA lighted bulb also emits heat and gets hot slowly (not instantaneously!)",
+  "solution": "1\n\nSolution\n\nThe bulb gets hot slowly when turned on. Turn on the switch #111 for 10 minutes, turn it off and turn on the switch #222 and get into the room. There are 333 possible cases.\n\nIf the bulb is on, then switch #222 controls the bulb.\n\nIf the bulb is off, but hot, then switch #111 controls the bulb.\n\nIf the bulb is off and cool, then switch #333 controls the bulb.\n\nThus, we can infer the switch that controls the bulb in one entry.\n\nFollow up question\nWhat if there were 444 switches?\n\nFollow up answer\nAssuming that modern bulbs heat up slowly, we can infer this in one entry.\nTurn on the switch #111 and #222 keeping others off. Wait for 10 minutes. Turn off #222, turn on #333, and quickly enter the room. Following are the possible states and the corresponding switch that controls the bulb.\n\nState\n\nInferred Switch\n\non and hot\n→\\rightarrow→\n1\n\noff but hot\n→\\rightarrow→\n2\n\non but cool\n→\\rightarrow→\n3\n\noff and cool\n→\\rightarrow→\n4\n\nThe following table shows this information in a grid format:\n\nOn\nOff\n\nHot\n1\n2\n\nCold\n3\n4",
+  "hint": null,
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source_id": 4,
+  "url": "https://brainstellar.com/puzzles/4"
+}

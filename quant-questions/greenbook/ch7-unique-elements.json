@@ -1,0 +1,24 @@
+{
+  "slug": "ch7-unique-elements",
+  "name": "Unique Elements",
+  "topic": "Algorithms & Numerical Methods",
+  "subtopics": [
+    "Algorithms"
+  ],
+  "difficulty": "Easy",
+  "question": "Given a **sorted** array, extract the distinct values in one pass.",
+  "solution": "Sorting buys you a one-pass solution: equal values are adjacent, so an element is **new** precisely when it differs from the one before it. Walk through once, copying an element to the output only when $a_k \\ne a_{k-1}$:\n```\nresult = [a[0]];\nfor (k = 1; k < n; ++k)\n    if (a[k] != a[k-1]) result.push(a[k]);\n```\nThis is $O(n)$ time and (if done in-place) $O(1)$ extra space. If the array weren't sorted you'd either sort first ($O(n\\log n)$) or use a hash set ($O(n)$ time, $O(n)$ space).",
+  "key_idea": "On sorted data, 'distinct' becomes 'differs from neighbor' — a single $O(n)$ scan with no extra structure.",
+  "hint": "In a sorted array, an element is new exactly when it differs from the previous one.",
+  "tags": [
+    "arrays",
+    "one pass"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

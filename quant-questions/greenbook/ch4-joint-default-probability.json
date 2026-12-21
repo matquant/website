@@ -1,0 +1,25 @@
+{
+  "slug": "ch4-joint-default-probability",
+  "name": "Joint Default Probability",
+  "topic": "Probability Theory",
+  "subtopics": [
+    "Expected Value, Variance & Covariance"
+  ],
+  "difficulty": "Hard",
+  "question": "Bond A defaults next year with prob 50%, bond B with 30%, and their default correlation is 0.3. What is the probability that **at least one** defaults? And what is the range of possible correlations?",
+  "solution": "**Turn 'default' into a 0/1 variable.** Let $I_A, I_B$ be indicators (1 = default). A Bernoulli with default prob $p$ has mean $p$ and variance $p(1-p)$:\n$$E[I_A]=0.5,\\; \\mathrm{Var}(I_A)=0.25; \\qquad E[I_B]=0.3,\\; \\mathrm{Var}(I_B)=0.21.$$\n\n**Step 1 — get $P(\\text{both default})$ from the correlation.** Correlation × the two standard deviations gives covariance, and covariance unwinds to the joint probability:\n$$\\mathrm{Cov} = \\rho\\sqrt{\\mathrm{Var}(I_A)\\mathrm{Var}(I_B)} = 0.3\\sqrt{0.25\\cdot0.21} \\approx 0.0687,$$\n$$P(AB) = \\mathrm{Cov} + E[I_A]E[I_B] = 0.0687 + 0.15 = 0.2187.$$\n\n**Step 2 — inclusion–exclusion for 'at least one.'**\n$$P(A \\text{ or } B) = P(A) + P(B) - P(AB) = 0.5 + 0.3 - 0.2187 \\approx 0.581.$$\n\n**Bonus — correlation can't be anything.** $P(AB)$ is squeezed between $\\max(0, p_A{+}p_B{-}1)=0$ and $\\min(p_A,p_B)=0.3$. Converting those bounds back through the covariance formula limits the achievable correlation to roughly $\\rho \\in [-0.655,\\, 0.655]$ — so a default correlation of, say, 0.9 would be mathematically impossible for these two bonds.",
+  "key_idea": "Default indicators turn correlation into covariance, pinning down $P(AB)$; admissible joint probabilities bound the achievable correlation.",
+  "hint": "Write $P(A \\text{ or } B) = P(A) + P(B) - P(AB)$ and express $P(AB)$ via covariance of the default indicators.",
+  "tags": [
+    "covariance",
+    "correlation",
+    "bounds"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

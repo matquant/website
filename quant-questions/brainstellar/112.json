@@ -1,0 +1,17 @@
+{
+  "slug": "puzzle-112",
+  "name": "Random Ratio",
+  "topic": "Probability",
+  "subtopics": [],
+  "difficulty": "Medium",
+  "question": "p and q are two points chosen at random between 0 & 1. What is the probability that the ratio p/q lies between 1 & 2?\n\nHint\n\nGraph Shading. (Whenever we see two uniform random variables, we graph them up!)",
+  "solution": "0.25\n\nSolution\n\nAssume that the points are xxx & yyy respectively. We want to know if x/yx/yx/y is between 1 and 2.\nIf we plot this, the limits are x/y=1x/y=1x/y=1 and x/y=2x/y = 2x/y=2.\nThus, the desired region is the area between lines y=xy=xy=x & y=x/2y=x/2y=x/2.\n\n      \n  \n    \n\nThis region is 1/41/41/4 th of the rest.",
+  "hint": null,
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source_id": 112,
+  "url": "https://brainstellar.com/puzzles/112"
+}

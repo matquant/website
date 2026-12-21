@@ -1,0 +1,25 @@
+{
+  "slug": "ch2-defective-ball-12-balls",
+  "name": "Defective Ball (12 Balls)",
+  "topic": "Brain Teasers",
+  "subtopics": [
+    "Logic Reasoning"
+  ],
+  "difficulty": "Hard",
+  "question": "You have 12 identical-looking balls. One is defective — either heavier OR lighter than the rest (you don't know which). Using a balance scale only **3 times**, identify the defective ball (and ideally whether it's heavy or light).",
+  "solution": "**Why thirds, not halves?** A balance has *three* possible outcomes each time (left-heavy, right-heavy, balanced), so each weighing gives you up to 3-way information. With 3 weighings that's up to $3^3 = 27$ distinguishable outcomes — plenty for 12 balls × 2 (heavy or light). The catch is you don't know whether the bad ball is heavy or light, so you must design the weighings to reveal *both* which ball and its direction.\n\nLabel the balls 1–12 and split into three groups of 4.\n\n**Weighing 1 — {1,2,3,4} vs {5,6,7,8}:**\n\n**Case A — they balance.** The bad ball is among {9,10,11,12}, and balls 1–8 are all good.\n- **Weighing 2 — 9,10,11 vs 1,2,3 (known-good):**\n  - *Balances* → ball **12** is the culprit. **Weighing 3:** 12 vs a good ball tells you heavy or light.\n  - *Tips* → you now know the direction (e.g. heavy) and it's one of 9,10,11. **Weighing 3:** 9 vs 10 — heavier one is it, or if they balance it's 11.\n\n**Case B — they tip (say left side {1,2,3,4} is heavy).** So either one of 1–4 is *heavy*, or one of 5–8 is *light*. Eight suspects, each with a known 'suspected direction'.\n- **Weighing 2 — 1,2,5 vs 3,4,6** (a clever reshuffle that mixes suspects):\n  - *Balances* → the bad ball is among the untested {7,8} (both suspected light). **Weighing 3:** 7 vs 8 — the lighter is it.\n  - *Left still heavy* → consistent only with 1 or 2 being heavy (they stayed on the heavy side) or 6 being light. **Weighing 3:** 1 vs 2 finds it (balance ⇒ 6).\n  - *Tips the other way* → blame 3 or 4 (heavy) or 5 (light); **Weighing 3:** 3 vs 4 finds it (balance ⇒ 5).\n\nEvery branch resolves in exactly **3 weighings**.\n\n**General result:** with $n$ weighings you can pin down the odd ball among up to $\\frac{3^n - 3}{2}$ balls when heavy-or-light is unknown (and up to $3^n$ when you already know which).",
+  "key_idea": "Each 3-way weighing yields one of three outcomes (left, right, balance), so it carries $\\log_2 3$ bits. Splitting into thirds (not halves) maximizes information per weighing.",
+  "hint": "First try it for 9 balls in 2 weighings when you already know the odd one is heavier. The key is to split into three groups of equal size, not two.",
+  "tags": [
+    "weighing",
+    "information",
+    "search"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

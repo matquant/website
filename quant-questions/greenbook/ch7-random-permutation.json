@@ -1,0 +1,24 @@
+{
+  "slug": "ch7-random-permutation",
+  "name": "Random Permutation",
+  "topic": "Algorithms & Numerical Methods",
+  "subtopics": [
+    "Algorithms"
+  ],
+  "difficulty": "Medium",
+  "question": "Generate a **uniformly random** permutation of an $n$-element array (every ordering equally likely).",
+  "solution": "Use the **Fisher–Yates shuffle**. Walk from the last index down to the first; at position $i$, pick a random index $j$ in $[0, i]$ and swap:\n```\nfor (i = n-1; i > 0; --i) {\n    j = random integer in [0, i];\n    swap(a[i], a[j]);\n}\n```\nThis is $O(n)$ and **provably uniform**: position $i$ receives any of its $i+1$ candidates with equal probability, so the total number of equally likely outcomes is $n\\cdot(n-1)\\cdots 1 = n!$ — exactly the number of permutations.\n\n**Common bug to avoid:** drawing $j$ from the *full* range $[0, n-1]$ each time does **not** give a uniform distribution (it produces $n^n$ equally likely runs, which isn't divisible by $n!$).",
+  "key_idea": "Fisher–Yates: swap each element with a uniformly chosen earlier element. $O(n)$ and exactly uniform — but the random index must be drawn from the shrinking range, not the whole array.",
+  "hint": "Go from the end: swap each position with a random earlier-or-equal position.",
+  "tags": [
+    "randomization",
+    "shuffling"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

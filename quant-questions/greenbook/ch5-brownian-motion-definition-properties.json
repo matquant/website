@@ -1,0 +1,25 @@
+{
+  "slug": "ch5-brownian-motion-definition-properties",
+  "name": "Brownian Motion (Definition & Properties)",
+  "topic": "Stochastic Process & Calculus",
+  "subtopics": [
+    "Brownian Motion & Stochastic Calculus"
+  ],
+  "difficulty": "Medium",
+  "question": "Define Brownian motion and list its key properties. Then: what is the correlation of $B_t$ and $B_t^2$? And what is $P(B_1 > 0, B_2 < 0)$?",
+  "solution": "**Definition.** $W(t)$ is a Brownian motion if (1) $W(0) = 0$; (2) increments over non-overlapping intervals are **independent**; (3) each increment is normal, $W(t)-W(s) \\sim N(0, t-s)$; and paths are continuous. Handy consequences: $E[W(t)] = 0$, $E[W(t)^2] = t$, it's a **martingale**, $\\mathrm{Cov}(W(s),W(t)) = \\min(s,t)$, and the future depends only on the present (Markov). Two martingales worth memorizing: $W(t)^2 - t$ and $\\exp\\!\\big(\\lambda W(t) - \\tfrac12\\lambda^2 t\\big)$.\n\n**Correlation of $B_t$ and $B_t^2$.** $B_t \\sim N(0,t)$ is symmetric about 0, so its odd moments vanish: $E[B_t] = 0$ and $E[B_t^3] = 0$. Then\n$$\\mathrm{Cov}(B_t, B_t^2) = E[B_t^3] - E[B_t]E[B_t^2] = 0 - 0 = 0.$$\nSo **correlation $= 0$** — they're uncorrelated, even though clearly *not* independent ($B_t^2$ is a function of $B_t$!). A clean reminder that zero correlation ≠ independence.\n\n**$P(B_1 > 0,\\, B_2 < 0)$.** Split $B_2 = B_1 + (B_2 - B_1)$, where the increment $B_2 - B_1 \\sim N(0,1)$ is **independent** of $B_1 \\sim N(0,1)$. By symmetry both are mean-zero and the picture in the $(B_1,\\,B_2{-}B_1)$ plane is symmetric across both axes and the diagonals. Counting the symmetric regions, the event '$B_1>0$ and $B_2<0$' occupies exactly **one-eighth** of the probability:\n$$P(B_1 > 0,\\, B_2 < 0) = \\frac{1}{8}.$$",
+  "key_idea": "Symmetry kills odd moments (giving zero correlation); independent increments + symmetry partition the plane into 8 equal-probability regions, so the joint-sign probability is 1/8.",
+  "hint": "Use symmetry for the correlation; for the joint sign probability, condition on $B_1$ and use independent increments.",
+  "tags": [
+    "Brownian motion",
+    "martingale",
+    "covariance"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

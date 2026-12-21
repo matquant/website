@@ -1,0 +1,17 @@
+{
+  "slug": "puzzle-128",
+  "name": "Chocolate Bar",
+  "topic": "Discrete",
+  "subtopics": [],
+  "difficulty": "Medium",
+  "question": "There is a 6x8 rectangular chocolate bar made up of small 1x1 bits. We want to break it into the 48 bits.  We can break one piece of chocolate horizontally or vertically, but cannot break two pieces together!  What is the minimum number of breaks required?\n\nHint",
+  "solution": "47\n\nSolution\n\nFor a chocolate of size mxn, we need mn - 1 steps. By breaking an existing piece horizontally or vertically, we merely increase the total number of pieces by one. Starting from 1 piece, we need mn - 1 steps to get to mn pieces.\nAnother way to reach the same conclusion is to focus on \"bottom left corners of squares\": Keep the chocolate rectangle in front of you and start drawing lines corresponding to cuts. Each cut \"exposes\" one new bottom left corner of some square. Initially, only one square's bottom left corner is exposed. In the end, all mn squares have their bottom left corners exposed.",
+  "hint": null,
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source_id": 128,
+  "url": "https://brainstellar.com/puzzles/128"
+}

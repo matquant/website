@@ -1,0 +1,25 @@
+{
+  "slug": "ch4-optimal-hedge-ratio",
+  "name": "Optimal Hedge Ratio",
+  "topic": "Probability Theory",
+  "subtopics": [
+    "Expected Value, Variance & Covariance"
+  ],
+  "difficulty": "Medium",
+  "question": "You own one share of stock A and short $h$ shares of B to hedge. A's return variance is $\\sigma_A^2$, B's is $\\sigma_B^2$, correlation $\\rho$. What $h$ minimizes the variance of the hedged position?",
+  "solution": "Portfolio return $r_A - h r_B$ has variance\n$$\\mathrm{Var} = \\sigma_A^2 - 2h\\rho\\sigma_A\\sigma_B + h^2\\sigma_B^2.$$\nSet the derivative to zero: $\\frac{d}{dh} = -2\\rho\\sigma_A\\sigma_B + 2h\\sigma_B^2 = 0$, giving\n$$h = \\rho\\frac{\\sigma_A}{\\sigma_B}.$$\nThe second derivative $2\\sigma_B^2 > 0$ confirms a minimum.",
+  "key_idea": "Minimizing a quadratic in $h$ gives the classic minimum-variance hedge ratio $\\rho\\,\\sigma_A/\\sigma_B$ — the slope of regressing A on B.",
+  "hint": "Write the portfolio variance as a function of $h$ and minimize.",
+  "tags": [
+    "variance",
+    "covariance",
+    "optimization"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

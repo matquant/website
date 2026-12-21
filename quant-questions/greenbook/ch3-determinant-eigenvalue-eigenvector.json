@@ -1,0 +1,24 @@
+{
+  "slug": "ch3-determinant-eigenvalue-eigenvector",
+  "name": "Determinant, Eigenvalue & Eigenvector",
+  "topic": "Calculus & Linear Algebra",
+  "subtopics": [
+    "Linear Algebra"
+  ],
+  "difficulty": "Hard",
+  "question": "Define eigenvalues/eigenvectors and explain how to find them. What do the determinant and trace tell you about them?",
+  "solution": "An **eigenvector** $v$ of $A$ is a nonzero vector that $A$ merely **scales**, not rotates: $Av = \\lambda v$, with **eigenvalue** $\\lambda$ the scaling factor.\n\n**Finding them:** rewrite as $(A - \\lambda I)v = 0$. For a nonzero $v$ to exist, $A - \\lambda I$ must be singular, so\n$$\\det(A - \\lambda I) = 0 \\quad(\\text{the characteristic equation}).$$\nSolve this polynomial for the $\\lambda$'s, then for each $\\lambda$ solve $(A-\\lambda I)v = 0$ for its eigenvector(s).\n\n**Two beautiful shortcuts** linking eigenvalues to easy-to-read quantities:\n- $\\det(A) = \\prod_i \\lambda_i$ — the determinant is the **product** of eigenvalues (so $A$ is invertible ⇔ no zero eigenvalue).\n- $\\text{trace}(A) = \\sum_i \\lambda_i$ — the trace (sum of diagonal) is the **sum** of eigenvalues.\n\nThese power PCA (eigenvectors of the covariance matrix are the principal directions; eigenvalues are the variances along them).",
+  "key_idea": "Eigenvectors are directions $A$ only scales; eigenvalues solve $\\det(A-\\lambda I)=0$. Determinant = product of eigenvalues, trace = sum — the basis of PCA.",
+  "hint": "$Av = \\lambda v$. Eigenvalues solve $\\det(A - \\lambda I) = 0$.",
+  "tags": [
+    "linear algebra",
+    "eigenvalues"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

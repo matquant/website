@@ -1,0 +1,25 @@
+{
+  "slug": "ch5-drunk-man",
+  "name": "Drunk Man",
+  "topic": "Stochastic Process & Calculus",
+  "subtopics": [
+    "Martingale & Random Walk"
+  ],
+  "difficulty": "Hard",
+  "question": "A drunk man is at the 17-meter mark of a 100-meter bridge. Each step he moves ±1 meter with probability 1/2 each. What is the probability he reaches the far end (100 m) before falling off the near end (0 m)? What is the expected number of steps to reach either end?",
+  "solution": "Two martingales do all the work — one for the *probability*, one for the *time*. The start is position 17, with absorbing ends at 0 and 100.\n\n**Probability of reaching 100.** The position $S_n$ is a **martingale** (each step is $\\pm1$ with equal odds, so the expected position never drifts). Optional stopping says the expected position when he stops equals where he started:\n$$E[S_{\\text{end}}] = 17.$$\nHe stops at 100 (prob $p$) or 0 (prob $1-p$), so $100p + 0 = 17 \\Rightarrow p = 0.17$. **17% chance** he reaches the far end first.\n\n**Expected number of steps.** Here's the trick: $S_n^2 - n$ is *also* a martingale. Optional stopping gives $E[S_{\\text{end}}^2 - N] = S_0^2 = 17^2$, i.e. $E[N] = E[S_{\\text{end}}^2] - 289$. Since $S_{\\text{end}}$ is 100 (prob 0.17) or 0, $E[S_{\\text{end}}^2] = 100^2(0.17) = 1700$, so\n$$E[N] = 1700 - 289 = 1441 \\text{ steps}.$$\n\n(General symmetric walk between $-\\beta$ and $\\alpha$: reach-$\\alpha$ probability is $\\frac{\\beta}{\\alpha+\\beta}$ and expected steps $\\alpha\\beta$ — no difference equations needed.)",
+  "key_idea": "Two martingales ($S_n$ for the hitting probability, $S_n^2-n$ for the expected time) plus optional stopping deliver both answers without solving difference equations.",
+  "hint": "$S_n$ and $S_n^2 - n$ are both martingales for a symmetric random walk. Apply optional stopping at the two boundaries.",
+  "tags": [
+    "random walk",
+    "martingale",
+    "optional stopping"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

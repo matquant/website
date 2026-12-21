@@ -1,0 +1,24 @@
+{
+  "slug": "ch3-maximum-and-minimum",
+  "name": "Maximum and Minimum",
+  "topic": "Calculus & Linear Algebra",
+  "subtopics": [
+    "Limits and Derivatives"
+  ],
+  "difficulty": "Easy",
+  "question": "How do you find and classify the extrema of a function $f(x)$? When is a critical point a max, a min, or neither?",
+  "solution": "**Step 1 — find critical points.** Extrema occur where the tangent is flat or undefined: solve $f'(x) = 0$ (and check points where $f'$ doesn't exist, plus the endpoints of the domain).\n\n**Step 2 — classify** each critical point $x_0$ with the **second derivative test**:\n- $f''(x_0) > 0$ → curve is concave up → **local minimum**.\n- $f''(x_0) < 0$ → concave down → **local maximum**.\n- $f''(x_0) = 0$ → inconclusive; fall back to checking the **sign change** of $f'$ around $x_0$ (− to + is a min, + to − is a max, no change is an inflection/saddle).\n\n**Step 3 — global extrema.** On a closed interval, compare $f$ at all critical points *and* the two endpoints; the largest/smallest wins. (Don't forget the endpoints — a common slip.)",
+  "key_idea": "$f'=0$ locates candidates; the sign of $f''$ classifies them. For a global extremum on an interval, always also check the endpoints.",
+  "hint": "Set the first derivative to zero, then use the second derivative (or sign changes) to classify.",
+  "tags": [
+    "optimization",
+    "calculus"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

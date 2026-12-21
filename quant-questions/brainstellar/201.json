@@ -1,0 +1,17 @@
+{
+  "slug": "puzzle-201",
+  "name": "Colored Runs of Cards",
+  "topic": "Probability",
+  "subtopics": [],
+  "difficulty": "Hard",
+  "question": "There are 26 black(B) and 26 red(R) cards in a standard deck. A run is number of blocks of consecutive cards of the same color. For example, a sequence RRRRBBBRBRB of only 11 cards has 6 runs; namely, RRRR, BBB, R, B, R, B. Find the expected number of runs in a shuffled deck of cards.\n\nHint\n\nLinearity of expectation",
+  "solution": "27\n\nSolution\n\nWe form the answer for general deck of 2n cards, with n red cards and n black cards. Consider any sequence X1,X2..X2n (of R & B). Now define  Y1 = 1;\nYi = 1 if Xi and X(i-1) are of different colors\nYi = 0 otherwise.\n\nWe want to find E[Y1 + ..+ Y2n], using linearity of expectation, = E(Y1) +...+E(Yn). Now note that, E[Y1] = 1 and E[Yi] = E[Yj] for the rest (by symmetry)\n\nAlso E[Yi] = E(Y2) = P(X2 is diff from X1) =  (number of ways first two are RB or BR) / (Total number of orientations) = 2 * [ (2n-2)choose(n-1) ] / [ 2n choose n ] = n/(2n-1)\n\nAns = 1+(2n-1) * E[Y_i] = n+1\n\nThis is 27 for deck of 52 cards.",
+  "hint": null,
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source_id": 201,
+  "url": "https://brainstellar.com/puzzles/201"
+}

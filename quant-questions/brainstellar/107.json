@@ -1,0 +1,17 @@
+{
+  "slug": "puzzle-107",
+  "name": "MULTILINGUAL",
+  "topic": "Discrete",
+  "subtopics": [],
+  "difficulty": "Medium",
+  "question": "A group has 70 members. For any two members XXX and YYY there is a language that XXX speaks but YYY does not, and there is a language that YYY speaks but XXX does not. At least how many different languages are spoken by this group?\n\nHint\n\n8 choose 4 =(84)=70= \\binom{8}{4}  = 70=(48​)=70",
+  "solution": "This group has at least 8 different languages.\n\nSolution\n\nLet's go with hit and trial.\n\nEveryone knows the same language, that is a contradiction. Therefore it must be more than 1 language.\n\nSo, P1P_1P1​ knows one language and P2P_2P2​ knows another language. But P3P_3P3​ will know the same language as either P1P_1P1​ or P2P_2P2​. We cannot extend this to 3 people.\n\nMight be true, but it is hard to confirm.\n\nLet's try a different approach. Let's calculate the largest group possible, given the number of languages.\n\nIf there are three languages (L1,L2,L3L_1, L_2, L_3L1​,L2​,L3​), we can construct the following table.\n\nL1L_1L1​\nL2L_2L2​\nL3L_3L3​\n\nP1P_1P1​\nknows\n\nP2P_2P2​\n\nknows\n\nP3P_3P3​\n\nknows\n\nIf there are four languages (L1,L2,L3,L4L_1, L_2, L_3, L_4L1​,L2​,L3​,L4​), we can construct the following table.\n\nL1L_1L1​\nL2L_2L2​\nL3L_3L3​\nL4L_4L4​\n\nP1P_1P1​\nknows\n\nP2P_2P2​\n\nknows\n\nP3P_3P3​\n\nknows\n\nP4P_4P4​\n\nknows\n\nThis is decent, but I think we can do better by assigning more than one language to each person.\n\nL1L_1L1​\nL2L_2L2​\nL3L_3L3​\nL4L_4L4​\n\nP1P_1P1​\nknows\nknows\n\nP2P_2P2​\nknows\n\nknows\n\nP3P_3P3​\nknows\n\nknows\n\nP4P_4P4​\n\nknows\nknows\n\nP5P_5P5​\n\nknows\n\nP6P_6P6​\n\nknows\n\nknows\n\nNow, there are 666 people, because we assigned two languages. The number 6 is coming from choosing 222 from 444, i.e. (42)=6\\binom{4}{2} = 6(24​)=6\n\nNote that if we assign the same set of languages to two people (say: L1L_1L1​ & L2L_2L2​) then these two members will fail the desired criteria. Therefore we have to choose different sets of languages for each member, and one set cannot even be a subset of another set.\n\nAlso, note that the term (nx)\\binom{n}{x}(xn​) takes the maximum value for x=n/2x = n/2x=n/2.\n\nTherefore, the maximum number of people for a given number of languages is (nn/2)\\binom{n}{n/2}(n/2n​), where nnn is the number of languages.\n\nNow, looking at the original question, 70=(84)70 = \\binom{8}{4}70=(48​), i.e. the maximum number of languages is 888, and the maximum number of languages that one person knows is 444.\n\nNote that we can also",
+  "hint": null,
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source_id": 107,
+  "url": "https://brainstellar.com/puzzles/107"
+}

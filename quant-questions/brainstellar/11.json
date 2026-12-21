@@ -1,0 +1,17 @@
+{
+  "slug": "puzzle-11",
+  "name": "Pair of Socks",
+  "topic": "Discrete",
+  "subtopics": [],
+  "difficulty": "Easy",
+  "question": "There are 10 black socks and 10 red socks in a cupboard. Your task is to draw a few socks at random, without looking, such that you get at least one matching pair (single color). What's the least number of socks that you need to draw?\n\nAssume that there is no left-right distinction in these socks.\n\nHint\n\nPigeonhole principle",
+  "solution": "3\n\nSolution\n\nThe Pigeonhole Principle states that if there are (N+1)(N+1)(N+1) pigeons to fit in NNN holes, at least one hole will have 222 or more pigeons. Hence, if you pick 333 socks (pigeons) from 222 colors (holes), at least one color (hole) will have 222 or more socks (pigeons), i.e. a pair is guaranteed with either red or black color.\n\nIn general, if there are NNN different colored socks, then we would draw N+1N+1N+1 socks to ensure at least one matching pair.",
+  "hint": null,
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source_id": 11,
+  "url": "https://brainstellar.com/puzzles/11"
+}

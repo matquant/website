@@ -1,0 +1,17 @@
+{
+  "slug": "puzzle-18",
+  "name": "100 Light bulbs",
+  "topic": "General",
+  "subtopics": [],
+  "difficulty": "Easy",
+  "question": "There are 100 Light bulbs in a sequence, all kept in OFF state. The first person comes and toggles all the bulbs which are at position that is multiple of 111, i.e. switch all bulbs to ON. The second person toggles all multiples of 222, i.e. turn the even numbered bulbs OFF and leave the odd ones as is. The third person comes and toggles all multiples of 333. This process continues till the 100th100^{\\text{th}}100th person do their part. After this, how many bulbs are in ON state?\n\nHint\n\nConsider bulb number 1 and 4, how is its outcome different than the others.",
+  "solution": "10 bulbs\n\nSolution\n\nObservation\nDraw a small grid of 6x6 on a piece of paper and simulate the outcome.\n\nObserve that each bulb is toggled as many times as many unique divisors it has.\nFor example, bulb number 6 has divisors [1,2,3,6], so it is toggled back and forth by person number [1,2,3,6], i.e, 4 times.\n\nIn this case, only the bulb number 111 and 444 are ON at the end of 6 steps, and they have odd number of divisors. Can it be that perfect square number have odd unique divisors?\n\nChecking for some more numbers:\n\nDivisors for 999 are [1,3,9][1,3,9][1,3,9], hence 333 toggles\n\nDivisors for 161616 are [1,2,4,8,16][1,2,4,8,16][1,2,4,8,16], hence 555 toggles\n\nHence we form a conjecture: For perfect squared numbers, the count of unique factors is always odd.\n\nProof: Divisors are always found in pairs. For number KKK if we find one divisor d1d_1d1​ then we also just found another divisor d2=K/d1d_2 = K/d_1d2​=K/d1​. The divisor count would increase by 2, unless d1=d2d_1 = d_2d1​=d2​ which happens exactly once for a perfect square and never for any other number.\n\nNote that for a non-square number, the count of unique divisors are always even.\n\nA bulb at position KKK is toggled between ON / OFF states only by the person whose number is divisor of KKK. When KKK is a perfect square number then the bulb will be ON at the end because of the odd sequence of toggling. For all the other numbers, the bulb will be OFF because of the even sequence of toggling.\n\nThus bulbs 1,4,9....81,100 are ON, at the end.\n\nHence 10 bulbs are on.\n\nGeneralization\nIf there are nnn bulbs in a sequence and nnn people, then the number of bulbs that are ON at the end is ⌊n⌋\\lfloor \\sqrt{n} \\rfloor⌊n​⌋\n\nDivisor Formula\nLet nnn be a positive integer and n=p1e1⋅p2e2⋯pkekn = p_1^{e_1} \\cdot p_2^{e_2} \\cdots p_k^{e_k}n=p1e1​​⋅p2e2​​⋯pkek​​ is the prime factorization of nnn\n\nIn how many different ways can we form a divisor?\n\nLet ddd be a divisor of nnn, d=p1a1⋅p2a2⋯pkakd = p_1^{a_1} \\cdot p_2^{a_2} \\cdots p_k^{a_k}d=p1a1​​⋅p2a2​​⋯pkak​​ where 0≤ai≤ei0 \\le a_i \\le e_i0≤ai​≤ei​.\n\nThus, there are ei+1e_i + 1ei​+1 choices for each prime factor pip_ipi​, indepdently for each iii.\n\nThus, the total number of divisors of nnn is given by\n\nτ(n)=(e1+1)(e2+1)⋯(ek+1)\\tau(n) = (e_1 + 1)(e_2 + 1) \\cdots (e_k + 1)τ(n)=(e1​+1)(e2​+1)⋯(ek​+1)\n\nIf nnn is a perfect square, then each eie_iei​ is even, so ei+1e_i + 1ei​+1 is odd. Therefore, the product (e1+1)(e2+1)⋯(ek+1)(e_1 + 1)(e_2 + 1) \\cdots (e_k + 1)(e1​+1)(e2​+1)⋯(ek​+1) is odd.",
+  "hint": null,
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source_id": 18,
+  "url": "https://brainstellar.com/puzzles/18"
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "puzzle-32",
+  "name": "Half Heads",
+  "topic": "Probability",
+  "subtopics": [],
+  "difficulty": "Easy",
+  "question": "Let XXX be a random variable that takes value 0 or 1 with 50% probability each.\nYou need to define a new random variable YYY as a function of XXX, such that YYY has the value 1 with 25% probability and 0 otherwise.\n\nHint\n\nUse X′X^\\primeX′ as an independent copy of XXX.",
+  "solution": "Y=X∗X′Y = X * X^\\primeY=X∗X′ where X′X^\\primeX′ is an independent copy of XXX\n\nSolution\n\nGiven XXX is a random variable such that P(X=1)=P(X=0)=0.5P(X=1)=P(X=0)=0.5P(X=1)=P(X=0)=0.5.\n\nThese mathematical entities typically represent a real world concept. For example, this XXX can take value 0 or 1 based on the outcome of a coin toss, say Tails representing 0 and Heads represeting 1. But we can toss this coin again, and get another sample independent of the first outcome. Let X′X^\\primeX′ take the value 0 or 1 based on this second toss, independent of the first toss. This is the concept of an independent copy.\n\nLet X′X^\\primeX′ be an independent copy of XXX. It has the same probability distribution as XXX but the value may or may not be the same.\n\nThus, P(X=1)=P(X′=1)=0.5P(X=1) = P(X^\\prime=1) = 0.5P(X=1)=P(X′=1)=0.5\n\nAlso, we can imagine if one coin-toss has probability of 1/2 for a heads, then the probability will be 1/4 for both coins to show up heads.\n\nP(X=1,X′=1)=P(X=1)∗P(X′=1)=1/4P(X=1, X^\\prime=1) = P(X=1) * P(X^\\prime=1) = 1/4P(X=1,X′=1)=P(X=1)∗P(X′=1)=1/4\n\nHence, we can define YYY = 1 if both XXX and X′X^\\primeX′ are 1, and 0 otherwise.\n\nWe can also use product operator to simplify this relationship.\n\nY=X⋅X′Y = X \\cdot X ^\\primeY=X⋅X′\n\nThis way, if both  XXX and X′X^\\primeX′ are 1 then YYY will be 1, otherwise zero.\n\nThis is not the same as Z=X2Z = X^2Z=X2 because ZZZ can take the value 0 or 1 with probability 50% each.\n\nProgramming Variant\nFollowing is the programming version of this question:\n\nFunction f1() returns true or false with 50% probability each, define function f2() that can return true with 25% probability, and false otherwise. You may use the function f1.\n\nThis can be answered using the and gate.\n\ndef f2(): \n  return f1() and f1()",
+  "hint": null,
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source_id": 32,
+  "url": "https://brainstellar.com/puzzles/32"
+}

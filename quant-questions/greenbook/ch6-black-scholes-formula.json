@@ -1,0 +1,24 @@
+{
+  "slug": "ch6-black-scholes-formula",
+  "name": "Black-Scholes Formula",
+  "topic": "Finance",
+  "subtopics": [
+    "Option Pricing"
+  ],
+  "difficulty": "Hard",
+  "question": "State the Black-Scholes formula for a European call and put (with continuous dividend yield), its assumptions, and the intuition behind the two terms.",
+  "solution": "**Formula** (continuous dividend yield $q$):\n$$c = Se^{-q\\tau}N(d_1) - Ke^{-r\\tau}N(d_2), \\qquad p = Ke^{-r\\tau}N(-d_2) - Se^{-q\\tau}N(-d_1),$$\n$$d_1 = \\frac{\\ln(S/K) + (r - q + \\tfrac12\\sigma^2)\\tau}{\\sigma\\sqrt\\tau}, \\qquad d_2 = d_1 - \\sigma\\sqrt\\tau.$$\n\n**Reading the call.** Two pieces: $Ke^{-r\\tau}N(d_2)$ is the discounted strike you pay, weighted by $N(d_2)$ = the **risk-neutral probability the option finishes in the money**; $Se^{-q\\tau}N(d_1)$ is the discounted expected stock value you receive *given* exercise. So $c$ = (expected value received) − (expected cost paid), discounted.\n\n**Assumptions** (worth knowing because each is a way the model fails in practice):\n1. no dividends (or a known continuous yield),\n2. constant risk-free rate,\n3. stock follows geometric Brownian motion with **constant** volatility $\\sigma$,\n4. no transaction costs or taxes; short-selling allowed,\n5. continuous trading,\n6. no arbitrage.\n\nReal markets violate constant-vol most visibly — hence the *volatility smile*.",
+  "key_idea": "The call = discounted expected payoff under the risk-neutral measure; $N(d_2)$ is the probability of finishing in the money, $N(d_1)$ the (delta-weighted) expected stock received. Constant volatility is the assumption that breaks first.",
+  "hint": "The call price is (discounted expected stock if exercised) − (discounted strike × probability of exercise), under the risk-neutral measure.",
+  "tags": [
+    "Black-Scholes",
+    "risk-neutral pricing"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

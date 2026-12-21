@@ -1,0 +1,24 @@
+{
+  "slug": "ch2-ants-on-a-square",
+  "name": "Ants on a Square",
+  "topic": "Brain Teasers",
+  "subtopics": [
+    "The Pigeon Hole Principle"
+  ],
+  "difficulty": "Medium",
+  "question": "There are 51 ants on a unit square (side length 1). Show that some glass of radius 1/7 placed somewhere on the square can cover at least **3** ants.",
+  "solution": "Partition the unit square into a 5×5 grid of **25 small squares** (side 1/5). With 51 ants in 25 cells, by the generalized pigeonhole principle some cell contains at least $\\lceil 51/25 \\rceil = 3$ ants.\n\nA small square of side 1/5 has diagonal $\\tfrac{\\sqrt 2}{5} \\approx 0.283$, so it fits inside a circle of radius $\\tfrac{\\sqrt2}{10} \\approx 0.141 < \\tfrac{1}{7} \\approx 0.143$. So a glass of radius 1/7 can cover that whole small square — and thus its ≥3 ants.",
+  "key_idea": "Generalized pigeonhole gives a crowded cell; a geometric bound shows the target shape fits the cell.",
+  "hint": "Divide the square into 25 smaller squares.",
+  "tags": [
+    "pigeonhole",
+    "geometry"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

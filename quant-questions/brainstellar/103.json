@@ -1,0 +1,17 @@
+{
+  "slug": "puzzle-103",
+  "name": "Rabbit on the Staircase",
+  "topic": "Discrete",
+  "subtopics": [],
+  "difficulty": "Medium",
+  "question": "A rabbit sits at the bottom of a staircase with n stairs. The rabbit can hop up only one or two stairs at a time. What kind of sequence is depicted by the different ways possible for the rabbit to ascend to the top of the stairs of length n=1,2,3...?\n\nHint\n\nRecursion",
+  "solution": "Fibonacci Sequence.\n\nSolution\n\nSuppose f(n) are the number of ways to reach nth stair. Notice that the final hop is either a single jump or double jump, i.e. its from (n-1)th stair or (n-2)th. Thus f(n) = f(n-1) + f(n-2), where f(0)=f(1)=1.  This is Fibonacci sequence.",
+  "hint": null,
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source_id": 103,
+  "url": "https://brainstellar.com/puzzles/103"
+}

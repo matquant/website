@@ -1,0 +1,25 @@
+{
+  "slug": "ch5-coin-triplets",
+  "name": "Coin Triplets",
+  "topic": "Stochastic Process & Calculus",
+  "subtopics": [
+    "Markov Chain"
+  ],
+  "difficulty": "Hard",
+  "question": "Part A: Expected number of fair-coin tosses to first see **HHH** in a row? And to first see **THH**? Part B: Probability that **HHH** occurs before **THH** in the sequence? Part C: In a game where each player picks a triplet and the first to appear wins, would you go first or second?",
+  "solution": "**Part A — expected waiting times.** Set up a tiny Markov chain over 'how much of the target you've built so far' (states like $\\varnothing, H, HH, HHH$) and solve the expected-steps-to-absorption equations:\n- to **HHH**: $E = 14$ tosses.\n- to **THH**: $E = 8$ tosses.\n\nWhy the gap? With HHH, a single tail anywhere wipes out *all* your progress back to zero. With THH, the leading T is 'easy' and the HH is protected — a stray T just re-arms the start, so it recovers far better.\n\n**Part B — which comes first?** $P(\\text{HHH before THH}) = \\tfrac{1}{8}$. The clean argument: unless the very first three tosses are $HHH$ (probability $(\\tfrac12)^3 = \\tfrac18$), *some* tail appears before you ever complete three heads — and the toss right before your eventual HHH run would be a T, which means **THH already occurred first**. So HHH wins only by sprinting out of the gate: $\\tfrac18$.\n\n**Part C — go second.** This game is **non-transitive** (Penney's game): there is no single 'best' triplet, so the second player has the advantage. Whatever triplet the first player names, you build a triplet that beats it by taking *their first two symbols as your last two* and prepending a well-chosen symbol — that gives you $>\\tfrac12$ (often $\\tfrac23$ or more). **Always choose to go second.**",
+  "key_idea": "Markov-chain absorption gives the expected waiting times; the non-transitivity (like Penney's game) means the second mover always has an edge.",
+  "hint": "Build a Markov chain over the 'progress so far' states (S, H, HH, HHH). For Part B/C think about what must precede HHH.",
+  "tags": [
+    "Markov chain",
+    "expected value",
+    "non-transitive"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

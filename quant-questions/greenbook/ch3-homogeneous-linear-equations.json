@@ -1,0 +1,24 @@
+{
+  "slug": "ch3-homogeneous-linear-equations",
+  "name": "Homogeneous Linear Equations",
+  "topic": "Calculus & Linear Algebra",
+  "subtopics": [
+    "Ordinary Differential Equations"
+  ],
+  "difficulty": "Medium",
+  "question": "Solve a constant-coefficient homogeneous linear ODE, e.g. $y'' - 3y' + 2y = 0$.",
+  "solution": "For a constant-coefficient linear ODE like $ay'' + by' + cy = 0$, **guess $y = e^{rx}$**. Substituting turns the differential equation into an algebraic **characteristic equation** $ar^2 + br + c = 0$.\n\n**Example $y'' - 3y' + 2y = 0$:** characteristic equation $r^2 - 3r + 2 = 0 \\Rightarrow (r-1)(r-2) = 0$, roots $r = 1, 2$. Each root gives a solution, and the general solution is their linear combination:\n$$y = c_1 e^{x} + c_2 e^{2x}.$$\n\n**Root cases to know:**\n- **Distinct real** roots $r_1, r_2$: $y = c_1 e^{r_1 x} + c_2 e^{r_2 x}$.\n- **Repeated** root $r$: $y = (c_1 + c_2 x)e^{rx}$.\n- **Complex** roots $\\alpha \\pm i\\beta$: $y = e^{\\alpha x}(c_1\\cos\\beta x + c_2\\sin\\beta x)$ — oscillation from the imaginary part.",
+  "key_idea": "Guess $e^{rx}$ to get a characteristic polynomial; its roots (real/repeated/complex) dictate the solution form. Complex roots ⇒ oscillation.",
+  "hint": "Guess $y = e^{rx}$; you get a characteristic (algebraic) equation in $r$.",
+  "tags": [
+    "ODE",
+    "characteristic equation"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

@@ -1,0 +1,24 @@
+{
+  "slug": "ch2-coin-split-problem",
+  "name": "Coin Split Problem",
+  "topic": "Brain Teasers",
+  "subtopics": [
+    "Math Induction"
+  ],
+  "difficulty": "Medium",
+  "question": "Split 1000 coins into two piles of $x$ and $y$ coins; record the product $xy$. Repeatedly split each pile further (recording the product each time) until every pile has 1 coin. Prove the **total of all recorded products** is the same regardless of how you split, and find it.",
+  "solution": "**Guess the pattern first.** Try tiny cases. Split 2 coins → only $1\\times1=1$, total **1**. Split 3 coins → $1\\times2=2$, then the pile of 2 splits for another 1, total **3**. The totals $0, 1, 3, 6, \\dots$ are the triangular numbers $\\tfrac{n(n-1)}{2}$ — and they don't seem to depend on *how* you split. Let's prove that.\n\n**Claim:** for $n$ coins the total is always $f(n) = \\tfrac{n(n-1)}{2}$, no matter the choices.\n\n**Proof by strong induction.** Base case $f(1) = 0$. For the step, the *first* split breaks $n$ coins into piles of $x$ and $n-x$, recording $x(n-x)$, after which the two piles are independent sub-games. So\n$$f(n) = x(n-x) + f(x) + f(n-x).$$\nAssume the formula holds for all sizes below $n$ and substitute:\n$$f(n) = x(n-x) + \\frac{x(x-1)}{2} + \\frac{(n-x)(n-x-1)}{2}.$$\nExpanding, all the $x$ terms cancel and this collapses to $\\tfrac{n(n-1)}{2}$ — **independent of $x$**, which is exactly the path-independence we wanted.\n\nFor 1000 coins: $f(1000) = \\tfrac{1000 \\cdot 999}{2} = \\mathbf{499{,}500}$.\n\n*(Neat reason why: $\\tfrac{n(n-1)}{2} = \\binom{n}{2}$ counts pairs of coins — and the process 'separates' each pair exactly once.)*",
+  "key_idea": "Strong induction confirms a path-independent invariant: the sum equals the number of distinct pairs, $\\binom{n}{2}$ (every pair of coins is 'separated' exactly once).",
+  "hint": "Try small cases (n = 2, 3, 4), spot the pattern, then prove by strong induction.",
+  "tags": [
+    "induction",
+    "invariant"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

@@ -1,0 +1,25 @@
+{
+  "slug": "ch2-glass-balls-egg-drop",
+  "name": "Glass Balls (Egg Drop)",
+  "topic": "Brain Teasers",
+  "subtopics": [
+    "Series Summation"
+  ],
+  "difficulty": "Medium",
+  "question": "You have two identical glass balls and a 100-story building. A ball breaks if dropped from floor X or above, and survives below X. Find the strategy that **minimizes the number of drops in the worst case** to determine X.",
+  "solution": "**Why not just split in half?** With *one* ball you'd have to go floor-by-floor (a break ends you). The *second* ball buys you the right to take big jumps — but once it breaks, the first ball must crawl through the floors below it one at a time. The art is choosing jumps so the worst case is the same no matter where $X$ hides.\n\n**The balancing trick.** Suppose your plan uses at most $N$ drops in the worst case. Drop ball 1 at floor $N$ first. If it **breaks**, ball 2 must check floors $1$ to $N-1$ one by one — that's up to $N-1$ more drops, $N$ total. ✓ If it **survives**, you've spent 1 drop, so the next jump can only afford $N-1$ more — go up by $N-1$ floors (to floor $N + (N-1)$). Keep shrinking the jump by 1 each time.\n\nThe floors you can cover this way are $N + (N-1) + (N-2) + \\cdots + 1 = \\tfrac{N(N+1)}{2}$. To reach all 100 floors you need\n$$\\frac{N(N+1)}{2} \\ge 100 \\;\\Rightarrow\\; N = 14 \\;\\;(\\text{since } \\tfrac{14\\cdot15}{2}=105\\ge100).$$\n\n**Plan:** drop first at floor **14**; if it survives, 27, then 39, 50, … (jumps of 14, 13, 12, …). The moment a ball breaks, crawl upward from the last safe floor with ball 2. **Worst case: 14 drops.**",
+  "key_idea": "Balance the two failure branches: the triangular-number sum $\\tfrac{N(N+1)}{2} \\ge 100$ equalizes the worst case across all starting floors.",
+  "hint": "If your first ball can be dropped at most N times, the gaps between test floors should shrink by 1 each time.",
+  "tags": [
+    "optimization",
+    "search",
+    "series"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

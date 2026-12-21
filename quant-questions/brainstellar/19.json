@@ -1,0 +1,17 @@
+{
+  "slug": "puzzle-19",
+  "name": "UnBiased coin",
+  "topic": "Probability",
+  "subtopics": [],
+  "difficulty": "Easy",
+  "question": "We have a weighted coin that shows a Head with probability ppp and tails with 1−p1-p1−p, (0.5<p<1)(0.5<p<1)(0.5<p<1).\nHow to define two equally likely events using this coin?\n\nEach event is a function of the outcomes of one or more coin tosses. For example, we can toss 2 times and define Event1 as [HH, TT] and Event2 as [TH, HT].\n\nHint\n\nSince ppp is unknown, the probability of HH and TT are unreliable.",
+  "solution": "Toss 2 times, event1 is HT, event2 is TH, and repeat the process otherwise.\n\nSolution\n\nFor an arbitrary ppp, this cannot be accomplished in a single toss. If we toss twice, we observe that the probability of HT and TH is the same, i.e. the probability of heads in the first toss and tails in the second is the same as its reverse, i.e. p⋅(1−p)=(1−p)⋅pp \\cdot (1-p) = (1-p) \\cdot pp⋅(1−p)=(1−p)⋅p\n\nHence, we can declare these two as the two events. If we observe HH or TT, we retry.\n\nFollow-up question\nWhat's the probability of an infinite repetition?\n\nFollow-up Answer\nLet us calculate the probability of the first retry\n\nProbability of HH or TT = p2+(1−p)2p^2 + (1-p)^2p2+(1−p)2\n\nP(r)=2p2−2p+1P(r)= 2p^2 -2p + 1P(r)=2p2−2p+1\n\nThis is a quadratic equation, with a minimum value of P(r)=0.5P(r) = 0.5P(r)=0.5 at p=0.5p=0.5p=0.5, and 0.5<P(r)<10.5 < P(r)< 10.5<P(r)<1 for the range 0.5<p<10.5 < p < 10.5<p<1\n\nThus, the probability of an infinite repetition is P(r)⋅P(r)⋅...=0P(r) \\cdot P(r) \\cdot ... = 0P(r)⋅P(r)⋅...=0 (because P(r)<1P(r) < 1P(r)<1)\n\nNote that if rrr is close to 1 then P(r)P(r)P(r) is close to 1, and it might take a very long sequence before event 1 or event 2 occurs.",
+  "hint": null,
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source_id": 19,
+  "url": "https://brainstellar.com/puzzles/19"
+}

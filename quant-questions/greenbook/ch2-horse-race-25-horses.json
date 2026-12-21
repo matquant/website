@@ -1,0 +1,25 @@
+{
+  "slug": "ch2-horse-race-25-horses",
+  "name": "Horse Race (25 Horses)",
+  "topic": "Brain Teasers",
+  "subtopics": [
+    "Logic Reasoning"
+  ],
+  "difficulty": "Medium",
+  "question": "There are 25 horses, each running at a distinct constant speed. The track has 5 lanes, so you can race at most 5 horses at a time (and you have no timer — only finishing order). What is the minimum number of races to find the **3 fastest** horses?",
+  "solution": "**Answer: 7 races.** The whole game is *elimination by logic* — after each race, throw out every horse that provably can't be top-3.\n\n**Races 1–5 — race 5 groups of 5.** Now you know the ranking *within* each group. Immediately, the **4th and 5th of every group are out** (4 horses already beat them), leaving 3 live horses per group.\n\n**Race 6 — race the 5 group winners.** This ranks the groups. Call them A > B > C > D > E by their winners' finish. Now prune hard:\n- **Groups D and E:** even their winners are only 4th/5th overall — *all of D and E are out*.\n- **Group A's winner is the overall #1** (he beat all other group winners, who beat everyone in their groups). Lock him in.\n- A horse can be top-3 only if at most 2 horses beat it. Tracing that:\n  - Group A: its 2nd and 3rd could still be #2/#3.\n  - Group B: its winner (1 horse beats him: A's winner) and its 2nd could sneak in.\n  - Group C: only its winner is still alive (2 horses beat him: A's and B's winners).\n\nThat leaves exactly **5 candidates** for the remaining two spots: A2, A3, B1, B2, C1.\n\n**Race 7 — race those 5.** The top two finishers are the 2nd- and 3rd-fastest overall.\n\nTotal: 5 + 1 + 1 = **7 races**.",
+  "key_idea": "Prune aggressively after partial orderings: a horse can't be top-3 if 3 horses are already known to beat it. Only 5 candidates survive for the final race.",
+  "hint": "Race in 5 groups of 5 first, then think about which horses can still be in the top 3.",
+  "tags": [
+    "logic",
+    "tournament",
+    "sorting"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

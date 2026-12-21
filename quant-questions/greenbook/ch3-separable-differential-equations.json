@@ -1,0 +1,24 @@
+{
+  "slug": "ch3-separable-differential-equations",
+  "name": "Separable Differential Equations",
+  "topic": "Calculus & Linear Algebra",
+  "subtopics": [
+    "Ordinary Differential Equations"
+  ],
+  "difficulty": "Easy",
+  "question": "Solve a separable ODE. Example: $\\frac{dy}{dx} = ky$.",
+  "solution": "An ODE is **separable** if you can algebraically split the variables — all $y$ on one side, all $x$ on the other — then integrate each side independently.\n\n**Example $\\frac{dy}{dx} = ky$** (exponential growth/decay):\n$$\\frac{dy}{y} = k\\,dx \\;\\Rightarrow\\; \\int\\frac{dy}{y} = \\int k\\,dx \\;\\Rightarrow\\; \\ln|y| = kx + C.$$\nExponentiate: $y = Ae^{kx}$, where $A = \\pm e^{C}$ is fixed by an initial condition (e.g. $y(0) = y_0 \\Rightarrow A = y_0$). So $y = y_0 e^{kx}$.\n\nThis single equation underlies continuous compounding, radioactive decay, and the drift term of geometric Brownian motion.",
+  "key_idea": "Separate variables, integrate both sides. $\\frac{dy}{dx}=ky$ gives exponential $y = y_0 e^{kx}$ — the backbone of compounding and decay.",
+  "hint": "Get all the $y$'s on one side and all the $x$'s on the other, then integrate both sides.",
+  "tags": [
+    "ODE",
+    "separable"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

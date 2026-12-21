@@ -1,0 +1,17 @@
+{
+  "slug": "puzzle-205",
+  "name": "Messing with Envelops",
+  "topic": "Probability",
+  "subtopics": [],
+  "difficulty": "Hard",
+  "question": "There are nnn letters and nnn envelopes. You put the letters randomly in the envelopes so that each letter is in one envelope. (Effectively a random permutation of nnn numbers chosen uniformly). Calculate the expected number of envelopes with the correct letter inside them.\n\nHint\n\nUse Indicator variables and the Linearity of Expectation",
+  "solution": "1\n\nSolution\n\nLet XiX_iXi​ be the indicator random variable such that:\n\n111 if the iiith letter ends up in the iiith envelope.\n\n000 otherwise\n\nE[Xi]=P(Xi=1)=1/nE[X_i] = P(X_i = 1) = 1/nE[Xi​]=P(Xi​=1)=1/n for any iii\n\nlet XXX be the number of letters that ended up in their respective envelopes.\n\nNow, XXX= X1+X2+…+XnX_1 + X_2+ \\ldots +X_nX1​+X2​+…+Xn​\n\nE[X]=E[∑i=1nXi]E[X] = E[\\sum_{i=1}^{n} X_i]E[X]=E[∑i=1n​Xi​]\n\n=∑i=1nE[Xi]= \\sum_{i=1}^{n} E[X_i]=∑i=1n​E[Xi​] (Using Linearity of Expectations)\n\n=∑i=1n(1/n)=1=\\sum_{i=1}^{n} (1/n) = 1=∑i=1n​(1/n)=1\n\nTherefore, we expect on average one letter to be in the correct envelope.",
+  "hint": null,
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source_id": 205,
+  "url": "https://brainstellar.com/puzzles/205"
+}

@@ -1,0 +1,24 @@
+{
+  "slug": "ch2-last-ball",
+  "name": "Last Ball",
+  "topic": "Brain Teasers",
+  "subtopics": [
+    "Thinking Out of the Box"
+  ],
+  "difficulty": "Medium",
+  "question": "A bag has 20 blue balls and 14 red balls. Repeatedly draw 2 balls: if same color, add a **blue** ball (from an unlimited supply); if different colors, add a **red** ball back. (You discard the two drawn appropriately.) What color is the last remaining ball? What if the bag starts with 20 blue and 13 red?",
+  "solution": "**The strategy:** don't simulate the chaos — find a quantity that *never changes* (an **invariant**). Watch what each move does to the number of **red** balls:\n\n| You draw | You add | Red count changes by |\n|---|---|---|\n| two blues | a blue | 0 |\n| two reds | a blue | **−2** |\n| one red + one blue | a red | 0 (the red is put back) |\n\nEvery move changes the red count by either 0 or −2 — so the **parity (odd/even) of the red count never flips**. That single fact decides the ending, because the last ball is red exactly when an odd number of reds survives:\n\n- **Start: 20 blue, 14 red.** 14 is **even** → reds stay even → can drain to 0 → the **last ball is blue**.\n- **Start: 20 blue, 13 red.** 13 is **odd** → reds stay odd → can never hit 0 → the **last ball is red**.",
+  "key_idea": "Find a conserved quantity (here the parity of red balls) that the operations never change. Invariants instantly determine end-states.",
+  "hint": "Track how the count of red balls changes at each step.",
+  "tags": [
+    "invariant",
+    "parity"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

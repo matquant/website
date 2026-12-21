@@ -1,0 +1,24 @@
+{
+  "slug": "ch2-counterfeit-coins-ii",
+  "name": "Counterfeit Coins II",
+  "topic": "Brain Teasers",
+  "subtopics": [
+    "The Pigeon Hole Principle"
+  ],
+  "difficulty": "Hard",
+  "question": "There are 5 bags of 100 coins each. A coin weighs 9, 10, or 11 g. Each bag is uniform but you don't know which type. Using a digital scale, how many weighings are needed to determine the coin type of **every** bag?",
+  "solution": "**One weighing** is enough. This is the previous problem turned up a notch: now *every* bag might be off, and in either direction ($-1$, $0$, or $+1$ gram per coin relative to 10 g). So each bag has **three** possible states — that's a base-3 (ternary) signal, and powers of 3 are exactly the weights that keep all combinations separable.\n\nTake **1, 3, 9, 27, 81** coins from bags 1–5. Relative to all-genuine, bag $i$ shifts the total by\n$$c_i \\times \\{-1, 0, +1\\}, \\quad c_i \\in \\{1, 3, 9, 27, 81\\}.$$\n\nBecause each weight is more than twice the sum of all smaller ones, no two different combinations of $\\{-1,0,+1\\}$ choices can ever produce the same total — this is **balanced ternary**, where every integer has a unique representation. So the single deviation you read off the scale decodes uniquely into the state of **all five bags at once**.",
+  "key_idea": "Balanced ternary encoding: powers of 3 as multipliers make the $\\{-1,0,+1\\}$ deviations of each bag uniquely recoverable from a single sum.",
+  "hint": "Start with the 1-bag and 2-bag versions. For each bag, pick coin counts whose weighted deviations never collide.",
+  "tags": [
+    "weighing",
+    "encoding"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

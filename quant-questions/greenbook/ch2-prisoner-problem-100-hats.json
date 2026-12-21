@@ -1,0 +1,25 @@
+{
+  "slug": "ch2-prisoner-problem-100-hats",
+  "name": "Prisoner Problem (100 Hats)",
+  "topic": "Brain Teasers",
+  "subtopics": [
+    "Modular Arithmetic"
+  ],
+  "difficulty": "Hard",
+  "question": "100 prisoners stand in a line; each wears a red or blue hat and can see everyone ahead but not their own or those behind. Starting from the back, each guesses their own hat color (everyone hears the guesses). A correct guess means freedom. What strategy maximizes guaranteed survivors? Then: what if there are **3** colors?",
+  "solution": "**At least 99 of the 100 can be guaranteed.** The trick is that the very first guesser (the one at the back, who sees all 99 others) spends his own guess to broadcast a *checksum* that lets everyone ahead solve for their own hat.\n\n**Two colors.** Agree in advance: the back prisoner says **\"red\" if he sees an odd number of red hats, \"blue\" if even** — i.e. he announces the *parity* of reds ahead of him. He himself is just guessing (50/50 — he's the one we might lose).\n\nNow every other prisoner can deduce their own hat exactly. When it's your turn you know:\n- the parity the back prisoner announced,\n- the reds you *see* ahead of you,\n- the red guesses *called out behind* you.\n\nThose three together pin down whether *your* hat must be red or blue to keep the parity consistent. So all 99 ahead are saved. ✓\n\n**Three colors** (code red = 0, green = 1, blue = 2). Same idea with arithmetic instead of parity: the back prisoner announces the **sum of all hats he sees, mod 3**. Each later prisoner subtracts (the hats they see ahead + the colors already called behind) from that announced total, mod 3 — what's left is their own color. Again **99 guaranteed**.",
+  "key_idea": "The first guesser sacrifices himself to broadcast a checksum (parity mod 2, or sum mod 3). Everyone downstream solves for their own value from the running total.",
+  "hint": "The first prisoner sacrifices himself to encode the parity of red hats he sees.",
+  "tags": [
+    "parity",
+    "modular",
+    "protocol"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

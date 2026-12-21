@@ -1,0 +1,17 @@
+{
+  "slug": "puzzle-105",
+  "name": "Infinity & Beyond",
+  "topic": "Strategy",
+  "subtopics": [],
+  "difficulty": "Medium",
+  "question": "Suppose you have a hotel which has one floor with infinite number of rooms in a row and all of them are occupied.\n\nA new customer wants to check in, how will you accommodate her?\n\nWhat if infinite number of people want to check in, how will you accommodate them?\n\nSuppose infinite number of buses arrive at the hotel, each having infinite number of people, how will you accommodate them?\n\nHint\n\nDefine Infinity ;)",
+  "solution": "Solution\n\nSince there are infinite number of rooms and infinite+1= infinite\n\nJust ask person in room k to move to k+1, thus making the first room vacant. :)\n\nIn the other case, since infinite+infinite = infinite\n\nasking person in room k to move to 2k solves the problem.\n\nSince NxN is countable set. We can get a 1-1 mapping from N to NxN\n\nHence, we can accommodate (infinite people X infinite buses) in the hotel.\n\nRelevant article:\nhttp://en.wikipedia.org/wiki/Cantor_pairing_function",
+  "hint": null,
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source_id": 105,
+  "url": "https://brainstellar.com/puzzles/105"
+}

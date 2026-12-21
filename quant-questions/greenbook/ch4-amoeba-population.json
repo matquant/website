@@ -1,0 +1,24 @@
+{
+  "slug": "ch4-amoeba-population",
+  "name": "Amoeba Population",
+  "topic": "Probability Theory",
+  "subtopics": [
+    "Conditional Probability & Bayes' Formula"
+  ],
+  "difficulty": "Hard",
+  "question": "One amoeba each minute, with equal probability $1/4$, dies / stays the same / splits into two / splits into three (offspring behave independently). What is the probability the population eventually dies out?",
+  "solution": "**The self-referential trick:** let $P$ be the probability the whole line eventually dies out, starting from one amoeba. The key fact is that **each amoeba's descendants die out independently**, so if there are ever $k$ amoebas, the chance *all* their lineages vanish is $P^k$.\n\nNow condition on what the original amoeba does in the first minute (four equally likely outcomes):\n- **dies** ($\\tfrac14$): population gone → contributes $\\tfrac14 \\cdot 1$.\n- **stays as 1** ($\\tfrac14$): back to one amoeba → contributes $\\tfrac14 \\cdot P$.\n- **splits into 2** ($\\tfrac14$): both lines must die → contributes $\\tfrac14 \\cdot P^2$.\n- **splits into 3** ($\\tfrac14$): all three must die → contributes $\\tfrac14 \\cdot P^3$.\n\nAdd them (law of total probability):\n$$P = \\tfrac14\\big(1 + P + P^2 + P^3\\big) \\;\\Longrightarrow\\; P^3 + P^2 - 3P + 1 = 0.$$\n\n$P=1$ is a root (factor it out), and the remaining quadratic gives the root that lies in $(0,1)$:\n$$P = \\sqrt2 - 1 \\approx 0.414.$$\n\nSo there's about a **41% chance of extinction** — meaning the colony survives forever with probability ~59%.",
+  "key_idea": "Branching-process extinction: independence makes a $k$-way split contribute $P^k$, yielding a fixed-point polynomial whose relevant root lies in $(0,1)$.",
+  "hint": "Condition on the first minute and set up an equation: $P = \\sum P(\\text{extinct}\\,|\\,F_i)P(F_i)$.",
+  "tags": [
+    "law of total probability",
+    "branching process"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "puzzle-26",
+  "name": "Dark Room Deck",
+  "topic": "General",
+  "subtopics": [],
+  "difficulty": "Easy",
+  "question": "In a dark room, there is a deck of 52 cards, with exactly 10 cards facing up, rest are facing down. You can touch the cards with your hands but cannot sense which cards are facing up/down. You need to split all these cards into two decks with equal number of cards facing up!\n\nHint\n\nWe never said that both the final decks must have 5 cards each facing up.",
+  "solution": "Create a deck of 10 cards randomly from the original 52-card deck. And then turn over the 10-card deck.\n\nSolution\n\nThis puzzle involves a trick, i.e, we can manually flip over any number of cards.\n\nWe create a deck of k=10k=10k=10 cards randomly selected from the deck.\n\nSuppose the kkk-card deck included xxx number of cards that were originally facing up, and k−xk-xk−x cards are facing up in the other deck.\n\nBy flipping over this kkk-card deck, now there are exactly k−xk-xk−x cards facing up in this deck, same as the other deck.\n\nThis question can be solved regardless of the original number k=10k=10k=10, as long as we know the count of cards facing up.",
+  "hint": null,
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source_id": 26,
+  "url": "https://brainstellar.com/puzzles/26"
+}

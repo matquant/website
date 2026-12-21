@@ -1,0 +1,24 @@
+{
+  "slug": "ch4-aces",
+  "name": "Aces",
+  "topic": "Probability Theory",
+  "subtopics": [
+    "Conditional Probability & Bayes' Formula"
+  ],
+  "difficulty": "Medium",
+  "question": "52 cards are dealt to 4 players, 13 each. What is the probability that **every** player gets exactly one ace?",
+  "solution": "**Place the four aces one at a time** and ask, at each step, for the chance the new ace lands in a pile that doesn't already hold one.\n\n- The **1st** ace goes anywhere — fine.\n- For the **2nd** ace, 51 card-slots remain; the $13$ in the 1st ace's pile are 'bad', so it lands in a fresh pile with prob $\\tfrac{52-13}{51} = \\tfrac{39}{51}$.\n- The **3rd** ace must avoid the two used piles ($26$ bad slots of $50$): $\\tfrac{26}{50}$.\n- The **4th** ace must land in the one remaining empty pile ($13$ of $49$): $\\tfrac{13}{49}$.\n\nMultiply the conditional probabilities:\n$$P = \\frac{39}{51}\\times\\frac{26}{50}\\times\\frac{13}{49} \\approx 0.105.$$\n\nSo each player holds exactly one ace about **10.5%** of the time.",
+  "key_idea": "Sequential conditioning: each new ace must fall into one of the not-yet-used piles, with shrinking favorable counts.",
+  "hint": "Place the aces one at a time and track the conditional probability each lands in a fresh pile.",
+  "tags": [
+    "conditional probability",
+    "counting"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

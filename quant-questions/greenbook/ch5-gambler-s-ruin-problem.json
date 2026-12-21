@@ -1,0 +1,24 @@
+{
+  "slug": "ch5-gambler-s-ruin-problem",
+  "name": "Gambler's Ruin Problem",
+  "topic": "Stochastic Process & Calculus",
+  "subtopics": [
+    "Markov Chain"
+  ],
+  "difficulty": "Medium",
+  "question": "Player M has \\$1, player N has \\$2. Each game the winner takes \\$1 from the loser; M wins each game with probability $2/3$. They play until one is bankrupt. What is the probability M wins (ends with all \\$3)?",
+  "solution": "**Pick the right state.** The two players' fortunes always add to \\$3, so you don't need to track both — just **M's money**, $m \\in \\{0,1,2,3\\}$. States 0 (M broke) and 3 (M has it all) are *absorbing* — the game ends there.\n\nLet $a_m$ = probability M eventually wins, starting from \\$$m$, with boundaries $a_0 = 0$ and $a_3 = 1$. From an interior state M goes up \\$1 with prob $\\tfrac23$ and down with $\\tfrac13$, so each $a_m$ is the weighted average of its neighbors:\n$$a_1 = \\tfrac{1}{3}a_0 + \\tfrac{2}{3}a_2, \\qquad a_2 = \\tfrac{1}{3}a_1 + \\tfrac{2}{3}a_3.$$\n\nSubstitute the boundaries and solve the two equations: $a_2 = \\tfrac67$, $a_1 = \\tfrac47$. M starts with \\$1, so\n$$P(\\text{M wins}) = a_1 = \\frac{4}{7}.$$\nSensibly above $\\tfrac12$ — M has the per-game edge, so even starting poorer (\\$1 vs \\$2) M is favored to sweep.",
+  "key_idea": "Reduce the 2-D money state to 1-D (M's holdings sum to a constant), then solve linear absorption equations with the two boundary conditions.",
+  "hint": "The total money is fixed at \\$3, so the state is just M's holdings $m \\in \\{0,1,2,3\\}$. States 0 and 3 are absorbing.",
+  "tags": [
+    "Markov chain",
+    "absorbing states"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

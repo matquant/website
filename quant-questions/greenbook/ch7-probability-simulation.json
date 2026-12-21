@@ -1,0 +1,24 @@
+{
+  "slug": "ch7-probability-simulation",
+  "name": "Probability Simulation",
+  "topic": "Algorithms & Numerical Methods",
+  "subtopics": [
+    "The Power of Two"
+  ],
+  "difficulty": "Hard",
+  "question": "Using only a fair coin, design a simple game that you win with a given probability $p$, $0 < p < 1$.",
+  "solution": "**The idea:** a sequence of fair-coin tosses builds a uniform random number in $(0,1)$ one **binary digit** at a time. Compare it against $p$'s binary expansion.\n\nWrite $p = 0.p_1 p_2 p_3\\cdots$ in binary ($p_i \\in \\{0,1\\}$). Toss the coin, calling heads = 1, tails = 0, to generate bits $s_1, s_2, \\dots$ of your random number. Compare bit by bit:\n- as soon as $s_i < p_i$ → **win** and stop;\n- as soon as $s_i > p_i$ → **lose** and stop;\n- if $s_i = p_i$, toss again for the next bit.\n\nSince your tossed bits form a uniform number in $[0,1)$, you win exactly when that number falls below $p$ — probability **$p$**. The game ends quickly: it terminates with probability $\\tfrac12$ at each step, so the expected number of tosses is just 2 (for finite-binary $p$, it always halts).",
+  "key_idea": "Fair-coin tosses generate the binary digits of a uniform $[0,1)$ number; compare against $p$'s binary expansion to win with probability exactly $p$.",
+  "hint": "Write $p$ in binary; each fair-coin toss reveals one bit of a uniform random number.",
+  "tags": [
+    "randomization",
+    "binary expansion"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

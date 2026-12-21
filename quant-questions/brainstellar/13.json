@@ -1,0 +1,17 @@
+{
+  "slug": "puzzle-13",
+  "name": "Half Time",
+  "topic": "Probability",
+  "subtopics": [],
+  "difficulty": "Easy",
+  "question": "The probability of having accidents on a road in one hour is 3/43/43/4. What is the probability of accidents in half an hour?\n\nHint\n\nThe joint probability of no events in two intervals of half an hour each is the same as the probability of no event in one hour.",
+  "solution": "1/2\n\nSolution\n\nProbability of no accident in 111 hour = P(no accidents in the first half an hour ) * P(no accidents in the next half an hour)\n\n  ⟹  1−3/4=p2  ⟹  p=1/2\\implies 1 - 3/4 =p^2 \\implies p=1/2⟹1−3/4=p2⟹p=1/2\n\nHence the probability of an accident in half an hour =1−1/2=1/2=1 - 1/2 = 1/2=1−1/2=1/2\n\nFor those who are more inclined towards the inner wirings\n\nAssume that the disjoint time intervals are independent, the probability of no accidents in [0,2t)[0, 2t)[0,2t) = the probability of no accidents in [0,t)[0,t)[0,t) AND [t,2t)[t,2t)[t,2t)\n\nDefine p(t)p(t)p(t) = probability of an accident in an interval of ttt hours\n\n  ⟹  1−p(2t)=(1−p(t))⋅(1−p(2t−t))=(1−p(t))2\\implies 1-p(2t) = (1-p(t)) \\cdot (1-p(2t - t)) = (1 - p(t))^2⟹1−p(2t)=(1−p(t))⋅(1−p(2t−t))=(1−p(t))2\n\nGiven that p(1h)=3/4  ⟹  p(0.5h)=1/2p(1h)=3/4 \\implies p(0.5h)=1/2p(1h)=3/4⟹p(0.5h)=1/2 and p(2h)=15/16p(2h)=15/16p(2h)=15/16.\n\nThe way we have defined p(t)p(t)p(t) above, it is the probability that at least 111 accident happens in time interval ttt. Thus, as ttt increases, p(t)p(t)p(t) also increases.\n\nTrivia\n\nThe assumption for the independence of disjoint intervals is called Memorylessness\n\nThe probability of having at least one accident = 3/4. But there can be any number of accidents. Typically, it follows a Poisson Distribution, with parameter λ=\\lambda =λ= average number of accidents in that period.\n\nThe waiting time for the next accident is a continuous random variable. Typically it follows an exponential distribution, with the parameter β=\\beta =β= average waiting time for the next event.\n\nThe occurrence rate (λ\\lambdaλ) and the average waiting time (β\\betaβ) are related as β=1/λ\\beta = 1/\\lambdaβ=1/λ. This means that if on average, there are 3 meteorites per hour, then on average we wait for (1/3) hours to see the next meteorite.",
+  "hint": null,
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source_id": 13,
+  "url": "https://brainstellar.com/puzzles/13"
+}

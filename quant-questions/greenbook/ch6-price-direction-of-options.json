@@ -1,0 +1,24 @@
+{
+  "slug": "ch6-price-direction-of-options",
+  "name": "Price Direction of Options",
+  "topic": "Finance",
+  "subtopics": [
+    "Option Pricing"
+  ],
+  "difficulty": "Medium",
+  "question": "How do vanilla European/American option prices move as each of $S$ (stock price), $K$ (strike), $\\tau$ (time to maturity), $\\sigma$ (volatility), $r$ (rate), and $D$ (dividends) increases?",
+  "solution": "Reason payoff-first, one variable at a time (holding others fixed).\n\n- **Stock price $S\\uparrow$:** calls gain (you buy at a fixed $K$), puts lose. **Call ↑, Put ↓.**\n- **Strike $K\\uparrow$:** the opposite — a higher strike hurts calls, helps puts. **Call ↓, Put ↑.**\n- **Volatility $\\sigma\\uparrow$:** more dispersion fattens the upside while the downside is capped at zero (you just don't exercise). Both **Call ↑ and Put ↑.**\n- **Rate $r\\uparrow$:** higher $r$ discounts the strike you'll pay (call) more heavily — good for calls; bad for puts (you receive a discounted $K$). **Call ↑, Put ↓.**\n- **Dividends $D\\uparrow$:** dividends pull the stock price down on the ex-date — bad for calls, good for puts. **Call ↓, Put ↑.**\n- **Time to maturity $\\tau\\uparrow$:** for **American** options more time is never bad (you keep all earlier rights), so both ↑. For **European** options it's **ambiguous** — more time means more volatility value but also delays/dividends can dominate.\n\nThe one entry everyone misremembers: *European* time-to-maturity is the only '?' in the table.",
+  "key_idea": "Comparative statics from the payoff: optionality makes both calls and puts rise with volatility; only European time-to-maturity is ambiguous because dividends and discounting can offset the extra volatility value.",
+  "hint": "Reason from each option's payoff $\\max(S-K,0)$ or $\\max(K-S,0)$, then think about discounting and optionality.",
+  "tags": [
+    "option pricing",
+    "comparative statics"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

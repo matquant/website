@@ -1,0 +1,17 @@
+{
+  "slug": "puzzle-28",
+  "name": "Father of lies",
+  "topic": "Probability",
+  "subtopics": [],
+  "difficulty": "Easy",
+  "question": "A father claims about snowfall last night. First daughter tells that the probability of snowfall on a particular night is 1/8. Second daughter tells that 5 out of 6 times the father is lying! What is the probability that there actually was a snowfall?\n\nHint\n\nConditional Probability or Baye's Theorem",
+  "solution": "1/36\n\nSolution\n\nLet S=S =S= Snowfall occurred, and CCC be the event that the father is claiming snowfall ocurred.\n\nProbability of (Snowfall given Claim) = P(S∣C)=P(C∣S)⋅P(S)P(C)P(S | C) = \\dfrac{P(C|S) \\cdot P(S)}{P(C)}P(S∣C)=P(C)P(C∣S)⋅P(S)​\n\nP(S)=1/8P(S) = 1/8P(S)=1/8\n\nP(C∣S)=1−5/6=1/6P(C|S) =1 - 5/6 = 1/6P(C∣S)=1−5/6=1/6 (given in the question, father lies 5/6 times)\n\nP(C)=P(True claim)+P(False Claim)P(C) = P(\\text{True claim}) + P(\\text{False Claim})P(C)=P(True claim)+P(False Claim)\n\n=P(C∩S)+P(C∩S′)= P(C \\cap S) + P(C \\cap S')=P(C∩S)+P(C∩S′)  where S′S'S′ means that it did not snow.\n\n=P(C∣S)⋅P(S)+P(C∣S′)∗P(S′)= P(C|S) \\cdot P(S) + P( C | S') * P(S')=P(C∣S)⋅P(S)+P(C∣S′)∗P(S′)\n\n=(1/6⋅1/8)+(5/6⋅7/8)= (1/6 \\cdot 1/8) + (5/6 \\cdot 7/8)=(1/6⋅1/8)+(5/6⋅7/8)\n\nP(S∣C)=P(C∣S)⋅P(S)P(C)=1/6⋅1/8(1/6⋅1/8)+(5/6⋅7/8)=136P(S | C) = \\dfrac{P(C|S) \\cdot P(S)}{P(C)} = \\dfrac{1/6 \\cdot 1/8}{(1/6 \\cdot 1/8) + (5/6 \\cdot 7/8)} = \\dfrac{1}{36}P(S∣C)=P(C)P(C∣S)⋅P(S)​=(1/6⋅1/8)+(5/6⋅7/8)1/6⋅1/8​=361​",
+  "hint": null,
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source_id": 28,
+  "url": "https://brainstellar.com/puzzles/28"
+}

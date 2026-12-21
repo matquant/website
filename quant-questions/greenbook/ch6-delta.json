@@ -1,0 +1,25 @@
+{
+  "slug": "ch6-delta",
+  "name": "Delta",
+  "topic": "Finance",
+  "subtopics": [
+    "The Greeks"
+  ],
+  "difficulty": "Medium",
+  "question": "What is the delta of a European call (non-dividend stock)? Why is it clean even though $N(d_1)$ and $N(d_2)$ both depend on $S$? What's the delta of an at-the-money call?",
+  "solution": "**Result:** $\\Delta = \\dfrac{\\partial c}{\\partial S} = N(d_1)$.\n\n**Why it's clean.** Naively differentiating $c = SN(d_1) - Ke^{-r\\tau}N(d_2)$ you'd worry about the chain-rule terms, since *both* $d_1$ and $d_2$ depend on $S$:\n$$\\frac{\\partial c}{\\partial S} = N(d_1) + S\\,N'(d_1)\\frac{\\partial d_1}{\\partial S} - Ke^{-r\\tau}N'(d_2)\\frac{\\partial d_2}{\\partial S}.$$\nBut a small miracle: $S\\,N'(d_1) = Ke^{-r\\tau}N'(d_2)$ (it follows from the definitions of $d_1, d_2$), and since $\\partial d_1/\\partial S = \\partial d_2/\\partial S$, the **last two terms cancel exactly**, leaving just $N(d_1)$.\n\n**At-the-money.** When $S = K$, $d_1 = \\tfrac{(r + \\sigma^2/2)\\tau}{\\sigma\\sqrt\\tau} > 0$, so $\\Delta = N(d_1) > 0.5$ — a hair above one-half. As $S \\gg K$, $\\Delta \\to 1$ (deep ITM call moves one-for-one with the stock); as $S \\ll K$, $\\Delta \\to 0$.",
+  "key_idea": "Delta = $N(d_1)$, the hedge ratio: how many shares to hold to neutralize a small move. The chain-rule terms cancel via $SN'(d_1)=Ke^{-r\\tau}N'(d_2)$; ATM delta is just over 0.5.",
+  "hint": "Differentiate $c = SN(d_1) - Ke^{-r\\tau}N(d_2)$ carefully — the extra terms from $\\partial N(d_1)/\\partial S$ and $\\partial N(d_2)/\\partial S$ cancel.",
+  "tags": [
+    "Greeks",
+    "delta",
+    "hedging"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

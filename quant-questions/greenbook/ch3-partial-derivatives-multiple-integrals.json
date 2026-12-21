@@ -1,0 +1,25 @@
+{
+  "slug": "ch3-partial-derivatives-multiple-integrals",
+  "name": "Partial Derivatives & Multiple Integrals",
+  "topic": "Calculus & Linear Algebra",
+  "subtopics": [
+    "Partial Derivatives & Multiple Integrals"
+  ],
+  "difficulty": "Hard",
+  "question": "Evaluate the Gaussian integral $\\int_{-\\infty}^{\\infty} e^{-x^2/2}\\,dx$.",
+  "solution": "There's no elementary antiderivative for $e^{-x^2/2}$, so use the classic **square-and-polar** trick. Call the integral $I$ and look at $I^2$ as a double integral over the plane:\n$$I^2 = \\left(\\int_{-\\infty}^{\\infty} e^{-x^2/2}dx\\right)\\left(\\int_{-\\infty}^{\\infty} e^{-y^2/2}dy\\right) = \\iint_{\\mathbb{R}^2} e^{-(x^2+y^2)/2}\\,dx\\,dy.$$\n\nNow switch to **polar coordinates** ($x = r\\cos\\theta$, $y = r\\sin\\theta$, $dx\\,dy = r\\,dr\\,d\\theta$), which makes $x^2 + y^2 = r^2$:\n$$I^2 = \\int_0^{2\\pi}\\int_0^\\infty e^{-r^2/2}\\,r\\,dr\\,d\\theta.$$\nThe inner integral is now elementary (substitute $u = r^2/2$): $\\int_0^\\infty e^{-r^2/2}r\\,dr = 1$. So $I^2 = \\int_0^{2\\pi} 1\\,d\\theta = 2\\pi$, giving\n$$I = \\sqrt{2\\pi}.$$\n\nThis is exactly why the standard normal density carries the $\\frac{1}{\\sqrt{2\\pi}}$ normalizing constant — so it integrates to 1.",
+  "key_idea": "Square the 1-D Gaussian into a 2-D integral, then polar coordinates turn it elementary (the extra $r$ is the key). Result $\\sqrt{2\\pi}$ is the normal's normalizer.",
+  "hint": "Square it to get a double integral, then switch to polar coordinates.",
+  "tags": [
+    "multiple integrals",
+    "polar coordinates",
+    "Gaussian"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

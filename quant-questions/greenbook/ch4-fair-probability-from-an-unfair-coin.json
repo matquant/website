@@ -1,0 +1,24 @@
+{
+  "slug": "ch4-fair-probability-from-an-unfair-coin",
+  "name": "Fair Probability from an Unfair Coin",
+  "topic": "Probability Theory",
+  "subtopics": [
+    "Conditional Probability & Bayes' Formula"
+  ],
+  "difficulty": "Medium",
+  "question": "You have a biased coin with unknown $P(\\text{head}) = p_H$. How do you simulate a fair 50/50 outcome?",
+  "solution": "**The idea:** even a biased coin treats the two *mixed* sequences symmetrically. Toss the coin **twice** and look at the ordered result:\n- $HH$: prob $p_H^2$\n- $TT$: prob $p_T^2$\n- $HT$: prob $p_H p_T$\n- $TH$: prob $p_T p_H$\n\nThe punchline: $P(HT) = P(TH) = p_H p_T$ **exactly**, no matter the bias, because multiplication commutes.\n\nSo the rule is: call **$HT$ = 'heads', $TH$ = 'tails'**, and if you get $HH$ or $TT$, **throw both away and repeat**. The two outcomes you keep are equally likely, giving a perfectly fair 50/50 — this is *von Neumann's* trick.",
+  "key_idea": "Von Neumann's trick: the two mixed outcomes $HT$ and $TH$ are always equiprobable regardless of bias; discard the symmetric ties.",
+  "hint": "Use two tosses and exploit a symmetry between two of the outcomes.",
+  "tags": [
+    "symmetry",
+    "algorithm"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

@@ -1,0 +1,25 @@
+{
+  "slug": "ch6-portfolio-optimization",
+  "name": "Portfolio Optimization",
+  "topic": "Finance",
+  "subtopics": [
+    "Other Finance Questions"
+  ],
+  "difficulty": "Medium",
+  "question": "Two stocks A and B both have expected return 12%; A's return has std 20%, B's 30%, correlation 50%. How do you allocate to minimize the variance of the portfolio, and what's the lesson?",
+  "solution": "Since both stocks have the **same expected return** (12%), every allocation has the same expected return — so 'best' just means **minimum variance**. Put weight $w$ in A and $1-w$ in B:\n$$\\sigma_p^2 = w^2\\sigma_A^2 + (1-w)^2\\sigma_B^2 + 2w(1-w)\\rho\\sigma_A\\sigma_B.$$\nWith $\\sigma_A = 0.2$, $\\sigma_B = 0.3$, $\\rho = 0.5$, take $\\frac{d\\sigma_p^2}{dw} = 0$. The minimum-variance weight is\n$$w^* = \\frac{\\sigma_B^2 - \\rho\\sigma_A\\sigma_B}{\\sigma_A^2 + \\sigma_B^2 - 2\\rho\\sigma_A\\sigma_B} = \\frac{0.09 - 0.03}{0.04 + 0.09 - 0.06} = \\frac{0.06}{0.07} \\approx 86\\%\\text{ in A}.$$\n\n**The lesson (Markowitz):** because the correlation is below 1, the blended portfolio has **lower** volatility than *either* stock alone — diversification is a 'free lunch' in risk. (In matrix form for $N$ assets, you minimize $w^\\top \\Sigma w$ subject to a target return — the mean-variance frontier.)",
+  "key_idea": "With equal expected returns, optimize purely on variance. Correlation < 1 lets a mix beat both stand-alone stocks — the core of Markowitz diversification.",
+  "hint": "Write the portfolio variance as a function of the weight $w$ in A; minimize. Diversification helps because correlation < 1.",
+  "tags": [
+    "Markowitz",
+    "mean-variance",
+    "diversification"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

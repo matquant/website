@@ -1,0 +1,24 @@
+{
+  "slug": "ch4-birthday-problem",
+  "name": "Birthday Problem",
+  "topic": "Probability Theory",
+  "subtopics": [
+    "Combinatorial Analysis"
+  ],
+  "difficulty": "Medium",
+  "question": "How many people are needed in a room so that the probability that **two share a birthday** exceeds $1/2$? (Assume 365 equally likely days.)",
+  "solution": "For $n$ people, the probability **all** birthdays differ is\n$$\\frac{365 \\times 364 \\times \\cdots \\times (365 - n + 1)}{365^n}.$$\nWe want this below $1/2$. Evaluating, $n = 22$ gives ≈ 0.524 (still >½) and $n = 23$ gives ≈ 0.493 (<½). So **23 people** make a shared birthday more likely than not.",
+  "key_idea": "Counting the complementary 'all distinct' event is far easier than the direct event. The surprisingly small answer (23) is the famous birthday paradox.",
+  "hint": "Compute the complement: the probability everyone's birthday is distinct.",
+  "tags": [
+    "counting",
+    "complement"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

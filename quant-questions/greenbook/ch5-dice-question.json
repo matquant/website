@@ -1,0 +1,24 @@
+{
+  "slug": "ch5-dice-question",
+  "name": "Dice Question",
+  "topic": "Stochastic Process & Calculus",
+  "subtopics": [
+    "Markov Chain"
+  ],
+  "difficulty": "Medium",
+  "question": "Two players roll two dice repeatedly. Player A bets a sum of **12** will appear before two consecutive **7s**; player B bets two consecutive 7s come first. What is the probability A wins?",
+  "solution": "**Why this needs a state, not just one probability:** 'two consecutive 7s' means the danger only exists *right after* a 7 was just rolled. So there are really two situations — a fresh roll, and 'the last roll was a 7' — and we condition accordingly. The relevant single-roll odds: $P(\\text{sum}=12)=\\tfrac{1}{36}$, $P(\\text{sum}=7)=\\tfrac{6}{36}$, $P(\\text{neither})=\\tfrac{29}{36}$.\n\nLet $P(A)$ be A's win probability from a fresh roll. Condition on that roll:\n- **12** ($\\tfrac1{36}$): A wins immediately.\n- **neither** ($\\tfrac{29}{36}$): nothing changes, back to a fresh roll → contributes $P(A)$.\n- **7** ($\\tfrac{6}{36}$): now we're 'one 7 in.' Look at the *next* roll: a 12 ($\\tfrac1{36}$) wins for A; a second 7 ($\\tfrac6{36}$) wins for B; anything else returns to a fresh roll worth $P(A)$.\n\nAssemble the equation and solve:\n$$P(A) = \\tfrac{1}{36} + \\tfrac{29}{36}P(A) + \\tfrac{6}{36}\\Big[\\tfrac{1}{36} + \\tfrac{29}{36}P(A)\\Big] \\;\\Rightarrow\\; P(A) = \\frac{7}{13}.$$\n\nSo betting on the **single 12 before the double-7** is the slightly better side ($\\tfrac{7}{13} > \\tfrac12$) — a 12 is rare, but needing *two* 7s in a row is even harder to pull off.",
+  "key_idea": "Consolidate equivalent positions into a few states ('start' vs 'just rolled a 7'); set up a self-referential equation and solve.",
+  "hint": "Condition on the first roll's sum (12, 7, or other). 'Two consecutive 7s' needs a state tracking 'last roll was a 7'.",
+  "tags": [
+    "Markov chain",
+    "conditional probability"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

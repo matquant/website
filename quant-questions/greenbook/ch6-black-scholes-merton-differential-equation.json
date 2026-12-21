@@ -1,0 +1,25 @@
+{
+  "slug": "ch6-black-scholes-merton-differential-equation",
+  "name": "Black-Scholes-Merton Differential Equation",
+  "topic": "Finance",
+  "subtopics": [
+    "Option Pricing"
+  ],
+  "difficulty": "Hard",
+  "question": "Write down the Black-Scholes-Merton PDE and sketch its derivation.",
+  "solution": "**The PDE.** For a derivative $V(S,t)$ on a stock following $dS = \\mu S\\,dt + \\sigma S\\,dW$:\n$$\\frac{\\partial V}{\\partial t} + rS\\frac{\\partial V}{\\partial S} + \\tfrac12 \\sigma^2 S^2 \\frac{\\partial^2 V}{\\partial S^2} = rV.$$\n\n**Derivation in three moves:**\n1. **Itô's lemma** on $V(S,t)$ gives\n$$dV = \\Big(\\tfrac{\\partial V}{\\partial t} + \\mu S\\tfrac{\\partial V}{\\partial S} + \\tfrac12\\sigma^2 S^2\\tfrac{\\partial^2 V}{\\partial S^2}\\Big)dt + \\sigma S\\tfrac{\\partial V}{\\partial S}\\,dW.$$\n2. **Hedge away the randomness.** Form the portfolio $\\Pi = V - \\tfrac{\\partial V}{\\partial S}S$ (long the derivative, short $\\tfrac{\\partial V}{\\partial S}$ shares). The $dW$ terms in $dV$ and in $\\tfrac{\\partial V}{\\partial S}dS$ **exactly cancel**, leaving $d\\Pi$ with no random term — the portfolio is instantaneously **riskless**.\n3. **No-arbitrage.** A riskless portfolio must earn the risk-free rate: $d\\Pi = r\\Pi\\,dt$. Substituting $\\Pi$ and matching terms gives the PDE.\n\nNotice $\\mu$ (the stock's real drift) **vanished** — option prices don't depend on expected return, only on $r$ and $\\sigma$. That's the seed of *risk-neutral pricing*.",
+  "key_idea": "Delta-hedging cancels the Brownian term, making the portfolio riskless; forcing it to earn $r$ gives the PDE. The real-world drift $\\mu$ drops out entirely.",
+  "hint": "Build a portfolio of the derivative hedged by $\\partial V/\\partial S$ shares; the randomness cancels, so the portfolio must earn the risk-free rate.",
+  "tags": [
+    "Black-Scholes",
+    "Ito's lemma",
+    "hedging"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

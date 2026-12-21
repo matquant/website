@@ -1,0 +1,24 @@
+{
+  "slug": "ch2-chocolate-bar-problem",
+  "name": "Chocolate Bar Problem",
+  "topic": "Brain Teasers",
+  "subtopics": [
+    "Math Induction"
+  ],
+  "difficulty": "Easy",
+  "question": "A chocolate bar is an $m \\times n$ grid of squares. Each 'break' splits one rectangular piece into two rectangles along a grid line. What is the minimum number of breaks to reduce the whole bar into $mn$ individual 1×1 squares?",
+  "solution": "**Always $mn - 1$ breaks**, regardless of order. Each break increases the number of pieces by exactly **1**. You start with 1 piece and must reach $mn$ pieces, so you need exactly $mn - 1$ breaks. (Provable by induction, but the invariant makes it immediate.)\n\nFor a 6×8 bar: $48 - 1 = 47$ breaks.",
+  "key_idea": "Invariant: 'pieces' goes up by 1 per break, so the count of breaks is fixed at (final pieces − 1) no matter the strategy.",
+  "hint": "Count how the number of pieces changes with each break.",
+  "tags": [
+    "induction",
+    "invariant"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

@@ -1,0 +1,24 @@
+{
+  "slug": "ch7-maximum-contiguous-subarray",
+  "name": "Maximum Contiguous Subarray",
+  "topic": "Algorithms & Numerical Methods",
+  "subtopics": [
+    "Algorithms"
+  ],
+  "difficulty": "Medium",
+  "question": "Given an array of (possibly negative) numbers, find the contiguous subarray with the largest sum.",
+  "solution": "**Kadane's algorithm**, a one-pass DP. Track `cur` = the largest subarray sum *ending at the current element*. At each element you either **extend** the previous run or **start fresh** at this element — whichever is larger:\n```\ncur = best = a[0];\nfor (i = 1; i < n; ++i) {\n    cur = max(a[i], cur + a[i]);   // extend, or restart here\n    best = max(best, cur);\n}\nreturn best;\n```\nThe insight: if the running sum ever goes negative, it can only *hurt* what follows, so you drop it and restart. This is **$O(n)$** time, $O(1)$ space — far better than the $O(n^2)$ brute force over all subarrays.",
+  "key_idea": "Kadane: maintain the best sum ending here; restart whenever the running sum turns negative. One $O(n)$ pass, because a negative prefix can never help the future.",
+  "hint": "Scan once, tracking the best sum that *ends at* the current position.",
+  "tags": [
+    "dynamic programming",
+    "one pass"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

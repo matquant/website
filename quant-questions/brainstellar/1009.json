@@ -1,0 +1,17 @@
+{
+  "slug": "puzzle-1009",
+  "name": "Clan Size",
+  "topic": "Probability",
+  "subtopics": [],
+  "difficulty": "Deadly",
+  "question": "The people in a country are partitioned into clans.  In order to estimate the average size of a clan, a survey is conducted where 1000 randomly selected people are asked to state the size of the clan to which they belong.  How does one compute an estimate average clan size from the data collected?\n\nHint",
+  "solution": "Solution\n\nThis is more of a puzzle-to-ponder rather than a puzzle to learn. In my opinion, best estimator for average is sum( n )/ sum( #n/n), where #n is the number of people with clan size as 'n', and this sum is over all the values of 'n' we receive.",
+  "hint": null,
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source_id": 1009,
+  "url": "https://brainstellar.com/puzzles/1009"
+}

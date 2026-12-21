@@ -1,0 +1,25 @@
+{
+  "slug": "ch2-quant-salary",
+  "name": "Quant Salary",
+  "topic": "Brain Teasers",
+  "subtopics": [
+    "Thinking Out of the Box"
+  ],
+  "difficulty": "Easy",
+  "question": "Eight quants want to compute their **average** salary without anyone revealing their own salary to the others. How?",
+  "solution": "The first quant picks a large **random number R** (secret), adds his salary, and passes the sum to the second quant. Each subsequent quant adds their own salary and passes it on. After the eighth quant adds their salary, the total comes back to the first quant, who **subtracts R** and divides by 8 to get the average — and announces it.\n\nNo one sees any individual salary: every number passed is masked by R (and others' salaries) until the very end. This is a real, used technique for **secure aggregation** (e.g., sharing anonymized fund-position data).",
+  "key_idea": "Additive masking with a secret offset that only the originator can remove — a simple secure multi-party computation protocol.",
+  "hint": "Pass a running total around the circle, but mask the very first number.",
+  "tags": [
+    "protocol",
+    "privacy",
+    "lateral"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

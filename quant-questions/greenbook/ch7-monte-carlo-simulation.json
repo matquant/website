@@ -1,0 +1,24 @@
+{
+  "slug": "ch7-monte-carlo-simulation",
+  "name": "Monte Carlo Simulation",
+  "topic": "Algorithms & Numerical Methods",
+  "subtopics": [
+    "Numerical Methods"
+  ],
+  "difficulty": "Medium",
+  "question": "How do you price a European option by Monte Carlo? And how do you generate $N(\\mu,\\sigma^2)$ samples if you only have a uniform $[0,1]$ generator?",
+  "solution": "**Pricing.** The option price is the discounted **expected** payoff under the risk-neutral measure, so estimate it by averaging over many simulated paths. Simulate $M$ terminal stock prices $S_{T,k}$ (from the risk-neutral GBM, using normal shocks), then\n$$C \\approx e^{-r(T-t)}\\,\\frac{1}{M}\\sum_{k=1}^{M} \\max(S_{T,k} - K,\\,0).$$\nThe error shrinks like $1/\\sqrt{M}$ — slow, but it scales to high dimensions where PDE grids can't.\n\n**Generating normals from uniforms — two standard routes:**\n1. **Inverse transform:** if $U \\sim \\text{Unif}[0,1]$, then $X = F^{-1}(U)$ has CDF $F$. For the normal there's no closed-form $\\Phi^{-1}$, so you use a numerical approximation.\n2. **Box–Muller:** from two independent uniforms $U_1, U_2$, $\\;Z_1 = \\sqrt{-2\\ln U_1}\\cos(2\\pi U_2)$ and $Z_2 = \\sqrt{-2\\ln U_1}\\sin(2\\pi U_2)$ are two independent $N(0,1)$ samples.\n\nFinally scale: $X = \\mu + \\sigma Z$ gives $N(\\mu,\\sigma^2)$.",
+  "key_idea": "Monte Carlo = average discounted simulated payoffs (error $\\sim 1/\\sqrt M$). Build normals from uniforms via inverse-CDF or Box–Muller, then shift/scale by $\\mu,\\sigma$.",
+  "hint": "Average discounted payoffs over many simulated terminal prices. For normals, transform uniforms (inverse-CDF or Box–Muller).",
+  "tags": [
+    "Monte Carlo",
+    "random number generation"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

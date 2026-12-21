@@ -1,0 +1,17 @@
+{
+  "slug": "puzzle-130",
+  "name": "Square Infection",
+  "topic": "Discrete",
+  "subtopics": [],
+  "difficulty": "Medium",
+  "question": "An infection spreads among the squares of an nXn checkerboard in the following manner. If a square has two or more infected neighbors, it becomes infected itself. (Each square has 4 neighbors only!). Prove that you cannot infect the whole board if you begin with fewer than n infected squares.\n\nHint\n\nInvariance",
+  "solution": "Solution\n\nPerimeter of infected area can't increase. It stays constant or decreases. Initially maximum perimeter is 4 * k if k blocks are infected. But to infect all blocks, the perimeter must increase to 4 * n, k<nk<nk<n. This is not possible",
+  "hint": null,
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source_id": 130,
+  "url": "https://brainstellar.com/puzzles/130"
+}

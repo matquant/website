@@ -1,0 +1,24 @@
+{
+  "slug": "ch3-nonhomogeneous-linear-equations",
+  "name": "Nonhomogeneous Linear Equations",
+  "topic": "Calculus & Linear Algebra",
+  "subtopics": [
+    "Ordinary Differential Equations"
+  ],
+  "difficulty": "Medium",
+  "question": "Solve a nonhomogeneous linear ODE, e.g. $y'' - 3y' + 2y = x$.",
+  "solution": "**The structure:** for $ay'' + by' + cy = R(x)$, the general solution is\n$$y = \\underbrace{y_h}_{\\text{homogeneous (RHS}=0)} + \\underbrace{y_p}_{\\text{one particular solution}}.$$\nYou already know how to get $y_h$ (characteristic equation); you just need *any single* $y_p$ that matches the right side.\n\n**Example $y'' - 3y' + 2y = x$:** from the previous problem, $y_h = c_1 e^x + c_2 e^{2x}$. For $y_p$, guess a form matching the RHS — since $R(x)=x$ is a degree-1 polynomial, try $y_p = mx + n$. Then $y_p'' = 0$, $y_p' = m$, so $0 - 3m + 2(mx+n) = x$. Matching coefficients: $2m = 1 \\Rightarrow m = \\tfrac12$, and $-3m + 2n = 0 \\Rightarrow n = \\tfrac34$. So\n$$y = c_1 e^x + c_2 e^{2x} + \\tfrac12 x + \\tfrac34.$$\n\n('Guess the form of the RHS' is the method of undetermined coefficients: polynomial → polynomial, $e^{kx}$ → $Ae^{kx}$, $\\sin/\\cos$ → combination of both.)",
+  "key_idea": "General = homogeneous + particular. Find $y_p$ by guessing a form matching the right-hand side (undetermined coefficients), then add the homogeneous solution.",
+  "hint": "General solution = homogeneous solution + any one particular solution.",
+  "tags": [
+    "ODE",
+    "particular solution"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

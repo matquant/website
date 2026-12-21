@@ -1,0 +1,23 @@
+{
+  "slug": "ch7-power-of-2",
+  "name": "Power of 2?",
+  "topic": "Algorithms & Numerical Methods",
+  "subtopics": [
+    "The Power of Two"
+  ],
+  "difficulty": "Easy",
+  "question": "Determine whether a positive integer $x$ is a power of 2, in one operation.",
+  "solution": "A power of 2 in binary has **exactly one bit set** (e.g. $8 = 1000_2$). Subtracting 1 flips that bit off and turns all the lower bits on ($8-1 = 0111_2$). So $x$ and $x-1$ share **no** set bits, and\n$$x \\,\\&\\, (x-1) = 0 \\iff x \\text{ is a power of 2}.$$\n```\nbool isPowerOfTwo(x) { return x > 0 && (x & (x-1)) == 0; }\n```\nOne bitwise-AND does it. (For any other number, $x$ has $\\ge 2$ set bits and at least one survives the AND.)",
+  "key_idea": "$x \\,\\&\\, (x-1)$ clears the lowest set bit; the result is 0 only when $x$ had a single bit — i.e. a power of 2.",
+  "hint": "A power of 2 has exactly one bit set. What does subtracting 1 do to that bit pattern?",
+  "tags": [
+    "bit manipulation"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

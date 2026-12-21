@@ -1,0 +1,24 @@
+{
+  "slug": "ch4-basketball-scores",
+  "name": "Basketball Scores",
+  "topic": "Probability Theory",
+  "subtopics": [
+    "Conditional Probability & Bayes' Formula"
+  ],
+  "difficulty": "Hard",
+  "question": "A player takes 100 free throws. The 1st shot scores 1 point, 1st miss scores 0; thereafter the probability of a make equals the fraction of shots made so far. After the first 2 shots (one make, one miss), what is the probability the player ends with exactly 50 makes in 100 shots?",
+  "solution": "**Guess via small cases, then prove.** Let $P_{n,k}$ = probability of exactly $k$ makes after $n$ shots, starting from the given state (after 2 shots: 1 make, 1 miss). After shot 3, the make-probability is $\\tfrac{1}{2}$ (one make out of two so far), so $P_{3,1} = P_{3,2} = \\tfrac12$ — both equally likely.\n\nThat hints at a beautiful pattern: **the number of makes is uniformly distributed.**\n$$P_{n,k} = \\frac{1}{n-1}, \\qquad k = 1, 2, \\dots, n-1.$$\n\n**Why it holds (induction).** Suppose it's true at step $n$. To have $k$ makes after shot $n{+}1$, either you had $k{-}1$ makes and then *made* shot $n{+}1$ (probability $\\tfrac{k-1}{n}$), or you had $k$ makes and *missed* (probability $\\tfrac{n-k}{n}$). By the law of total probability:\n$$P_{n+1,k} = \\frac{1}{n-1}\\cdot\\frac{k-1}{n} + \\frac{1}{n-1}\\cdot\\frac{n-k}{n} = \\frac{1}{n-1}\\cdot\\frac{n-1}{n} = \\frac{1}{n}.$$\nUniform again — the self-reinforcing 'make rate = current fraction' is exactly what keeps every outcome equally likely (a Pólya-urn effect).\n\nFor $n = 100$: every make-count from 1 to 99 has probability $\\tfrac{1}{99}$, so\n$$P_{100,50} = \\frac{1}{99}.$$",
+  "key_idea": "A Pólya-urn-like reinforcement makes every possible make-count equally likely — the answer is uniform $\\frac{1}{n-1}$.",
+  "hint": "Let $P_{n,k}$ = prob of $k$ makes in $n$ shots. Compute small cases — the make-count is uniformly distributed.",
+  "tags": [
+    "induction",
+    "law of total probability"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

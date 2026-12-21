@@ -1,0 +1,24 @@
+{
+  "slug": "ch2-infinite-sequence",
+  "name": "Infinite Sequence",
+  "topic": "Brain Teasers",
+  "subtopics": [
+    "Logic Reasoning"
+  ],
+  "difficulty": "Medium",
+  "question": "If $x^{x^{x^{x^{\\cdots}}}} = 2$ (an infinite power tower), what is $x$?",
+  "solution": "**The trick:** an infinite tower contains a copy of *itself*. Look at the exponent sitting on the bottom $x$ — it's $x^{x^{x^{\\cdots}}}$, which is the **same** infinite tower again. And we're told the whole tower equals 2, so that exponent equals 2 too.\n\nSo the giant expression collapses to one line:\n$$x^{\\big(x^{x^{\\cdots}}\\big)} = x^{2} = 2.$$\n\nSolve $x^2 = 2$: $x = \\sqrt{2} \\approx 1.414$.\n\n*(Sanity note: this self-substitution only works because the tower converges, which it does for bases up to $e^{1/e}\\approx 1.44$ — and $\\sqrt2$ is safely under that.)*",
+  "key_idea": "Self-similarity: an infinite recursive structure contains a copy of itself, so you can substitute the known value back in and collapse it to a simple equation.",
+  "hint": "The exponent tower above the base is itself the same infinite tower.",
+  "tags": [
+    "algebra",
+    "limits"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

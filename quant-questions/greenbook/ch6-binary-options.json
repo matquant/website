@@ -1,0 +1,25 @@
+{
+  "slug": "ch6-binary-options",
+  "name": "Binary Options",
+  "topic": "Finance",
+  "subtopics": [
+    "Option Portfolios & Exotic Options"
+  ],
+  "difficulty": "Hard",
+  "question": "Price a cash-or-nothing (digital) European call on a non-dividend stock (GBM), and explain why it's so hard to hedge near maturity.",
+  "solution": "**Pricing.** A cash-or-nothing call pays exactly **\\$1 if $S_T > K$** and \\$0 otherwise. Its value is the discounted *probability* of that event under the risk-neutral measure — and we already know that probability is $N(d_2)$ (the same $d_2$ from Black-Scholes). So\n$$c_{\\text{binary}} = e^{-r\\tau}N(d_2).$$\n\n**Why it's a hedging nightmare near maturity.** Its delta is\n$$\\Delta = \\frac{\\partial c_{\\text{binary}}}{\\partial S} = e^{-r\\tau}N'(d_2)\\frac{1}{S\\sigma\\sqrt\\tau}.$$\nAs $\\tau \\to 0$ with $S$ near $K$, that $\\frac{1}{\\sqrt\\tau}$ blows up — **gamma explodes**. The payoff is a *cliff* at $K$: a penny of stock movement flips the payout between \\$0 and \\$1, so the delta hedge would need to swing between huge long and short share positions almost instantly. In practice this is un-hedgeable with the stock alone; traders instead **approximate the digital with a tight bull spread** (long a call at $K - \\varepsilon$, short at $K + \\varepsilon$, scaled by $\\frac{1}{2\\varepsilon}$), turning the cliff into a steep-but-finite ramp.",
+  "key_idea": "Binary call = $e^{-r\\tau}N(d_2)$ (discounted prob of finishing ITM). The payoff cliff at $K$ makes gamma explode near expiry, so it's hedged with a narrow bull spread, not the stock.",
+  "hint": "A cash-or-nothing call pays \\$1 if $S_T > K$. Its price is the discounted risk-neutral probability of finishing in the money.",
+  "tags": [
+    "exotic options",
+    "binary",
+    "hedging"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

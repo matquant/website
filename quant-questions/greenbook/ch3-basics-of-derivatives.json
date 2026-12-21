@@ -1,0 +1,24 @@
+{
+  "slug": "ch3-basics-of-derivatives",
+  "name": "Basics of Derivatives",
+  "topic": "Calculus & Linear Algebra",
+  "subtopics": [
+    "Limits and Derivatives"
+  ],
+  "difficulty": "Medium",
+  "question": "What is the derivative of $y = x^{x}$ (and more generally $y = x^{x^{x}}$)?",
+  "solution": "**The trick — logarithmic differentiation.** When the variable appears in *both* the base and the exponent, neither the power rule nor the exponential rule applies directly. Take $\\ln$ of both sides to turn the exponent into a product:\n$$y = x^x \\;\\Rightarrow\\; \\ln y = x\\ln x.$$\nDifferentiate both sides (chain rule on the left, product rule on the right):\n$$\\frac{1}{y}\\frac{dy}{dx} = \\ln x + x\\cdot\\frac1x = \\ln x + 1.$$\nSo\n$$\\frac{dy}{dx} = y(\\ln x + 1) = x^x(\\ln x + 1).$$\n\n**For the tower $y = x^{x^x}$:** same idea, $\\ln y = x^x \\ln x$. Differentiate the right side (it now needs the $x^x$ derivative we just found):\n$$\\frac1y\\frac{dy}{dx} = x^x(\\ln x + 1)\\ln x + x^x\\cdot\\frac1x \\;\\Rightarrow\\; \\frac{dy}{dx} = x^{x^x}\\Big(x^x(\\ln x+1)\\ln x + x^{x-1}\\Big).$$",
+  "key_idea": "Logarithmic differentiation: take $\\ln$ to drop the exponent into a product, then differentiate implicitly. Essential whenever the variable is in both base and exponent.",
+  "hint": "When both the base and the exponent contain $x$, take logs of both sides first.",
+  "tags": [
+    "derivatives",
+    "logarithmic differentiation"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

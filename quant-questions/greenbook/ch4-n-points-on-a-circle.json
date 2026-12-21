@@ -1,0 +1,24 @@
+{
+  "slug": "ch4-n-points-on-a-circle",
+  "name": "N Points on a Circle",
+  "topic": "Probability Theory",
+  "subtopics": [
+    "Basic Probability & Set Operations"
+  ],
+  "difficulty": "Hard",
+  "question": "$N$ points are drawn uniformly at random on the circumference of a circle. What is the probability that all $N$ points lie within some **semicircle**?",
+  "solution": "**The reframing:** \"all points fit in *some* semicircle\" is vague — there are infinitely many semicircles. Pin it down: if they all fit in one, there's a unique **leading** point — the one such that all the others lie in the half-circle *clockwise* from it.\n\nLabel the points $1,\\dots,N$ and define $E_i$ = \"point $i$ is that leading point\", i.e. the other $N-1$ points all fall in the semicircle starting at $i$ and going clockwise.\n\n**Probability of one $E_i$:** fix point $i$; each of the other $N-1$ points independently has a $\\tfrac12$ chance of landing in that specific semicircle, so\n$$P(E_i) = \\left(\\tfrac12\\right)^{N-1}.$$\n\n**Why we can just add them:** the $E_i$ are **mutually exclusive** — there can be only *one* leading point, so no two $E_i$ happen together. That means no messy overlap corrections:\n$$P(\\text{all in a semicircle}) = \\sum_{i=1}^{N} P(E_i) = N \\cdot \\frac{1}{2^{N-1}} = \\frac{N}{2^{N-1}}.$$\n\n*(Same logic for an arc that's a fraction $x \\le \\tfrac12$ of the circle gives $N x^{N-1}$.)*",
+  "key_idea": "Define one event per 'leading' point; mutual exclusivity lets you simply add probabilities instead of using inclusion–exclusion.",
+  "hint": "Consider the event that, starting from point $n$ and going clockwise, all other points fall in the clockwise semicircle. Are these events (over the starting point) mutually exclusive?",
+  "tags": [
+    "geometry",
+    "mutually exclusive events"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

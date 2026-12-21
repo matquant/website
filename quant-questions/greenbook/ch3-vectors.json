@@ -1,0 +1,24 @@
+{
+  "slug": "ch3-vectors",
+  "name": "Vectors",
+  "topic": "Calculus & Linear Algebra",
+  "subtopics": [
+    "Linear Algebra"
+  ],
+  "difficulty": "Easy",
+  "question": "What does the dot product measure, and when are two vectors orthogonal? What is the geometric meaning of $a\\cdot b$?",
+  "solution": "The **dot product** of $a, b \\in \\mathbb{R}^n$ is $a\\cdot b = \\sum_i a_i b_i$, and geometrically\n$$a\\cdot b = |a|\\,|b|\\cos\\theta,$$\nwhere $\\theta$ is the angle between them. So it measures **how much two vectors point the same way** — it's $|b|$ times the (signed) length of $a$'s projection onto $b$.\n\nConsequences worth knowing:\n- **Orthogonal** (perpendicular) ⇔ $a\\cdot b = 0$ (since $\\cos 90° = 0$).\n- $a\\cdot a = |a|^2$, so the dot product gives length.\n- $\\cos\\theta = \\frac{a\\cdot b}{|a||b|}$ is the **cosine similarity** — and for mean-zero data vectors it's exactly the **correlation coefficient**, which is why linear algebra and statistics are so intertwined in quant work.",
+  "key_idea": "$a\\cdot b = |a||b|\\cos\\theta$ measures alignment/projection; zero means orthogonal. For centered data it *is* correlation — the bridge between geometry and statistics.",
+  "hint": "$a\\cdot b = |a||b|\\cos\\theta$. Think about projection and the angle between vectors.",
+  "tags": [
+    "vectors",
+    "dot product"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

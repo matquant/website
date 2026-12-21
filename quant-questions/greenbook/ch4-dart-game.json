@@ -1,0 +1,25 @@
+{
+  "slug": "ch4-dart-game",
+  "name": "Dart Game",
+  "topic": "Probability Theory",
+  "subtopics": [
+    "Conditional Probability & Bayes' Formula"
+  ],
+  "difficulty": "Medium",
+  "question": "Jason throws darts aiming at the center; skill is constant. The 2nd dart lands farther from center than the 1st. What is the probability the 3rd dart is farther from center than the **1st**? (General: $n$ darts.)",
+  "solution": "Because skill is constant, the dart distances are i.i.d. — so **all orderings of them are equally likely**, and we can answer with pure symmetry, no integrals.\n\nThe condition '2nd farther than 1st' is just telling us the 1st throw is the best (closest) so far. The general question becomes: given the 1st of $n$ throws is the best of those $n$, what's the chance the next throw is **also** farther than the 1st (i.e. doesn't become the new closest)?\n\nKey symmetry fact: among $n+1$ i.i.d. throws, each is equally likely to be the closest, so the $(n{+}1)$-th being the closest has probability $\\tfrac{1}{n+1}$ — and this is **independent** of how the first $n$ were ordered. Therefore the next throw is *not* the new best (so it's farther than the 1st) with probability\n$$1 - \\frac{1}{n+1} = \\frac{n}{n+1}.$$\n\nFor the 3-dart question, $n = 2$, giving $\\dfrac{2}{3}$.",
+  "key_idea": "Among i.i.d. values, 'the newest one is the maximum' has probability $1/(n+1)$ and is independent of the earlier ordering — a recurring symmetry trick.",
+  "hint": "Rank the throws by distance. Is 'the last throw is the best' independent of the order of the earlier throws?",
+  "tags": [
+    "symmetry",
+    "order",
+    "independence"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

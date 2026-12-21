@@ -1,0 +1,24 @@
+{
+  "slug": "ch3-l-hospital-s-rule",
+  "name": "L'Hospital's Rule",
+  "topic": "Calculus & Linear Algebra",
+  "subtopics": [
+    "Limits and Derivatives"
+  ],
+  "difficulty": "Medium",
+  "question": "How do you evaluate indeterminate limits like $\\frac{0}{0}$ or $\\frac{\\infty}{\\infty}$? Evaluate $\\lim_{x\\to 0}\\frac{\\sin x}{x}$ and $\\lim_{x\\to\\infty} x^{1/x}$.",
+  "solution": "**L'Hospital's rule:** if $\\lim \\frac{f}{g}$ is of the form $\\frac00$ or $\\frac{\\infty}{\\infty}$, then $\\lim\\frac{f}{g} = \\lim\\frac{f'}{g'}$ (when the latter exists) — differentiate numerator and denominator *separately* (not the quotient rule).\n\n**Example 1:** $\\lim_{x\\to0}\\frac{\\sin x}{x}$ is $\\frac00$. Differentiate top and bottom: $\\lim_{x\\to0}\\frac{\\cos x}{1} = 1$.\n\n**Example 2:** $\\lim_{x\\to\\infty} x^{1/x}$ is the indeterminate form $\\infty^0$. Take logs first: let $L = \\lim \\tfrac{\\ln x}{x}$, which is $\\frac{\\infty}{\\infty}$. L'Hospital gives $\\lim \\frac{1/x}{1} = 0$. Since $\\ln(\\text{answer}) = 0$, the limit is $e^0 = 1$.\n\n**Caution:** only apply it to genuine $\\frac00$ / $\\frac{\\infty}{\\infty}$ forms; for $0\\cdot\\infty$, $\\infty-\\infty$, or $1^\\infty$, first algebraically rearrange (or take logs) into a quotient.",
+  "key_idea": "For $0/0$ or $\\infty/\\infty$, differentiate top and bottom. For exponent indeterminates ($\\infty^0$, $1^\\infty$), take logs to convert to a quotient first.",
+  "hint": "L'Hospital: for $0/0$ or $\\infty/\\infty$, differentiate top and bottom separately. For exponent forms, take logs first.",
+  "tags": [
+    "limits",
+    "L'Hospital"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

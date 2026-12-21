@@ -1,0 +1,24 @@
+{
+  "slug": "ch5-dice-game-wald-s-equality",
+  "name": "Dice Game (Wald's Equality)",
+  "topic": "Stochastic Process & Calculus",
+  "subtopics": [
+    "Martingale & Random Walk"
+  ],
+  "difficulty": "Medium",
+  "question": "You roll a die and are paid the face value; if you roll 4, 5, or 6 you may roll again (keeping winnings); you stop on 1, 2, or 3. What is the expected total payoff? (Solve via stopping rules.)",
+  "solution": "Each roll has expected value $E[X] = 3.5$. The game stops on $\\{1,2,3\\}$, probability $1/2$ each roll, so the number of rolls $N$ is geometric with $E[N] = 1/p = 2$. By **Wald's equality**:\n$$E[\\text{payoff}] = E[X]\\,E[N] = 3.5 \\times 2 = 7.$$",
+  "key_idea": "Wald's equality cleanly multiplies the per-roll mean by the expected number of rolls — no recursion needed.",
+  "hint": "The number of rolls $N$ is geometric with stopping probability 1/2; apply Wald's equality.",
+  "tags": [
+    "Wald's equality",
+    "stopping time"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

@@ -1,0 +1,25 @@
+{
+  "slug": "ch4-connecting-noodles",
+  "name": "Connecting Noodles",
+  "topic": "Probability Theory",
+  "subtopics": [
+    "Expected Value, Variance & Covariance"
+  ],
+  "difficulty": "Medium",
+  "question": "A bowl has 100 noodles. Blindfolded, you repeatedly grab two loose ends at random and tie them together until no loose ends remain. What is the expected number of **loops** formed?",
+  "solution": "**Set up a recursion on the number of noodles.** With $n$ noodles there are $2n$ loose ends. Grab one end (any of them) and tie it to a *random* second end. There are $2n - 1$ other ends to tie to, and exactly **one** of them is the *other end of the same noodle* — tying those two closes a **loop**.\n\nSo each tie forms a new loop with probability $\\tfrac{1}{2n-1}$, and afterward you're left with $n-1$ noodles' worth of free ends. By linearity of expectation:\n$$E[f(n)] = \\frac{1}{2n-1} + E[f(n-1)], \\qquad E[f(1)] = 1.$$\n\nUnrolling the recursion gives a sum of odd reciprocals:\n$$E[f(n)] = 1 + \\frac{1}{3} + \\frac{1}{5} + \\cdots + \\frac{1}{2n-1}.$$\n\nFor 100 noodles, $E[f(100)] = \\sum_{k=1}^{100}\\frac{1}{2k-1} \\approx 3.28$ loops. (It grows like $\\tfrac12\\ln n$ — very slowly, so even 100 noodles average only ~3 loops.)",
+  "key_idea": "Each tie closes a loop with probability $\\frac{1}{2n-1}$; linearity of expectation turns the process into a harmonic-like sum.",
+  "hint": "Start with 1 noodle, then 2. Each tie either joins two noodles or closes a loop.",
+  "tags": [
+    "expectation",
+    "recursion",
+    "induction"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

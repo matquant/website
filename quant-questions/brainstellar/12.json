@@ -1,0 +1,17 @@
+{
+  "slug": "puzzle-12",
+  "name": "Antipodal points",
+  "topic": "Discrete",
+  "subtopics": [],
+  "difficulty": "Easy",
+  "question": "Prove that there are two opposite points on the Earth's surface that have the same temperature.\n\nAssume that the temperature varies continuously over the surface.\n\nHint\n\nConsider the difference in temperature between two opposite points.",
+  "solution": "Solution\n\nThe motivation is that the temperature is a continuous function, and cannot keep increasing as we go around a circle.\n\nConsider any great circle, like the Equator.\n\nSuppose t(θ)t(\\theta)t(θ) is the temperature at the point θ\\thetaθ.\n\nDefine f(θ)=t(θ)−t(θ+π)f(\\theta) = t(\\theta)-t(\\theta+\\pi)f(θ)=t(θ)−t(θ+π)\n\nNote that f(0)=t(0)−t(π)f(0)=t(0)-t(\\pi)f(0)=t(0)−t(π)\n\nf(π)=t(π)−t(2π)=t(π)−t(0)=−f(0)f(\\pi)=t(\\pi)-t(2 \\pi) = t(\\pi)-t(0) = -f(0)f(π)=t(π)−t(2π)=t(π)−t(0)=−f(0)\n\nEither both f(0)f(0)f(0) and f(π)f(\\pi)f(π) are 000 or one of them is positive and the other is negative.\n\nUsing Mean Value Theorem, f(θ)f(\\theta)f(θ) must be zero for some point between 000 and π\\piπ.\n\nThus, there will always be a pair of two opposite points at the same temperature.\n\nTrivia\n\nThere are an uncountably infinite number of such pairs. Consider two random opposite points, such that their temperature is not the same. Let us call these two points \"poles\". We can create an uncountably infinite number of distinct circles passing through these two poles, by slightly rotating on an axis passing through the poles. Each circle will give a unique pair of antipodal points, that will not coincide with the poles.\n\nBorsuk-Ulam Theorem states that every continuous function from an n-sphere into Euclidean n-space maps some pair of antipodal points to the same point. Here, two points on a sphere are called antipodal if they are in exactly opposite directions from the sphere's center.\n\nAt n=1n=1n=1, there exist two opposite points on the circle where the temperature is the same.\n\nAt n=2n=2n=2, at any moment, there is always a pair of antipodal points on the Earth's surface with equal temperatures and equal barometric pressures.\n\nThe proof is easy for n=1n=1n=1 using MVT as shown above.\n\nA video explanation by singingbanana is here. An alternate version of this puzzle is the Mountain Man",
+  "hint": null,
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source_id": 12,
+  "url": "https://brainstellar.com/puzzles/12"
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "puzzle-108",
+  "name": "Guess the Toss",
+  "topic": "Probability",
+  "subtopics": [],
+  "difficulty": "Medium",
+  "question": "A and B are in a team called AB, playing against C. If AB team wins they win Rs 3, nothing otherwise.\n\nThe Game: A and B are placed in 2 separate rooms far away. A will toss a coin and B will also toss a coin; A will have to guess the outcome of B's toss and B will guess A's. If both guesses are right, team AB wins Rs 3, nothing otherwise.\nShould they play the game, by paying Rs 1 at the start?\n\nHint\n\nThe winning probability is not 1/4. They can make a strategy before the game.",
+  "solution": "1/2\n\nSolution\n\nLet's list down all the possibilities.\n\nA\nB\n\nH\nH\n\nH\nT\n\nT\nH\n\nT\nT\n\nObserve that 222 out of 444 times, their coins have the same face, i.e. either both heads or both tails.\n\nThey can speak their own coin's face as their guess. They win the game with a probability of 1/21/21/2.\n\nThe pay-off will be positive (1/2⋅3−1=0.51/2 \\cdot 3 - 1 = 0.51/2⋅3−1=0.5), and hence they should play this game.",
+  "hint": null,
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source_id": 108,
+  "url": "https://brainstellar.com/puzzles/108"
+}

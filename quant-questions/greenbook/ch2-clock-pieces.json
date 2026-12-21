@@ -1,0 +1,24 @@
+{
+  "slug": "ch2-clock-pieces",
+  "name": "Clock Pieces",
+  "topic": "Brain Teasers",
+  "subtopics": [
+    "Series Summation"
+  ],
+  "difficulty": "Easy",
+  "question": "A clock face (numbered 1–12) falls and breaks into three pieces such that the numbers on each piece add up to the **same** sum. What numbers are on each piece?",
+  "solution": "Total of 1..12 is $\\tfrac{12 \\cdot 13}{2} = 78$, so each piece must sum to $78/3 = 26$.\n\nMany people get stuck assuming each piece is a **contiguous** run of numbers. Drop that assumption (a real break can give irregular pieces) and a valid split appears:\n\n- **{5, 6, 7, 8}** = 26\n- **{1, 2, 11, 12}** = 26\n- **{3, 4, 9, 10}** = 26\n\n(The 'aha' is realizing the pieces needn't each be a single arc.)",
+  "key_idea": "Compute the total with Gauss's formula and divide by 3. The real trick is dropping the unstated assumption that each piece must be a contiguous arc.",
+  "hint": "Find the total, divide by 3 — then don't assume each piece is a neat contiguous arc.",
+  "tags": [
+    "series",
+    "sum"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

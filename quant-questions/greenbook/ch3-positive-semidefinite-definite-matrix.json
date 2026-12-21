@@ -1,0 +1,24 @@
+{
+  "slug": "ch3-positive-semidefinite-definite-matrix",
+  "name": "Positive Semidefinite/Definite Matrix",
+  "topic": "Calculus & Linear Algebra",
+  "subtopics": [
+    "Linear Algebra"
+  ],
+  "difficulty": "Hard",
+  "question": "What does it mean for a symmetric matrix to be positive (semi)definite, and why does it matter for covariance matrices?",
+  "solution": "A symmetric matrix $A$ is **positive definite** if $x^\\top A x > 0$ for every nonzero vector $x$ (and **positive semidefinite**, PSD, if $\\ge 0$). Equivalent characterizations worth knowing:\n- all **eigenvalues are positive** (PSD: $\\ge 0$);\n- all **leading principal minors** are positive (Sylvester's criterion);\n- it has a **Cholesky factorization** $A = LL^\\top$.\n\n**Why it matters for covariance.** Any valid covariance matrix $\\Sigma$ **must** be PSD, because for any portfolio weights $w$, the variance $w^\\top\\Sigma w = \\text{Var}(w^\\top X) \\ge 0$ — variance can't be negative. So PSD-ness is the consistency condition for a covariance matrix. This shows up constantly: an estimated correlation matrix that *isn't* PSD (e.g. from mismatched data windows) will break Cholesky-based Monte Carlo and mean-variance optimization, and must be 'repaired' back to PSD.",
+  "key_idea": "Positive (semi)definite ⇔ $x^\\top A x > 0$ ($\\ge 0$) ⇔ eigenvalues positive (non-negative). Every covariance matrix must be PSD because variances $w^\\top\\Sigma w$ can't be negative.",
+  "hint": "Positive definite ⇔ $x^\\top A x > 0$ for all nonzero $x$ ⇔ all eigenvalues positive.",
+  "tags": [
+    "linear algebra",
+    "covariance"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

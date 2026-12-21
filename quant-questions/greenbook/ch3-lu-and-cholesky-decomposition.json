@@ -1,0 +1,25 @@
+{
+  "slug": "ch3-lu-and-cholesky-decomposition",
+  "name": "LU and Cholesky Decomposition",
+  "topic": "Calculus & Linear Algebra",
+  "subtopics": [
+    "Linear Algebra"
+  ],
+  "difficulty": "Hard",
+  "question": "What are the LU and Cholesky decompositions, and what are they used for?",
+  "solution": "**LU decomposition:** factor a square matrix $A = LU$ into a **lower**-triangular $L$ and an **upper**-triangular $U$. It's just **Gaussian elimination** recorded as matrices ($U$ is the row-echelon result; $L$ stores the elimination multipliers). Once you have it, solving $Ax = b$ becomes two fast triangular solves ($Ly = b$, then $Ux = y$) — and you can reuse the factorization for many right-hand sides.\n\n**Cholesky decomposition:** the special, more efficient case when $A$ is **symmetric positive definite**:\n$$A = L L^\\top,$$\none triangular factor and its transpose. It's about twice as fast as LU and numerically very stable.\n\n**The quant application — correlated random draws.** To simulate a vector of correlated normals with covariance $\\Sigma$, take independent standard normals $z$ and form $x = Lz$ where $\\Sigma = LL^\\top$. Then $\\text{Cov}(x) = L\\,\\text{Cov}(z)\\,L^\\top = LL^\\top = \\Sigma$. This Cholesky step is *the* standard way to inject correlation into Monte Carlo simulations (and it only works if $\\Sigma$ is genuinely PSD — see the previous problem).",
+  "key_idea": "LU = recorded Gaussian elimination (fast repeated solves); Cholesky $A=LL^\\top$ is the SPD special case. Cholesky turns independent normals into correlated ones ($x = Lz$) — the backbone of correlated Monte Carlo.",
+  "hint": "LU = lower × upper (Gaussian elimination). Cholesky is the symmetric-positive-definite special case, $A = LL^\\top$.",
+  "tags": [
+    "linear algebra",
+    "factorization",
+    "Monte Carlo"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

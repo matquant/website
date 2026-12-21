@@ -1,0 +1,17 @@
+{
+  "slug": "puzzle-20",
+  "name": "You have a train to catch!",
+  "topic": "Probability",
+  "subtopics": [],
+  "difficulty": "Easy",
+  "question": "Spiderman has two close friends, Mary Jane & Gwen Stacy. After every mission, he rushes to the central subway. One line heads towards Mary's place, and another towards Stacy. Trains from each line leave every 10 minutes. Spiderman being impartial always boards the first train that leaves.\n\nHowever, he observes that he ends up visiting Mary Jane nine times more often than Gwen Stacy. Can you decipher why?\n\nHint\n\nThe gap between the two trains may not be 5 minutes each.",
+  "solution": "The gap from MMM to GGG is 1 minute, and the gap from GGG to MMM is 9 minutes\n\nSolution\n\nSince both trains leave at the same frequency of 10 minutes, probably the solution lies in the gap between the two consecutive trains of each line.\nSuppose the train MMM (towards Mary) leaves at the minutes: 0,10,20,...0, 10, 20,...0,10,20,...\n\nAnd the train GGG (towards Gwen) leaves at the minutes: x,(x+10),(x+20)...x, (x+ 10 ), (x+20)...x,(x+10),(x+20)... and so on, where (0<x<10)(0 < x < 10)(0<x<10)\n\nSuppose Spiderman randomly reaches the station at some time t+10⋅nt + 10\\cdot nt+10⋅n minutes where nnn is an arbitrary integer and ttt is the fraction that determines his fate, 0<t≤100 < t \\le 100<t≤10.\n\nNote that if 0<t≤x0 < t \\le x0<t≤x means that he just missed MMM and now has to wait for GGG. While x<t≤10x <t \\le 10x<t≤10 means the opposite.\n\nThus, the probability that he takes the train GGG is:\n\nP(G)=P(0<t≤x)P(G) = P(0 < t \\le x)P(G)=P(0<t≤x)\n\n0.1=x−010  ⟹  x=10.1 = \\dfrac{x-0}{10} \\implies x = 10.1=10x−0​⟹x=1\n\nThe train heading to Mary Jane's location leaves precisely 1 minute before the train heading to Gwen Stacy's location. Therefore, 9 out of 10 times, spiderman reaches the station when the next train is leaving towards Mary.",
+  "hint": null,
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source_id": 20,
+  "url": "https://brainstellar.com/puzzles/20"
+}

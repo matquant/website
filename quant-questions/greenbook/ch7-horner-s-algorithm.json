@@ -1,0 +1,24 @@
+{
+  "slug": "ch7-horner-s-algorithm",
+  "name": "Horner's Algorithm",
+  "topic": "Algorithms & Numerical Methods",
+  "subtopics": [
+    "Algorithms"
+  ],
+  "difficulty": "Easy",
+  "question": "Evaluate a polynomial $a_n x^n + a_{n-1}x^{n-1} + \\cdots + a_1 x + a_0$ efficiently. How many multiplications?",
+  "solution": "Computing each power $x^k$ separately wastes multiplications. **Horner's method** rewrites the polynomial by repeatedly factoring out $x$:\n$$a_0 + x\\big(a_1 + x\\big(a_2 + \\cdots + x(a_{n-1} + x\\,a_n)\\big)\\big).$$\nEvaluate from the innermost parenthesis outward:\n```\nresult = a[n];\nfor (k = n-1; k >= 0; --k)\n    result = result * x + a[k];\n```\nThis uses only **$n$ multiplications and $n$ additions** — optimal, versus the naive $O(n^2)$ multiplications from recomputing powers.",
+  "key_idea": "Nested factoring ($a_0 + x(a_1 + x(\\cdots))$) evaluates an $n$-degree polynomial in just $n$ multiply-adds.",
+  "hint": "Factor out $x$ repeatedly from the inside out.",
+  "tags": [
+    "polynomials",
+    "efficiency"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

@@ -1,0 +1,24 @@
+{
+  "slug": "ch7-finite-difference-method",
+  "name": "Finite Difference Method",
+  "topic": "Algorithms & Numerical Methods",
+  "subtopics": [
+    "Numerical Methods"
+  ],
+  "difficulty": "Hard",
+  "question": "How does the finite difference method price a derivative, and what's the trade-off between the explicit and implicit schemes?",
+  "solution": "**The idea:** the option value solves the Black-Scholes PDE with the payoff as a *terminal* condition. Lay down a grid over stock price $S$ and time $t$, approximate the derivatives by **differences** between neighboring grid points, and march **backward** in time from the known payoff at maturity to today.\n\nReplace each derivative with a difference quotient — e.g. $\\frac{\\partial V}{\\partial S} \\approx \\frac{V_{i+1} - V_{i-1}}{2\\,\\Delta S}$ and $\\frac{\\partial^2 V}{\\partial S^2} \\approx \\frac{V_{i+1} - 2V_i + V_{i-1}}{\\Delta S^2}$ — turning the PDE into a system of algebraic equations linking adjacent time layers.\n\n**Explicit vs. implicit:**\n- **Explicit** — each new value is written directly from known values at the next time layer. Simple, but only **conditionally stable**: the time step must be tiny relative to $\\Delta S^2$, or the solution blows up.\n- **Implicit** (and Crank–Nicolson) — each layer requires solving a linear system (a tridiagonal solve). More work per step, but **unconditionally stable**, so you can take larger time steps. Crank–Nicolson averages the two and gains second-order accuracy in time.\n\nFinite differences naturally handle **American** options too — at each grid node take $\\max(\\text{continuation value},\\ \\text{intrinsic value})$, exactly the early-exercise check.",
+  "key_idea": "Discretize the BS PDE on a grid and step backward from the payoff. Explicit is simple but conditionally stable; implicit/Crank–Nicolson cost a linear solve per step but are unconditionally stable.",
+  "hint": "Discretize the Black-Scholes PDE on a stock-price × time grid; replace derivatives with differences and step backward from the payoff.",
+  "tags": [
+    "finite differences",
+    "PDE"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

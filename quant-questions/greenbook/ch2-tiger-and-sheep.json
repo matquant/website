@@ -1,0 +1,25 @@
+{
+  "slug": "ch2-tiger-and-sheep",
+  "name": "Tiger and Sheep",
+  "topic": "Brain Teasers",
+  "subtopics": [
+    "Problem Simplification"
+  ],
+  "difficulty": "Medium",
+  "question": "One hundred tigers and one sheep are on a magic island with only grass. Tigers can eat grass, but would rather eat the sheep. If a tiger eats the sheep it **becomes** a sheep (and can then be eaten). All tigers are perfectly rational and want to survive. Will the sheep be eaten?",
+  "solution": "**Intuition:** a tiger only eats the sheep if eating it doesn't turn *itself* into the next victim. Whether that's safe flips back and forth as we add tigers — and that flip is the entire answer.\n\nBuild it up one tiger at a time, each time asking: *'If I eat the sheep, do I survive the world I just created?'*\n\n- **1 tiger:** after eating it becomes the sheep, but there's no one left to eat it. Safe to eat → 🐑 **eaten**.\n- **2 tigers:** if one eats, it turns into a sheep — and the other tiger is now in the '1 tiger' situation and *will* eat it. Too risky → nobody eats → 🐑 **safe**.\n- **3 tigers:** eating creates a '2 tigers' world, where we just saw the sheep is **safe**. So the eater survives → it eats → 🐑 **eaten**.\n- **4 tigers:** eating creates a '3 tigers' world where the sheep gets eaten — so eating is suicide → 🐑 **safe**.\n\nNotice the pattern flips every time: **odd number of tigers → sheep eaten; even → sheep safe.** With **100** tigers (even), the sheep is **safe — not eaten**.",
+  "key_idea": "Parity argument via induction. Each tiger's safety depends on whether the situation it creates leaves an odd or even number of tigers.",
+  "hint": "Start with 1 tiger, then 2, then 3. The answer depends only on whether the number of tigers is odd or even.",
+  "tags": [
+    "game theory",
+    "parity",
+    "induction"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

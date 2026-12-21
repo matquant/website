@@ -1,0 +1,25 @@
+{
+  "slug": "ch4-sum-of-random-variables",
+  "name": "Sum of Random Variables",
+  "topic": "Probability Theory",
+  "subtopics": [
+    "Expected Value, Variance & Covariance"
+  ],
+  "difficulty": "Hard",
+  "question": "$X_1, X_2, \\dots$ are i.i.d. $U[0,1]$. What is the probability that $S_n = X_1 + \\cdots + X_n \\le 1$?",
+  "solution": "**Geometric picture first.** Since each $X_i \\sim U[0,1]$, the point $(X_1,\\dots,X_n)$ is uniform in the unit cube, so $P(S_n \\le 1)$ is just the **volume** of the slice $\\{x_i \\ge 0,\\; \\sum x_i \\le 1\\}$ — the standard $n$-simplex.\n\nCheck small cases: $n=2$ is a triangle of area $\\tfrac12$; $n=3$ is a tetrahedron of volume $\\tfrac16$. The pattern is\n$$P(S_n \\le 1) = \\frac{1}{n!}.$$\n\n**Prove it by induction**, peeling off the last variable. Condition on $X_{n+1} = x$: the remaining $n$ must sum to $\\le 1 - x$, which by the inductive hypothesis has probability $\\frac{(1-x)^n}{n!}$. Integrate over $x \\in [0,1]$:\n$$P(S_{n+1}\\le 1) = \\int_0^1 \\frac{(1-x)^n}{n!}\\,dx = \\frac{1}{n!}\\cdot\\frac{1}{n+1} = \\frac{1}{(n+1)!}. \\;\\checkmark$$",
+  "key_idea": "The event is the volume of a simplex; conditioning on the last variable gives the clean induction $\\frac{1}{n!} \\to \\frac{1}{(n+1)!}$.",
+  "hint": "It's the volume of an $n$-dimensional simplex. Try $n=2,3$, find the pattern, prove by induction.",
+  "tags": [
+    "uniform",
+    "induction",
+    "geometry"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

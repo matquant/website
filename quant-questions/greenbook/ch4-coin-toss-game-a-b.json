@@ -1,0 +1,24 @@
+{
+  "slug": "ch4-coin-toss-game-a-b",
+  "name": "Coin Toss Game (A & B)",
+  "topic": "Probability Theory",
+  "subtopics": [
+    "Conditional Probability & Bayes' Formula"
+  ],
+  "difficulty": "Hard",
+  "question": "A and B alternately toss a fair coin (A first). The game stops at the first occurrence of a **head immediately followed by a tail** (HT); whoever tossed that tail wins. What is the probability A wins?",
+  "solution": "Two situations recur, so name both. Let $P$ = probability the **next tosser** wins from a *fresh* position (no pending $H$). Let $Q$ = probability the **next tosser** wins when there's already a **pending $H$** on the table.\n\n**Solve $Q$ first.** It's your turn with an $H$ already down:\n- you toss $T$ (prob $\\tfrac12$): you complete $HT$ → **you win**.\n- you toss $H$ (prob $\\tfrac12$): the $H$ is still pending, but now it's your *opponent's* turn in this same situation → you win with prob $1-Q$.\n$$Q = \\tfrac12 + \\tfrac12(1-Q) \\;\\Rightarrow\\; Q = \\tfrac{2}{3}.$$\n\n**Now the fresh game**, conditioning on the first toss:\n- toss $T$ (prob $\\tfrac12$): no $H$ yet, so the opponent now faces a fresh game as the next tosser → you win with prob $1-P$.\n- toss $H$ (prob $\\tfrac12$): an $H$ is pending and it's the opponent's turn → they're in the $Q$ situation, so you win with prob $1-Q = \\tfrac13$.\n$$P = \\tfrac12(1-P) + \\tfrac12\\cdot\\tfrac13 \\;\\Rightarrow\\; \\tfrac32 P = \\tfrac23 \\;\\Rightarrow\\; P = \\frac{4}{9}.$$\n\nSince A is the first tosser, **A wins with probability $\\tfrac{4}{9}$**. Sensibly below $\\tfrac12$: A can never win on toss 1 (no preceding $H$), so going first is a slight disadvantage here.",
+  "key_idea": "Set up a self-referential equation by conditioning on the first toss; symmetry lets you express sub-cases as $1 - P(A)$.",
+  "hint": "Condition on A's first toss and use symmetry between the players' positions.",
+  "tags": [
+    "conditional probability",
+    "symmetry"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

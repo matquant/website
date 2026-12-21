@@ -1,0 +1,24 @@
+{
+  "slug": "ch2-light-switches",
+  "name": "Light Switches",
+  "topic": "Brain Teasers",
+  "subtopics": [
+    "Thinking Out of the Box"
+  ],
+  "difficulty": "Easy",
+  "question": "One light bulb in a room, and four switches outside; exactly one controls the bulb. All start off. You may flip switches however you like, but may enter the room only **once**. How do you find the correct switch?",
+  "solution": "Use **two** binary signals: on/off **and** hot/cold (a bulb that was on becomes warm).\n\n1. Turn on **switch 1 and switch 2**; leave them for several minutes.\n2. Turn **off switch 2**, turn **on switch 3**, leave switch 4 off.\n3. Enter the room and feel the bulb:\n   - **On & hot** → switch 1\n   - **Off & hot** → switch 2\n   - **On & cold** → switch 3\n   - **Off & cold** → switch 4",
+  "key_idea": "Extract a second bit of information from a physical side-channel (heat). Two binary states distinguish 2×2 = 4 cases in a single observation.",
+  "hint": "A bulb gives you more than just on/off — it also gets hot.",
+  "tags": [
+    "information",
+    "lateral"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

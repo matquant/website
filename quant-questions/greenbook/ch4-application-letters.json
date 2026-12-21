@@ -1,0 +1,24 @@
+{
+  "slug": "ch4-application-letters",
+  "name": "Application Letters",
+  "topic": "Probability Theory",
+  "subtopics": [
+    "Combinatorial Analysis"
+  ],
+  "difficulty": "Medium",
+  "question": "You have 5 personalized cover letters and 5 addressed envelopes. Your toddler stuffs each letter into a random envelope (a random permutation). What is the probability that **all 5** letters go to the wrong envelope?",
+  "solution": "**Flip the question.** 'All 5 wrong' is awkward to count directly, so compute its opposite — 'at least one letter is right' — and subtract from 1.\n\nLet $E_i$ = 'letter $i$ lands in its correct envelope.' We want $1 - P(E_1 \\cup \\cdots \\cup E_5)$, and the union is handled by **inclusion–exclusion** (add singles, subtract pairs, add triples, …).\n\nA neat fact makes the terms easy: forcing $k$ specific letters to be correct leaves the other $4{-}k$... more precisely it pins $k$ positions and lets the rest permute freely, and after multiplying by the number of ways to choose those $k$ letters, each whole term collapses to $\\tfrac{1}{k!}$. So\n$$P\\Big(\\bigcup_{i=1}^5 E_i\\Big) = \\frac{1}{1!} - \\frac{1}{2!} + \\frac{1}{3!} - \\frac{1}{4!} + \\frac{1}{5!} = \\frac{19}{30}.$$\n\nTherefore the probability **all five are wrong** (a *derangement*) is\n$$1 - \\frac{19}{30} = \\frac{11}{30} \\approx 0.367.$$\n\nBeautiful punchline: that alternating sum is the start of the series for $e^{-1}$, so as $n\\to\\infty$ the answer tends to $\\tfrac1e \\approx 0.368$ — the chance of a total mix-up barely changes no matter how many letters there are.",
+  "key_idea": "Derangement count via inclusion–exclusion: $\\sum_{k=0}^n \\frac{(-1)^k}{k!}$, which converges to $1/e$.",
+  "hint": "Use inclusion–exclusion on the events $E_i$ = 'letter $i$ is in the correct envelope.'",
+  "tags": [
+    "inclusion-exclusion",
+    "derangement"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "puzzle-109",
+  "name": "Pattern on Snowflakes",
+  "topic": "Probability",
+  "subtopics": [],
+  "difficulty": "Medium",
+  "question": "Snow-particles are falling on the ground one after another. A particular snowflake turns out to be of type \"Stellar Dendrite\" with probability 'p' if its previous particle was also Stellar Dendrite, and with probability 'q' if previous one was something else. If a snowflake is picked from ground, what is the probability that it is Stellar Dendrite?\n\n      \n  \n    \n\nHint\n\nNeed to form a recursive equation of conditional probability",
+  "solution": "probability is q/(1-p+q)\n\nSolution\n\nLet xxx be the probability that a snowflake picked from the ground is a 'Stellar Dendrite'. Thus, when a new snowflake is falling, the last snowflake was Stellar Dendrite with probability xxx.\n\nThis means that the probability the new falling snowflake is Stellar Dendrite =x∗p+(1−x)∗q= x*p + (1-x)*q=x∗p+(1−x)∗q. But, for the composition of the snowflakes on the ground to remain constant, xp+(1−x)qxp+(1-x)qxp+(1−x)q should be same as xxx\n\n  ⟹  x=xp+q−xq=x(p−q)+q\\implies x = xp + q - xq = x(p-q) + q ⟹x=xp+q−xq=x(p−q)+q\n\n  ⟹  x(1−(p−q))=q\\implies x (1- (p-q)) = q ⟹x(1−(p−q))=q\n\n  ⟹  x=q(1−p+q)\\implies x = \\dfrac{q}{ (1- p + q)} ⟹x=(1−p+q)q​\n\nThis is a kind of steady state analysis.",
+  "hint": null,
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source_id": 109,
+  "url": "https://brainstellar.com/puzzles/109"
+}

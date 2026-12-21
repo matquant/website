@@ -1,0 +1,23 @@
+{
+  "slug": "ch2-matching-socks",
+  "name": "Matching Socks",
+  "topic": "Brain Teasers",
+  "subtopics": [
+    "The Pigeon Hole Principle"
+  ],
+  "difficulty": "Easy",
+  "question": "A drawer has 2 red, 20 yellow and 31 blue socks. In the dark, what's the minimum number of socks you must grab to **guarantee** a matching pair (same color)?",
+  "solution": "There are 3 colors = 3 'holes'. By the pigeonhole principle, grabbing **4** socks guarantees that two share a color. (Three socks could be one of each color; the fourth must repeat one.)",
+  "key_idea": "With $k$ categories, $k+1$ items guarantee a repeat.",
+  "hint": "There are only 3 colors (3 holes).",
+  "tags": [
+    "pigeonhole"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

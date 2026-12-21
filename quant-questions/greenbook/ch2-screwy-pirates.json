@@ -1,0 +1,25 @@
+{
+  "slug": "ch2-screwy-pirates",
+  "name": "Screwy Pirates",
+  "topic": "Brain Teasers",
+  "subtopics": [
+    "Problem Simplification"
+  ],
+  "difficulty": "Hard",
+  "question": "Five pirates loot a chest of 100 gold coins. They are democratic but ruthless. The most senior pirate proposes how to split the coins; **all** pirates (including the proposer) vote. If at least 50% accept, the split happens. Otherwise the proposer is thrown overboard and the next most-senior pirate proposes, and so on. Each pirate is perfectly rational and, in order: (1) wants to survive, (2) wants to maximize his gold, (3) all else equal, prefers fewer pirates left. How should the most senior pirate split the 100 coins?",
+  "solution": "**The trick:** 5 pirates at once feels impossible, so shrink the problem. Solve the tiniest versions first, then climb back up — at each step a senior pirate only needs to *buy just enough votes to survive*.\n\nFirst, keep the rules straight: a plan passes with **50% or more** of the votes (so the proposer's own vote carries real weight), and each pirate's priorities, in order, are **(1) stay alive → (2) grab the most gold → (3) tie-break: prefer fewer pirates left**.\n\nNumber them P1 (most junior) up to P5 (most senior, who proposes first). Now build up:\n\n- **Only P1 left:** he keeps all 100. *(1 of 1 votes = 100% ≥ 50%.)*\n- **P2 & P1:** P2 votes for his own plan — 1 of 2 votes = 50%, which passes. So **P2 takes all 100, P1 gets 0.**\n- **P3, P2, P1:** P3 needs just **one** extra vote. Who's cheapest? **P1** — because if P3 is tossed overboard, we drop into the 'P2 & P1' world where P1 gets **0**. So a single coin beats his alternative. → **P3: 99, P2: 0, P1: 1.**\n- **P4, P3, P2, P1:** P4 needs one extra vote. If P4 dies we land in the P3 world where **P2 gets 0** — so P4 buys **P2** with 1 coin. → **P4: 99, P3: 0, P2: 1, P1: 0.**\n- **All 5:** P5 needs **two** extra votes. If P5 dies we reach the P4 world where **P1 and P3 each get 0** — they're the two cheapest to flip. Give each **one coin**.\n\n**Answer: P5 keeps 98, gives 1 coin each to P1 and P3, nothing to P2 and P4.** The vote passes 3–2.\n\nThe pattern: every proposer bribes exactly the pirates who would walk away with nothing in the next-smaller game.",
+  "key_idea": "Backward induction: anchor on the trivial base case and let each player reason about what happens if his proposal is rejected. The proposer only needs to bribe the cheapest votes.",
+  "hint": "Don't start with 5 pirates. Start with 1, then 2, then build up — the pattern appears quickly.",
+  "tags": [
+    "game theory",
+    "backward induction",
+    "simplification"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

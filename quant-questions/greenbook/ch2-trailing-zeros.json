@@ -1,0 +1,24 @@
+{
+  "slug": "ch2-trailing-zeros",
+  "name": "Trailing Zeros",
+  "topic": "Brain Teasers",
+  "subtopics": [
+    "Logic Reasoning"
+  ],
+  "difficulty": "Easy",
+  "question": "How many trailing zeros are there in 100! (100 factorial)?",
+  "solution": "**The idea:** a trailing zero is made by a factor of **10**, and $10 = 2 \\times 5$. So each trailing zero needs one '2' and one '5' from the prime factorization of $100!$. Twos are everywhere (every even number gives one), so **fives are the bottleneck** — just count how many factors of 5 are hiding in $100!$.\n\nCount them in layers:\n- **Multiples of 5** (5, 10, 15, …, 100) each contribute at least one 5: $\\lfloor 100/5 \\rfloor = 20$.\n- **Multiples of 25** (25, 50, 75, 100) contribute a *second* 5 each: $\\lfloor 100/25 \\rfloor = 4$.\n- Multiples of 125 would add more, but $125 > 100$, so we stop.\n\nTotal factors of 5 $= 20 + 4 = 24$. So $100!$ ends in exactly **24 zeros**.\n\nThis layered count is **Legendre's formula**: factors of 5 in $n! = \\sum_{k\\ge 1}\\lfloor n/5^k \\rfloor$.",
+  "key_idea": "Count the limiting prime factor (5) using Legendre's formula $\\sum_k \\lfloor n/5^k \\rfloor$.",
+  "hint": "Each trailing zero needs a factor of 10 = 2 × 5. Count the 5s — they are rarer than the 2s.",
+  "tags": [
+    "number theory",
+    "factorials"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

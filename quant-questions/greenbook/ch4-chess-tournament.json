@@ -1,0 +1,25 @@
+{
+  "slug": "ch4-chess-tournament",
+  "name": "Chess Tournament",
+  "topic": "Probability Theory",
+  "subtopics": [
+    "Combinatorial Analysis"
+  ],
+  "difficulty": "Medium",
+  "question": "$2^n$ players with strictly ordered skills (player 1 best) play a single-elimination knockout; the better player always wins. Pairings each round are random. What is the probability that players 1 and 2 meet in the **final**?",
+  "solution": "**The key simplification:** in a knockout bracket, two players can only meet in the *final* if they come from **opposite halves** of the bracket. (The whole field of $2^n$ splits into two halves of $2^{n-1}$; each half produces one finalist.) And since the best player always wins, both player 1 and player 2 will definitely win their own half — so the only question is whether they started in different halves.\n\nSo place player 1 anywhere. Now player 2 lands in one of the remaining $2^n - 1$ slots, of which $2^{n-1}$ sit in the *other* half. Therefore\n$$P(\\text{meet in final}) = \\frac{2^{n-1}}{2^n - 1}.$$\n\nThat's it — no need to track each round. (If you did multiply the round-by-round 'don't meet yet' probabilities, the product telescopes to the same answer.)",
+  "key_idea": "The whole tournament reduces to one question: do the two top players start in different halves? Counting slots beats multiplying round-by-round probabilities.",
+  "hint": "For them to meet in the final they must be drawn into different halves of the bracket.",
+  "tags": [
+    "counting",
+    "probability",
+    "recursion"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

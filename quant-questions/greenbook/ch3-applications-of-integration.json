@@ -1,0 +1,25 @@
+{
+  "slug": "ch3-applications-of-integration",
+  "name": "Applications of Integration",
+  "topic": "Calculus & Linear Algebra",
+  "subtopics": [
+    "Integration"
+  ],
+  "difficulty": "Medium",
+  "question": "What can definite integrals compute? Find the area under one arch of $\\sin x$ and the average value of $\\sin x$ over $[0,\\pi]$.",
+  "solution": "Definite integrals accumulate quantities: **area** under a curve, **average value** of a function, volumes, arc lengths, and (crucially for quant work) **probabilities and expectations**.\n\n**Area under one arch of $\\sin x$** over $[0,\\pi]$:\n$$\\int_0^\\pi \\sin x\\,dx = [-\\cos x]_0^\\pi = -\\cos\\pi + \\cos 0 = 1 + 1 = 2.$$\n\n**Average value** over $[0,\\pi]$ (total area divided by interval length):\n$$\\bar f = \\frac{1}{\\pi - 0}\\int_0^\\pi \\sin x\\,dx = \\frac{2}{\\pi} \\approx 0.637.$$\n\nThe average-value formula $\\frac{1}{b-a}\\int_a^b f\\,dx$ is the continuous analog of averaging a list — and it's exactly how you compute the mean of a continuous random variable.",
+  "key_idea": "Definite integrals accumulate area, averages ($\\frac{1}{b-a}\\int f$), and expectations. The average value is the continuous version of a mean.",
+  "hint": "Area is $\\int f\\,dx$; average value is $\\frac{1}{b-a}\\int_a^b f\\,dx$.",
+  "tags": [
+    "integration",
+    "area",
+    "average"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

@@ -1,0 +1,25 @@
+{
+  "slug": "ch5-ticket-line",
+  "name": "Ticket Line",
+  "topic": "Stochastic Process & Calculus",
+  "subtopics": [
+    "Martingale & Random Walk"
+  ],
+  "difficulty": "Hard",
+  "question": "At a box office, $2n$ people queue: $n$ have only \\$5 bills, $n$ have only \\$10 bills. A ticket costs \\$5 and the seller starts with no change. What is the probability everyone can buy a ticket without anyone having to wait for change?",
+  "solution": "Encode \\$5 as $+1$, \\$10 as $-1$; the seller can always make change iff the running sum **never goes negative**. Total paths from $(0,0)$ to $(2n,0)$: $\\binom{2n}{n}$. By the **reflection principle**, the number of 'bad' paths (touching $-1$) equals $\\binom{2n}{n-1}$. So the good paths number\n$$\\binom{2n}{n} - \\binom{2n}{n-1} = \\frac{1}{n+1}\\binom{2n}{n}$$\n(a Catalan number). The probability is\n$$P = \\frac{1}{n+1}.$$",
+  "key_idea": "The reflection principle counts lattice paths that stay non-negative; the answer is the Catalan ratio $\\frac{1}{n+1}$.",
+  "hint": "Map \\$5-holders to +1 steps and \\$10-holders to −1 steps. You need a path that never goes negative — use the reflection principle.",
+  "tags": [
+    "reflection principle",
+    "ballot problem",
+    "counting"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

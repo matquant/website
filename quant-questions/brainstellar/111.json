@@ -1,0 +1,17 @@
+{
+  "slug": "puzzle-111",
+  "name": "Counting on friends",
+  "topic": "Discrete",
+  "subtopics": [],
+  "difficulty": "Medium",
+  "question": "At a party of NNN people, there are some friendships. Prove that there are at-least two people with the same count of friends.\n\nAssume that N≥2N \\ge 2N≥2 and that the friendships are symmetric, i.e, if AAA is friends with BBB, then BBB is in turn friends with AAA.\n\nHint\n\nPigeonhole Principle",
+  "solution": "Since there are N−1N-1N−1 possibilities for friend-count and total NNN people, atleast two people must have the same count.\n\nSolution\n\nThe question can be solved by using the Pigeonhole Principle, which essentially states that if there are more pigeons than pigeonholes, then there must be at least one pigeonhole with more than one pigeon.\n\nIn this party of NNN people, indexed from 111 to NNN. The maximum number of friends a person can have is N−1N-1N−1, because one can be friends with every other person but not with oneself. So the possible number of friends one can have ranges from 000 to N−1N-1N−1, a total of NNN possibilities.\n\nNote: If someone has zero friends, then someone else can have atmost N−2N-2N−2 friends, alternatively if someone has N−1N-1N−1 friends then someone else must have at-least 111 friends.\n\nHence, the total possibilities of the count of friends ranges from 000 to N−2N-2N−2 or from 111 to N−1N-1N−1, i.e, total N−1N-1N−1 possibilities, but there are only NNN people at the party.\n\nLet's consider the count of friends as \"pigeonholes\" and people as \"pigeons\". Notice that there are NNN people (\"pigeons\") and N−1N - 1N−1 different count of friends (\"pigeonholes\").\n\nSo, by the Pigeonhole Principle, at least two people must have the same count of friends in the party of NNN people.\n\nThere's another way to solve this.\n\nProof by Contradiction: Assume that every person has a different number of friends from 000 to N−1N - 1N−1. We would have a situation where one person has 000 friends and another person has N−1N-1N−1 friends. This, however, contradicts the premise that friendships are symmetric, because if one person has N−1N-1N−1 friends, there cannot be someone with 000 friends. Hence not everyone has a different number of friends",
+  "hint": null,
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source_id": 111,
+  "url": "https://brainstellar.com/puzzles/111"
+}

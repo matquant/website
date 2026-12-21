@@ -1,0 +1,17 @@
+{
+  "slug": "puzzle-101",
+  "name": "Drunk Passenger",
+  "topic": "Probability",
+  "subtopics": [],
+  "difficulty": "Medium",
+  "question": "A line of 100 airline passengers is waiting to board a plane. They each hold a ticket to one of the 100 seats on that flight. For convenience, let's say that the nthn^{\\text{th}}nth passenger in line has a ticket for seat number 'n'. Being drunk, the first person in line picks a random seat (equally likely for each seat). All of the other passengers are sober, and will go to their assigned seats unless it is already occupied; If it is occupied, they will then find a free seat to sit in, at random.\nWhat is the probability that the last (100th) person to board the plane will sit in their own seat (#100)?\n\nHint\n\nCan the last passenger arrive at any other seat than 1 or 100?",
+  "solution": "1/2\n\nSolution\n\nNote that the last passenger can only take seat #1 or #100.\n\nIf any passenger takes seat #1, the cycle stops, and all the subsequent passengers take their own seats (including the last).\n\nOtherwise, if the #100 seat is taken before #1, the cycle is paused, i.e., the subsequent passengers do take their own seats, but the last passenger would take seat #1.\n\nNow, any passenger from 1st to 99th who is picking a random vacant seat will choose between #1, #100 or any other seat equally likely. Thus, by symmetry, #1 or #100, anyone will be taken first - with equal probability.\n\nHence the last person ends up in their own seat with a probability of 0.5\n\nFollow-up Question\nWhat's the probability that the second-last person sits on their seat?\n\nFollow-up Answer\n2/32/32/3. The answer follows from the same logic of symmetry between the choice of seat #1, seat #100 and seat #99.\n\nThe probability that the kthk^{\\text{th}}kth person from the last will find their seat vacant is k/(k+1)k/(k+1)k/(k+1).\n\nScript\nNot convinced? Simulate using this\nColab Script",
+  "hint": null,
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source_id": 101,
+  "url": "https://brainstellar.com/puzzles/101"
+}

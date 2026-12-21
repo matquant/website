@@ -1,0 +1,24 @@
+{
+  "slug": "ch7-sorting-algorithm",
+  "name": "Sorting Algorithm",
+  "topic": "Algorithms & Numerical Methods",
+  "subtopics": [
+    "Algorithms"
+  ],
+  "difficulty": "Medium",
+  "question": "Compare the common sorting algorithms — which to use when, and what are their time/space costs?",
+  "solution": "Key facts to have ready:\n\n- **Quicksort** — average $O(n\\log n)$, worst case $O(n^2)$ (bad pivots), in-place ($O(\\log n)$ stack). Fastest in practice; the usual default.\n- **Merge sort** — $O(n\\log n)$ *guaranteed*, **stable**, but needs $O(n)$ extra space. Good when worst-case guarantees or stability matter, or for linked lists / external sorting.\n- **Heap sort** — $O(n\\log n)$ guaranteed, in-place, but not stable and poor cache behavior.\n- **Insertion sort** — $O(n^2)$, but excellent on **small or nearly-sorted** inputs (hence used as the base case inside quicksort).\n\n**Lower bound:** any *comparison-based* sort needs $\\Omega(n\\log n)$ comparisons in the worst case (there are $n!$ orderings, and each comparison gives one bit, so you need $\\log_2(n!) \\approx n\\log n$). You can beat it only with non-comparison sorts (counting/radix sort) when keys are small integers.",
+  "key_idea": "Quicksort for speed, merge sort for guarantees/stability. Comparison sorts are bounded below by $\\Omega(n\\log n)$; only radix/counting sort escapes it for bounded integer keys.",
+  "hint": "Comparison sorts can't beat $O(n\\log n)$ in the worst case. Think about stability and memory too.",
+  "tags": [
+    "sorting",
+    "complexity"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

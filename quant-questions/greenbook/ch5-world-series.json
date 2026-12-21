@@ -1,0 +1,25 @@
+{
+  "slug": "ch5-world-series",
+  "name": "World Series",
+  "topic": "Stochastic Process & Calculus",
+  "subtopics": [
+    "Dynamic Programming"
+  ],
+  "difficulty": "Hard",
+  "question": "Two teams play a best-of-7 series (first to 4 wins). You have \\$100 and want to bet so that if team R wins the series you net **+\\$100**, and if R loses you net **−\\$100**. You can only bet on individual games (not the series). How much do you bet at each state?",
+  "solution": "Let $f(i,j)$ be the net payoff you must have at state $(i,j)$. Terminal states: $f(4,\\cdot) = +100$, $f(\\cdot,4) = -100$. Each game is a fair 50/50 outcome, so by no-arbitrage replication\n$$f(i,j) = \\frac{f(i+1,j) + f(i,j+1)}{2},$$\nand the bet placed on the next game is\n$$y = \\frac{f(i+1,j) - f(i,j+1)}{2}.$$\nWorking backward, $f(0,0) = 0$ (a fair game costs nothing) and the bet at the start is $f(3,3)$-type deltas — \\$31.25 on the first game. **This is exactly delta-hedging in a binomial tree**: the per-game bet is the option's delta, and European/American options are priced the same way numerically.",
+  "key_idea": "Replicate a series-level payoff with game-level bets via backward induction — the recombining tree is the binomial option-pricing model in disguise.",
+  "hint": "Let $f(i,j)$ be your target net payoff when R has $i$ wins and the opponent $j$. Work backward from the series-ending states.",
+  "tags": [
+    "dynamic programming",
+    "replication",
+    "binomial tree"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

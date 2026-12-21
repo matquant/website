@@ -1,0 +1,17 @@
+{
+  "slug": "puzzle-126",
+  "name": "Color Complex",
+  "topic": "Discrete",
+  "subtopics": [],
+  "difficulty": "Medium",
+  "question": "On a 2D complex plane, all the integer-component points are coloured either White or Black. Is Possible to find a rectangle parallel to axis which has all corners of same color?\n\nHint",
+  "solution": "Solution",
+  "hint": null,
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source_id": 126,
+  "url": "https://brainstellar.com/puzzles/126"
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "puzzle-22",
+  "name": "e^Pi or Pi^e",
+  "topic": "General",
+  "subtopics": [],
+  "difficulty": "Hard",
+  "question": "Without explicitly calculating, find out which is bigger: eπe^\\pieπ or πe\\pi^eπe?\n\nHint\n\nOne method would be to expand exe^xex, another would be to observe the derivative of a special function",
+  "solution": "eπe^\\pieπ\n\nSolution\n\nInitial Misstep\neπ≈23.14;πe≈22.46e^\\pi \\approx 23.14; \\pi^e \\approx 22.46eπ≈23.14;πe≈22.46, hence eπe^\\pieπ is bigger.\nBut this is not a valid method. We need to compare the two numbers without calculating them.\n\nMethod 1\nSince ex=1+x+x22!+…e^x = 1 + x + \\dfrac{x^2}{2!} + \\ldotsex=1+x+2!x2​+…, we have ex>1+xe^x > 1+xex>1+x.\n\nLet x=(πe−1)x = (\\dfrac{\\pi}{e} -1)x=(eπ​−1) and solve:\n\n  ⟹  eπ/e−1>1+πe−1\\implies e^{\\pi/e - 1} > 1 + \\dfrac{\\pi}{e} - 1⟹eπ/e−1>1+eπ​−1\n\n  ⟹  eπ/ee>πe\\implies \\dfrac{e^{\\pi/e}}{e} > \\dfrac{\\pi}{e}⟹eeπ/e​>eπ​\n\n  ⟹  eπ/e\\implies e^{\\pi/e}⟹eπ/e > π\\piπ\n\n  ⟹  eπ\\implies e^\\pi⟹eπ > πe\\pi^eπe (raised to power eee on both sides)\n\nHence eπe^\\pieπ is bigger.\n\nMethod 2\nSuppose ∼\\sim∼ denotes the relation between the two terms.\n\neπ∼πe  ⟺  e1/e∼π1/πe^\\pi \\sim \\pi ^ e \\iff e^{1/e} \\sim \\pi^{1/\\pi}eπ∼πe⟺e1/e∼π1/π (raised to power 1/eπ1/{e\\pi}1/eπ on both sides)\n\nNote the function f(x)=x1/xf(x) = x^{1/x}f(x)=x1/x\n\nTo investigate how this function behaves, we need to take its derivative. But that's difficult.\n\nConsider g(x)=ln⁡(f(x))=ln⁡(x)xg(x) = \\ln(f(x)) =  \\dfrac{\\ln(x)}{x}g(x)=ln(f(x))=xln(x)​\n\nDifferentiate using product rule:\n\n(u⋅v)′=u′⋅v+u⋅v′(u \\cdot v)' = u' \\cdot v + u \\cdot v'(u⋅v)′=u′⋅v+u⋅v′\n\nwhere u=ln⁡(x),v=1/x,u′=1/x,v′=−1/x2u=\\ln(x), v = 1/x, u'=1/x, v' = -1/x^2u=ln(x),v=1/x,u′=1/x,v′=−1/x2\n\ng′(x)=1x⋅1x+ln⁡(x)⋅−1x2g'(x) = \\dfrac{1}{x} \\cdot \\dfrac{1}{x} + \\ln(x) \\cdot \\dfrac{-1}{x^2}g′(x)=x1​⋅x1​+ln(x)⋅x2−1​\n\ng′(x)=1−ln⁡(x)x2g'(x) = \\dfrac{1-\\ln{(x)}}{x^2}g′(x)=x21−ln(x)​\n\nThe derivative g′g'g′ is negative if ln⁡(x)>1\\ln(x) > 1ln(x)>1\n\n  ⟹  g\\implies g⟹g is decreasing for x>ex > ex>e\n\n  ⟹  f\\implies f⟹f is decreasing for x>ex > ex>e because ln⁡\\lnln is a monotonic transformation.\n\n  ⟹  f(e)>f(π)\\implies f(e) > f(\\pi)⟹f(e)>f(π) because e<πe<\\pie<π\n\n  ⟹  e1/e>π1/π\\implies e^{1/e} > \\pi^{1/\\pi}⟹e1/e>π1/π\n\n  ⟹  eπ>πe\\implies e^\\pi > \\pi^e⟹eπ>πe\n\nThus eπe^\\pieπ is bigger.\n\nNotes:\n\nThis puzzle is usually considered easy because it is easy to ask and verify (using a calculator). But when solving, it is a more difficult than many of the hard puzzles here.\n\nHere's a plot of f(x)=x1/xf(x)=x^{1/x}f(x)=x1/x\n\nThis is a common question in placement tests. It would be a good idea to memorize that f(x)=x1/xf(x) = x^{1/x}f(x)=x1/x is decreasing in the range x>ex > ex>e. Using this, we can prove other variants.\n\nrelation\n\n  \nusing  function\n\neπe^{\\pi}eπ\n>>>\nπe\\pi^{e}πe\n\nf(x)f(x)f(x) at x=e,πx=e, \\pix=e,π\n\ne2πe^{2 \\pi}e2π\n>>>\nπ2e\\pi ^ {2e}π2e\n\nf2(x)f^2(x)f2(x) at x=e,πx=e, \\pix=e,π\n\neπ2e^{\\pi^2}eπ2\n>>>\nπe2\\pi ^ {e^2}πe2\n\nf(x)\\sqrt{f(x)}f(x)​ at x=e2,π2x=e^2, \\pi^2x=e2,π2\n\neπe^{\\sqrt{\\pi}}eπ​\n<<<\nπe\\pi ^ {\\sqrt{e}}πe​\n\nf(x)2f(x)^2f(x)2 at x=e,πx=\\sqrt{e}, \\sqrt{\\pi}x=e​,π​\n\n $    | $\\pi ^ {2e}$  |              |        $f(x)/2$ at $x=2e, 2\\pi$ | -->",
+  "hint": null,
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source_id": 22,
+  "url": "https://brainstellar.com/puzzles/22"
+}

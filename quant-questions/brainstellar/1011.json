@@ -1,0 +1,17 @@
+{
+  "slug": "puzzle-1011",
+  "name": "Min & Max",
+  "topic": "Strategy",
+  "subtopics": [],
+  "difficulty": "Medium",
+  "question": "Given an array of n numbers. Finding minimum takes n-1 comparisons. Finding maximum takes n-1 comparisons. If you had to simultaneously find both minimum and maximum, can you do it in less than 2n-2 comparisons?\n\nHint\n\nthe answer is ~1.5n calculations. It uses a trick. When you compare two elements, one comparison is sufficient to find both min & max of those two elements.",
+  "solution": "Solution\n\nSolution requires approximately 1.5n comparisons instead of 2n comparisons.\n\nBreak n numbers into pairs of 2.\nSo, that is n/2 pairs. Find maximum and minimum in each pair. Cost = n/2.\nNow given n/2 maximums, find the maximum. Cost = n/2. Given n/2 minimums, find the minimum. Cost = n/2\n\nSo, overall cost 3n/2 comparisons.",
+  "hint": null,
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source_id": 1011,
+  "url": "https://brainstellar.com/puzzles/1011"
+}

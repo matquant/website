@@ -1,0 +1,17 @@
+{
+  "slug": "puzzle-14",
+  "name": "Monty Hall Problem",
+  "topic": "Probability",
+  "subtopics": [],
+  "difficulty": "Easy",
+  "question": "Suppose you're on a game show, and you're given the choice of three doors: Behind one door is a car; behind the others, goats. You pick a door, say No. 1, and the host, who knows what's behind the doors, opens another door, say No. 3, which has a goat. Now, do you want to pick door No. 2? What is the probability to win the car if you switch?\n\nHint\n\nThe host always opens a door with a goat.",
+  "solution": "2/3\n\nSolution\n\nThe probability that your initial choice did not have a car is indeed 2/32/32/3.\n\nInitial Misstep:\nAfter one door is opened, there are exactly two doors left, and one of them has a car. So the probability that the car is behind either door is 1/21/21/2.\nThis is incorrect because the host knows which door has a car and which door has a goat. The host always opens a door with a goat.\n\nCorrect Solution:\nThe following table shows which Door the host might open. Assume that the car is behind Gate #1, and we randomly choose one door.\n\nInitial choice:\n  Door #1  \n  Door #2  \n  Door #3  \n\nReality\nCar\nGoat\nGoat\n\nHost opens:\n#2 or #3\n#3\n#2\n\nRemaining:\n#3 or #2\n#1\n#1\n\nGood to switch:\nNo\nYes\nYes\n\nWe see that at the end, the remaining unopened door is Door #1 if we start with Door #2 or Door #3.\nThis means that in 2 out of 3 cases, we started with the incorrect Door (#2 or #3) and we got the option to switch with the correct door at the end (#1).\n\nSo you should switch to the other door, and win the car with a probability of 2/32/32/3\n\nGeneralization\nThe probability of being initially wrong is the same as the probability of being correct after switching. We can generalize this to nnn doors.\nThe probability of winning the game by switching after the host has opened n−2n-2n−2 doors is (1−1/n)(1 - 1/n)(1−1/n)\n\nScript\nNot convinced? Simulate using this\nColab Script",
+  "hint": null,
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source_id": 14,
+  "url": "https://brainstellar.com/puzzles/14"
+}

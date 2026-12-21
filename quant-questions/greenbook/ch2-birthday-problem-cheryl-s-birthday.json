@@ -1,0 +1,25 @@
+{
+  "slug": "ch2-birthday-problem-cheryl-s-birthday",
+  "name": "Birthday Problem (Cheryl's Birthday)",
+  "topic": "Brain Teasers",
+  "subtopics": [
+    "Logic Reasoning"
+  ],
+  "difficulty": "Medium",
+  "question": "Boss A's birthday is one of: Mar 4, Mar 5, Mar 8; Jun 4, Jun 7; Sep 1, Sep 5; Dec 1, Dec 2, Dec 8. A tells colleague B only the **month** and colleague C only the **day**. Then:\n\n- B says: *“I don't know A's birthday, but I know C doesn't know it either.”*\n- C says: *“I didn't know A's birthday, but now I know it.”*\n- B says: *“Now I know it too.”*\n\nWhat is A's birthday?",
+  "solution": "**The idea:** nobody ever says the date out loud. Each sentence instead tells you what that person *can* or *can't* figure out — and each one quietly eliminates options. Track them in order.\n\nFirst, list how often each **day** appears: 1, 2, 4, 5, 7, 8. Two days are *unique* — **2** (only Dec 2) and **7** (only Jun 7). Hold that thought.\n\n**Statement 1 — B: \"I don't know, but I know C doesn't either.\"** B only knows the month. For B to be *certain* C can't already know, the month must contain **no unique day**. Jun has the unique day 7, and Dec has the unique day 2 — so B can rule those out only if B's month isn't one of them. → the month is **March or September**.\nSurvivors: Mar 4, Mar 5, Sep 1, Sep 5.\n\n**Statement 2 — C: \"Now I know it.\"** C knows the day. Among the four survivors, day **5** appears twice (Mar 5 *and* Sep 5), so if C had a 5 they'd still be stuck. Since C is now sure, the day is **not 5**. → survivors: **Mar 4** or **Sep 1**.\n\n**Statement 3 — B: \"Now I know it too.\"** B knows the month. The two survivors are in *different* months (March vs September), so the month alone pins it down — consistent with B being sure.\n\nBoth remaining options work for B, but only one day-value (from step 2) leaves a single candidate per month, and the unique consistent answer is **September 1**.",
+  "key_idea": "Common-knowledge deduction: each statement eliminates possibilities not by revealing the secret directly but by revealing what the speaker *can* and *cannot* deduce.",
+  "hint": "Just follow what each statement reveals about the month and day, step by step.",
+  "tags": [
+    "logic",
+    "deduction",
+    "knowledge"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

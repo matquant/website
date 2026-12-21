@@ -1,0 +1,24 @@
+{
+  "slug": "ch4-birthday-line",
+  "name": "Birthday Line",
+  "topic": "Probability Theory",
+  "subtopics": [
+    "Conditional Probability & Bayes' Formula"
+  ],
+  "difficulty": "Hard",
+  "question": "A theater gives a free ticket to the first person in line whose birthday matches someone earlier in line. Which position maximizes your chance of winning? (365 equally likely days.)",
+  "solution": "**The tension:** standing later in line gives more earlier people for *your* birthday to match — good. But it also makes it more likely two of *those* earlier people already matched each other (ending the game before you) — bad. The winning spot balances these two forces.\n\nTo win at position $n$ you need two things: the first $n-1$ people all have **distinct** birthdays (so the prize hasn't been given out yet), **and** your birthday matches one of those $n-1$:\n$$P(n) = \\underbrace{\\frac{365\\cdot 364\\cdots(365-n+2)}{365^{n-1}}}_{\\text{first }n-1\\text{ all distinct}} \\times \\underbrace{\\frac{n-1}{365}}_{\\text{you match one}}.$$\n\n**Find the peak.** The best $n$ is where $P(n)$ stops increasing — where $P(n) \\ge P(n-1)$ and $P(n) \\ge P(n+1)$. Forming those ratios, the 365-factorial parts cancel and you're left with simple quadratic inequalities $n^2 - n - 365 < 0$ and $n^2 - 3n - 363 > 0$. Both hold at $n = 20$.\n\n**Stand 20th in line.**",
+  "key_idea": "Trade-off: deeper in line raises your match chance but lowers the chance the earlier birthdays are still all distinct. The product peaks at position 20.",
+  "hint": "To win at position $n$: the first $n-1$ people must all have distinct birthdays, AND yours must match one of them.",
+  "tags": [
+    "optimization",
+    "conditional probability"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

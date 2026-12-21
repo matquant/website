@@ -1,0 +1,24 @@
+{
+  "slug": "ch7-poisonous-wine",
+  "name": "Poisonous Wine",
+  "topic": "Algorithms & Numerical Methods",
+  "subtopics": [
+    "The Power of Two"
+  ],
+  "difficulty": "Hard",
+  "question": "You have 1000 bottles of wine; exactly one is poisoned. The poison kills a mouse in exactly 18 hours (no earlier symptoms). You have 10 mice and 20 hours before the party. How do you find the poisoned bottle in time?",
+  "solution": "**Recognize the binary structure:** $1000 < 1024 = 2^{10}$, and you have exactly **10 mice**. Number the bottles $0$–$999$ and write each number in **10-bit binary**. Assign mouse $k$ to **bit $k$**.\n\n**The test:** each mouse drinks from *every* bottle whose ID has a 1 in that mouse's bit position. (One round of sipping, well within the 18-hour deadline.)\n\n**Read the result after 18 hours:** the set of mice that die spells out the binary ID of the poisoned bottle — mouse $k$ dies iff bit $k$ of the poisoned bottle's number is 1. For example, if mice for bits 0, 5, 8 die, the poisoned bottle is $2^0 + 2^5 + 2^8 = 1 + 32 + 256 = 289$.\n\nTen mice give 10 bits = up to 1024 distinguishable bottles, comfortably covering 1000.",
+  "key_idea": "Binary encoding: each mouse reports one bit of the poisoned bottle's ID. $n$ mice distinguish $2^n$ bottles in a single simultaneous test.",
+  "hint": "1000 < 1024 = 2^10. Give each bottle a 10-bit binary ID and assign one mouse per bit.",
+  "tags": [
+    "binary encoding",
+    "search"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

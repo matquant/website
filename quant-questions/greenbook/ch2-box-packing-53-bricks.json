@@ -1,0 +1,25 @@
+{
+  "slug": "ch2-box-packing-53-bricks",
+  "name": "Box Packing (53 Bricks)",
+  "topic": "Brain Teasers",
+  "subtopics": [
+    "Thinking Out of the Box"
+  ],
+  "difficulty": "Hard",
+  "question": "Can you pack 53 bricks of dimensions 1×1×4 into a 6×6×6 box?",
+  "solution": "**Answer: No.** Volume alone *allows* it — 53 bricks occupy $53 \\times 4 = 212$ units, and the box holds $216$ — so the obstruction must be subtler. This is the classic chessboard-coloring trick, lifted into 3D.\n\n**Set up the coloring.** Chop the $6\\times6\\times6$ box into 27 small **$2\\times2\\times2$ cubes** (3 along each edge). Color these 27 cubes like a 3D checkerboard, alternating two colors. You can't split 27 evenly, so you get **14 cubes of one color and 13 of the other**.\n\n**The crucial fact.** Place any $1\\times1\\times4$ brick. Because it's 4 long and the colored cubes are 2 wide, the brick always spans two adjacent small cubes — covering **2 units in a 'black' cube and 2 units in a 'white' cube**. So *every* brick eats equal amounts of each color.\n\n**Count the scarce color.** The minority color totals $13 \\times 8 = 104$ unit-cells. Each brick needs 2 minority-color cells, so at most $104 / 2 = 52$ bricks can fit. The **53rd brick has no minority-color room left** — impossible.\n\nSo 53 bricks of size $1\\times1\\times4$ **cannot** be packed into the $6\\times6\\times6$ box.",
+  "key_idea": "Coloring/parity invariant in 3D: choose a coloring that every piece must respect equally, then count the scarce color to derive an upper bound.",
+  "hint": "This is the 3D version of the classic chessboard-coloring problem. Color the box with 2×2×2 cubes in two colors.",
+  "tags": [
+    "coloring",
+    "parity",
+    "3D"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

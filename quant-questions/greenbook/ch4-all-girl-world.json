@@ -1,0 +1,24 @@
+{
+  "slug": "ch4-all-girl-world",
+  "name": "All-Girl World?",
+  "topic": "Probability Theory",
+  "subtopics": [
+    "Conditional Probability & Bayes' Formula"
+  ],
+  "difficulty": "Medium",
+  "question": "In a society every couple keeps having children until they get a girl, then stops. Genders are independent with $P(\\text{girl}) = 1/2$. Will this society end up with more girls than boys?",
+  "solution": "**No — the ratio stays exactly 50/50.** It's tempting to think 'everyone stops at a girl, so girls must be more common,' but that intuition is wrong.\n\nThe reason: a stopping rule decides *when a family stops having kids*, but it can't touch the coin flip that decides each individual birth. Every single birth, in every family, is independently a girl or boy with probability $\\tfrac12$ — the rule never gets to peek at or bias that flip. So pooling *all* births across society, exactly half are girls.\n\nWhat the preference *does* change is the **distribution of family sizes** (lots of one-child 'girl' families, fewer long 'boy-boy-…-girl' families), but it leaves the overall **sex ratio untouched** at 50/50.",
+  "key_idea": "A stopping rule based on outcomes cannot bias the underlying independent process. Expected boys = expected girls.",
+  "hint": "Gender at birth doesn't depend on the stopping rule. What fraction of all births are girls?",
+  "tags": [
+    "expectation",
+    "intuition"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

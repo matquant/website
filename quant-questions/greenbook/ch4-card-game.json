@@ -1,0 +1,25 @@
+{
+  "slug": "ch4-card-game",
+  "name": "Card Game",
+  "topic": "Probability Theory",
+  "subtopics": [
+    "Basic Probability & Set Operations"
+  ],
+  "difficulty": "Medium",
+  "question": "A 52-card deck has 4 cards of each value 2,3,…,10,J,Q,K,A. You draw one card; the dealer then draws another (no replacement). Higher number wins (ties: house wins). What is your probability of winning?",
+  "solution": "**The slow way first (so the trick makes sense).** You could condition on the value of *your* card. There are 13 equally likely values, each with probability $1/13$. After you draw, 51 cards remain.\n- If you drew a **2**, you beat nothing — $0/51$.\n- If you drew a **3**, you beat the four 2's — $4/51$.\n- ...\n- If you drew an **A**, you beat everything below it (the 2's through K's) — $48/51$.\n\nThe numbers you beat go $0, 4, 8, \\ldots, 48$, i.e. $4\\times(0+1+2+\\cdots+12)$. So\n$$P(\\text{win}) = \\frac{1}{13}\\cdot\\frac{4(0+1+\\cdots+12)}{51} = \\frac{1}{13}\\cdot\\frac{4\\cdot 78}{51} = \\frac{8}{17}.$$\nThis works, but it makes you sum a sequence. There's a cleaner path.\n\n**The fast way — use symmetry.** Compare your card to the dealer's. Exactly one of three things happens:\n- $E_1$: your card is **higher** (you win),\n- $E_2$: the two cards are **equal** (tie → house wins),\n- $E_3$: your card is **lower** (you lose).\n\nThese three cover everything, so $P(E_1)+P(E_2)+P(E_3)=1$.\n\nNow the key insight: **there's nothing special about being 'you' versus the 'dealer.'** Both of you just draw one card from the same deck, in symmetric positions. So you're exactly as likely to come out higher as lower:\n$$P(E_1) = P(E_3).$$\n\nThat means the win and lose probabilities split the *non-tie* outcomes evenly:\n$$P(E_1) = \\frac{1 - P(E_2)}{2}.$$\n\nSo all we need is the **tie probability** $P(E_2)$ — and that's easy. Whatever card you hold, 51 cards remain and exactly **3** of them share your value. So\n$$P(E_2) = \\frac{3}{51} = \\frac{1}{17}.$$\n\nPlug in:\n$$P(\\text{win}) = \\frac{1 - 1/17}{2} = \\frac{16/17}{2} = \\boxed{\\frac{8}{17}}.$$\n\nBoth methods agree, but the symmetry argument turned a sum-of-a-sequence problem into a one-line tie calculation.",
+  "key_idea": "Symmetry between 'you higher' and 'dealer higher' reduces the problem to computing the tie probability $3/51$.",
+  "hint": "Compare three symmetric events: your card higher, equal, or lower than the dealer's.",
+  "tags": [
+    "symmetry",
+    "expected value",
+    "counting"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

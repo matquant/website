@@ -1,0 +1,23 @@
+{
+  "slug": "ch2-handshakes",
+  "name": "Handshakes",
+  "topic": "Brain Teasers",
+  "subtopics": [
+    "The Pigeon Hole Principle"
+  ],
+  "difficulty": "Easy",
+  "question": "At a party you meet 25 team members. Each shakes hands with some number of others. Without knowing the totals, can you be **certain** that at least two people shook the same number of hands?",
+  "solution": "Including you, there are **26 people**. Each person shook between **0 and 25** hands — that's 26 possible values, seemingly one per person. But **0** (shook no one) and **25** (shook everyone) cannot both occur: if someone shook all 25 others, nobody shook zero. So only 25 distinct values are actually possible for 26 people → by pigeonhole, **at least two people shook the same number of hands**.",
+  "key_idea": "Pigeonhole with a subtle exclusion: two of the 'holes' (0 and max) are mutually exclusive, shrinking the count below the number of people.",
+  "hint": "26 people, each shakes 0 to 25 hands — but 0 and 25 can't both occur.",
+  "tags": [
+    "pigeonhole"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

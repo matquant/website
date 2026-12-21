@@ -1,0 +1,23 @@
+{
+  "slug": "ch7-multiplication-by-7",
+  "name": "Multiplication by 7",
+  "topic": "Algorithms & Numerical Methods",
+  "subtopics": [
+    "The Power of Two"
+  ],
+  "difficulty": "Easy",
+  "question": "Multiply an integer by 7 without using the multiplication operator.",
+  "solution": "Shifting left by $k$ bits multiplies by $2^k$, so $8x = x \\ll 3$. Then\n$$7x = 8x - x = (x \\ll 3) - x.$$\n```\nresult = (x << 3) - x;\n```\nOne shift and one subtraction. (Generally, any constant multiplier becomes a few shifts and adds/subtracts based on its binary form — e.g. $x\\times 6 = (x\\ll2)+(x\\ll1)$.)",
+  "key_idea": "Express the multiplier via powers of two: $7 = 8 - 1$, so $7x = (x\\ll 3) - x$. Shifts replace multiplication.",
+  "hint": "$7x = 8x - x$, and multiplying by 8 is a left shift.",
+  "tags": [
+    "bit manipulation"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

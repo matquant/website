@@ -1,0 +1,24 @@
+{
+  "slug": "ch3-newton-s-method",
+  "name": "Newton's Method",
+  "topic": "Calculus & Linear Algebra",
+  "subtopics": [
+    "Important Calculus Methods"
+  ],
+  "difficulty": "Medium",
+  "question": "Explain Newton's method for solving $f(x) = 0$, and use it to approximate $\\sqrt{2}$.",
+  "solution": "**The idea:** to solve $f(x) = 0$, start at a guess, slide down the **tangent line** to where it crosses the x-axis, and use that as your next guess. The tangent at $x_n$ hits zero at\n$$x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}.$$\nNear a simple root it converges **quadratically** (the number of correct digits roughly doubles each step).\n\n**Approximating $\\sqrt2$:** solve $f(x) = x^2 - 2 = 0$, with $f'(x) = 2x$. The update simplifies beautifully:\n$$x_{n+1} = x_n - \\frac{x_n^2 - 2}{2x_n} = \\frac{x_n + 2/x_n}{2} \\;(\\text{the average of } x_n \\text{ and } 2/x_n).$$\nStart $x_0 = 1$: $x_1 = 1.5$, $x_2 = 1.41\\overline{6}$, $x_3 = 1.41421\\ldots$ — already accurate to 5 decimals in three steps. (This is the ancient 'Babylonian' square-root method.)",
+  "key_idea": "Newton iterates $x_{n+1} = x_n - f(x_n)/f'(x_n)$ (tangent to the axis), converging quadratically. For $\\sqrt2$ it becomes 'average $x$ with $2/x$'.",
+  "hint": "Follow the tangent line down to the x-axis, repeat. The update is $x_{n+1} = x_n - f(x_n)/f'(x_n)$.",
+  "tags": [
+    "root finding",
+    "iteration"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

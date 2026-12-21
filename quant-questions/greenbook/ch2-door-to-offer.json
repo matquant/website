@@ -1,0 +1,24 @@
+{
+  "slug": "ch2-door-to-offer",
+  "name": "Door to Offer",
+  "topic": "Brain Teasers",
+  "subtopics": [
+    "Thinking Out of the Box"
+  ],
+  "difficulty": "Easy",
+  "question": "Two doors: one leads to the job offer, the other to the exit. A guard stands at each. One guard always lies, the other always tells the truth (you don't know who is who). You may ask **one** guard **one** yes/no question. What do you ask to find the offer door?",
+  "solution": "Ask either guard: **“Would the *other* guard say that *your* door leads to the offer?”**\n\n- If the answer is **yes**, choose the **other** door.\n- If **no**, choose this guard's door.\n\nWhy it works: the question routes through both a truth-teller and a liar exactly once, so the lie is always flipped. Either the truth-teller honestly reports the liar's lie, or the liar lies about the truth — both give the *wrong* answer about the door, which you then invert.",
+  "key_idea": "Self-referential question design: chain the answer through both an honest and a dishonest source so their behaviors compose into a predictable (invertible) result.",
+  "hint": "Make the answer pass through both guards so the lie cancels out.",
+  "tags": [
+    "logic",
+    "self-reference"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

@@ -1,0 +1,24 @@
+{
+  "slug": "ch2-burning-ropes",
+  "name": "Burning Ropes",
+  "topic": "Brain Teasers",
+  "subtopics": [
+    "Logic Reasoning"
+  ],
+  "difficulty": "Easy",
+  "question": "You have two ropes, each of which burns in exactly 1 hour, but burn unevenly (different densities along the rope). Using only these ropes, how do you measure exactly 45 minutes?",
+  "solution": "**The key insight:** you can't trust any *point* on the rope (it burns unevenly), but you *can* trust the total — each rope always takes exactly 60 minutes end-to-end. And lighting a rope from **both ends** makes the two flames jointly eat the whole rope in half the time: **30 minutes**, no matter where they meet.\n\nNow combine that to build 45 = 30 + 15:\n\n1. **At t = 0:** light **rope 1 at both ends** *and* **rope 2 at one end**.\n2. **At t = 30 min:** rope 1 is fully burned (both-ends trick). Rope 2, lit at one end, has burned for 30 min so it has exactly **30 minutes of length left**. At this instant, **light rope 2's other end** too.\n3. Rope 2's remaining 30-min stub now burns from both ends → gone in **15 more minutes**.\n\nTotal elapsed: 30 + 15 = **45 minutes**.",
+  "key_idea": "Burning a rope from both ends always halves its time even when burning is uneven, because the two flames jointly consume the whole length.",
+  "hint": "Light a rope from both ends and it burns in half the time, regardless of unevenness.",
+  "tags": [
+    "logic",
+    "time measurement"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

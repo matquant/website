@@ -1,0 +1,24 @@
+{
+  "slug": "ch7-number-swap",
+  "name": "Number Swap",
+  "topic": "Algorithms & Numerical Methods",
+  "subtopics": [
+    "Algorithms"
+  ],
+  "difficulty": "Easy",
+  "question": "Swap two integers $i$ and $j$ **without** using a temporary variable.",
+  "solution": "**Arithmetic version** — stash the sum in one slot, then peel it apart:\n```\ni = i + j;   // i now holds the sum\nj = i - j;   // j becomes the old i\ni = i - j;   // i becomes the old j\n```\n(Caveat: the intermediate sum can **overflow** for large ints.)\n\n**XOR version** — overflow-safe, using $x \\oplus x = 0$ and $x \\oplus 0 = x$:\n```\ni = i ^ j;\nj = i ^ j;   // = (i^j)^j = original i\ni = i ^ j;   // = (i^j)^(original i) = original j\n```\nEach line folds one value into the other and back out, so no temp slot is needed. (Don't apply XOR-swap to the *same* memory location — it would zero it out.)",
+  "key_idea": "Use an invertible operation (add/subtract or XOR) to encode both values in one slot, then decode. XOR avoids the overflow risk of the arithmetic trick.",
+  "hint": "Either use arithmetic (sum then subtract), or XOR three times.",
+  "tags": [
+    "bit manipulation",
+    "in-place"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

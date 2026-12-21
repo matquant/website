@@ -1,0 +1,24 @@
+{
+  "slug": "ch2-have-we-met-before",
+  "name": "Have We Met Before?",
+  "topic": "Brain Teasers",
+  "subtopics": [
+    "The Pigeon Hole Principle"
+  ],
+  "difficulty": "Hard",
+  "question": "Show that at a party of 6 people, either at least 3 of them all met each other before, or at least 3 of them are mutual strangers.",
+  "solution": "**Setup.** Think of each pair of people as a link colored either 'friends' (met before) or 'strangers'. We want to show *some* triangle of three people is all one color.\n\n**Step 1 — pin down one person.** Pick any person P. P has 5 links to the others, each friend-or-stranger. Splitting 5 links into 2 colors, **pigeonhole** forces at least $\\lceil 5/2 \\rceil = 3$ of them to be the *same* color. Say P has **3 friends**: A, B, C. (The all-strangers case is identical by symmetry.)\n\n**Step 2 — look inside that trio.** Consider the three links *among* A, B, C:\n- If **any one** of those pairs are friends — say A–B — then **P, A, B** are three mutual friends. ✓\n- If **none** of them are friends, then A, B, C are **three mutual strangers**. ✓\n\nEither way a monochromatic triangle appears, so one of the two conclusions always holds. (This proves the Ramsey number $R(3,3) = 6$ — 6 people always force such a trio, 5 don't.)",
+  "key_idea": "Pigeonhole forces a monochromatic majority around one vertex; then a single case split on that trio closes the argument. Foundational Ramsey theory.",
+  "hint": "Fix one person; by pigeonhole they have ≥3 acquaintances or ≥3 strangers among the other 5.",
+  "tags": [
+    "pigeonhole",
+    "Ramsey"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

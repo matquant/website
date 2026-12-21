@@ -1,0 +1,24 @@
+{
+  "slug": "ch5-dynamic-programming-dp-algorithm",
+  "name": "Dynamic Programming (DP) Algorithm",
+  "topic": "Stochastic Process & Calculus",
+  "subtopics": [
+    "Dynamic Programming"
+  ],
+  "difficulty": "Medium",
+  "question": "Describe the dynamic programming algorithm: what are its ingredients and how does it find the optimal policy?",
+  "solution": "A discrete-time DP problem has two ingredients:\n1. **A state-transition system**: stages $0,1,\\dots,N$; at stage $k$ the state $x_k$ transitions via $x_{k+1} = f(x_k, u_k, w_k)$, where $u_k$ is your decision and $w_k$ a random disturbance.\n2. **An additive cost**: total cost $g_N(x_N) + \\sum_{k=0}^{N-1} g_k(x_k, u_k, w_k)$.\n\n**Principle of Optimality:** if $\\{u_0^*,\\dots,u_{N-1}^*\\}$ is optimal overall, its tail $\\{u_k^*,\\dots,u_{N-1}^*\\}$ is optimal for the subproblem starting at stage $k$.\n\n**Algorithm (backward induction):** set $J_N(x_N) = g_N(x_N)$, then for $k = N-1,\\dots,0$ compute\n$$J_k(x_k) = \\min_{u_k} E\\big[g_k(x_k,u_k,w_k) + J_{k+1}(f(x_k,u_k,w_k))\\big].$$\nThen $J_0(x_0)$ is the optimal expected cost, and the minimizing $u_k$ at each state is the optimal policy.",
+  "key_idea": "Solve the easy last stage first, then roll the optimal cost-to-go backward. Each interview DP problem is just identifying the states, decisions, and additive payoff.",
+  "hint": "Think of a multi-stage system with states, decisions, and an additive cost; then the Principle of Optimality.",
+  "tags": [
+    "dynamic programming",
+    "concept"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

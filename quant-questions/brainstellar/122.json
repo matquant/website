@@ -1,0 +1,17 @@
+{
+  "slug": "puzzle-122",
+  "name": "2 Equations & 3 Unknowns ",
+  "topic": "General",
+  "subtopics": [],
+  "difficulty": "Medium",
+  "question": "I guessed 3 natural numbers - x,y,zx, y, zx,y,z. You can ask me 2 sums of these numbers with any integer coefficients - (a,b,c)(a, b, c)(a,b,c). That is, you give me a, b and c and I tell you the result of the expression a∗x+b∗y+c∗za*x+b*y+c*za∗x+b∗y+c∗z. Seeing the answer, you then give me the 2nd triplet of (a,b,c)(a,b,c)(a,b,c) & I will tell a∗x+b∗y+c∗za*x+b*y+c*za∗x+b∗y+c∗z. Give me the algorithm to find xxx, yyy and zzz.\n\nHint\n\nIf digits are small, we can solve any number of variables by asking a=1,b=10100,c=10200a=1, b=10^{100}, c=10^{200}a=1,b=10100,c=10200 etc. just by reading these numbers between the zeros of result.",
+  "solution": "Solution\n\nSince they are natural numbers, if you knew the maximum number of digits any of them can have, say d, you could set a=1, b=10^d, c=10^2d, and you would be able to read the d-digit numbers directly. So, you use the first calculation to find the maximum number of digits, (a,b,c)=(1,1,1)(a,b,c)=(1,1,1)(a,b,c)=(1,1,1).  let d=d =d= digits of this result (x+y+z)(x+y+z)(x+y+z)\nThen, set (a,b,c)=(1,10d,102d)(a,b,c) = (1, 10^d, 10^{2d})(a,b,c)=(1,10d,102d) Let the sum be SSS.\nThen x=x =x= (first ddd digits of SSS), y=[d+1]y = [d+1]y=[d+1] to 2d2d2d-digits of S, zzz = [2d+1[2d+1[2d+1 to 3d]3d]3d] digits of SSS\n\nThus, we note that its posssible to solve for n natural numbers x1,x2,...xnx_1,x_2,...x_nx1​,x2​,...xn​ with just 222 questions.",
+  "hint": null,
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source_id": 122,
+  "url": "https://brainstellar.com/puzzles/122"
+}

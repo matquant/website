@@ -1,0 +1,24 @@
+{
+  "slug": "ch6-straddle",
+  "name": "Straddle",
+  "topic": "Finance",
+  "subtopics": [
+    "Option Portfolios & Exotic Options"
+  ],
+  "difficulty": "Medium",
+  "question": "What is a straddle and when would you buy one?",
+  "solution": "**Construction:** **long a call AND a put** at the **same strike $K$ and maturity $T$**. The payoff is $|S_T - K|$ — a 'V' shape that pays off when the stock makes a **big move in *either* direction**, and loses (the premiums) if the stock stays near $K$.\n\n**When to buy:** a straddle is fundamentally a **bet on volatility**, not direction. You buy it when you expect the stock to move sharply but don't know which way — e.g. ahead of earnings, an FDA decision, or a binary news event. More precisely, you profit if **realized** volatility ends up exceeding the **implied** volatility baked into the option prices you paid. If you think the market is *underpricing* future vol, buy the straddle; if overpricing, sell it.\n\nAt initiation an ATM straddle is roughly delta-neutral (call delta ≈ +0.5, put delta ≈ −0.5), so it's nearly a pure volatility play at the outset.",
+  "key_idea": "Straddle = long call + long put at the same strike: a direction-agnostic bet that realized volatility beats the implied vol you paid for.",
+  "hint": "Long a call and a put at the same strike and maturity. Think about what payoff profile that creates.",
+  "tags": [
+    "option portfolios",
+    "volatility"
+  ],
+  "question_format": null,
+  "askedIn": null,
+  "roles": [],
+  "author": null,
+  "upvotes": null,
+  "source": "A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou) — via ellenzishanli/quant_interview_trainer",
+  "url": "https://github.com/ellenzishanli/quant_interview_trainer"
+}

@@ -24,6 +24,18 @@ Scraped interview-question datasets for MAT Dojo practice content.
 - No duplicate titles, questions or slugs within the set; no title overlaps with the OpenQuant or QuantProf sets.
 - QuantVault content © QuantVault. For personal study / internal practice use, not for republication.
 
+### `brainstellar/` — Brainstellar (brainstellar.com)
+- **101 classic puzzles**, scraped 2026-12-19, with worked answers.
+- Each file: slug, name, topic (Probability, Games, General Tricks, ...), difficulty (Brainstellar's own Easy/Medium/Hard), question, answer, source URL.
+- `askedIn`/`author`/`upvotes` are `null` — Brainstellar does not tag firms.
+- Brainstellar content © Brainstellar. For personal study / internal practice use, not for republication.
+
+### `greenbook/` — Green Book problems (via ellenzishanli/quant_interview_trainer)
+- **147 problems** from Xinfeng Zhou's *A Practical Guide to Quantitative Finance Interviews* ("Green Book"), each with statement, worked solution and key idea.
+- Each file: slug (chapter-prefixed), name, topic (chapter), subtopics, difficulty, question, solution, key_idea, hint, tags, source URL.
+- `askedIn`/`author`/`upvotes` are `null` — the book does not tag firms.
+- Problems © Xinfeng Zhou; solutions © the trainer's authors. For personal study / internal practice use, not for republication.
+
 ### `variants/` — derived practice variants (generated, not scraped)
 - `variants/openquant/` and `variants/quantprof/`: one `<slug>.json` per variant — changed numbers, a fresh worked solution, exact answer, and the Monte Carlo simulation result that was executed to check it (`verified: true` = analytic answer matched an independent simulation).
 - `verification`: `sim` = answer confirmed by simulation; `manual` = non-numeric (logic/strategy) answer, solution reviewed but not sim-checkable; anything failing checks was escalated to a stronger model or flagged `needs_review`.
