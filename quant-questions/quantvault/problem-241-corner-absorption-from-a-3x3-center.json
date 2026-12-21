@@ -1,0 +1,17 @@
+{
+  "slug": "problem-241-corner-absorption-from-a-3x3-center",
+  "name": "Corner Absorption From a 3x3 Center",
+  "topic": "Stochastic Processes",
+  "subtopics": [
+    "Stochastic Process"
+  ],
+  "difficulty": "Medium",
+  "question": "On a $5 \\times 5$ grid, label the columns $0$-$4$ and the rows $0$ (bottom) to $4$ (top). Pick a starting square uniformly at random from the central $3 \\times 3$ block (columns $1$-$3$, rows $1$-$3$). At each step the token moves diagonally upward: up-left or up-right, each with probability $\\tfra…",
+  "solution": "How to Think About It: This is a bounded random walk on a 5-wide grid, and the token always moves upward, so it reaches row 4 in a fixed number of steps (depending on its starting row). The key is that boundary reflections break the usual diffusion symmetry -- the edges funnel probability toward or away from the corners. Rather than setting up a big system of equations, just compute the corner-absorption probability $P(c, r)$ for every cell, working backward from row 4. Quick Estimate: By symmetry, columns 1 and 3 are mirror images, so their corner probabilities match. The center column (column 2) \"sees\" both corners equally and the boundary effects cancel. A rough guess: about half the starting squares feed into a corner and about half do not, so the average should be somewhere around $\\tfrac{1}{4}$ to $\\tfrac{1}{3}$. The exact answer will be $\\tfrac{5}{18} \\approx 0.278$. Approach: Define $P(c, r)$ as the probability of finishing in column 0 or column 4 at row 4 when starting from $(c, r)$. Work backward row by row from the terminal conditions. Formal Solution: *Terminal row (row…",
+  "hint": "The token always moves upward, so you can compute the corner-reaching probability for each cell by working backward from row 4. Each step changes the column by $1$ and the row by $1$, so the parity of column $+$ row never changes. Both corners have column $+$ row even: which starting cells can never reach a corner? At the edge columns the move is forced inward, so handle those cells separately. Set $P(0,4) = P(4,4) = 1$ and $P(c,4) = 0$ for interior columns, then apply $P(c,r) = \\tfrac{1}{2}P(c-1,r+1) + \\tfrac{1}{2}P(c+1,r+1)$ (with boundary adjustments) down to row 1. Average the nine central-block values. Worked Solution How to Think About It: This is a bounded random walk on a 5-wide grid, and the token always moves upward, so it reaches row 4 in a fixed number of steps (depending on its starting row). The key is that boundary reflections break the usual diffusion symmetry -- the edges funnel probability toward or away from the corners. Rather than setting up a big system of equations, just compute the corner-absorption probability $P(c, r)$ for every cell, working backward from row 4. Quick Estimate: By symmetry, columns 1 and 3 are mirror images, so their corner probabilities match. The center column (column 2) \"sees\" both corners equally and the boundary effects cancel. A rough guess: about half the starting squares feed into a corner and about half do not, so the average should be somewhere around $\\tfrac{1}{4}$ to $\\tfrac{1}{3}$. The exact answer will be $\\tfrac{5}{18} \\approx 0.278$. Approach: Define $P(c, r)$ as the probability of finishing in column 0 or column 4 at row 4 when starting from $(c, r)$. Work backward row by row from the terminal conditions. Formal",
+  "question_format": "Flashcard",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "url": "https://quantvault.org/problem-241-corner-absorption-from-a-3x3-center.html"
+}

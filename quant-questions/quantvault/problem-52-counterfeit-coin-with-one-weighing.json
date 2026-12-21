@@ -1,0 +1,15 @@
+{
+  "slug": "problem-52-counterfeit-coin-with-one-weighing",
+  "name": "Counterfeit Coin With One Weighing",
+  "topic": "Brain Teaser",
+  "subtopics": [],
+  "difficulty": "Easy",
+  "question": "You have 9 visually identical coins. Exactly one of them is counterfeit -- it is either heavier or lighter than the genuine coins, but you don't know which. You have a balance scale and you may use it exactly once. Is it possible to *always* identify which coin is counterfeit and determine whether…",
+  "solution": "How to Think About It: Before touching any coins, ask yourself: how much information do I need, and how much can I get? This is the right reflex for any \"can you do X in $k$ weighings?\" problem. A balance scale has three outcomes per weighing (left heavy, right heavy, balanced), so one weighing gives you at most $\\log_2 3 \\approx 1.58$ bits -- equivalently, it can distinguish among at most 3 hypotheses. Now count how many hypotheses you actually need to separate. Quick Estimate: There are 9 coins, and for each coin there are 2 possibilities (it's heavier or lighter). That gives $9 \\times 2 = 18$ hypotheses total. One weighing has 3 outcomes. Since $18 > 3$, you cannot map 18 hypotheses injectively to 3 outcomes. Done -- it's impossible. Approach: We formalize this as a pigeonhole / information-theoretic argument. Formal Solution: Label the coins $c_1, c_2, \\ldots, c_9$. The unknown state of the world is a pair $(i, d)$ where $i \\in \\{1, 2, \\ldots, 9\\}$ identifies the counterfeit coin and $d \\in \\{H, L\\}$ indicates whether it is heavier or lighter. The total number of hypotheses is:…",
+  "hint": "Count the total number of possible states of the world -- how many (coin, direction) pairs are there? A balance scale has exactly three possible outcomes per weighing. Compare this to your hypothesis count. Apply the pigeonhole principle: can you map $18$ hypotheses injectively into $3$ outcomes? Worked Solution How to Think About It: Before touching any coins, ask yourself: how much information do I need, and how much can I get? This is the right reflex for any \"can you do X in $k$ weighings?\" problem. A balance scale has three outcomes per weighing (left heavy, right heavy, balanced), so one weighing gives you at most $\\log_2 3 \\approx 1.58$ bits -- equivalently, it can distinguish among at most 3 hypotheses. Now count how many hypotheses you actually need to separate. Quick Estimate: There are 9 coins, and for each coin there are 2 possibilities (it's heavier or lighter). That gives $9 \\times 2 = 18$ hypotheses total. One weighing has 3 outcomes. Since $18 > 3$, you cannot map 18 hypotheses injectively to 3 outcomes. Done -- it's impossible. Approach: We formalize this as a pigeonhole / information-theoretic argument. Formal",
+  "question_format": "Flashcard",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "url": "https://quantvault.org/problem-52-counterfeit-coin-with-one-weighing.html"
+}

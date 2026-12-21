@@ -1,0 +1,15 @@
+{
+  "slug": "problem-113-monty-hall-with-100-doors",
+  "name": "Monty Hall With 100 Doors",
+  "topic": "Probability",
+  "subtopics": [],
+  "difficulty": "Easy",
+  "question": "There are 100 doors. Behind one door is a car; behind each of the other 99 doors is a goat. You pick one door at random. The host, who knows exactly which door hides the car, then opens 98 of the remaining 99 doors, every one of which reveals a goat. Two doors are now closed: yours and one other. 1…",
+  "solution": "How to Think About It: This is the classic Monty Hall problem scaled up to make the logic unmistakable. The key is that the host is not acting randomly -- he *knows* where the car is and is forced to open only goat doors. That means his action carries information. When you first picked, you had a 1-in-100 shot. The host then systematically eliminated 98 losing doors from the other 99. All of the probability mass that was spread across those 99 doors gets funneled into the single door the host chose *not* to open. Your door is still stuck at its original 1/100. Quick Estimate: Before any math, think about it this way: if you always switch, you win whenever your original pick was wrong. Your original pick is wrong 99 times out of 100. So switching wins with probability 99/100 = 0.99. Done. No Bayes' theorem needed for the answer -- the logic is that clean. Approach: We can formalize this with conditional probability to confirm the intuition. Formal Solution: Label the doors $1, 2, \\ldots, 100$. Suppose you pick door 1. Let $C$ be the door hiding the car, uniformly distributed: $P(C =…",
+  "hint": "Think about what your original pick tells you versus what the host's deliberate choices tell you. If you always switch, you win exactly when your original pick was wrong. How often is that? The host is forced to keep the car door closed. So among the 99 doors you didn't pick, 98 goat doors get eliminated, concentrating all $99/100$ of the probability onto the one surviving door. Worked Solution How to Think About It: This is the classic Monty Hall problem scaled up to make the logic unmistakable. The key is that the host is not acting randomly -- he *knows* where the car is and is forced to open only goat doors. That means his action carries information. When you first picked, you had a 1-in-100 shot. The host then systematically eliminated 98 losing doors from the other 99. All of the probability mass that was spread across those 99 doors gets funneled into the single door the host chose *not* to open. Your door is still stuck at its original 1/100. Quick Estimate: Before any math, think about it this way: if you always switch, you win whenever your original pick was wrong. Your original pick is wrong 99 times out of 100. So switching wins with probability 99/100 = 0.99. Done. No Bayes' theorem needed for the answer -- the logic is that clean. Approach: We can formalize this with conditional probability to confirm the intuition. Formal",
+  "question_format": "Flashcard",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "url": "https://quantvault.org/problem-113-monty-hall-with-100-doors.html"
+}

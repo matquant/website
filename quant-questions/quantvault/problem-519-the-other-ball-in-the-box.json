@@ -1,0 +1,15 @@
+{
+  "slug": "problem-519-the-other-ball-in-the-box",
+  "name": "The Other Ball in the Box",
+  "topic": "Probability",
+  "subtopics": [],
+  "difficulty": "Easy",
+  "question": "There are three boxes, each containing two balls: - One box has two blue balls (BB). - One box has one blue and one red ball (BR). - One box has two red balls (RR). You pick a box at random and draw one ball from it -- it comes out blue. What is the probability that the other ball still in that box…",
+  "solution": "How to Think About It: Your first instinct might be: \"I drew from one of two boxes that had any blue balls -- BB or BR -- so it's 50/50.\" That's wrong, and it's wrong in a way that comes up constantly in conditional probability puzzles. The issue is that BB was more likely to produce the blue ball you drew than BR was. You need to weight by how easy it was for each box to give you blue. Quick Estimate: There are 6 balls in total across all three boxes: 3 blue and 3 red. Each individual ball was equally likely to be the one you drew. Given that you drew a blue ball, you drew one of the 3 blue balls uniformly. Two of those 3 blue balls live in the BB box -- so there's a 2/3 chance the box you picked is BB, meaning the other ball is also blue. The answer is $\\frac{2}{3}$, not $\\frac{1}{2}$. Approach: Confirm with Bayes' theorem to make it airtight. Formal Solution: Label the boxes: BB (two blue), BR (one blue, one red), RR (two red). Each box is equally likely a priori: $P(\\text{BB}) = P(\\text{BR}) = P(\\text{RR}) = \\frac{1}{3}$. The likelihoods of drawing a blue ball from each box are:…",
+  "hint": "Don't treat the two blue-containing boxes as equally likely -- one of them was twice as likely to produce the blue ball you drew. Think at the ball level, not the box level: you drew one of 3 blue balls uniformly, and 2 of those 3 live in the BB box. Apply Bayes' theorem with likelihoods $P(\\text{blue} \\mid \\text{BB}) = 1$ and $P(\\text{blue} \\mid \\text{BR}) = \\frac{1}{2}$, then normalize. Worked Solution How to Think About It: Your first instinct might be: \"I drew from one of two boxes that had any blue balls -- BB or BR -- so it's 50/50.\" That's wrong, and it's wrong in a way that comes up constantly in conditional probability puzzles. The issue is that BB was more likely to produce the blue ball you drew than BR was. You need to weight by how easy it was for each box to give you blue. Quick Estimate: There are 6 balls in total across all three boxes: 3 blue and 3 red. Each individual ball was equally likely to be the one you drew. Given that you drew a blue ball, you drew one of the 3 blue balls uniformly. Two of those 3 blue balls live in the BB box -- so there's a 2/3 chance the box you picked is BB, meaning the other ball is also blue. The answer is $\\frac{2}{3}$, not $\\frac{1}{2}$. Approach: Confirm with Bayes' theorem to make it airtight. Formal",
+  "question_format": "Flashcard",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "url": "https://quantvault.org/problem-519-the-other-ball-in-the-box.html"
+}

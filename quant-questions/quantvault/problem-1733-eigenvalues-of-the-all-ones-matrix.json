@@ -1,0 +1,15 @@
+{
+  "slug": "problem-1733-eigenvalues-of-the-all-ones-matrix",
+  "name": "Eigenvalues of the All-Ones Matrix",
+  "topic": "Linear Algebra",
+  "subtopics": [],
+  "difficulty": "Easy",
+  "question": "Let $J$ be the $3 \\times 3$ matrix where every entry is $1$. Find all eigenvalues of $J$ and their multiplicities. What are the corresponding eigenvectors? Then generalize: what are the eigenvalues of the $n \\times n$ all-ones matrix?",
+  "solution": "How to Think About It: Before computing anything, think about what this matrix does geometrically. The all-ones matrix $J$ takes any vector and projects it (with scaling) onto the direction $(1, 1, 1)^T$. Specifically, $Jv = (\\mathbf{1}^T v)\\,\\mathbf{1}$, so it sums the components and puts that sum in every entry. This is a rank-1 matrix, which immediately tells you there is one nonzero eigenvalue and the rest are zero. In a quant interview, saying \"it's rank 1, so there's one nonzero eigenvalue\" before doing any algebra is exactly the right opening. Quick Estimate: The nonzero eigenvalue must equal the trace (since the other eigenvalues are zero). $\\text{tr}(J) = 3$, so $\\lambda_1 = 3$. Done. Approach: Confirm via direct computation and find eigenvectors. Formal Solution: Write $J = \\mathbf{1}\\mathbf{1}^T$ where $\\mathbf{1} = (1, 1, 1)^T$. Eigenvalue $\\lambda_1 = 3$: $$J\\mathbf{1} = \\mathbf{1}(\\mathbf{1}^T \\mathbf{1}) = 3\\,\\mathbf{1}$$ So $\\mathbf{1} = (1, 1, 1)^T$ is an eigenvector with eigenvalue $3$. Eigenvalue $\\lambda_{2,3} = 0$: Since $\\text{rank}(J) = 1$, the null space has…",
+  "hint": "Think about the rank of the matrix -- what does rank tell you about how many nonzero eigenvalues there can be? The all-ones matrix can be written as an outer product $J = \\mathbf{1}\\mathbf{1}^T$. Apply $J$ to the vector $\\mathbf{1}$ itself. Use the trace to pin down the nonzero eigenvalue: $\\text{tr}(J) = \\sum \\lambda_i$, and if only one $\\lambda_i$ is nonzero, it equals the trace. Worked Solution How to Think About It: Before computing anything, think about what this matrix does geometrically. The all-ones matrix $J$ takes any vector and projects it (with scaling) onto the direction $(1, 1, 1)^T$. Specifically, $Jv = (\\mathbf{1}^T v)\\,\\mathbf{1}$, so it sums the components and puts that sum in every entry. This is a rank-1 matrix, which immediately tells you there is one nonzero eigenvalue and the rest are zero. In a quant interview, saying \"it's rank 1, so there's one nonzero eigenvalue\" before doing any algebra is exactly the right opening. Quick Estimate: The nonzero eigenvalue must equal the trace (since the other eigenvalues are zero). $\\text{tr}(J) = 3$, so $\\lambda_1 = 3$. Done. Approach: Confirm via direct computation and find eigenvectors. Formal",
+  "question_format": "Flashcard",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "url": "https://quantvault.org/problem-1733-eigenvalues-of-the-all-ones-matrix.html"
+}

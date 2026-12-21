@@ -1,0 +1,15 @@
+{
+  "slug": "problem-1285-market-making-the-population-guessing-game",
+  "name": "Market Making the Population Guessing Game",
+  "topic": "Game Theory",
+  "subtopics": [],
+  "difficulty": "Medium",
+  "question": "You are making a market on the population of a country -- say, Indonesia. The interviewer knows the true population and will trade against you: if they think the true value is above your ask, they buy; if it's below your bid, they sell. Your job is to quote a bid and ask, observe whether the interv…",
+  "solution": "How to Think About It: This is a classic desk interview game. The interviewer has a number, you have to find it, and every wrong guess costs you real P&L. The key insight: each trade is a binary signal. If they buy, the truth is above your ask. If they sell, the truth is below your bid. This is exactly binary search -- but with a twist: you pay for each \"query\" in the form of a spread crossing. The practical instinct is: start with a wide range, center your market on your best guess, and use each trade to cut the remaining uncertainty in half. Each trade is a costly \"query\": when the interviewer trades, the truth lies beyond your quote, so your loss on that trade is the full distance from your trade price to the true value -- potentially a large fraction of the remaining feasible range. The narrower you can make the remaining uncertainty, the fewer rounds you need, and the less total P&L you bleed. Key Insight: Each trade reveals whether the true value is above your ask or below your bid. If you center your spread on the midpoint of the remaining feasible range, each trade eliminate…",
+  "hint": "Think of each trade as a yes/no question: is the true value above or below your current midpoint? Binary search cuts the feasible range in half each round -- how many halvings do you need to get within $20M$? Center your spread on the midpoint of the remaining feasible range, and track your cumulative P&L as you update. Worked Solution How to Think About It: This is a classic desk interview game. The interviewer has a number, you have to find it, and every wrong guess costs you real P&L. The key insight: each trade is a binary signal. If they buy, the truth is above your ask. If they sell, the truth is below your bid. This is exactly binary search -- but with a twist: you pay for each \"query\" in the form of a spread crossing. The practical instinct is: start with a wide range, center your market on your best guess, and use each trade to cut the remaining uncertainty in half. Each trade is a costly \"query\": when the interviewer trades, the truth lies beyond your quote, so your loss on that trade is the full distance from your trade price to the true value -- potentially a large fraction of the remaining feasible range. The narrower you can make the remaining uncertainty, the fewer rounds you need, and the less total P&L you bleed. Key Insight: Each trade",
+  "question_format": "Flashcard",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "url": "https://quantvault.org/problem-1285-market-making-the-population-guessing-game.html"
+}

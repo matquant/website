@@ -1,0 +1,15 @@
+{
+  "slug": "problem-103-guaranteed-birth-month-match-pigeonhole-principle",
+  "name": "Guaranteed Birth Month Match: Pigeonhole Principle",
+  "topic": "Combinatorics",
+  "subtopics": [],
+  "difficulty": "Easy",
+  "question": "How many people must be in a room to guarantee that at least 5 of them share the same birth month?",
+  "solution": "How to Think About It: This is a classic worst-case reasoning problem. The question is not 'what is the probability that 5 people share a birth month?' -- it asks for certainty. The way to guarantee something in the worst case is to ask: how could an adversary arrange the birth months to avoid the outcome for as long as possible? They would spread people as evenly as possible across all 12 months. Quick Estimate: If we could put people evenly across 12 months, we can have at most $4 \\times 12 = 48$ people with no month having 5 or more. The 49th person must go into some month, pushing it to 5. So the answer is 49. Approach: Apply the pigeonhole principle: with $n$ people (pigeons) and 12 months (holes), the most-crowded month has at least $\\lceil n/12 \\rceil$ people. Formal Solution: We want the minimum $n$ such that, regardless of birth month distribution: $$\\max_{\\text{month } m} (\\text{count in month } m) \\geq 5$$ The adversary's best strategy is to distribute as evenly as possible: - With $n = 48 = 4 \\times 12$ people: place exactly 4 in each month. Every month has 4 -- no month…",
+  "hint": "Think about the worst-case arrangement: an adversary wants to delay the outcome as long as possible by spreading people across months as evenly as they can. The pigeonhole principle says: if $n$ items are placed in $h$ boxes, at least one box contains $\\lceil n/h \\rceil$ items. You want this ceiling to reach 5. With 12 months, you can maintain 'at most 4 per month' for up to $4 \\times 12 = 48$ people. The next person forces a month to 5. Worked Solution How to Think About It: This is a classic worst-case reasoning problem. The question is not 'what is the probability that 5 people share a birth month?' -- it asks for certainty. The way to guarantee something in the worst case is to ask: how could an adversary arrange the birth months to avoid the outcome for as long as possible? They would spread people as evenly as possible across all 12 months. Quick Estimate: If we could put people evenly across 12 months, we can have at most $4 \\times 12 = 48$ people with no month having 5 or more. The 49th person must go into some month, pushing it to 5. So the answer is 49. Approach: Apply the pigeonhole principle: with $n$ people (pigeons) and 12 months (holes), the most-crowded month has at least $\\lceil n/12 \\rceil$ people. Formal",
+  "question_format": "Flashcard",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "url": "https://quantvault.org/problem-103-guaranteed-birth-month-match-pigeonhole-principle.html"
+}

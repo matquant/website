@@ -1,0 +1,15 @@
+{
+  "slug": "problem-54-expected-number-of-fixed-points-in-a-random-permutation",
+  "name": "Expected Number of Fixed Points in a Random Permutation",
+  "topic": "Expectation",
+  "subtopics": [],
+  "difficulty": "Medium",
+  "question": "A permutation $\\pi$ of $\\{1, 2, \\ldots, n\\}$ is chosen uniformly at random. A fixed point is an element $i$ such that $\\pi(i) = i$. 1. What is the expected number of fixed points? 2. What is the variance of the number of fixed points?",
+  "solution": "How to Think About It: The trick is to avoid thinking about the global structure of the permutation. Instead, decompose the count into indicators -- one for each position. Each indicator asks a simple question: \"does element $i$ stay in place?\" Linearity of expectation handles the rest, even though the indicators are not independent. This is probably the single most important technique in combinatorial probability. Quick Estimate: Each element has a $1/n$ chance of being a fixed point, and there are $n$ elements. By linearity, the expected count is $n \\cdot 1/n = 1$. Done. The beautiful part: this does not depend on $n$ at all. Formal Solution: Part 1: Expected value. Define indicator random variables $X_i = \\mathbf{1}[\\pi(i) = i]$ for $i = 1, \\ldots, n$. The total number of fixed points is $X = \\sum_{i=1}^n X_i$. Each element is equally likely to map to any of the $n$ positions, so: $$P(\\pi(i) = i) = \\frac{1}{n}$$ By linearity of expectation (no independence needed): $$E[X] = \\sum_{i=1}^n E[X_i] = \\sum_{i=1}^n \\frac{1}{n} = 1$$ Part 2: Variance. We need $\\text{Var}(X) = E[X^2] - (E…",
+  "hint": "Define indicator random variables $X_i = \\mathbf{1}[\\pi(i) = i]$ and use linearity of expectation. You do not need independence. For the variance, compute $E[X_i X_j]$ for $i \\neq j$ -- this is the probability that both $i$ and $j$ are fixed points simultaneously. $P(\\pi(i) = i \\text{ and } \\pi(j) = j) = \\frac{1}{n(n-1)}$. There are $n(n-1)$ such pairs. Watch everything cancel. Worked Solution How to Think About It: The trick is to avoid thinking about the global structure of the permutation. Instead, decompose the count into indicators -- one for each position. Each indicator asks a simple question: \"does element $i$ stay in place?\" Linearity of expectation handles the rest, even though the indicators are not independent. This is probably the single most important technique in combinatorial probability. Quick Estimate: Each element has a $1/n$ chance of being a fixed point, and there are $n$ elements. By linearity, the expected count is $n \\cdot 1/n = 1$. Done. The beautiful part: this does not depend on $n$ at all. Formal",
+  "question_format": "Flashcard",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "url": "https://quantvault.org/problem-54-expected-number-of-fixed-points-in-a-random-permutation.html"
+}

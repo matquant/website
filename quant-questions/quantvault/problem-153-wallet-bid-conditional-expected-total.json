@@ -1,0 +1,15 @@
+{
+  "slug": "problem-153-wallet-bid-conditional-expected-total",
+  "name": "Wallet Bid: Conditional Expected Total",
+  "topic": "Expectation",
+  "subtopics": [],
+  "difficulty": "Medium",
+  "question": "$n$ people each have an amount of money in their wallets, where each amount is independently drawn from $U(0,1)$. The person with the most money wins everyone's money. You are person 1. You see $\\$x_1$ in your wallet and are told that you won (i.e., your amount was the largest). What is your estima…",
+  "solution": "How to Think About It: You know two things: your amount is $x_1$, and it is the largest. Conditioning on being the maximum shrinks the support of every other wallet from $U(0,1)$ to $U(0, x_1)$. Each other person's amount is uniformly distributed between 0 and your amount. So the expected total is your amount plus $(n-1)$ copies of the expected value of $U(0, x_1)$, which is $x_1/2$. Quick Estimate: With $x_1 = 0.75$ and $n = 15$: your contribution is $0.75$, and each of the other 14 people contributes on average $0.75/2 = 0.375$. Total: $0.75 + 14 \\times 0.375 = 0.75 + 5.25 = 6.0$. Approach: Derive the conditional distribution of $X_i \\mid X_1 = x_1, X_1 = \\max$ and compute the conditional expectation. Formal Solution: Let $X_1, X_2, \\ldots, X_n \\overset{\\text{iid}}{\\sim} U(0,1)$ and let $T = X_1 + X_2 + \\cdots + X_n$. We want: $$E[T \\mid X_1 = x_1, X_1 = \\max_i X_i]$$ Step 1: Conditional distribution of each $X_i$ for $i \\geq 2$. Given $X_1 = x_1$ and $X_1 \\geq X_i$ for all $i$, each $X_i$ (for $i \\geq 2$) must satisfy $0 \\leq X_i \\leq x_1$. Since $X_i \\sim U(0,1)$ conditioned on…",
+  "hint": "Conditioning on $X_1 = \\max$, what can you say about the distribution of each other $X_i$? They must be at most $x_1$. A $U(0,1)$ variable conditioned on being at most $x_1$ is $U(0, x_1)$, with expected value $x_1/2$. The conditional variables are still independent. The total is $x_1 + (n-1) \\cdot x_1/2 = (n+1)x_1/2$. Notice this is always less than the unconditional expectation $x_1 + (n-1)/2$ -- knowing you won means others have less. Worked Solution How to Think About It: You know two things: your amount is $x_1$, and it is the largest. Conditioning on being the maximum shrinks the support of every other wallet from $U(0,1)$ to $U(0, x_1)$. Each other person's amount is uniformly distributed between 0 and your amount. So the expected total is your amount plus $(n-1)$ copies of the expected value of $U(0, x_1)$, which is $x_1/2$. Quick Estimate: With $x_1 = 0.75$ and $n = 15$: your contribution is $0.75$, and each of the other 14 people contributes on average $0.75/2 = 0.375$. Total: $0.75 + 14 \\times 0.375 = 0.75 + 5.25 = 6.0$. Approach: Derive the conditional distribution of $X_i \\mid X_1 = x_1, X_1 = \\max$ and compute the conditional expectation. Formal",
+  "question_format": "Flashcard",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "url": "https://quantvault.org/problem-153-wallet-bid-conditional-expected-total.html"
+}

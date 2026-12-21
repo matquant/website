@@ -1,0 +1,15 @@
+{
+  "slug": "problem-637-probability-of-truth-given-corroboration",
+  "name": "Probability of Truth Given Corroboration",
+  "topic": "Probability",
+  "subtopics": [],
+  "difficulty": "Medium",
+  "question": "Alice and Bob are witnesses to a crime. When asked questions, Alice tells the truth with probability $p_A$ and lies with probability $1 - p_A$. Bob tells the truth with probability $p_B$ and lies with probability $1 - p_B$. Their truthfulness is independent. The detective asks Alice a yes/no questi…",
+  "solution": "How to Think About It: Bob says \"Alice told the truth.\" But Bob might be lying about that. There are two scenarios consistent with Bob's statement: either Alice really did tell the truth AND Bob is honestly reporting that, or Alice lied AND Bob is also lying (falsely claiming she told the truth). We need the conditional probability that we are in the first scenario. Quick Estimate: With $p_A = 1/3$ and $p_B = 3/5$: both tell truth has probability $(1/3)(3/5) = 1/5$. Both lie has probability $(2/3)(2/5) = 4/15$. The confirmation event has total probability $1/5 + 4/15 = 3/15 + 4/15 = 7/15$. So the answer is $(1/5)/(7/15) = (3/15)/(7/15) = 3/7 \\approx 0.429$. Approach: Apply Bayes' theorem with the two scenarios that produce Bob's confirmation. Formal Solution: Let $T$ = \"Alice told the truth\" and $E$ = \"Bob confirms Alice's answer is truthful.\" Bob confirms Alice if either: - Alice told the truth and Bob tells the truth: probability $p_A \\cdot p_B$ - Alice lied and Bob lies (falsely says she was truthful): probability $(1 - p_A)(1 - p_B)$ By Bayes' theorem: $$P(T \\mid E) = \\frac{P(E…",
+  "hint": "Bob saying \"Alice told the truth\" is consistent with two scenarios: both are truthful, or both are lying. What are the probabilities of each? Use Bayes' theorem: $P(T \\mid E) = P(\\text{both truthful}) / P(\\text{Bob confirms})$, where the denominator sums over both consistent scenarios. Compute $p_A p_B = (1/3)(3/5) = 1/5$ and $(1-p_A)(1-p_B) = (2/3)(2/5) = 4/15$. The answer is $(1/5) / (1/5 + 4/15)$. Worked Solution How to Think About It: Bob says \"Alice told the truth.\" But Bob might be lying about that. There are two scenarios consistent with Bob's statement: either Alice really did tell the truth AND Bob is honestly reporting that, or Alice lied AND Bob is also lying (falsely claiming she told the truth). We need the conditional probability that we are in the first scenario. Quick Estimate: With $p_A = 1/3$ and $p_B = 3/5$: both tell truth has probability $(1/3)(3/5) = 1/5$. Both lie has probability $(2/3)(2/5) = 4/15$. The confirmation event has total probability $1/5 + 4/15 = 3/15 + 4/15 = 7/15$. So the answer is $(1/5)/(7/15) = (3/15)/(7/15) = 3/7 \\approx 0.429$. Approach: Apply Bayes' theorem with the two scenarios that produce Bob's confirmation. Formal",
+  "question_format": "Flashcard",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "url": "https://quantvault.org/problem-637-probability-of-truth-given-corroboration.html"
+}

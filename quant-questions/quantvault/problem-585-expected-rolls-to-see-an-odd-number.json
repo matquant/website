@@ -1,0 +1,15 @@
+{
+  "slug": "problem-585-expected-rolls-to-see-an-odd-number",
+  "name": "Expected Rolls to See an Odd Number",
+  "topic": "Expectation",
+  "subtopics": [],
+  "difficulty": "Easy",
+  "question": "You roll a fair six-sided die repeatedly until you see an odd number. What is the expected number of rolls?",
+  "solution": "How to Think About It: This is a classic \"how many tries until your first success\" problem. Each roll is independent, and exactly half the faces (1, 3, 5) are odd. So every roll is like a coin flip -- you either get an odd number (success) or you don't. The expected number of trials until the first success in a sequence of independent Bernoulli trials is $1/p$. With $p = 1/2$, you should expect about 2 rolls. Quick Estimate: Half the faces are odd, so on average you succeed every other roll. Gut answer: 2. Approach: Model the number of rolls as a geometric random variable and compute its expectation directly. Formal Solution: Let $X$ be the number of rolls until the first odd number appears. Each roll shows an odd number with probability $p = 3/6 = 1/2$, and rolls are independent. So $X \\sim \\text{Geom}(1/2)$, meaning: $$P(X = k) = (1 - p)^{k-1} \\, p = \\left(\\frac{1}{2}\\right)^k, \\quad k = 1, 2, 3, \\ldots$$ The expected value of a geometric random variable is: $$E[X] = \\frac{1}{p} = \\frac{1}{1/2} = 2$$ Alternatively, by first-step analysis: on the first roll, with probability $1/2$…",
+  "hint": "What fraction of the die's faces are odd? Each roll is an independent trial with that success probability. This is a geometric distribution problem -- the expected number of independent trials until the first success is $1/p$. Set up the first-step equation: $E[X] = \\frac{1}{2}(1) + \\frac{1}{2}(1 + E[X])$ and solve for $E[X]$. Worked Solution How to Think About It: This is a classic \"how many tries until your first success\" problem. Each roll is independent, and exactly half the faces (1, 3, 5) are odd. So every roll is like a coin flip -- you either get an odd number (success) or you don't. The expected number of trials until the first success in a sequence of independent Bernoulli trials is $1/p$. With $p = 1/2$, you should expect about 2 rolls. Quick Estimate: Half the faces are odd, so on average you succeed every other roll. Gut answer: 2. Approach: Model the number of rolls as a geometric random variable and compute its expectation directly. Formal",
+  "question_format": "Flashcard",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "url": "https://quantvault.org/problem-585-expected-rolls-to-see-an-odd-number.html"
+}

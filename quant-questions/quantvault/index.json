@@ -1,0 +1,1659 @@
+{
+  "meta": {
+    "source": "https://quantvault.org",
+    "scraped": "2026-12-19",
+    "count": 204,
+    "difficulty_scale": "Easy / Medium / Hard (QuantVault's own labels — not converted to numeric)",
+    "note": "author/upvotes/askedIn are null: QuantVault does not publish them. Topics, difficulty and hints are site-provided metadata. Content (c) QuantVault, for personal study use."
+  },
+  "problems": [
+    {
+      "slug": "problem-1-identifying-a-truth-teller-with-one-question",
+      "name": "Identifying a Truth-Teller With One Question",
+      "topic": "Brain Teaser",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-1-identifying-a-truth-teller-with-one-question.html"
+    },
+    {
+      "slug": "problem-10-hht-before-thh-in-coin-flips",
+      "name": "HHT Before THH in Coin Flips",
+      "topic": "Probability",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-10-hht-before-thh-in-coin-flips.html"
+    },
+    {
+      "slug": "problem-1003-numerically-stable-log-sum-exp-and-softmax",
+      "name": "Numerically Stable Log-Sum-Exp and Softmax",
+      "topic": "Coding",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-1003-numerically-stable-log-sum-exp-and-softmax.html"
+    },
+    {
+      "slug": "problem-1014-optimal-strategy-for-a-three-card-game",
+      "name": "Optimal Strategy for a Three-Card Game",
+      "topic": "Game Theory",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-1014-optimal-strategy-for-a-three-card-game.html"
+    },
+    {
+      "slug": "problem-103-guaranteed-birth-month-match-pigeonhole-principle",
+      "name": "Guaranteed Birth Month Match: Pigeonhole Principle",
+      "topic": "Combinatorics",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-103-guaranteed-birth-month-match-pigeonhole-principle.html"
+    },
+    {
+      "slug": "problem-1033-quickselect-finding-the-k-th-smallest-element",
+      "name": "Quickselect: Finding the K-th Smallest Element",
+      "topic": "Coding",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-1033-quickselect-finding-the-k-th-smallest-element.html"
+    },
+    {
+      "slug": "problem-104-hth-vs-hh-which-pattern-appears-first",
+      "name": "HTH vs HH: Which Pattern Appears First?",
+      "topic": "Stochastic Processes",
+      "subtopics": [
+        "Stochastic Process"
+      ],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-104-hth-vs-hh-which-pattern-appears-first.html"
+    },
+    {
+      "slug": "problem-1054-sum-of-weights-from-pairwise-sums",
+      "name": "Sum of Weights From Pairwise Sums",
+      "topic": "Combinatorics",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-1054-sum-of-weights-from-pairwise-sums.html"
+    },
+    {
+      "slug": "problem-1057-three-sum",
+      "name": "Three Sum",
+      "topic": "Coding",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-1057-three-sum.html"
+    },
+    {
+      "slug": "problem-1059-three-state-subset-count-with-bold-elements",
+      "name": "Three-State Subset Count with Bold Elements",
+      "topic": "Combinatorics",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-1059-three-state-subset-count-with-bold-elements.html"
+    },
+    {
+      "slug": "problem-1085-approximating-zeros-of-a-continuous-function",
+      "name": "Approximating Zeros of a Continuous Function",
+      "topic": "Coding",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-1085-approximating-zeros-of-a-continuous-function.html"
+    },
+    {
+      "slug": "problem-1102-correct-interpretation-of-a-frequentist-confidence-interval",
+      "name": "Correct Interpretation of a Frequentist Confidence Interval",
+      "topic": "Statistics",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-1102-correct-interpretation-of-a-frequentist-confidence-interval.html"
+    },
+    {
+      "slug": "problem-1106-counting-digit-occurrences-in-a-range",
+      "name": "Counting Digit Occurrences in a Range",
+      "topic": "Combinatorics",
+      "subtopics": [],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-1106-counting-digit-occurrences-in-a-range.html"
+    },
+    {
+      "slug": "problem-1122-dividing-students-into-labeled-groups",
+      "name": "Dividing Students into Labeled Groups",
+      "topic": "Combinatorics",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-1122-dividing-students-into-labeled-groups.html"
+    },
+    {
+      "slug": "problem-113-monty-hall-with-100-doors",
+      "name": "Monty Hall With 100 Doors",
+      "topic": "Probability",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-113-monty-hall-with-100-doors.html"
+    },
+    {
+      "slug": "problem-1154-largest-fancy-number-at-most-n",
+      "name": "Largest Fancy Number At Most N",
+      "topic": "Combinatorics",
+      "subtopics": [],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-1154-largest-fancy-number-at-most-n.html"
+    },
+    {
+      "slug": "problem-1156-limit-of-integer-partition-count",
+      "name": "Limit of Integer Partition Count",
+      "topic": "Combinatorics",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-1156-limit-of-integer-partition-count.html"
+    },
+    {
+      "slug": "problem-1163-maximum-drawdown-in-a-sliding-window",
+      "name": "Maximum Drawdown in a Sliding Window",
+      "topic": "Time Series",
+      "subtopics": [],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-1163-maximum-drawdown-in-a-sliding-window.html"
+    },
+    {
+      "slug": "problem-12-mislabeled-bins",
+      "name": "Mislabeled Bins",
+      "topic": "Brain Teaser",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-12-mislabeled-bins.html"
+    },
+    {
+      "slug": "problem-120-optimal-stopping-for-maximum-of-uniforms",
+      "name": "Optimal Stopping for Maximum of Uniforms",
+      "topic": "Expectation",
+      "subtopics": [],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-120-optimal-stopping-for-maximum-of-uniforms.html"
+    },
+    {
+      "slug": "problem-1203-restricted-rock-paper-scissors-nash-equilibrium",
+      "name": "Restricted Rock-Paper-Scissors Nash Equilibrium",
+      "topic": "Game Theory",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-1203-restricted-rock-paper-scissors-nash-equilibrium.html"
+    },
+    {
+      "slug": "problem-1212-sharing-a-secret-locks-and-keys",
+      "name": "Sharing a Secret: Locks and Keys",
+      "topic": "Combinatorics",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-1212-sharing-a-secret-locks-and-keys.html"
+    },
+    {
+      "slug": "problem-1234-two-sum-on-a-sorted-array",
+      "name": "Two-Sum on a Sorted Array",
+      "topic": "Coding",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-1234-two-sum-on-a-sorted-array.html"
+    },
+    {
+      "slug": "problem-126-order-statistics-expectations-and-densities-for-uniform-samp",
+      "name": "Order Statistics: Expectations and Densities for Uniform Samples",
+      "topic": "Expectation",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-126-order-statistics-expectations-and-densities-for-uniform-samp.html"
+    },
+    {
+      "slug": "problem-1265-eigenvalue-interpretation-in-pca",
+      "name": "Eigenvalue Interpretation in PCA",
+      "topic": "Linear Algebra",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-1265-eigenvalue-interpretation-in-pca.html"
+    },
+    {
+      "slug": "problem-127-pattern-race-hth-vs-hht",
+      "name": "Pattern Race: HTH vs HHT",
+      "topic": "Probability",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-127-pattern-race-hth-vs-hht.html"
+    },
+    {
+      "slug": "problem-1285-market-making-the-population-guessing-game",
+      "name": "Market Making the Population Guessing Game",
+      "topic": "Game Theory",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-1285-market-making-the-population-guessing-game.html"
+    },
+    {
+      "slug": "problem-1289-minimax-card-number-assignment",
+      "name": "Minimax Card Number Assignment",
+      "topic": "Game Theory",
+      "subtopics": [],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-1289-minimax-card-number-assignment.html"
+    },
+    {
+      "slug": "problem-1293-newton-s-method-for-square-roots",
+      "name": "Newton's Method for Square Roots",
+      "topic": "Optimization",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-1293-newton-s-method-for-square-roots.html"
+    },
+    {
+      "slug": "problem-13-monty-hall-with-envelopes",
+      "name": "Monty Hall With Envelopes",
+      "topic": "Probability",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-13-monty-hall-with-envelopes.html"
+    },
+    {
+      "slug": "problem-131-probability-no-one-gets-their-own-hat",
+      "name": "Probability No One Gets Their Own Hat",
+      "topic": "Probability",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-131-probability-no-one-gets-their-own-hat.html"
+    },
+    {
+      "slug": "problem-132-probability-two-friends-sit-adjacent-in-a-row",
+      "name": "Probability Two Friends Sit Adjacent in a Row",
+      "topic": "Probability",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-132-probability-two-friends-sit-adjacent-in-a-row.html"
+    },
+    {
+      "slug": "problem-1323-single-elimination-tournament-bracket-count",
+      "name": "Single-Elimination Tournament Bracket Count",
+      "topic": "Combinatorics",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-1323-single-elimination-tournament-bracket-count.html"
+    },
+    {
+      "slug": "problem-133-probability-a-random-triangle-contains-the-center-of-a-circl",
+      "name": "Probability a Random Triangle Contains the Center of a Circle",
+      "topic": "Probability",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-133-probability-a-random-triangle-contains-the-center-of-a-circl.html"
+    },
+    {
+      "slug": "problem-1360-binomial-tree-option-pricer",
+      "name": "Binomial Tree Option Pricer",
+      "topic": "Options Pricing",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-1360-binomial-tree-option-pricer.html"
+    },
+    {
+      "slug": "problem-1361-black-scholes-assumptions-and-the-american-call-delta",
+      "name": "Black-Scholes Assumptions and the American Call Delta",
+      "topic": "Options Pricing",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-1361-black-scholes-assumptions-and-the-american-call-delta.html"
+    },
+    {
+      "slug": "problem-1366-card-game-redraw-vs-switch-option",
+      "name": "Card Game: Redraw vs. Switch Option",
+      "topic": "Game Theory",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-1366-card-game-redraw-vs-switch-option.html"
+    },
+    {
+      "slug": "problem-137-simpson-s-paradox-with-poisson-scoring",
+      "name": "Simpson's Paradox with Poisson Scoring",
+      "topic": "Probability",
+      "subtopics": [],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-137-simpson-s-paradox-with-poisson-scoring.html"
+    },
+    {
+      "slug": "problem-14-optimal-stopping-three-roll-dice-game",
+      "name": "Optimal Stopping: Three-Roll Dice Game",
+      "topic": "Expectation",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-14-optimal-stopping-three-roll-dice-game.html"
+    },
+    {
+      "slug": "problem-1400-false-discovery-in-alpha-mining",
+      "name": "False Discovery in Alpha Mining",
+      "topic": "Statistics",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-1400-false-discovery-in-alpha-mining.html"
+    },
+    {
+      "slug": "problem-1424-k-means-clustering-from-scratch",
+      "name": "K-Means Clustering From Scratch",
+      "topic": "Machine Learning",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-1424-k-means-clustering-from-scratch.html"
+    },
+    {
+      "slug": "problem-1437-mean-as-the-minimizer-of-squared-loss",
+      "name": "Mean as the Minimizer of Squared Loss",
+      "topic": "Optimization",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-1437-mean-as-the-minimizer-of-squared-loss.html"
+    },
+    {
+      "slug": "problem-1451-numerical-monte-carlo-greek-estimation",
+      "name": "Numerical / Monte Carlo Greek Estimation",
+      "topic": "Options Pricing",
+      "subtopics": [],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-1451-numerical-monte-carlo-greek-estimation.html"
+    },
+    {
+      "slug": "problem-1456-omitted-variable-bias-and-suppressor-variables",
+      "name": "Omitted Variable Bias and Suppressor Variables",
+      "topic": "Regression",
+      "subtopics": [],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-1456-omitted-variable-bias-and-suppressor-variables.html"
+    },
+    {
+      "slug": "problem-146-total-score-of-a-random-partitioning-game",
+      "name": "Total Score of a Random Partitioning Game",
+      "topic": "Combinatorics",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-146-total-score-of-a-random-partitioning-game.html"
+    },
+    {
+      "slug": "problem-1465-out-of-distribution-prediction-dog-weight-regression",
+      "name": "Out-of-Distribution Prediction: Dog Weight Regression",
+      "topic": "Machine Learning",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-1465-out-of-distribution-prediction-dog-weight-regression.html"
+    },
+    {
+      "slug": "problem-1480-r-squared-invariance-under-transformations",
+      "name": "R-Squared Invariance Under Transformations",
+      "topic": "Regression",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-1480-r-squared-invariance-under-transformations.html"
+    },
+    {
+      "slug": "problem-1482-range-of-reverse-regression-slope-given-forward-slope",
+      "name": "Range of Reverse Regression Slope Given Forward Slope",
+      "topic": "Regression",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-1482-range-of-reverse-regression-slope-given-forward-slope.html"
+    },
+    {
+      "slug": "problem-1502-theta-gamma-relationship-and-delta-hedged-p-l",
+      "name": "Theta-Gamma Relationship and Delta-Hedged P&L",
+      "topic": "Options Pricing",
+      "subtopics": [],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-1502-theta-gamma-relationship-and-delta-hedged-p-l.html"
+    },
+    {
+      "slug": "problem-1510-vector-projection-and-gram-schmidt-orthogonalization",
+      "name": "Vector Projection and Gram-Schmidt Orthogonalization",
+      "topic": "Linear Algebra",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-1510-vector-projection-and-gram-schmidt-orthogonalization.html"
+    },
+    {
+      "slug": "problem-1513-why-use-adjusted-r-squared",
+      "name": "Why Use Adjusted R-Squared?",
+      "topic": "Regression",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-1513-why-use-adjusted-r-squared.html"
+    },
+    {
+      "slug": "problem-1515-winsorization-impact-on-ols",
+      "name": "Winsorization Impact on OLS",
+      "topic": "Statistics",
+      "subtopics": [],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-1515-winsorization-impact-on-ols.html"
+    },
+    {
+      "slug": "problem-152-variance-and-expectation-inequality",
+      "name": "Variance and Expectation Inequality",
+      "topic": "Random Variables",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-152-variance-and-expectation-inequality.html"
+    },
+    {
+      "slug": "problem-1529-bayesian-update-from-a-no-trade-event",
+      "name": "Bayesian Update from a No-Trade Event",
+      "topic": "Statistics",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-1529-bayesian-update-from-a-no-trade-event.html"
+    },
+    {
+      "slug": "problem-153-wallet-bid-conditional-expected-total",
+      "name": "Wallet Bid: Conditional Expected Total",
+      "topic": "Expectation",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-153-wallet-bid-conditional-expected-total.html"
+    },
+    {
+      "slug": "problem-154-weekend-rain-bounds-via-frechet-hoeffding",
+      "name": "Weekend Rain Bounds via Frechet-Hoeffding",
+      "topic": "Probability",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-154-weekend-rain-bounds-via-frechet-hoeffding.html"
+    },
+    {
+      "slug": "problem-1543-computing-ols-when-the-design-matrix-is-too-large-for-memory",
+      "name": "Computing OLS When the Design Matrix Is Too Large for Memory",
+      "topic": "Linear Algebra",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-1543-computing-ols-when-the-design-matrix-is-too-large-for-memory.html"
+    },
+    {
+      "slug": "problem-1548-correlation-range-with-four-variables",
+      "name": "Correlation Range with Four Variables",
+      "topic": "Linear Algebra",
+      "subtopics": [],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-1548-correlation-range-with-four-variables.html"
+    },
+    {
+      "slug": "problem-1549-correlation-of-sum-and-difference",
+      "name": "Correlation of Sum and Difference",
+      "topic": "Random Variables",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-1549-correlation-of-sum-and-difference.html"
+    },
+    {
+      "slug": "problem-155-absorption-probability-on-a-finite-random-walk",
+      "name": "Absorption Probability on a Finite Random Walk",
+      "topic": "Stochastic Processes",
+      "subtopics": [
+        "Stochastic Process"
+      ],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-155-absorption-probability-on-a-finite-random-walk.html"
+    },
+    {
+      "slug": "problem-1559-detecting-multicollinearity-in-ols",
+      "name": "Detecting Multicollinearity in OLS",
+      "topic": "Regression",
+      "subtopics": [],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-1559-detecting-multicollinearity-in-ols.html"
+    },
+    {
+      "slug": "problem-1580-fisher-information-for-exponential-samples",
+      "name": "Fisher Information for Exponential Samples",
+      "topic": "Statistics",
+      "subtopics": [],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-1580-fisher-information-for-exponential-samples.html"
+    },
+    {
+      "slug": "problem-1618-maximum-non-overlapping-interval-scheduling",
+      "name": "Maximum Non-Overlapping Interval Scheduling",
+      "topic": "Coding",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-1618-maximum-non-overlapping-interval-scheduling.html"
+    },
+    {
+      "slug": "problem-1638-ols-with-correlated-errors",
+      "name": "OLS with Correlated Errors",
+      "topic": "Regression",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-1638-ols-with-correlated-errors.html"
+    },
+    {
+      "slug": "problem-1641-online-mean-and-variance-for-streaming-returns",
+      "name": "Online Mean and Variance for Streaming Returns",
+      "topic": "Statistics",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-1641-online-mean-and-variance-for-streaming-returns.html"
+    },
+    {
+      "slug": "problem-1673-reducing-portfolio-volatility",
+      "name": "Reducing Portfolio Volatility",
+      "topic": "Finance",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-1673-reducing-portfolio-volatility.html"
+    },
+    {
+      "slug": "problem-1714-why-we-divide-by-n-1-in-sample-variance",
+      "name": "Why We Divide by n-1 in Sample Variance",
+      "topic": "Statistics",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-1714-why-we-divide-by-n-1-in-sample-variance.html"
+    },
+    {
+      "slug": "problem-1733-eigenvalues-of-the-all-ones-matrix",
+      "name": "Eigenvalues of the All-Ones Matrix",
+      "topic": "Linear Algebra",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-1733-eigenvalues-of-the-all-ones-matrix.html"
+    },
+    {
+      "slug": "problem-1743-gradient-boosting-vs-random-forests-batch-normalization-and-",
+      "name": "Gradient Boosting vs. Random Forests, Batch Normalization, and SGD Momentum",
+      "topic": "Machine Learning",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-1743-gradient-boosting-vs-random-forests-batch-normalization-and-.html"
+    },
+    {
+      "slug": "problem-1746-hyperparameter-selection-in-machine-learning",
+      "name": "Hyperparameter Selection in Machine Learning",
+      "topic": "Machine Learning",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-1746-hyperparameter-selection-in-machine-learning.html"
+    },
+    {
+      "slug": "problem-1779-optimal-tender-price-for-a-block-trade",
+      "name": "Optimal Tender Price for a Block Trade",
+      "topic": "Optimization",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-1779-optimal-tender-price-for-a-block-trade.html"
+    },
+    {
+      "slug": "problem-1780-optimal-tick-improvement-for-a-market-maker",
+      "name": "Optimal Tick Improvement for a Market Maker",
+      "topic": "Optimization",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-1780-optimal-tick-improvement-for-a-market-maker.html"
+    },
+    {
+      "slug": "problem-1784-option-pricing-on-a-dice-product",
+      "name": "Option Pricing on a Dice Product",
+      "topic": "Options Pricing",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-1784-option-pricing-on-a-dice-product.html"
+    },
+    {
+      "slug": "problem-1794-quantile-regression-check-loss-kkt-conditions-and-scalable-o",
+      "name": "Quantile Regression: Check Loss, KKT Conditions, and Scalable Optimization",
+      "topic": "Regression",
+      "subtopics": [],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-1794-quantile-regression-check-loss-kkt-conditions-and-scalable-o.html"
+    },
+    {
+      "slug": "problem-180-expected-sum-of-dice-rolls-until-a-target-face",
+      "name": "Expected Sum of Dice Rolls Until a Target Face",
+      "topic": "Expectation",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-180-expected-sum-of-dice-rolls-until-a-target-face.html"
+    },
+    {
+      "slug": "problem-1804-sampling-multivariate-normals-via-spectral-decomposition",
+      "name": "Sampling Multivariate Normals via Spectral Decomposition",
+      "topic": "Linear Algebra",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-1804-sampling-multivariate-normals-via-spectral-decomposition.html"
+    },
+    {
+      "slug": "problem-1816-take-it-or-leave-it-pricing-with-adverse-selection",
+      "name": "Take-It-or-Leave-It Pricing with Adverse Selection",
+      "topic": "Game Theory",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-1816-take-it-or-leave-it-pricing-with-adverse-selection.html"
+    },
+    {
+      "slug": "problem-1827-basket-return-and-dollar-p-l-calculation",
+      "name": "Basket Return and Dollar P&L Calculation",
+      "topic": "Finance",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-1827-basket-return-and-dollar-p-l-calculation.html"
+    },
+    {
+      "slug": "problem-1839-delta-of-a-digital-call-option",
+      "name": "Delta of a Digital Call Option",
+      "topic": "Options Pricing",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-1839-delta-of-a-digital-call-option.html"
+    },
+    {
+      "slug": "problem-1855-implied-probabilities-and-bookmaker-overround",
+      "name": "Implied Probabilities and Bookmaker Overround",
+      "topic": "Finance",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-1855-implied-probabilities-and-bookmaker-overround.html"
+    },
+    {
+      "slug": "problem-1858-knowledge-gradient-for-two-bernoulli-arms",
+      "name": "Knowledge Gradient for Two Bernoulli Arms",
+      "topic": "Optimization",
+      "subtopics": [],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-1858-knowledge-gradient-for-two-bernoulli-arms.html"
+    },
+    {
+      "slug": "problem-1866-ols-assumptions-violations-and-diagnostics",
+      "name": "OLS Assumptions, Violations, and Diagnostics",
+      "topic": "Regression",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-1866-ols-assumptions-violations-and-diagnostics.html"
+    },
+    {
+      "slug": "problem-1867-ols-coefficient-confidence-intervals",
+      "name": "OLS Coefficient Confidence Intervals",
+      "topic": "Regression",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-1867-ols-coefficient-confidence-intervals.html"
+    },
+    {
+      "slug": "problem-1885-systematic-vs-idiosyncratic-risk",
+      "name": "Systematic vs. Idiosyncratic Risk",
+      "topic": "Finance",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-1885-systematic-vs-idiosyncratic-risk.html"
+    },
+    {
+      "slug": "problem-1893-acf-and-pacf-of-an-arma-1-1-process",
+      "name": "ACF and PACF of an ARMA(1,1) Process",
+      "topic": "Time Series",
+      "subtopics": [],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-1893-acf-and-pacf-of-an-arma-1-1-process.html"
+    },
+    {
+      "slug": "problem-19-the-secretary-problem",
+      "name": "The Secretary Problem",
+      "topic": "Expectation",
+      "subtopics": [],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-19-the-secretary-problem.html"
+    },
+    {
+      "slug": "problem-1915-bond-duration-and-convexity-approximation",
+      "name": "Bond Duration and Convexity Approximation",
+      "topic": "Finance",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-1915-bond-duration-and-convexity-approximation.html"
+    },
+    {
+      "slug": "problem-1920-breusch-pagan-heteroskedasticity-test",
+      "name": "Breusch-Pagan Heteroskedasticity Test",
+      "topic": "Statistics",
+      "subtopics": [],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-1920-breusch-pagan-heteroskedasticity-test.html"
+    },
+    {
+      "slug": "problem-193-maximum-of-multiple-dice-rolls",
+      "name": "Maximum of Multiple Dice Rolls",
+      "topic": "Probability",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-193-maximum-of-multiple-dice-rolls.html"
+    },
+    {
+      "slug": "problem-1937-cross-sectional-factor-model-estimation-and-diagnostics",
+      "name": "Cross-Sectional Factor Model Estimation and Diagnostics",
+      "topic": "Regression",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-1937-cross-sectional-factor-model-estimation-and-diagnostics.html"
+    },
+    {
+      "slug": "problem-1945-detecting-the-direction-of-time-in-a-price-series",
+      "name": "Detecting the Direction of Time in a Price Series",
+      "topic": "Time Series",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-1945-detecting-the-direction-of-time-in-a-price-series.html"
+    },
+    {
+      "slug": "problem-195-non-transitive-dice",
+      "name": "Non-Transitive Dice",
+      "topic": "Probability",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-195-non-transitive-dice.html"
+    },
+    {
+      "slug": "problem-1956-estimating-the-hurst-exponent-via-rescaled-range-analysis",
+      "name": "Estimating the Hurst Exponent via Rescaled Range Analysis",
+      "topic": "Time Series",
+      "subtopics": [],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-1956-estimating-the-hurst-exponent-via-rescaled-range-analysis.html"
+    },
+    {
+      "slug": "problem-1957-estimation-with-equicorrelated-normal-samples",
+      "name": "Estimation with Equicorrelated Normal Samples",
+      "topic": "Statistics",
+      "subtopics": [],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-1957-estimation-with-equicorrelated-normal-samples.html"
+    },
+    {
+      "slug": "problem-196-optimal-card-betting-with-a-known-deck",
+      "name": "Optimal Card Betting With a Known Deck",
+      "topic": "Game Theory",
+      "subtopics": [],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-196-optimal-card-betting-with-a-known-deck.html"
+    },
+    {
+      "slug": "problem-1967-from-ml-signals-to-live-trades",
+      "name": "From ML Signals to Live Trades",
+      "topic": "Finance",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-1967-from-ml-signals-to-live-trades.html"
+    },
+    {
+      "slug": "problem-1997-ljung-box-test-for-serial-correlation-in-returns",
+      "name": "Ljung-Box Test for Serial Correlation in Returns",
+      "topic": "Statistics",
+      "subtopics": [],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-1997-ljung-box-test-for-serial-correlation-in-returns.html"
+    },
+    {
+      "slug": "problem-2-poisoned-bottle-identification-with-binary-testing",
+      "name": "Poisoned Bottle Identification with Binary Testing",
+      "topic": "Brain Teaser",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-2-poisoned-bottle-identification-with-binary-testing.html"
+    },
+    {
+      "slug": "problem-2001-lookahead-bias-from-universe-membership-leakage",
+      "name": "Lookahead Bias From Universe Membership Leakage",
+      "topic": "Machine Learning",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-2001-lookahead-bias-from-universe-membership-leakage.html"
+    },
+    {
+      "slug": "problem-2007-maximizing-a-quadratic-form",
+      "name": "Maximizing a Quadratic Form",
+      "topic": "Optimization",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-2007-maximizing-a-quadratic-form.html"
+    },
+    {
+      "slug": "problem-201-pirate-hat-puzzle-cooperative-parity-strategy",
+      "name": "Pirate Hat Puzzle: Cooperative Parity Strategy",
+      "topic": "Game Theory",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-201-pirate-hat-puzzle-cooperative-parity-strategy.html"
+    },
+    {
+      "slug": "problem-2016-minimum-of-x-x-on-0-1",
+      "name": "Minimum of x^x on (0, 1]",
+      "topic": "Optimization",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-2016-minimum-of-x-x-on-0-1.html"
+    },
+    {
+      "slug": "problem-2017-missing-data-imputation-and-regression-pipeline",
+      "name": "Missing Data Imputation and Regression Pipeline",
+      "topic": "Machine Learning",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-2017-missing-data-imputation-and-regression-pipeline.html"
+    },
+    {
+      "slug": "problem-202-poisson-limit-of-lottery-winners",
+      "name": "Poisson Limit of Lottery Winners",
+      "topic": "Probability",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-202-poisson-limit-of-lottery-winners.html"
+    },
+    {
+      "slug": "problem-2028-nonparametric-walk-forward-backtest-protocol",
+      "name": "Nonparametric Walk-Forward Backtest Protocol",
+      "topic": "Finance",
+      "subtopics": [],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-2028-nonparametric-walk-forward-backtest-protocol.html"
+    },
+    {
+      "slug": "problem-2029-numerical-function-minimization-via-gradient-descent",
+      "name": "Numerical Function Minimization via Gradient Descent",
+      "topic": "Optimization",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-2029-numerical-function-minimization-via-gradient-descent.html"
+    },
+    {
+      "slug": "problem-2035-order-book-dynamics-and-price-formation",
+      "name": "Order Book Dynamics and Price Formation",
+      "topic": "Market Microstructure",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-2035-order-book-dynamics-and-price-formation.html"
+    },
+    {
+      "slug": "problem-2050-problems-with-l0-regularization",
+      "name": "Problems With L0 Regularization",
+      "topic": "Optimization",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-2050-problems-with-l0-regularization.html"
+    },
+    {
+      "slug": "problem-2066-ridge-vs-lasso-regression",
+      "name": "Ridge vs. Lasso Regression",
+      "topic": "Regression",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-2066-ridge-vs-lasso-regression.html"
+    },
+    {
+      "slug": "problem-2068-ridge-vs-lasso-shrinkage-in-the-svd-basis",
+      "name": "Ridge vs. Lasso Shrinkage in the SVD Basis",
+      "topic": "Regression",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-2068-ridge-vs-lasso-shrinkage-in-the-svd-basis.html"
+    },
+    {
+      "slug": "problem-2087-straddle-gamma-across-price-movement",
+      "name": "Straddle Gamma Across Price Movement",
+      "topic": "Options Pricing",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-2087-straddle-gamma-across-price-movement.html"
+    },
+    {
+      "slug": "problem-2092-the-roll-spread-estimator",
+      "name": "The Roll Spread Estimator",
+      "topic": "Market Microstructure",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-2092-the-roll-spread-estimator.html"
+    },
+    {
+      "slug": "problem-21-acute-triangle-from-random-points-on-a-circle",
+      "name": "Acute Triangle from Random Points on a Circle",
+      "topic": "Probability",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-21-acute-triangle-from-random-points-on-a-circle.html"
+    },
+    {
+      "slug": "problem-211-probability-of-a-void-suit-in-a-card-hand",
+      "name": "Probability of a Void Suit in a Card Hand",
+      "topic": "Probability",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-211-probability-of-a-void-suit-in-a-card-hand.html"
+    },
+    {
+      "slug": "problem-2122-cds-par-spread-derivation-under-constant-hazard-rate",
+      "name": "CDS Par Spread Derivation Under Constant Hazard Rate",
+      "topic": "Options Pricing",
+      "subtopics": [],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-2122-cds-par-spread-derivation-under-constant-hazard-rate.html"
+    },
+    {
+      "slug": "problem-2126-comparing-forecasting-models-for-daily-asset-returns",
+      "name": "Comparing Forecasting Models for Daily Asset Returns",
+      "topic": "Machine Learning",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-2126-comparing-forecasting-models-for-daily-asset-returns.html"
+    },
+    {
+      "slug": "problem-214-simulating-a-2-3-odds-ratio-with-fair-coins",
+      "name": "Simulating a 2:3 Odds Ratio with Fair Coins",
+      "topic": "Probability",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-214-simulating-a-2-3-odds-ratio-with-fair-coins.html"
+    },
+    {
+      "slug": "problem-2151-mdp-formulation-for-stock-trading",
+      "name": "MDP Formulation for Stock Trading",
+      "topic": "Optimization",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-2151-mdp-formulation-for-stock-trading.html"
+    },
+    {
+      "slug": "problem-2163-optimal-bid-ask-quotes-against-an-informed-trader",
+      "name": "Optimal Bid-Ask Quotes Against an Informed Trader",
+      "topic": "Market Microstructure",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-2163-optimal-bid-ask-quotes-against-an-informed-trader.html"
+    },
+    {
+      "slug": "problem-2172-revenue-optimization-with-poisson-demand",
+      "name": "Revenue Optimization with Poisson Demand",
+      "topic": "Optimization",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-2172-revenue-optimization-with-poisson-demand.html"
+    },
+    {
+      "slug": "problem-2191-two-sided-market-making-with-overround",
+      "name": "Two-Sided Market Making With Overround",
+      "topic": "Finance",
+      "subtopics": [],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-2191-two-sided-market-making-with-overround.html"
+    },
+    {
+      "slug": "problem-2193-var-and-es-via-peaks-over-threshold",
+      "name": "VaR and ES via Peaks-Over-Threshold",
+      "topic": "Statistics",
+      "subtopics": [],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-2193-var-and-es-via-peaks-over-threshold.html"
+    },
+    {
+      "slug": "problem-22-airplane-boarding-problem",
+      "name": "Airplane Boarding Problem",
+      "topic": "Expectation",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-22-airplane-boarding-problem.html"
+    },
+    {
+      "slug": "problem-2204-european-call-option-with-infinite-maturity",
+      "name": "European Call Option With Infinite Maturity",
+      "topic": "Options Pricing",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-2204-european-call-option-with-infinite-maturity.html"
+    },
+    {
+      "slug": "problem-2206-newton-s-method-quadratic-convergence-proof-and-stopping-rul",
+      "name": "Newton's Method: Quadratic Convergence Proof and Stopping Rule",
+      "topic": "Optimization",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-2206-newton-s-method-quadratic-convergence-proof-and-stopping-rul.html"
+    },
+    {
+      "slug": "problem-2208-onsite-data-analysis-project",
+      "name": "Onsite Data Analysis Project",
+      "topic": "Machine Learning",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-2208-onsite-data-analysis-project.html"
+    },
+    {
+      "slug": "problem-2210-replicating-arbitrary-payoffs-with-calls-and-puts",
+      "name": "Replicating Arbitrary Payoffs with Calls and Puts",
+      "topic": "Options Pricing",
+      "subtopics": [],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-2210-replicating-arbitrary-payoffs-with-calls-and-puts.html"
+    },
+    {
+      "slug": "problem-2220-black-scholes-monte-carlo-pricer",
+      "name": "Black-Scholes Monte Carlo Pricer",
+      "topic": "Options Pricing",
+      "subtopics": [],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-2220-black-scholes-monte-carlo-pricer.html"
+    },
+    {
+      "slug": "problem-2233-cross-asset-market-making-with-correlated-fundamentals",
+      "name": "Cross-Asset Market Making with Correlated Fundamentals",
+      "topic": "Market Microstructure",
+      "subtopics": [],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-2233-cross-asset-market-making-with-correlated-fundamentals.html"
+    },
+    {
+      "slug": "problem-2251-martingale-property-of-brownian-motion",
+      "name": "Martingale Property of Brownian Motion",
+      "topic": "Stochastic Processes",
+      "subtopics": [
+        "Stochastic Process"
+      ],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-2251-martingale-property-of-brownian-motion.html"
+    },
+    {
+      "slug": "problem-226-winning-from-deuce-with-a-weaker-serve",
+      "name": "Winning From Deuce With a Weaker Serve",
+      "topic": "Probability",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-226-winning-from-deuce-with-a-weaker-serve.html"
+    },
+    {
+      "slug": "problem-2262-robust-kalman-filtering-handling-outlier-measurements",
+      "name": "Robust Kalman Filtering: Handling Outlier Measurements",
+      "topic": "Stochastic Processes",
+      "subtopics": [
+        "Stochastic Process"
+      ],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-2262-robust-kalman-filtering-handling-outlier-measurements.html"
+    },
+    {
+      "slug": "problem-228-age-whose-square-is-the-year",
+      "name": "Age Whose Square Is the Year",
+      "topic": "Brain Teaser",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-228-age-whose-square-is-the-year.html"
+    },
+    {
+      "slug": "problem-229-all-evens-before-any-odd-on-a-fair-die",
+      "name": "All Evens Before Any Odd on a Fair Die",
+      "topic": "Probability",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-229-all-evens-before-any-odd-on-a-fair-die.html"
+    },
+    {
+      "slug": "problem-235-bayesian-coin-identification",
+      "name": "Bayesian Coin Identification",
+      "topic": "Probability",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-235-bayesian-coin-identification.html"
+    },
+    {
+      "slug": "problem-238-biased-random-walk-reaching-position-1",
+      "name": "Biased Random Walk Reaching Position 1",
+      "topic": "Probability",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-238-biased-random-walk-reaching-position-1.html"
+    },
+    {
+      "slug": "problem-24-bertrand-s-box-paradox",
+      "name": "Bertrand's Box Paradox",
+      "topic": "Probability",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-24-bertrand-s-box-paradox.html"
+    },
+    {
+      "slug": "problem-241-corner-absorption-from-a-3x3-center",
+      "name": "Corner Absorption From a 3x3 Center",
+      "topic": "Stochastic Processes",
+      "subtopics": [
+        "Stochastic Process"
+      ],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-241-corner-absorption-from-a-3x3-center.html"
+    },
+    {
+      "slug": "problem-244-day-of-the-week-for-january-1-2078",
+      "name": "Day of the Week for January 1, 2078",
+      "topic": "Brain Teaser",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-244-day-of-the-week-for-january-1-2078.html"
+    },
+    {
+      "slug": "problem-245-edit-distance-levenshtein-distance",
+      "name": "Edit Distance (Levenshtein Distance)",
+      "topic": "Coding",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-245-edit-distance-levenshtein-distance.html"
+    },
+    {
+      "slug": "problem-258-expected-rolls-to-reach-position-10-in-a-symmetric-random-wa",
+      "name": "Expected Rolls to Reach Position 10 in a Symmetric Random Walk",
+      "topic": "Expectation",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-258-expected-rolls-to-reach-position-10-in-a-symmetric-random-wa.html"
+    },
+    {
+      "slug": "problem-270-half-kelly-betting-with-equal-wins-and-losses",
+      "name": "Half-Kelly Betting With Equal Wins and Losses",
+      "topic": "Expectation",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-270-half-kelly-betting-with-equal-wins-and-losses.html"
+    },
+    {
+      "slug": "problem-29-expected-payoff-of-the-red-black-card-game",
+      "name": "Expected Payoff of the Red-Black Card Game",
+      "topic": "Expectation",
+      "subtopics": [],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-29-expected-payoff-of-the-red-black-card-game.html"
+    },
+    {
+      "slug": "problem-30-expected-sum-of-rolls-in-the-coupon-collector-problem",
+      "name": "Expected Sum of Rolls in the Coupon Collector Problem",
+      "topic": "Expectation",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-30-expected-sum-of-rolls-in-the-coupon-collector-problem.html"
+    },
+    {
+      "slug": "problem-325-aces-before-kings-probability-via-exchangeability",
+      "name": "Aces Before Kings: Probability via Exchangeability",
+      "topic": "Probability",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-325-aces-before-kings-probability-via-exchangeability.html"
+    },
+    {
+      "slug": "problem-34-five-points-on-a-hemisphere",
+      "name": "Five Points on a Hemisphere",
+      "topic": "Probability",
+      "subtopics": [],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-34-five-points-on-a-hemisphere.html"
+    },
+    {
+      "slug": "problem-35-four-switches-one-light-bulb",
+      "name": "Four Switches, One Light Bulb",
+      "topic": "Brain Teaser",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-35-four-switches-one-light-bulb.html"
+    },
+    {
+      "slug": "problem-357-counting-proper-parenthesizations-catalan-numbers",
+      "name": "Counting Proper Parenthesizations (Catalan Numbers)",
+      "topic": "Combinatorics",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-357-counting-proper-parenthesizations-catalan-numbers.html"
+    },
+    {
+      "slug": "problem-36-hilbert-s-hotel-accommodating-infinite-guests",
+      "name": "Hilbert's Hotel: Accommodating Infinite Guests",
+      "topic": "Brain Teaser",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-36-hilbert-s-hotel-accommodating-infinite-guests.html"
+    },
+    {
+      "slug": "problem-3667-turning-cards-until-the-first-ace",
+      "name": "Turning Cards Until the First Ace",
+      "topic": "Expectation",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-3667-turning-cards-until-the-first-ace.html"
+    },
+    {
+      "slug": "problem-368-expected-adjacent-couples-at-a-round-table",
+      "name": "Expected Adjacent Couples at a Round Table",
+      "topic": "Expectation",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-368-expected-adjacent-couples-at-a-round-table.html"
+    },
+    {
+      "slug": "problem-373-expected-distance-to-escape-a-room",
+      "name": "Expected Distance to Escape a Room",
+      "topic": "Expectation",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-373-expected-distance-to-escape-a-room.html"
+    },
+    {
+      "slug": "problem-376-expected-flips-for-consecutive-heads",
+      "name": "Expected Flips for Consecutive Heads",
+      "topic": "Expectation",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-376-expected-flips-for-consecutive-heads.html"
+    },
+    {
+      "slug": "problem-382-expected-insertions-to-pay-a-parking-meter",
+      "name": "Expected Insertions to Pay a Parking Meter",
+      "topic": "Expectation",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-382-expected-insertions-to-pay-a-parking-meter.html"
+    },
+    {
+      "slug": "problem-393-expected-rolls-for-a-consecutive-4-5-sequence",
+      "name": "Expected Rolls for a Consecutive 4-5 Sequence",
+      "topic": "Expectation",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-393-expected-rolls-for-a-consecutive-4-5-sequence.html"
+    },
+    {
+      "slug": "problem-416-first-passage-probabilities-and-optimal-barriers-for-brownia",
+      "name": "First-Passage Probabilities and Optimal Barriers for Brownian Motion with Drift",
+      "topic": "Stochastic Processes",
+      "subtopics": [
+        "Stochastic Process"
+      ],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-416-first-passage-probabilities-and-optimal-barriers-for-brownia.html"
+    },
+    {
+      "slug": "problem-42-optimal-switching-in-the-two-envelope-problem",
+      "name": "Optimal Switching in the Two Envelope Problem",
+      "topic": "Probability",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-42-optimal-switching-in-the-two-envelope-problem.html"
+    },
+    {
+      "slug": "problem-424-generate-uniform-1-7-from-uniform-1-5",
+      "name": "Generate Uniform 1-7 from Uniform 1-5",
+      "topic": "Probability",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-424-generate-uniform-1-7-from-uniform-1-5.html"
+    },
+    {
+      "slug": "problem-425-glosten-milgrom-zero-profit-bid-ask-quotes",
+      "name": "Glosten-Milgrom Zero-Profit Bid-Ask Quotes",
+      "topic": "Market Microstructure",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-425-glosten-milgrom-zero-profit-bid-ask-quotes.html"
+    },
+    {
+      "slug": "problem-43-parity-of-the-last-element-in-a-set-reduction-game",
+      "name": "Parity of the Last Element in a Set Reduction Game",
+      "topic": "Brain Teaser",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-43-parity-of-the-last-element-in-a-set-reduction-game.html"
+    },
+    {
+      "slug": "problem-450-lions-and-gazelle-backward-induction",
+      "name": "Lions and Gazelle: Backward Induction",
+      "topic": "Game Theory",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-450-lions-and-gazelle-backward-induction.html"
+    },
+    {
+      "slug": "problem-459-minimal-market-spread-under-correlation-uncertainty",
+      "name": "Minimal Market Spread Under Correlation Uncertainty",
+      "topic": "Finance",
+      "subtopics": [],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-459-minimal-market-spread-under-correlation-uncertainty.html"
+    },
+    {
+      "slug": "problem-460-minimum-tests-to-find-the-broken-revision",
+      "name": "Minimum Tests to Find the Broken Revision",
+      "topic": "Combinatorics",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-460-minimum-tests-to-find-the-broken-revision.html"
+    },
+    {
+      "slug": "problem-475-pattern-waiting-time",
+      "name": "Pattern Waiting Time",
+      "topic": "Expectation",
+      "subtopics": [],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-475-pattern-waiting-time.html"
+    },
+    {
+      "slug": "problem-478-pirate-gold-division-extending-the-pattern",
+      "name": "Pirate Gold Division: Extending the Pattern",
+      "topic": "Game Theory",
+      "subtopics": [],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-478-pirate-gold-division-extending-the-pattern.html"
+    },
+    {
+      "slug": "problem-481-posterior-fair-value-from-noisy-signal",
+      "name": "Posterior Fair Value from Noisy Signal",
+      "topic": "Probability",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-481-posterior-fair-value-from-noisy-signal.html"
+    },
+    {
+      "slug": "problem-496-probability-the-last-die-roll-is-two-when-summing-past-100",
+      "name": "Probability the Last Die Roll Is Two When Summing Past 100",
+      "topic": "Probability",
+      "subtopics": [],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-496-probability-the-last-die-roll-is-two-when-summing-past-100.html"
+    },
+    {
+      "slug": "problem-498-race-to-three-heads",
+      "name": "Race to Three Heads",
+      "topic": "Probability",
+      "subtopics": [],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-498-race-to-three-heads.html"
+    },
+    {
+      "slug": "problem-50-witness-reliability-and-bayes-theorem",
+      "name": "Witness Reliability and Bayes' Theorem",
+      "topic": "Probability",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-50-witness-reliability-and-bayes-theorem.html"
+    },
+    {
+      "slug": "problem-503-random-walk-on-a-table-expected-steps-to-fall-off",
+      "name": "Random Walk on a Table -- Expected Steps to Fall Off",
+      "topic": "Expectation",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-503-random-walk-on-a-table-expected-steps-to-fall-off.html"
+    },
+    {
+      "slug": "problem-519-the-other-ball-in-the-box",
+      "name": "The Other Ball in the Box",
+      "topic": "Probability",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-519-the-other-ball-in-the-box.html"
+    },
+    {
+      "slug": "problem-52-counterfeit-coin-with-one-weighing",
+      "name": "Counterfeit Coin With One Weighing",
+      "topic": "Brain Teaser",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-52-counterfeit-coin-with-one-weighing.html"
+    },
+    {
+      "slug": "problem-522-three-way-duel-with-rational-players",
+      "name": "Three-Way Duel With Rational Players",
+      "topic": "Game Theory",
+      "subtopics": [],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-522-three-way-duel-with-rational-players.html"
+    },
+    {
+      "slug": "problem-524-trade-by-trade-realized-p-l-engine-with-fifo-matching",
+      "name": "Trade-by-Trade Realized P&L Engine With FIFO Matching",
+      "topic": "Coding",
+      "subtopics": [],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-524-trade-by-trade-realized-p-l-engine-with-fifo-matching.html"
+    },
+    {
+      "slug": "problem-53-coupon-collector-s-problem",
+      "name": "Coupon Collector's Problem",
+      "topic": "Expectation",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-53-coupon-collector-s-problem.html"
+    },
+    {
+      "slug": "problem-531-uniform-point-in-the-unit-disk-without-rejection",
+      "name": "Uniform Point in the Unit Disk Without Rejection",
+      "topic": "Random Variables",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-531-uniform-point-in-the-unit-disk-without-rejection.html"
+    },
+    {
+      "slug": "problem-54-expected-number-of-fixed-points-in-a-random-permutation",
+      "name": "Expected Number of Fixed Points in a Random Permutation",
+      "topic": "Expectation",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-54-expected-number-of-fixed-points-in-a-random-permutation.html"
+    },
+    {
+      "slug": "problem-56-gambler-s-ruin-on-a-fair-coin",
+      "name": "Gambler's Ruin on a Fair Coin",
+      "topic": "Probability",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-56-gambler-s-ruin-on-a-fair-coin.html"
+    },
+    {
+      "slug": "problem-585-expected-rolls-to-see-an-odd-number",
+      "name": "Expected Rolls to See an Odd Number",
+      "topic": "Expectation",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-585-expected-rolls-to-see-an-odd-number.html"
+    },
+    {
+      "slug": "problem-587-expected-sum-until-rolling-a-1",
+      "name": "Expected Sum Until Rolling a 1",
+      "topic": "Expectation",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-587-expected-sum-until-rolling-a-1.html"
+    },
+    {
+      "slug": "problem-60-two-children-and-a-boy",
+      "name": "Two Children and a Boy",
+      "topic": "Probability",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-60-two-children-and-a-boy.html"
+    },
+    {
+      "slug": "problem-607-mean-and-variance-of-a-mixture-of-normals",
+      "name": "Mean and Variance of a Mixture of Normals",
+      "topic": "Expectation",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-607-mean-and-variance-of-a-mixture-of-normals.html"
+    },
+    {
+      "slug": "problem-612-monte-carlo-estimation-of-pi-and-e",
+      "name": "Monte Carlo Estimation of Pi and e",
+      "topic": "Probability",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-612-monte-carlo-estimation-of-pi-and-e.html"
+    },
+    {
+      "slug": "problem-62-average-speed-over-two-laps",
+      "name": "Average Speed Over Two Laps",
+      "topic": "Brain Teaser",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-62-average-speed-over-two-laps.html"
+    },
+    {
+      "slug": "problem-637-probability-of-truth-given-corroboration",
+      "name": "Probability of Truth Given Corroboration",
+      "topic": "Probability",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-637-probability-of-truth-given-corroboration.html"
+    },
+    {
+      "slug": "problem-661-tyre-rotation-for-maximum-distance",
+      "name": "Tyre Rotation for Maximum Distance",
+      "topic": "Brain Teaser",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-661-tyre-rotation-for-maximum-distance.html"
+    },
+    {
+      "slug": "problem-666-24-game-solver",
+      "name": "24 Game Solver",
+      "topic": "Coding",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-666-24-game-solver.html"
+    },
+    {
+      "slug": "problem-67-birthday-problem",
+      "name": "Birthday Problem",
+      "topic": "Probability",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-67-birthday-problem.html"
+    },
+    {
+      "slug": "problem-68-blind-coin-flip-strategy",
+      "name": "Blind Coin Flip Strategy",
+      "topic": "Brain Teaser",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-68-blind-coin-flip-strategy.html"
+    },
+    {
+      "slug": "problem-7-breaking-a-stick-into-a-triangle",
+      "name": "Breaking a Stick into a Triangle",
+      "topic": "Probability",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-7-breaking-a-stick-into-a-triangle.html"
+    },
+    {
+      "slug": "problem-701-correlation-under-linear-transformations",
+      "name": "Correlation Under Linear Transformations",
+      "topic": "Random Variables",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-701-correlation-under-linear-transformations.html"
+    },
+    {
+      "slug": "problem-71-brownian-motion-exit-from-an-interval",
+      "name": "Brownian Motion Exit From an Interval",
+      "topic": "Stochastic Processes",
+      "subtopics": [
+        "Stochastic Process"
+      ],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-71-brownian-motion-exit-from-an-interval.html"
+    },
+    {
+      "slug": "problem-713-eigenvalues-of-a-rank-1-matrix",
+      "name": "Eigenvalues of a Rank-1 Matrix",
+      "topic": "Linear Algebra",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-713-eigenvalues-of-a-rank-1-matrix.html"
+    },
+    {
+      "slug": "problem-79-even-vs-odd-heads-and-coin-fairness",
+      "name": "Even vs Odd Heads and Coin Fairness",
+      "topic": "Probability",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-79-even-vs-odd-heads-and-coin-fairness.html"
+    },
+    {
+      "slug": "problem-795-mle-for-a-bernoulli-parameter",
+      "name": "MLE for a Bernoulli Parameter",
+      "topic": "Statistics",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-795-mle-for-a-bernoulli-parameter.html"
+    },
+    {
+      "slug": "problem-8-expected-time-for-all-ants-to-fall-off-a-stick",
+      "name": "Expected Time for All Ants to Fall Off a Stick",
+      "topic": "Expectation",
+      "subtopics": [],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-8-expected-time-for-all-ants-to-fall-off-a-stick.html"
+    },
+    {
+      "slug": "problem-820-optimal-blind-buy-time-in-a-three-state-process",
+      "name": "Optimal Blind Buy Time in a Three-State Process",
+      "topic": "Stochastic Processes",
+      "subtopics": [
+        "Stochastic Process"
+      ],
+      "difficulty": "Hard",
+      "url": "https://quantvault.org/problem-820-optimal-blind-buy-time-in-a-three-state-process.html"
+    },
+    {
+      "slug": "problem-89-expected-number-of-local-maxima-in-a-circle",
+      "name": "Expected Number of Local Maxima in a Circle",
+      "topic": "Expectation",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-89-expected-number-of-local-maxima-in-a-circle.html"
+    },
+    {
+      "slug": "problem-90-expected-number-of-loops-from-tying-rope-ends",
+      "name": "Expected Number of Loops from Tying Rope Ends",
+      "topic": "Expectation",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-90-expected-number-of-loops-from-tying-rope-ends.html"
+    },
+    {
+      "slug": "problem-912-count-even-product-triplets",
+      "name": "Count Even-Product Triplets",
+      "topic": "Combinatorics",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-912-count-even-product-triplets.html"
+    },
+    {
+      "slug": "problem-92-expected-number-of-uniforms-to-exceed-one",
+      "name": "Expected Number of Uniforms to Exceed One",
+      "topic": "Expectation",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-92-expected-number-of-uniforms-to-exceed-one.html"
+    },
+    {
+      "slug": "problem-925-distinct-orders-to-break-stacked-targets",
+      "name": "Distinct Orders to Break Stacked Targets",
+      "topic": "Combinatorics",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-925-distinct-orders-to-break-stacked-targets.html"
+    },
+    {
+      "slug": "problem-961-finding-the-heavy-bean-with-a-balance-scale",
+      "name": "Finding the Heavy Bean With a Balance Scale",
+      "topic": "Combinatorics",
+      "subtopics": [],
+      "difficulty": "Medium",
+      "url": "https://quantvault.org/problem-961-finding-the-heavy-bean-with-a-balance-scale.html"
+    },
+    {
+      "slug": "problem-984-limit-of-the-fibonacci-ratio",
+      "name": "Limit of the Fibonacci Ratio",
+      "topic": "Brain Teaser",
+      "subtopics": [],
+      "difficulty": "Easy",
+      "url": "https://quantvault.org/problem-984-limit-of-the-fibonacci-ratio.html"
+    }
+  ]
+}

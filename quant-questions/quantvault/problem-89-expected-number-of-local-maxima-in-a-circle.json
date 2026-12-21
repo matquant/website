@@ -1,0 +1,15 @@
+{
+  "slug": "problem-89-expected-number-of-local-maxima-in-a-circle",
+  "name": "Expected Number of Local Maxima in a Circle",
+  "topic": "Expectation",
+  "subtopics": [],
+  "difficulty": "Medium",
+  "question": "$n$ people with distinct heights are arranged in a circle in a uniformly random order. A person can \"see out\" if they are taller than both of their immediate neighbors. What is the expected number of people who can see out?",
+  "solution": "How to Think About It: Whenever you see \"expected number of [things satisfying a condition],\" your first instinct should be linearity of expectation. Define an indicator variable for each person, compute the probability that one person can see out, and multiply by $n$. The beauty of linearity is that you do not need to worry about dependencies between neighboring indicators -- the expectation still adds up. Quick Estimate: For each person, \"seeing out\" means being the tallest among themselves and their two neighbors -- a group of 3. Since all heights are distinct and every permutation of those 3 people is equally likely, the probability that a specific person is the tallest of the three is $1/3$. So the expected count is roughly $n/3$. Let's verify this is exact. Approach: Use indicator random variables and symmetry. Formal Solution: Let $X_i = 1$ if person $i$ can see out (is taller than both neighbors), and $X_i = 0$ otherwise. We want: $$E\\left[\\sum_{i=1}^{n} X_i\\right] = \\sum_{i=1}^{n} E[X_i] = \\sum_{i=1}^{n} P(X_i = 1)$$ Fix person $i$ and consider the triple $(i, i{-}1, i{+}1)…",
+  "hint": "Define an indicator variable $X_i$ for each person and use linearity of expectation -- you do not need to worry about dependencies between neighbors. For a fixed person, what is the probability that they are the tallest among themselves and their two neighbors? How many orderings of 3 distinct heights are there? By symmetry, each of the 3 people in any triple is equally likely to be the tallest, giving $P(X_i = 1) = 1/3$ regardless of which person $i$ you pick. Worked Solution How to Think About It: Whenever you see \"expected number of [things satisfying a condition],\" your first instinct should be linearity of expectation. Define an indicator variable for each person, compute the probability that one person can see out, and multiply by $n$. The beauty of linearity is that you do not need to worry about dependencies between neighboring indicators -- the expectation still adds up. Quick Estimate: For each person, \"seeing out\" means being the tallest among themselves and their two neighbors -- a group of 3. Since all heights are distinct and every permutation of those 3 people is equally likely, the probability that a specific person is the tallest of the three is $1/3$. So the expected count is roughly $n/3$. Let's verify this is exact. Approach: Use indicator random variables and symmetry. Formal",
+  "question_format": "Flashcard",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "url": "https://quantvault.org/problem-89-expected-number-of-local-maxima-in-a-circle.html"
+}

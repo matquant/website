@@ -1,0 +1,15 @@
+{
+  "slug": "problem-713-eigenvalues-of-a-rank-1-matrix",
+  "name": "Eigenvalues of a Rank-1 Matrix",
+  "topic": "Linear Algebra",
+  "subtopics": [],
+  "difficulty": "Easy",
+  "question": "Let $A = \\mathbf{u}\\mathbf{v}^T$ be the outer product of two vectors $\\mathbf{u}, \\mathbf{v} \\in \\mathbb{R}^n$. What are all the eigenvalues of $A$, and what are their corresponding eigenvectors? Justify your answer.",
+  "solution": "How to Think About It: $A = \\mathbf{u}\\mathbf{v}^T$ is a rank-1 matrix -- it collapses all of $\\mathbb{R}^n$ onto a one-dimensional subspace spanned by $\\mathbf{u}$. That geometric fact immediately tells you almost everything: rank 1 means the null space has dimension $n-1$, so $\\lambda = 0$ must be an eigenvalue with multiplicity $n-1$. The only remaining eigenvalue is pinned down by the trace. Start there and the problem solves itself. Quick Estimate: For a concrete check, try $n = 2$, $\\mathbf{u} = (1, 2)^T$, $\\mathbf{v} = (3, 1)^T$. Then $A = \\begin{pmatrix} 3 & 1 \\\\ 6 & 2 \\end{pmatrix}$. The trace is $5 = \\mathbf{v}^T \\mathbf{u} = 3 + 2 = 5$. The determinant is $0$ (rank 1). So eigenvalues are $5$ and $0$. That matches $\\lambda_1 = \\mathbf{v}^T \\mathbf{u}$ and $\\lambda_2 = 0$. Approach: Use rank to count zero eigenvalues, then find the nonzero one via direct computation of $A\\mathbf{u}$. Formal Solution: Step 1 -- The zero eigenvalues. Since $A = \\mathbf{u}\\mathbf{v}^T$ has rank at most 1, its null space has dimension at least $n-1$. Any vector $\\mathbf{x}$ orthogonal to $\\math…",
+  "hint": "What is the rank of $A = \\mathbf{u}\\mathbf{v}^T$, and what does rank tell you about the number of zero eigenvalues? Compute $A\\mathbf{u}$ directly -- factor out $\\mathbf{v}^T \\mathbf{u}$ and notice what remains. Use the trace identity $\\text{tr}(A) = \\sum_i \\lambda_i$ to confirm: $\\text{tr}(\\mathbf{u}\\mathbf{v}^T) = \\mathbf{v}^T \\mathbf{u}$. Worked Solution How to Think About It: $A = \\mathbf{u}\\mathbf{v}^T$ is a rank-1 matrix -- it collapses all of $\\mathbb{R}^n$ onto a one-dimensional subspace spanned by $\\mathbf{u}$. That geometric fact immediately tells you almost everything: rank 1 means the null space has dimension $n-1$, so $\\lambda = 0$ must be an eigenvalue with multiplicity $n-1$. The only remaining eigenvalue is pinned down by the trace. Start there and the problem solves itself. Quick Estimate: For a concrete check, try $n = 2$, $\\mathbf{u} = (1, 2)^T$, $\\mathbf{v} = (3, 1)^T$. Then $A = \\begin{pmatrix} 3 & 1 \\\\ 6 & 2 \\end{pmatrix}$. The trace is $5 = \\mathbf{v}^T \\mathbf{u} = 3 + 2 = 5$. The determinant is $0$ (rank 1). So eigenvalues are $5$ and $0$. That matches $\\lambda_1 = \\mathbf{v}^T \\mathbf{u}$ and $\\lambda_2 = 0$. Approach: Use rank to count zero eigenvalues, then find the nonzero one via direct computation of $A\\mathbf{u}$. Formal",
+  "question_format": "Flashcard",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "url": "https://quantvault.org/problem-713-eigenvalues-of-a-rank-1-matrix.html"
+}

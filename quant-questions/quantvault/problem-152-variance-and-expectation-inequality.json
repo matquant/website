@@ -1,0 +1,15 @@
+{
+  "slug": "problem-152-variance-and-expectation-inequality",
+  "name": "Variance and Expectation Inequality",
+  "topic": "Random Variables",
+  "subtopics": [],
+  "difficulty": "Easy",
+  "question": "Which is larger, $E[X^2]$ or $(E[X])^2$? Prove your answer and state precisely when they are equal.",
+  "solution": "How to Think About It: This is one of the most fundamental inequalities in probability. The answer comes straight from the definition of variance: $\\text{Var}(X) = E[X^2] - (E[X])^2$. Since variance is always non-negative, $E[X^2]$ must be at least as large as $(E[X])^2$. You can also see this as a special case of Jensen's inequality applied to the convex function $f(x) = x^2$. Approach: Use the non-negativity of variance and characterize the equality case. Formal Solution: By definition of variance: $$\\text{Var}(X) = E[X^2] - (E[X])^2$$ Since variance is non-negative for any random variable (it is the expected squared deviation from the mean): $$\\text{Var}(X) \\geq 0$$ Therefore: $$E[X^2] \\geq (E[X])^2$$ Alternative proof via Jensen's inequality: The function $f(x) = x^2$ is convex (its second derivative is $2 > 0$). Jensen's inequality states that for any convex function $f$ and random variable $X$: $$E[f(X)] \\geq f(E[X])$$ Applying this with $f(x) = x^2$: $$E[X^2] \\geq (E[X])^2$$ Equality condition: $E[X^2] = (E[X])^2$ if and only if $\\text{Var}(X) = 0$, which holds if and only if…",
+  "hint": "Recall the definition of variance: $\\text{Var}(X) = E[X^2] - (E[X])^2$. What do you know about the sign of variance? Alternatively, consider Jensen's inequality with the convex function $f(x) = x^2$. For the equality case: when is $\\text{Var}(X) = 0$? A non-negative random variable equals zero in expectation only if it is zero almost surely. Worked Solution How to Think About It: This is one of the most fundamental inequalities in probability. The answer comes straight from the definition of variance: $\\text{Var}(X) = E[X^2] - (E[X])^2$. Since variance is always non-negative, $E[X^2]$ must be at least as large as $(E[X])^2$. You can also see this as a special case of Jensen's inequality applied to the convex function $f(x) = x^2$. Approach: Use the non-negativity of variance and characterize the equality case. Formal",
+  "question_format": "Flashcard",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "url": "https://quantvault.org/problem-152-variance-and-expectation-inequality.html"
+}

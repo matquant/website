@@ -1,0 +1,17 @@
+{
+  "slug": "problem-155-absorption-probability-on-a-finite-random-walk",
+  "name": "Absorption Probability on a Finite Random Walk",
+  "topic": "Stochastic Processes",
+  "subtopics": [
+    "Stochastic Process"
+  ],
+  "difficulty": "Hard",
+  "question": "You start at position 17 on an integer line with absorbing barriers at positions 0 and 100. At each step, you move left or right with equal probability $p = \\frac{1}{2}$. What is the probability that you return to position 17 at least once before being absorbed at 0 or 100?",
+  "solution": "How to Think About It: This is a symmetric random walk on $\\{0, 1, \\ldots, 100\\}$ with absorbing barriers at 0 and 100. The walker starts at 17 and we want the probability of ever revisiting 17 before absorption. On the infinite line, a symmetric 1D walk is recurrent -- it returns to every state with probability 1. But absorbing barriers change everything: the walk will eventually hit 0 or 100, and it might do so without ever coming back to 17. Quick Estimate: The probability of being absorbed at 0 (rather than 100) from position 17 is $83/100 = 0.83$ by the classical gambler's ruin. Starting at 17, the walk must first step to 16 or 18. From either neighbor, there is some probability the walk gets absorbed before revisiting 17. The probability of NOT returning should be related to $1/\\min(17, 83)$. So roughly $P(\\text{return}) \\approx 1 - 1/17 \\approx 0.94$. Approach: Use the connection between return probability and absorption probability via the gambler's ruin. Formal Solution: Let $r$ be the probability of returning to position 17 before absorption. Consider the first step: from…",
+  "hint": "Think about what happens on the very first step -- you move to 16 or 18 -- and from each of those, you need to get back to 17 before hitting a barrier. From position 16, the only way to get absorbed without passing through 17 again is to be absorbed at 0. From position 18, the only way is absorption at 100. This turns each case into a standard gambler's ruin problem. Apply the gambler's ruin formula: on $\\{a, \\ldots, b\\}$ with symmetric steps, the probability of hitting $b$ before $a$ starting from $x$ is $(x - a)/(b - a)$. Worked Solution How to Think About It: This is a symmetric random walk on $\\{0, 1, \\ldots, 100\\}$ with absorbing barriers at 0 and 100. The walker starts at 17 and we want the probability of ever revisiting 17 before absorption. On the infinite line, a symmetric 1D walk is recurrent -- it returns to every state with probability 1. But absorbing barriers change everything: the walk will eventually hit 0 or 100, and it might do so without ever coming back to 17. Quick Estimate: The probability of being absorbed at 0 (rather than 100) from position 17 is $83/100 = 0.83$ by the classical gambler's ruin. Starting at 17, the walk must first step to 16 or 18. From either neighbor, there is some probability the walk gets absorbed before revisiting 17. The probability of NOT returning should be related to $1/\\min(17, 83)$. So roughly $P(\\text{return}) \\approx 1 - 1/17 \\approx 0.94$. Approach: Use the connection between return probability and absorption probability via the gambler's ruin. Formal",
+  "question_format": "Flashcard",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "url": "https://quantvault.org/problem-155-absorption-probability-on-a-finite-random-walk.html"
+}

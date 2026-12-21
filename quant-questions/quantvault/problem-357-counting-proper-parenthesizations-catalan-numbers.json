@@ -1,0 +1,15 @@
+{
+  "slug": "problem-357-counting-proper-parenthesizations-catalan-numbers",
+  "name": "Counting Proper Parenthesizations (Catalan Numbers)",
+  "topic": "Combinatorics",
+  "subtopics": [],
+  "difficulty": "Medium",
+  "question": "A *proper parenthesization* of length $2n$ is a string of $n$ left parentheses and $n$ right parentheses such that at every prefix, the number of right parentheses never exceeds the number of left parentheses. For example, with $n = 3$: the strings $()()()$, $((()))$, and $()(())$ are valid, while…",
+  "solution": "How to Think About It: This is the classic Catalan number problem. The trick is to count the *bad* strings and subtract from the total. The total number of strings with $n$ left and $n$ right parentheses is $\\binom{2n}{n}$ -- just choose which $n$ of the $2n$ positions are left parens. The hard part is counting invalid strings, and the elegant approach uses a reflection/bijection argument. Quick Estimate: For $n = 6$ there are $\\binom{12}{6} = 924$ strings in total. The prefix constraint should rule out most of them, so expect the answer to be a small fraction of 924. Approach: Use the reflection bijection (Andre's reflection principle) to count invalid strings. Formal Solution: Step 1: Total count. There are $2n$ positions, and we choose $n$ of them for left parentheses. The rest are right parentheses. Total: $\\binom{2n}{n}$. Step 2: Count invalid strings. A string is invalid if at some point the number of right parentheses exceeds the number of left parentheses. Consider the first position where this happens -- at that point, you have seen one more right paren than left paren. Now…",
+  "hint": "Count all strings with $n$ left and $n$ right parens first -- that's just $\\binom{2n}{n}$. Then subtract the invalid ones. For invalid strings, find the first position where right parens exceed left parens. What happens if you flip every paren after that point? The reflection creates a bijection between invalid $(n, n)$ strings and all $(n-1, n+1)$ strings, giving $\\binom{2n}{n+1}$ bad strings. Worked Solution How to Think About It: This is the classic Catalan number problem. The trick is to count the *bad* strings and subtract from the total. The total number of strings with $n$ left and $n$ right parentheses is $\\binom{2n}{n}$ -- just choose which $n$ of the $2n$ positions are left parens. The hard part is counting invalid strings, and the elegant approach uses a reflection/bijection argument. Quick Estimate: For $n = 6$ there are $\\binom{12}{6} = 924$ strings in total. The prefix constraint should rule out most of them, so expect the answer to be a small fraction of 924. Approach: Use the reflection bijection (Andre's reflection principle) to count invalid strings. Formal",
+  "question_format": "Flashcard",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "url": "https://quantvault.org/problem-357-counting-proper-parenthesizations-catalan-numbers.html"
+}

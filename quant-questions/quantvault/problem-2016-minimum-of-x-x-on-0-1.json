@@ -1,0 +1,15 @@
+{
+  "slug": "problem-2016-minimum-of-x-x-on-0-1",
+  "name": "Minimum of x^x on (0, 1]",
+  "topic": "Optimization",
+  "subtopics": [],
+  "difficulty": "Medium",
+  "question": "Consider the function $f(x) = x^x$ defined on the interval $(0, 1]$. 1. Find the minimum value of $f(x)$ on this interval. 2. What is $\\lim_{x \\to 0^+} f(x)$?",
+  "solution": "How to Think About It: The function $x^x$ looks exotic, but the standard move is to rewrite it as $e^{x \\ln x}$, which converts it into a composition you can differentiate cleanly. Before doing any calculus, think about boundary behavior: at $x = 1$ we get $f(1) = 1$, and as $x$ gets small (say $x = 0.1$), we get $0.1^{0.1} \\approx e^{0.1 \\cdot (-2.3)} \\approx e^{-0.23} \\approx 0.79$. So the function dips below 1 somewhere in the interior. The limit as $x \\to 0^+$ is a classic -- it hinges on the fact that $x \\ln x \\to 0$. Quick Estimate: At $x = 1/e \\approx 0.368$, we get $f(1/e) = (1/e)^{1/e} = e^{-1/e} \\approx e^{-0.368} \\approx 0.692$. That is lower than $f(0.1) \\approx 0.79$ and $f(1) = 1$, so $x = 1/e$ looks like the minimum. For the limit, $x \\ln x$ at $x = 0.01$ gives $0.01 \\cdot (-4.6) = -0.046$, which is close to zero, so $f(x) \\approx e^{-0.046} \\approx 0.955$, heading toward 1. Approach: Rewrite as an exponential and differentiate. Formal Solution: Write $f(x) = e^{x \\ln x}$. Differentiating: $$f'(x) = e^{x \\ln x}(\\ln x + 1) = x^x(\\ln x + 1)$$ Since $x^x > 0$ for all $x…",
+  "hint": "Rewrite $x^x$ as $e^{x \\ln x}$ to make differentiation straightforward. The critical point comes from setting $\\ln x + 1 = 0$. Check the sign of $f'(x)$ on either side. For the limit, evaluate $\\lim_{x \\to 0^+} x \\ln x$ by rewriting as $\\ln x / (1/x)$ and applying L'Hopital's rule. Worked Solution How to Think About It: The function $x^x$ looks exotic, but the standard move is to rewrite it as $e^{x \\ln x}$, which converts it into a composition you can differentiate cleanly. Before doing any calculus, think about boundary behavior: at $x = 1$ we get $f(1) = 1$, and as $x$ gets small (say $x = 0.1$), we get $0.1^{0.1} \\approx e^{0.1 \\cdot (-2.3)} \\approx e^{-0.23} \\approx 0.79$. So the function dips below 1 somewhere in the interior. The limit as $x \\to 0^+$ is a classic -- it hinges on the fact that $x \\ln x \\to 0$. Quick Estimate: At $x = 1/e \\approx 0.368$, we get $f(1/e) = (1/e)^{1/e} = e^{-1/e} \\approx e^{-0.368} \\approx 0.692$. That is lower than $f(0.1) \\approx 0.79$ and $f(1) = 1$, so $x = 1/e$ looks like the minimum. For the limit, $x \\ln x$ at $x = 0.01$ gives $0.01 \\cdot (-4.6) = -0.046$, which is close to zero, so $f(x) \\approx e^{-0.046} \\approx 0.955$, heading toward 1. Approach: Rewrite as an exponential and differentiate. Formal",
+  "question_format": "Flashcard",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "url": "https://quantvault.org/problem-2016-minimum-of-x-x-on-0-1.html"
+}

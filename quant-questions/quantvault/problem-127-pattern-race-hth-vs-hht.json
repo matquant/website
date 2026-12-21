@@ -1,0 +1,15 @@
+{
+  "slug": "problem-127-pattern-race-hth-vs-hht",
+  "name": "Pattern Race: HTH vs HHT",
+  "topic": "Probability",
+  "subtopics": [],
+  "difficulty": "Medium",
+  "question": "You and a friend are flipping a fair coin repeatedly. You win if the pattern $HTH$ appears before $HHT$; your friend wins if $HHT$ appears first. What is the probability that you win?",
+  "solution": "How to Think About It: Both target patterns start with $H$, so nothing interesting happens until the first head appears. Once you see that first $H$, the next two flips determine which pattern gets completed or whether the game resets. This is a classic Markov chain / pattern-matching problem, but you can solve it with a clever shortcut: condition on the first $H$ and enumerate the four possible two-flip continuations. Quick Estimate: The two patterns $HTH$ and $HHT$ are not symmetric -- $HHT$ has a structural advantage because $HH$ is a \"self-reinforcing\" prefix (if you see $HHH$, you are still in position for $HHT$ once a tail comes). So we should expect the probability of $HTH$ winning to be less than $1/2$. Rough guess: somewhere around $1/3$ to $2/5$. Approach: Condition on the first $H$ and analyze the four possible outcomes of the next two flips. Formal Solution: Eventually, a head must appear. Once we see the first $H$, consider the four equally likely outcomes for the next two flips: | Next two flips | Sequence so far | Result | |---|---|---| | $TH$ | $H \\to HTH$ | You win…",
+  "hint": "Both patterns start with $H$, so condition on the first head appearing and analyze what happens next. After the first $H$, there are four equally likely two-flip outcomes: $TH$, $HT$, $HH$, $TT$. Which ones end the game, and which reset it? If you see $HH$, the next tail completes $HHT$ -- your friend is guaranteed to win from that state. Worked Solution How to Think About It: Both target patterns start with $H$, so nothing interesting happens until the first head appears. Once you see that first $H$, the next two flips determine which pattern gets completed or whether the game resets. This is a classic Markov chain / pattern-matching problem, but you can solve it with a clever shortcut: condition on the first $H$ and enumerate the four possible two-flip continuations. Quick Estimate: The two patterns $HTH$ and $HHT$ are not symmetric -- $HHT$ has a structural advantage because $HH$ is a \"self-reinforcing\" prefix (if you see $HHH$, you are still in position for $HHT$ once a tail comes). So we should expect the probability of $HTH$ winning to be less than $1/2$. Rough guess: somewhere around $1/3$ to $2/5$. Approach: Condition on the first $H$ and analyze the four possible outcomes of the next two flips. Formal",
+  "question_format": "Flashcard",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "url": "https://quantvault.org/problem-127-pattern-race-hth-vs-hht.html"
+}

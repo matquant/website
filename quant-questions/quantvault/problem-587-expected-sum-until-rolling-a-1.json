@@ -1,0 +1,15 @@
+{
+  "slug": "problem-587-expected-sum-until-rolling-a-1",
+  "name": "Expected Sum Until Rolling a 1",
+  "topic": "Expectation",
+  "subtopics": [],
+  "difficulty": "Medium",
+  "question": "You roll a fair six-sided die repeatedly and keep a running total of the results. The moment you roll a $1$, you stop -- and that $1$ is not added to your sum. What is the expected value of your final sum?",
+  "solution": "How to Think About It: This is a classic \"geometric stopping\" problem. Before doing any algebra, think about it in two pieces: (1) how many \"good\" rolls (non-1) do you get before a 1 kills you, and (2) what does each good roll contribute on average? The stopping condition is memoryless -- every time you pick up the die, there is a $1/6$ chance the game ends. So the number of contributing rolls is geometric. Once you see that decomposition, the answer is immediate via Wald's identity. Quick Estimate: Each roll has a $1/6$ chance of being a 1 (game over) and a $5/6$ chance of continuing. The expected number of contributing rolls before the first 1 is $E[N] = 5$ (geometric with success probability $1/6$, counting failures before the first success). Each contributing roll is equally likely to be 2, 3, 4, 5, or 6, so its expected value is $(2+3+4+5+6)/5 = 4$. Quick multiplication: $5 \\times 4 = 20$. That should be the answer. Approach: We can confirm this with a self-referencing equation for $E[S]$. Formal Solution: Let $S$ be the total sum. Condition on the first roll: - With probabilit…",
+  "hint": "Think about the problem in two pieces: how many rolls contribute to the sum, and what does each contributing roll add on average? The number of non-1 rolls before the first 1 follows a geometric distribution. What is $E[X \\mid X \\neq 1]$? Write a self-referencing equation: $E[S] = \\frac{1}{6}(0) + \\frac{5}{6}(4 + E[S])$ and solve, or use Wald's identity $E[S] = E[N] \\cdot E[X]$. Worked Solution How to Think About It: This is a classic \"geometric stopping\" problem. Before doing any algebra, think about it in two pieces: (1) how many \"good\" rolls (non-1) do you get before a 1 kills you, and (2) what does each good roll contribute on average? The stopping condition is memoryless -- every time you pick up the die, there is a $1/6$ chance the game ends. So the number of contributing rolls is geometric. Once you see that decomposition, the answer is immediate via Wald's identity. Quick Estimate: Each roll has a $1/6$ chance of being a 1 (game over) and a $5/6$ chance of continuing. The expected number of contributing rolls before the first 1 is $E[N] = 5$ (geometric with success probability $1/6$, counting failures before the first success). Each contributing roll is equally likely to be 2, 3, 4, 5, or 6, so its expected value is $(2+3+4+5+6)/5 = 4$. Quick multiplication: $5 \\times 4 = 20$. That should be the answer. Approach: We can confirm this with a self-referencing equation for $E[S]$. Formal",
+  "question_format": "Flashcard",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "url": "https://quantvault.org/problem-587-expected-sum-until-rolling-a-1.html"
+}

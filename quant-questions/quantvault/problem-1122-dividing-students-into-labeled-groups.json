@@ -1,0 +1,15 @@
+{
+  "slug": "problem-1122-dividing-students-into-labeled-groups",
+  "name": "Dividing Students into Labeled Groups",
+  "topic": "Combinatorics",
+  "subtopics": [],
+  "difficulty": "Medium",
+  "question": "A class of 12 students must split into 4 groups of 3, where the groups are labeled 1 through 4 (i.e., the groups are distinguishable). How many distinct ways can the class form these groups?",
+  "solution": "How to Think About It: The key question in any \"partition into groups\" problem is: are the groups distinguishable or not? Here, the groups are numbered 1-4, so they are distinguishable. That makes things simpler -- assigning student A to Group 1 and student B to Group 2 is different from assigning A to Group 2 and B to Group 1. If the groups were unlabeled, you would need to divide by the number of ways to permute the groups, but that is not the case here. Quick Estimate: We are distributing 12 people into 4 labeled bins of size 3. A rough sanity check: there are $12!$ ways to line up all 12 students, and we need to divide by $3!$ for the ordering within each group (since groups are sets, not sequences). That gives $12! / (3!)^4$. With $12! = 479{,}001{,}600$ and $(3!)^4 = 1296$, we get about 370,000. Let's verify. Approach: This is a multinomial coefficient problem. Formal Solution: Assigning 12 distinct students to 4 labeled groups of size 3 is equivalent to counting anagrams of a string with 3 copies each of 4 distinct symbols (say, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4). Each arran…",
+  "hint": "Since the groups are labeled (numbered 1-4), assigning different students to different group numbers counts as a distinct arrangement. Think of each assignment as an anagram of a 12-character string with 3 copies each of the digits 1, 2, 3, 4. The count is the multinomial coefficient $\\binom{12}{3,3,3,3} = \\frac{12!}{(3!)^4}$. Worked Solution How to Think About It: The key question in any \"partition into groups\" problem is: are the groups distinguishable or not? Here, the groups are numbered 1-4, so they are distinguishable. That makes things simpler -- assigning student A to Group 1 and student B to Group 2 is different from assigning A to Group 2 and B to Group 1. If the groups were unlabeled, you would need to divide by the number of ways to permute the groups, but that is not the case here. Quick Estimate: We are distributing 12 people into 4 labeled bins of size 3. A rough sanity check: there are $12!$ ways to line up all 12 students, and we need to divide by $3!$ for the ordering within each group (since groups are sets, not sequences). That gives $12! / (3!)^4$. With $12! = 479{,}001{,}600$ and $(3!)^4 = 1296$, we get about 370,000. Let's verify. Approach: This is a multinomial coefficient problem. Formal",
+  "question_format": "Flashcard",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "url": "https://quantvault.org/problem-1122-dividing-students-into-labeled-groups.html"
+}

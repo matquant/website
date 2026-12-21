@@ -1,0 +1,15 @@
+{
+  "slug": "problem-244-day-of-the-week-for-january-1-2078",
+  "name": "Day of the Week for January 1, 2078",
+  "topic": "Brain Teaser",
+  "subtopics": [],
+  "difficulty": "Medium",
+  "question": "January 1, 2024, was a Monday. What day of the week is January 1, 2078? Express your answer as a number $0$-$6$, where $0$ = Sunday, $1$ = Monday, ..., $6$ = Saturday.",
+  "solution": "How to Think About It: The day of the week shifts forward by 1 each year (since $365 = 52 \\times 7 + 1$), except after a leap year, when it shifts forward by 2 (since $366 = 52 \\times 7 + 2$). So the total shift over 54 years is the number of years plus the number of leap years in that span, all mod 7. Quick Estimate: From 2024 to 2078 is 54 years. Roughly $54/4 \\approx 13$ or $14$ leap years in there. Total shift is around $54 + 14 = 68$ days. $68/7 = 9$ remainder $5$. So we shift 5 days forward from Monday, landing on Saturday ($6$). Let me verify the leap year count to be sure. Approach: Count exact leap years, compute total day shift mod 7. Formal Solution: From January 1, 2024 to January 1, 2078 is exactly 54 years. Leap years in the range 2024-2077 (these are the years whose extra day affects the Jan 1 shift for the following year; equivalently, these are the leap years we \"pass through\"): $$2024, 2028, 2032, 2036, 2040, 2044, 2048, 2052, 2056, 2060, 2064, 2068, 2072, 2076$$ That is $14$ leap years. (None of these are century years, so no Gregorian correction needed.) Total da…",
+  "hint": "A non-leap year has $365 = 52 \\times 7 + 1$ days, so the day shifts forward by 1. A leap year has 366 days, shifting by 2. Count the leap years between 2024 and 2077 inclusive. Remember that a year divisible by 4 is a leap year (unless it is a century year not divisible by 400). The total shift is (number of years) + (number of leap years), reduced modulo 7. Add this to Monday's index. Worked Solution How to Think About It: The day of the week shifts forward by 1 each year (since $365 = 52 \\times 7 + 1$), except after a leap year, when it shifts forward by 2 (since $366 = 52 \\times 7 + 2$). So the total shift over 54 years is the number of years plus the number of leap years in that span, all mod 7. Quick Estimate: From 2024 to 2078 is 54 years. Roughly $54/4 \\approx 13$ or $14$ leap years in there. Total shift is around $54 + 14 = 68$ days. $68/7 = 9$ remainder $5$. So we shift 5 days forward from Monday, landing on Saturday ($6$). Let me verify the leap year count to be sure. Approach: Count exact leap years, compute total day shift mod 7. Formal",
+  "question_format": "Flashcard",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "url": "https://quantvault.org/problem-244-day-of-the-week-for-january-1-2078.html"
+}

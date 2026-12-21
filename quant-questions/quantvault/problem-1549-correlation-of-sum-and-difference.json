@@ -1,0 +1,15 @@
+{
+  "slug": "problem-1549-correlation-of-sum-and-difference",
+  "name": "Correlation of Sum and Difference",
+  "topic": "Random Variables",
+  "subtopics": [],
+  "difficulty": "Easy",
+  "question": "Let $X$ and $Y$ be i.i.d. random variables, each with variance $\\sigma^2$. Define $S = X + Y$ and $D = X - Y$. What is the correlation $\\rho(S, D)$? As a follow-up: if $X$ and $Y$ are i.i.d. normal, can you say something stronger than just their correlation?",
+  "solution": "How to Think About It: Before computing anything, think geometrically. Going from $(X, Y)$ to $(S, D) = (X+Y, X-Y)$ is a 45-degree rotation (scaled by $\\sqrt{2}$). If $X$ and $Y$ are i.i.d., their joint distribution is symmetric around the $X = Y$ line. A rotation that aligns with that symmetry axis should decouple the two new coordinates -- so you'd expect zero correlation. That is the punchline, and the algebra just confirms the geometric intuition. Quick Estimate: Since $X$ and $Y$ are i.i.d., the covariance matrix of $(X, Y)$ is $\\sigma^2 I$. Any linear transformation of a vector with a scalar covariance matrix produces outputs whose cross-covariances depend only on the dot products of the transformation rows. The rows of the transformation $\\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix}$ are orthogonal, so the covariance between $S$ and $D$ is zero. Done -- correlation is $0$. Approach: Use bilinearity of covariance to compute $\\text{Cov}(S, D)$ directly. Formal Solution: Expand using bilinearity: $$\\text{Cov}(S, D) = \\text{Cov}(X + Y,\\; X - Y)$$ $$= \\text{Cov}(X, X) - \\text{Cov…",
+  "hint": "Think about what the transformation $(X, Y) \\to (X+Y, X-Y)$ does geometrically -- what kind of rotation is this? Use the bilinearity of covariance: $\\text{Cov}(X+Y, X-Y)$ expands into four terms involving $\\text{Var}$ and $\\text{Cov}$. The i.i.d. assumption gives you $\\text{Cov}(X,Y) = 0$ and $\\text{Var}(X) = \\text{Var}(Y)$. Substitute and watch the cancellation. Worked Solution How to Think About It: Before computing anything, think geometrically. Going from $(X, Y)$ to $(S, D) = (X+Y, X-Y)$ is a 45-degree rotation (scaled by $\\sqrt{2}$). If $X$ and $Y$ are i.i.d., their joint distribution is symmetric around the $X = Y$ line. A rotation that aligns with that symmetry axis should decouple the two new coordinates -- so you'd expect zero correlation. That is the punchline, and the algebra just confirms the geometric intuition. Quick Estimate: Since $X$ and $Y$ are i.i.d., the covariance matrix of $(X, Y)$ is $\\sigma^2 I$. Any linear transformation of a vector with a scalar covariance matrix produces outputs whose cross-covariances depend only on the dot products of the transformation rows. The rows of the transformation $\\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix}$ are orthogonal, so the covariance between $S$ and $D$ is zero. Done -- correlation is $0$. Approach: Use bilinearity of covariance to compute $\\text{Cov}(S, D)$ directly. Formal",
+  "question_format": "Flashcard",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "url": "https://quantvault.org/problem-1549-correlation-of-sum-and-difference.html"
+}

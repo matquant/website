@@ -1,0 +1,15 @@
+{
+  "slug": "problem-393-expected-rolls-for-a-consecutive-4-5-sequence",
+  "name": "Expected Rolls for a Consecutive 4-5 Sequence",
+  "topic": "Expectation",
+  "subtopics": [],
+  "difficulty": "Medium",
+  "question": "You roll a fair six-sided die repeatedly. What is the expected number of rolls until you first see a 4 immediately followed by a 5?",
+  "solution": "How to Think About It: This is a pattern-matching problem on a sequence of die rolls. You are waiting for the specific consecutive pair (4, 5). The trick is that the problem has memory: if you just rolled a 4, your next roll matters a lot -- a 5 finishes the game, another 4 keeps you in a \"promising\" state, and anything else resets you. Set up states based on whether your most recent roll was a 4 or not. Quick Estimate: The probability of any two consecutive rolls being (4, 5) is $1/36$. If the attempts were independent, you would need about 36 rolls. But attempts overlap (each new roll starts a new potential pair), and rolling a 4 after a 4 keeps you in the game rather than resetting. So the answer should be close to 36, maybe exactly 36. Approach: Define states and use the law of total expectation. Formal Solution: Let $E$ be the expected number of rolls from the start (no useful recent roll) and $E_4$ be the expected additional rolls given that you just rolled a 4. From the start state: On the first roll, with probability $1/6$ you roll a 4 (entering state $E_4$), and with probab…",
+  "hint": "Define two states: \"no useful recent roll\" and \"just rolled a 4.\" Write an equation for each. When you just rolled a 4, a subsequent 4 keeps you in the promising state rather than resetting -- this is the subtle part. Set up the system: $E = 1 + \\frac{5}{6}E + \\frac{1}{6}E_4$ and $E_4 = 1 + \\frac{1}{6}(0) + \\frac{1}{6}E_4 + \\frac{4}{6}E$. Solve for $E$. Worked Solution How to Think About It: This is a pattern-matching problem on a sequence of die rolls. You are waiting for the specific consecutive pair (4, 5). The trick is that the problem has memory: if you just rolled a 4, your next roll matters a lot -- a 5 finishes the game, another 4 keeps you in a \"promising\" state, and anything else resets you. Set up states based on whether your most recent roll was a 4 or not. Quick Estimate: The probability of any two consecutive rolls being (4, 5) is $1/36$. If the attempts were independent, you would need about 36 rolls. But attempts overlap (each new roll starts a new potential pair), and rolling a 4 after a 4 keeps you in the game rather than resetting. So the answer should be close to 36, maybe exactly 36. Approach: Define states and use the law of total expectation. Formal",
+  "question_format": "Flashcard",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "url": "https://quantvault.org/problem-393-expected-rolls-for-a-consecutive-4-5-sequence.html"
+}

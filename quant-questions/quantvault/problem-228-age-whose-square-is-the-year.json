@@ -1,0 +1,15 @@
+{
+  "slug": "problem-228-age-whose-square-is-the-year",
+  "name": "Age Whose Square Is the Year",
+  "topic": "Brain Teaser",
+  "subtopics": [],
+  "difficulty": "Easy",
+  "question": "A man once noticed something remarkable: the square of his current age equaled the current year. He wrote this down in a journal, but the ink was smudged and the entry is now unreadable. You know two things: - He died in 1970. - He did not live longer than 100 years. What was his age when he made t…",
+  "solution": "How to Think About It: We need an integer age $x$ such that $x^2$ is a valid year during this man's lifetime. He died in 1970 and lived at most 100 years, so he was born no earlier than 1870. That means $x^2$ must fall in the range $[1870, 1970]$. We just need to check which perfect squares land in that interval. Quick Estimate: $\\sqrt{1870} \\approx 43.2$ and $\\sqrt{1970} \\approx 44.4$. So the only integer in that range is $x = 44$, since $44^2 = 1936$. Quick sanity check: if he was 44 in 1936, he was born in 1892, which is between 1870 and 1970, and he would have been 78 at death in 1970 -- well under 100. Works. Approach: Systematically check nearby perfect squares. Formal Solution: Let $x$ be his age when he made the entry, so the year of the entry is $x^2$. - He died in 1970, so $x^2 \\leq 1970$. - He lived at most 100 years, so he was born no earlier than 1870, meaning $x^2 - x \\geq 1870$ (birth year = year of entry minus age). - Also $x^2 \\geq 1870$ (the entry must be within his lifetime). Check the candidates: | $x$ | $x^2$ | Birth year ($x^2 - x$) | Age at death ($1970 - x^2…",
+  "hint": "The year of the entry equals his age squared. What range of years is possible given the constraints? He was born no earlier than 1870 and the year $x^2$ must be at most 1970. So $x^2 \\in [1870, 1970]$. Check $\\sqrt{1870} \\approx 43.2$ and $\\sqrt{1970} \\approx 44.4$ -- the only integer in that range is $x = 44$, giving $44^2 = 1936$. Worked Solution How to Think About It: We need an integer age $x$ such that $x^2$ is a valid year during this man's lifetime. He died in 1970 and lived at most 100 years, so he was born no earlier than 1870. That means $x^2$ must fall in the range $[1870, 1970]$. We just need to check which perfect squares land in that interval. Quick Estimate: $\\sqrt{1870} \\approx 43.2$ and $\\sqrt{1970} \\approx 44.4$. So the only integer in that range is $x = 44$, since $44^2 = 1936$. Quick sanity check: if he was 44 in 1936, he was born in 1892, which is between 1870 and 1970, and he would have been 78 at death in 1970 -- well under 100. Works. Approach: Systematically check nearby perfect squares. Formal",
+  "question_format": "Flashcard",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "url": "https://quantvault.org/problem-228-age-whose-square-is-the-year.html"
+}

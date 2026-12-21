@@ -1,0 +1,17 @@
+{
+  "slug": "problem-71-brownian-motion-exit-from-an-interval",
+  "name": "Brownian Motion Exit From an Interval",
+  "topic": "Stochastic Processes",
+  "subtopics": [
+    "Stochastic Process"
+  ],
+  "difficulty": "Hard",
+  "question": "Let $B_t$ be a standard Brownian motion starting at $0$. Fix $a, b > 0$ and define the first exit time $$\\tau = \\inf\\{t \\geq 0 : B_t \\notin (-b,\\, a)\\}$$ so $\\tau$ is the first time the process leaves the interval $(-b, a)$. 1. Compute $P(B_\\tau = a)$ -- the probability that the process exits throu…",
+  "solution": "How to Think About It: You have a Brownian motion trapped between two walls at $-b$ and $a$. It will eventually escape through one of them. The question is: which wall does it hit, with what probability, and how long does it take on average? The tool here is the Optional Stopping Theorem (OST) -- Brownian motion is a martingale, so if you can apply OST to the exit time, you get the hitting probability for free. For the expected exit time, you need a second martingale. Quick Estimate: Suppose $a = 3$ and $b = 1$. The starting point $0$ is much closer to the lower barrier $-b = -1$ than to the upper barrier $a = 3$. So intuitively, the process should hit $-1$ more often than it hits $3$. The formula gives $P(B_\\tau = a) = b/(a+b) = 1/4$, which makes sense -- three-quarters of the time you exit downward through the closer barrier. For expected exit time: $E[\\tau] = ab = 3$. If instead $a = b = 1$, symmetry gives $P = 1/2$ and $E[\\tau] = 1$. Approach: Apply OST to two different martingales: first $B_t$ itself (to get the hitting probability), then $B_t^2 - t$ (to get the expected exit t…",
+  "hint": "Brownian motion is a martingale. If you can apply the Optional Stopping Theorem at the exit time $\\tau$, you can read off the hitting probability directly from $E[B_\\tau] = 0$. For the expected exit time, you need a second martingale. Consider $B_t^2 - t$ -- verify it has zero drift using Ito's lemma, then apply OST again. Write $E[B_\\tau^2] = p \\cdot a^2 + (1-p) \\cdot b^2$ where $p = b/(a+b)$ from part (1), and use $E[B_\\tau^2] = E[\\tau]$ to get the answer in one line. Worked Solution How to Think About It: You have a Brownian motion trapped between two walls at $-b$ and $a$. It will eventually escape through one of them. The question is: which wall does it hit, with what probability, and how long does it take on average? The tool here is the Optional Stopping Theorem (OST) -- Brownian motion is a martingale, so if you can apply OST to the exit time, you get the hitting probability for free. For the expected exit time, you need a second martingale. Quick Estimate: Suppose $a = 3$ and $b = 1$. The starting point $0$ is much closer to the lower barrier $-b = -1$ than to the upper barrier $a = 3$. So intuitively, the process should hit $-1$ more often than it hits $3$. The formula gives $P(B_\\tau = a) = b/(a+b) = 1/4$, which makes sense -- three-quarters of the time you exit downward through the closer barrier. For expected exit time: $E[\\tau] = ab = 3$. If instead $a = b = 1$, symmetry gives $P = 1/2$ and $E[\\tau] = 1$. Approach: Apply OST to two different martingales: first $B_t$ itself (to get the hitting probability), then $B_t^2 - t$ (to get the expected exit time). Formal",
+  "question_format": "Flashcard",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "url": "https://quantvault.org/problem-71-brownian-motion-exit-from-an-interval.html"
+}

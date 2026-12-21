@@ -1,0 +1,15 @@
+{
+  "slug": "problem-202-poisson-limit-of-lottery-winners",
+  "name": "Poisson Limit of Lottery Winners",
+  "topic": "Probability",
+  "subtopics": [],
+  "difficulty": "Medium",
+  "question": "A total of $2N$ people play a lottery each week. Each person is independently assigned a uniformly random integer from $\\{1, 2, \\dots, N\\}$. One of the $N$ integers is then selected uniformly at random as the winning value. Let $W_N$ be the number of people who win in a given week. Compute $\\displa…",
+  "solution": "How to Think About It: Each of the $2N$ people independently wins with probability $1/N$, so $W_N \\sim \\text{Bin}(2N, 1/N)$. As $N$ grows, you have more and more trials with a smaller and smaller success probability, but the expected number of winners stays fixed at $2N \\cdot 1/N = 2$. That is the textbook setup for a Poisson limit. In the first 10 seconds of the interview, you should say: \"This converges to a Poisson(2), so I need the CDF up to 3.\" Quick Estimate: For $X \\sim \\text{Poisson}(2)$, the PMF is $P(X = k) = e^{-2} \\cdot 2^k / k!$. We need $P(X \\leq 3)$. A quick mental computation: $e^{-2} \\approx 0.135$. Then $P(X=0) \\approx 0.135$, $P(X=1) \\approx 0.271$, $P(X=2) \\approx 0.271$, $P(X=3) \\approx 0.180$. Summing: $0.135 + 0.271 + 0.271 + 0.180 \\approx 0.857$. That is our answer. Approach: Apply the Poisson limit theorem to the sequence of Binomial random variables, then evaluate the Poisson CDF exactly. Formal Solution: For fixed $N$, each person wins if their assigned number matches the winning value. This happens with probability $1/N$, independently across people. So $…",
+  "hint": "What is the distribution of $W_N$ for fixed $N$? What happens to the mean as $N$ grows? When the number of trials grows while the success probability shrinks and their product stays constant, think Poisson limit theorem. The limiting distribution is $\\text{Poisson}(2)$. Compute $\\sum_{k=0}^{3} e^{-2} \\cdot 2^k / k!$ to get the answer. Worked Solution How to Think About It: Each of the $2N$ people independently wins with probability $1/N$, so $W_N \\sim \\text{Bin}(2N, 1/N)$. As $N$ grows, you have more and more trials with a smaller and smaller success probability, but the expected number of winners stays fixed at $2N \\cdot 1/N = 2$. That is the textbook setup for a Poisson limit. In the first 10 seconds of the interview, you should say: \"This converges to a Poisson(2), so I need the CDF up to 3.\" Quick Estimate: For $X \\sim \\text{Poisson}(2)$, the PMF is $P(X = k) = e^{-2} \\cdot 2^k / k!$. We need $P(X \\leq 3)$. A quick mental computation: $e^{-2} \\approx 0.135$. Then $P(X=0) \\approx 0.135$, $P(X=1) \\approx 0.271$, $P(X=2) \\approx 0.271$, $P(X=3) \\approx 0.180$. Summing: $0.135 + 0.271 + 0.271 + 0.180 \\approx 0.857$. That is our answer. Approach: Apply the Poisson limit theorem to the sequence of Binomial random variables, then evaluate the Poisson CDF exactly. Formal",
+  "question_format": "Flashcard",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "url": "https://quantvault.org/problem-202-poisson-limit-of-lottery-winners.html"
+}

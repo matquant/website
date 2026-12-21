@@ -1,0 +1,15 @@
+{
+  "slug": "problem-701-correlation-under-linear-transformations",
+  "name": "Correlation Under Linear Transformations",
+  "topic": "Random Variables",
+  "subtopics": [],
+  "difficulty": "Easy",
+  "question": "The correlation between random variables $X$ and $Y$ is $0.56$. What is the correlation between $8X$ and $Y + 7$?",
+  "solution": "How to Think About It: Correlation measures the linear relationship between two variables after stripping out their individual scales. It is defined as covariance divided by the product of standard deviations -- and that ratio is invariant to rescaling or shifting either variable. Multiplying $X$ by 8 scales both the covariance and the standard deviation of $X$ by 8, so they cancel. Adding 7 to $Y$ shifts the mean but does not change how $Y$ moves around its mean, so covariance is unaffected and the standard deviation of $Y$ is unchanged. Quick Estimate: The answer is obviously still 0.56. The transformation $Z = 8X$ is just a change of units (like converting meters to centimeters). The transformation $W = Y + 7$ is just a level shift. Neither changes how tightly $Z$ and $W$ move together. Formal Solution: Recall the definition of correlation: $$\\rho(U, V) = \\frac{\\text{Cov}(U, V)}{\\text{SD}(U) \\cdot \\text{SD}(V)}$$ Compute each piece for $U = 8X$ and $V = Y + 7$: - $\\text{Cov}(8X, Y + 7) = 8 \\cdot \\text{Cov}(X, Y + 7) = 8 \\cdot \\text{Cov}(X, Y)$ (covariance is linear in each argume…",
+  "hint": "Correlation is invariant to linear transformations of the variables -- adding constants or multiplying by positive constants does not change it. Write out the definition $\\rho = \\text{Cov}(U,V) / (\\text{SD}(U) \\cdot \\text{SD}(V))$ and apply the rules $\\text{Cov}(aX, Y+c) = a \\cdot \\text{Cov}(X,Y)$ and $\\text{SD}(aX) = |a| \\cdot \\text{SD}(X)$. The factor of 8 appears in both the numerator (from the covariance) and the denominator (from $\\text{SD}(8X)$), so it cancels exactly. Worked Solution How to Think About It: Correlation measures the linear relationship between two variables after stripping out their individual scales. It is defined as covariance divided by the product of standard deviations -- and that ratio is invariant to rescaling or shifting either variable. Multiplying $X$ by 8 scales both the covariance and the standard deviation of $X$ by 8, so they cancel. Adding 7 to $Y$ shifts the mean but does not change how $Y$ moves around its mean, so covariance is unaffected and the standard deviation of $Y$ is unchanged. Quick Estimate: The answer is obviously still 0.56. The transformation $Z = 8X$ is just a change of units (like converting meters to centimeters). The transformation $W = Y + 7$ is just a level shift. Neither changes how tightly $Z$ and $W$ move together. Formal",
+  "question_format": "Flashcard",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "url": "https://quantvault.org/problem-701-correlation-under-linear-transformations.html"
+}

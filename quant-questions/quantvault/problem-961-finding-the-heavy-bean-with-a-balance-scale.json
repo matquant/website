@@ -1,0 +1,15 @@
+{
+  "slug": "problem-961-finding-the-heavy-bean-with-a-balance-scale",
+  "name": "Finding the Heavy Bean With a Balance Scale",
+  "topic": "Combinatorics",
+  "subtopics": [],
+  "difficulty": "Medium",
+  "question": "You have 18 beans. 17 of them are identical, and one is slightly heavier than the rest. You also have a balance scale (no weights -- just two pans). What is the minimum number of weighings needed to guarantee you identify the heavier bean?",
+  "solution": "How to Think About It: This is a classic information-theory puzzle disguised as a physical problem. A balance scale has three possible outcomes per weighing: left side heavier, right side heavier, or balanced. Each weighing gives you one \"trit\" (base-3 digit) of information. The question becomes: how many trits do you need to pinpoint one bean out of 18? Quick Estimate: With $k$ weighings, you can distinguish among at most $3^k$ outcomes. We need $3^k \\geq 18$. Since $3^2 = 9 < 18$ and $3^3 = 27 \\geq 18$, the information-theoretic lower bound is 3 weighings. Two weighings cannot possibly suffice. But we still need to show 3 weighings actually work by constructing a strategy. Approach: Divide-and-conquer in base 3. At each step, split the remaining candidates into three equal (or near-equal) groups. Formal Solution: 1. Weighing 1: Split the 18 beans into three groups of 6. Place Group A (6 beans) on the left pan and Group B (6 beans) on the right pan. Group C (6 beans) stays off the scale. - If the left side is heavier, the heavy bean is in Group A. - If the right side is heavier, th…",
+  "hint": "Think about how much information each weighing gives you -- a balance scale has three possible outcomes, not two. If you have $n$ candidates and each weighing has 3 outcomes, you need at least $\\lceil \\log_3 n \\rceil$ weighings. What does that give for $n = 18$? Split the beans into three equal groups and weigh two of them against each other. The group containing the heavy bean is identified by which side tips (or by the fact that they balance). Repeat. Worked Solution How to Think About It: This is a classic information-theory puzzle disguised as a physical problem. A balance scale has three possible outcomes per weighing: left side heavier, right side heavier, or balanced. Each weighing gives you one \"trit\" (base-3 digit) of information. The question becomes: how many trits do you need to pinpoint one bean out of 18? Quick Estimate: With $k$ weighings, you can distinguish among at most $3^k$ outcomes. We need $3^k \\geq 18$. Since $3^2 = 9 < 18$ and $3^3 = 27 \\geq 18$, the information-theoretic lower bound is 3 weighings. Two weighings cannot possibly suffice. But we still need to show 3 weighings actually work by constructing a strategy. Approach: Divide-and-conquer in base 3. At each step, split the remaining candidates into three equal (or near-equal) groups. Formal",
+  "question_format": "Flashcard",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "url": "https://quantvault.org/problem-961-finding-the-heavy-bean-with-a-balance-scale.html"
+}

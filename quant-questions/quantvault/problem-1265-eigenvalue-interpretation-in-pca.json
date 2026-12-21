@@ -1,0 +1,15 @@
+{
+  "slug": "problem-1265-eigenvalue-interpretation-in-pca",
+  "name": "Eigenvalue Interpretation in PCA",
+  "topic": "Linear Algebra",
+  "subtopics": [],
+  "difficulty": "Easy",
+  "question": "In Principal Component Analysis (PCA), what do the eigenvalues of the covariance matrix represent? Suppose you have a 100-dimensional dataset. The first three eigenvalues of the covariance matrix are $50$, $30$, and $10$, and the remaining 97 eigenvalues sum to $10$. How much variance is captured b…",
+  "solution": "How to Think About It: PCA finds the directions in which your data varies the most. The covariance matrix $\\Sigma$ encodes all the second-order structure of the data. When you diagonalize $\\Sigma = Q \\Lambda Q^T$, each eigenvector $q_j$ is a direction (a principal component), and the corresponding eigenvalue $\\lambda_j$ is the variance of the data when projected onto that direction. The eigenvalues are ordered from largest to smallest, so the first PC captures the most variance, the second captures the most of what's left, and so on. Quick Estimate: Total variance = trace of the covariance matrix = sum of all eigenvalues = $50 + 30 + 10 + 10 = 100$. The first 3 components capture $50 + 30 + 10 = 90$ out of 100. That's $90\\%$. Approach: Use the spectral decomposition of the covariance matrix. Formal Solution: The covariance matrix of centered data $X$ (with $n$ observations in $\\mathbb{R}^{100}$) is: $$\\Sigma = \\frac{1}{n-1} X^T X$$ Since $\\Sigma$ is symmetric positive semi-definite, it has an eigendecomposition: $$\\Sigma = Q \\Lambda Q^T$$ where $Q$ is orthogonal (columns are the pri…",
+  "hint": "The trace of the covariance matrix equals the total variance. What is the trace in terms of eigenvalues? Each eigenvalue $\\lambda_j$ is the variance of the data projected onto the $j$-th eigenvector. The fraction of variance explained by the first $k$ components is $\\sum_{j=1}^{k} \\lambda_j / \\sum_{j=1}^{100} \\lambda_j$. Sum all eigenvalues to get total variance: $50 + 30 + 10 + 10 = 100$. The first 3 capture $90/100 = 90\\%$. Worked Solution How to Think About It: PCA finds the directions in which your data varies the most. The covariance matrix $\\Sigma$ encodes all the second-order structure of the data. When you diagonalize $\\Sigma = Q \\Lambda Q^T$, each eigenvector $q_j$ is a direction (a principal component), and the corresponding eigenvalue $\\lambda_j$ is the variance of the data when projected onto that direction. The eigenvalues are ordered from largest to smallest, so the first PC captures the most variance, the second captures the most of what's left, and so on. Quick Estimate: Total variance = trace of the covariance matrix = sum of all eigenvalues = $50 + 30 + 10 + 10 = 100$. The first 3 components capture $50 + 30 + 10 = 90$ out of 100. That's $90\\%$. Approach: Use the spectral decomposition of the covariance matrix. Formal",
+  "question_format": "Flashcard",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "url": "https://quantvault.org/problem-1265-eigenvalue-interpretation-in-pca.html"
+}

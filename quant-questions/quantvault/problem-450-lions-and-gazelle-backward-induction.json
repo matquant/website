@@ -1,0 +1,15 @@
+{
+  "slug": "problem-450-lions-and-gazelle-backward-induction",
+  "name": "Lions and Gazelle: Backward Induction",
+  "topic": "Game Theory",
+  "subtopics": [],
+  "difficulty": "Easy",
+  "question": "A magical savanna has an odd number $n$ of lions and one gazelle. The lions are hungry and want to eat the gazelle, but if a lion eats a gazelle (or another lion that has become a gazelle), it falls asleep and transforms into a gazelle itself -- making it vulnerable to being eaten by the remaining…",
+  "solution": "How to Think About It: This is a classic backward induction puzzle. Don't try to reason about 15 lions directly -- start from the simplest case and build up. The key tension is that eating makes you vulnerable, so a lion will only eat if the resulting configuration is \"safe\" for it. The trick is figuring out which configurations are safe. Quick Estimate: The answer is going to depend on the parity of $n$. With 1 lion, it obviously eats. With 2 lions, eating is suicidal. The pattern should alternate, and since 15 is odd, we expect 1 gazelle consumed. Approach: Build the solution inductively from $n = 1$ upward. Formal Solution: - $n = 1$: One lion, one gazelle. The lion eats freely since no other lion can threaten it. Gazelles consumed: $1$. - $n = 2$: If lion A eats the gazelle, A becomes a gazelle and we are in the $n = 1$ scenario with lion B. Lion B will eat lion A. Since lion A values survival, it does not eat. Gazelles consumed: $0$. - $n = 3$: If lion A eats the gazelle, A becomes a gazelle and we are in the $n = 2$ scenario. We just showed that with 2 lions, neither eats. So…",
+  "hint": "Don't try to analyze 15 lions directly -- start with 1 lion, then 2, then 3, and look for a pattern. The key question for each lion is: if I eat and become a gazelle, is the resulting configuration with $n - 1$ lions safe for me? The answer depends entirely on parity. With an odd number of lions, eating reduces to an even number where nobody eats. With an even number, eating reduces to an odd number where someone will eat you. Worked Solution How to Think About It: This is a classic backward induction puzzle. Don't try to reason about 15 lions directly -- start from the simplest case and build up. The key tension is that eating makes you vulnerable, so a lion will only eat if the resulting configuration is \"safe\" for it. The trick is figuring out which configurations are safe. Quick Estimate: The answer is going to depend on the parity of $n$. With 1 lion, it obviously eats. With 2 lions, eating is suicidal. The pattern should alternate, and since 15 is odd, we expect 1 gazelle consumed. Approach: Build the solution inductively from $n = 1$ upward. Formal",
+  "question_format": "Flashcard",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "url": "https://quantvault.org/problem-450-lions-and-gazelle-backward-induction.html"
+}

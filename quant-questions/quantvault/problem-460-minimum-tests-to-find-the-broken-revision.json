@@ -1,0 +1,15 @@
+{
+  "slug": "problem-460-minimum-tests-to-find-the-broken-revision",
+  "name": "Minimum Tests to Find the Broken Revision",
+  "topic": "Combinatorics",
+  "subtopics": [],
+  "difficulty": "Easy",
+  "question": "You have 100 sequential code revisions. At some point, a bug was introduced -- meaning revisions $1$ through $k-1$ are clean, and revisions $k$ through $100$ are broken. You can test any revision to determine whether it is clean or broken. What is the minimum number of tests needed to guarantee you…",
+  "solution": "How to Think About It: This is a classic binary search setup. Each test tells you whether the bug was introduced before or after a given revision, which splits the remaining candidates roughly in half. The question is really asking: how many times can you halve 100 before you get down to 1 candidate? Quick Estimate: $2^6 = 64$ and $2^7 = 128$. Since $64 < 100 < 128$, six tests are not enough to distinguish 100 candidates, but seven are. So the answer is 7. Approach: Use binary search. Each test on a midpoint revision partitions the remaining candidates into two halves. Formal Solution: Maintain a search interval $[\\text{low}, \\text{high}]$ initialized to $[1, 100]$. 1. Test the midpoint $\\text{mid} = \\lfloor (\\text{low} + \\text{high}) / 2 \\rfloor$. 2. If $\\text{mid}$ is broken, the bug was introduced at or before $\\text{mid}$, so set $\\text{high} = \\text{mid}$. 3. If $\\text{mid}$ is clean, the bug was introduced after $\\text{mid}$, so set $\\text{low} = \\text{mid} + 1$. 4. Repeat until $\\text{low} = \\text{high}$. The number of tests needed is the number of halvings required to reduce…",
+  "hint": "Think about how much information each test gives you -- it splits the candidate set into two groups. Binary search halves the search space each time. How many halvings reduce 100 to 1? Compute $\\lceil \\log_2(100) \\rceil$. Since $2^6 = 64 < 100 \\leq 128 = 2^7$, you need 7 tests. Worked Solution How to Think About It: This is a classic binary search setup. Each test tells you whether the bug was introduced before or after a given revision, which splits the remaining candidates roughly in half. The question is really asking: how many times can you halve 100 before you get down to 1 candidate? Quick Estimate: $2^6 = 64$ and $2^7 = 128$. Since $64 < 100 < 128$, six tests are not enough to distinguish 100 candidates, but seven are. So the answer is 7. Approach: Use binary search. Each test on a midpoint revision partitions the remaining candidates into two halves. Formal",
+  "question_format": "Flashcard",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "url": "https://quantvault.org/problem-460-minimum-tests-to-find-the-broken-revision.html"
+}

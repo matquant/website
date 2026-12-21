@@ -1,0 +1,15 @@
+{
+  "slug": "problem-1480-r-squared-invariance-under-transformations",
+  "name": "R-Squared Invariance Under Transformations",
+  "topic": "Regression",
+  "subtopics": [],
+  "difficulty": "Easy",
+  "question": "Consider the simple linear regression $Y = \\alpha + \\beta X + \\epsilon$. (a) If you multiply all $X$ values by a constant $c \\neq 0$, what happens to $R^2$? (b) If you add a constant $k$ to all $Y$ values, what happens to $R^2$? (c) If you add a new predictor $Z$ that is perfectly collinear with $X…",
+  "solution": "How to Think About It: In simple linear regression, $R^2 = r_{XY}^2$, the square of the Pearson correlation between $X$ and $Y$. Correlation has a well-known invariance property: it is unchanged by any affine transformation $X \\to aX + b$ (as long as $a \\neq 0$). Since $R^2$ is just the square of the correlation, the answer to all three parts is the same: $R^2$ does not change. The intuition is that correlation measures the strength of the linear relationship, not the scale or location of the data. Quick Sanity Checks: - Multiplying $X$ by $c$ stretches the scatter plot horizontally but does not change how tightly the points cluster around the best-fit line. - Shifting $Y$ by $k$ moves the scatter plot vertically but does not change the spread or the fit quality. - Adding a perfectly collinear predictor gives the model no new information -- it is literally the same variable relabeled. Formal Solution: (a) Multiplying $X$ by $c \\neq 0$: $R^2$ is unchanged. Let $X' = cX$. The correlation between $X'$ and $Y$ is: $$r_{X'Y} = \\frac{\\text{Cov}(cX, Y)}{\\text{SD}(cX) \\cdot \\text{SD}(Y)} =…",
+  "hint": "In simple regression, $R^2 = r_{XY}^2$. What are the invariance properties of correlation? Covariance is linear in each argument, and variance is unaffected by adding a constant. Use these to show correlation is invariant under affine transformations. For part (c), think in terms of the column space of the design matrix. Does adding $Z = aX + b$ expand the span of $[\\mathbf{1}, X]$? Worked Solution How to Think About It: In simple linear regression, $R^2 = r_{XY}^2$, the square of the Pearson correlation between $X$ and $Y$. Correlation has a well-known invariance property: it is unchanged by any affine transformation $X \\to aX + b$ (as long as $a \\neq 0$). Since $R^2$ is just the square of the correlation, the answer to all three parts is the same: $R^2$ does not change. The intuition is that correlation measures the strength of the linear relationship, not the scale or location of the data. Quick Sanity Checks: - Multiplying $X$ by $c$ stretches the scatter plot horizontally but does not change how tightly the points cluster around the best-fit line. - Shifting $Y$ by $k$ moves the scatter plot vertically but does not change the spread or the fit quality. - Adding a perfectly collinear predictor gives the model no new information -- it is literally the same variable relabeled. Formal",
+  "question_format": "Flashcard",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "url": "https://quantvault.org/problem-1480-r-squared-invariance-under-transformations.html"
+}
