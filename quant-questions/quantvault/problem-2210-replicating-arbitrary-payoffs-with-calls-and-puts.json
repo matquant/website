@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-2210-replicating-arbitrary-payoffs-with-calls-and-puts.html"
+  "askedIn": [
+    "two-sigma"
+  ],
+  "url": "https://quantvault.org/problem-2210-replicating-arbitrary-payoffs-with-calls-and-puts.html",
+  "tags": [
+    "black-scholes",
+    "greeks",
+    "put-call-parity"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The Breeden-Litzenberger representation is one of the most important results in derivatives theory. It says that vanilla calls and puts are the \"basis functions\" of the payoff space -- any smooth payoff can be built from them, weighted by how much curvature $f''(k)$ the payoff has at each strike $k$. This is why the entire options market can be summarized by the volatility smile: knowing call and put prices at every strike is equivalent to knowing the full risk-neutral distribution of the underlying, which is enough to price any European derivative.\n\nIn practice, this is how desks price and hedge exotic payoffs. If you want to replicate a variance swap, a log contract, or any other non-linear payoff, you decompose it into its curvature profile and trade the corresponding strip of vanilla options. The formula also runs in reverse -- by observing option prices across strikes and differentiating twice, you can back out the implied density of the underlying. This is the foundation of model-free implied volatility and the VIX calculation.",
+  "source_id": 233
 }

@@ -10,6 +10,24 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-2066-ridge-vs-lasso-regression.html"
+  "askedIn": [
+    "citadel",
+    "aqr",
+    "headlands",
+    "voleon",
+    "drw",
+    "gsa-capital"
+  ],
+  "url": "https://quantvault.org/problem-2066-ridge-vs-lasso-regression.html",
+  "tags": [
+    "convex-optimization",
+    "regression",
+    "regularization",
+    "variance"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The deeper lesson is that the shape of the penalty region determines the qualitative behavior of the estimator -- not just how much you shrink, but whether you ever hit zero. The $L_2$ ball is a sphere: the optimal point is always in its interior, so no coefficient ever lands exactly on an axis. The $L_1$ ball is a diamond with sharp corners sitting on the coordinate axes. When the elliptical loss contours are tangent to that diamond, they almost always touch a corner -- meaning one or more $\\beta_j = 0$ exactly. This geometry is the entire reason Lasso does feature selection and Ridge does not, and it is far more illuminating than memorizing the formulas.\n\nIn practice, regularization choice is a modeling assumption about sparsity. In quant finance, factor models typically assume dense structure -- many small contributions from many sources -- favoring Ridge. Signal identification problems (e.g., scanning hundreds of macro predictors or alternative data signals) assume sparse structure, favoring Lasso or Elastic Net. Getting this wrong costs you: applying Ridge to a sparse problem keeps noise factors in the model; applying Lasso to a dense problem arbitrarily discards factors that genuinely contribute. Always standardize your features first -- both methods are scale-sensitive, and forgetting this is the most common implementation mistake.",
+  "source_id": 887
 }

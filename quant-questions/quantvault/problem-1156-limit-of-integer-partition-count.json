@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1156-limit-of-integer-partition-count.html"
+  "askedIn": [
+    "two-sigma",
+    "squarepoint"
+  ],
+  "url": "https://quantvault.org/problem-1156-limit-of-integer-partition-count.html",
+  "tags": [
+    "combinatorics",
+    "generating-functions"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "The $1/12$ factor has a clean geometric interpretation. The solutions to $x + y + z = N$ with $x, y, z > 0$ live on a 2D simplex. As $N$ grows, the lattice points on this simplex become dense and their count approaches the simplex's area, which scales as $N^2$. Imposing $x \\le y \\le z$ cuts the simplex into exactly $3! = 6$ congruent regions (the Weyl chambers of the symmetric group acting on $\\mathbb{R}^3$), so you keep $1/6$ of the total. The total ordered count is $\\sim N^2/2$, and $1/6$ of that is $N^2/12$.\n\nThis type of argument -- count ordered objects, divide by symmetry, ignore lower-order boundary corrections -- comes up constantly in combinatorics and probability. The key discipline is knowing which corrections are lower-order. Here, ties are $O(N)$ while the main term is $O(N^2)$, so the ratio $f(N)/N^2$ is clean. In harder problems (e.g., partitions into parts with more constraints), the boundary corrections can be comparable in size and you need inclusion-exclusion or generating functions to handle them precisely.",
+  "source_id": 232
 }

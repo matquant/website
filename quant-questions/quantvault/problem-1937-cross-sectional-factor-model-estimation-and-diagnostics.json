@@ -10,6 +10,20 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1937-cross-sectional-factor-model-estimation-and-diagnostics.html"
+  "askedIn": [
+    "bank-of-america",
+    "walleye-capital"
+  ],
+  "url": "https://quantvault.org/problem-1937-cross-sectional-factor-model-estimation-and-diagnostics.html",
+  "tags": [
+    "eigenvalues",
+    "hypothesis-testing",
+    "regression",
+    "factor-models"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "Cross-sectional factor modeling is the workhorse of quantitative equity portfolios. The Fama-MacBeth procedure is elegant because it separates two distinct sources of information: the cross-section (which stocks have which exposures today) and the time series (whether those exposures predict returns consistently over time). Each daily regression is noisy, but the law of large numbers across hundreds of days lets you detect even small factor premia with statistical confidence. The $t$-statistic is really just a signal-to-noise ratio: how big is the average factor return relative to its day-to-day volatility?\n\nThe practical traps are all about model stability. Multicollinearity means your factor return estimates are bouncing around not because the market changed, but because your factors are too similar to disentangle. Rolling diagnostics are essential -- a factor model that worked in 2015 may have very different collinearity and nonlinearity properties in 2023. And the linearity assumption is the biggest hidden bet: real factor payoffs often have kinks, thresholds, and interactions that a linear model sweeps under the rug. Adding simple polynomial terms or sorting stocks into buckets are fast, practical ways to check whether you are leaving money on the table.",
+  "source_id": 3312
 }

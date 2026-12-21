@@ -1,0 +1,32 @@
+{
+  "slug": "problem-2180-beating-a-loaded-die",
+  "name": "Beating a Loaded Die",
+  "topic": "Probability",
+  "subtopics": [
+    "combinatorics",
+    "discrete probability",
+    "independence",
+    "joint distribution",
+    "symmetry"
+  ],
+  "difficulty": "Easy",
+  "question": "You and a friend each roll a single die. Your die is a standard fair 6-sided die with faces $\\{1, 2, 3, 4, 5, 6\\}$, each equally likely. Your friend's die is non-standard: its six faces show the values $\\{1, 1, 1, 6, 6, 6\\}$, each face equally likely.\n\nBoth of you roll once. What is the probability that your roll is strictly higher than your friend's?",
+  "solution": "**How to Think About It:** Before computing anything, think about what your friend's die can actually show. It only has two possible outcomes: $1$ (with probability $1/2$) or $6$ (with probability $1/2$). If your friend rolls a $6$, you cannot beat them -- the best you can do on a standard die is also $6$, which ties but does not win. So the only way you win is if your friend rolls a $1$, and then you roll something strictly greater than $1$.\n\n**Quick Estimate:** Your friend rolls $1$ half the time. When they do, you just need to beat $1$ on a standard die, which means rolling $2, 3, 4, 5,$ or $6$ -- that is $5$ out of $6$ outcomes. So the answer should be roughly $(1/2)(5/6) \\approx 0.417$. That is a bit below $1/2$ only because ties eat $1/6$ of the outcomes -- exactly as they would against a fair die, where $P(X > Y)$ is also $15/36 = 5/12$. So the loaded die is no harder to beat than a fair one.\n\n**Approach:** Condition on your friend's outcome and use the law of total probability.\n\n**Formal Solution:** Let $X$ be your roll and $Y$ be your friend's roll. We want $P(X > Y)$.\n\nYour friend's die has three faces showing $1$ and three showing $6$, so:\n\n$$P(Y = 1) = \\frac{3}{6} = \\frac{1}{2}, \\qquad P(Y = 6) = \\frac{3}{6} = \\frac{1}{2}$$\n\nConditioning on $Y$:\n\n$$P(X > Y) = P(X > Y \\mid Y = 1)\\,P(Y = 1) + P(X > Y \\mid Y = 6)\\,P(Y = 6)$$\n\n- If $Y = 6$: no face on a standard die exceeds $6$, so $P(X > 6) = 0$.\n- If $Y = 1$: you need $X \\geq 2$, so $P(X > 1) = 5/6$.\n\nPutting it together:\n\n$$P(X > Y) = \\frac{5}{6} \\cdot \\frac{1}{2} + 0 \\cdot \\frac{1}{2} = \\frac{5}{12}$$\n\nSymmetrically, $P(Y > X) = \\frac{1}{2} \\cdot \\frac{5}{6} = \\frac{5}{12}$ and $P(X = Y) = \\frac{1}{6}$.\n\n**Answer:** The probability that you roll strictly higher than your friend is $\\dfrac{5}{12} \\approx 0.4167$.",
+  "hints": [
+    "Your friend's die only has two distinct outcomes. What are they, and how likely is each?",
+    "If your friend rolls a $6$, can you possibly beat them with a standard die?",
+    "Condition on your friend's result: you can only win when they roll $1$, and then you need $X \\geq 2$. Multiply the probabilities."
+  ],
+  "question_format": "Calculation",
+  "intuition": "This problem is a clean exercise in conditioning on the right variable. The loaded die looks intimidating at first, but once you realize it only takes two values -- $1$ and $6$, each with probability $1/2$ -- the problem collapses into a simple case split. The broader lesson is that non-standard dice (and more generally, non-standard distributions) often have fewer effective outcomes than their number of faces suggests. Identifying the support of a distribution before doing any calculation is a habit that saves time in interviews and in practice.\n\nNow finish the thought and score the whole matchup, not just your side of it. Your friend beats you exactly when they roll $6$ and you roll below $6$: $P(Y > X) = \\tfrac12 \\cdot \\tfrac56 = \\tfrac{5}{12}$ -- identical to your $\\tfrac{5}{12}$. The remaining $P(X = Y) = \\tfrac12 \\cdot \\tfrac16 + \\tfrac12 \\cdot \\tfrac16 = \\tfrac16$ is the tie. So the two dice are **exactly evenly matched**: $\\tfrac{5}{12}$ / $\\tfrac{5}{12}$ / $\\tfrac16$. Concentrating all the mass on the extremes did not buy the loaded die any edge, and it did not cost it any either -- both dice share the mean $3.5$, and here the head-to-head is a dead heat.\n\nThat symmetry is the point worth carrying away: a fatter-tailed distribution with the same mean is not automatically harder or easier to beat, so resist reading an edge into variance alone. Whether higher variance helps depends entirely on the payoff you are graded against -- symmetric win/lose comparisons like this one are exactly the case where it washes out, while convex payoffs (options, tournament prizes, stop-loss rules) are where it starts to matter.",
+  "askedIn": [
+    "five-rings"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "author": null,
+  "upvotes": null,
+  "source_id": 2180,
+  "url": "https://quantvault.org/problems.html?id=2180"
+}

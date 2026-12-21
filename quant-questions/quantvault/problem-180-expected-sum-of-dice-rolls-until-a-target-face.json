@@ -10,6 +10,20 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-180-expected-sum-of-dice-rolls-until-a-target-face.html"
+  "askedIn": [
+    "hft"
+  ],
+  "url": "https://quantvault.org/problem-180-expected-sum-of-dice-rolls-until-a-target-face.html",
+  "tags": [
+    "conditional-probability",
+    "discrete-probability",
+    "expected-value",
+    "geometric-distribution",
+    "symmetry"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "The beautiful symmetry here is that every face of a fair die has the same probability, so the \"role\" each face plays in the total is interchangeable. When you designate face $k$ as the stopper, you remove $k$ from the pool of non-stopping contributions and add it as a fixed final payment. The non-stopping pool loses exactly $k$ from its total, but the final roll adds back exactly $k$ -- so the expected sum stays at 21 regardless. This is a clean application of linearity of expectation and Wald's identity, and it is the kind of symmetry argument interviewers love to see.\n\nIn practice, this type of reasoning appears whenever you need to compute expected costs or payoffs of a process that terminates on a random trigger. The key pattern is: decompose the total into \"contribution per step\" times \"expected number of steps\" plus the terminal value. Once you see the decomposition, the problem becomes arithmetic.",
+  "source_id": 749
 }

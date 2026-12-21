@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1784-option-pricing-on-a-dice-product.html"
+  "askedIn": [
+    "citadel"
+  ],
+  "url": "https://quantvault.org/problem-1784-option-pricing-on-a-dice-product.html",
+  "tags": [
+    "discrete-probability",
+    "expected-value",
+    "independence"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "This is a clean example of pricing a derivative by direct computation of $E[\\max(S - K, 0)]$. The trick is recognizing that a deep out-of-the-money option on a bounded discrete distribution has very few states that contribute -- you do not need any fancy machinery, just careful enumeration.\n\nIn interviews, the point of this problem is to test whether you can organize a calculation efficiently. A common mistake is trying to compute the full distribution of $D_1 \\cdot D_2$ over all 10000 outcomes. The right move is to start from the constraint $ij > K$ and work out which pairs matter. This mirrors real pricing work: for far OTM options, most of the probability mass contributes nothing, and the price is driven by a small number of extreme scenarios.",
+  "source_id": 468
 }

@@ -10,6 +10,19 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-42-optimal-switching-in-the-two-envelope-problem.html"
+  "askedIn": [
+    "sig"
+  ],
+  "url": "https://quantvault.org/problem-42-optimal-switching-in-the-two-envelope-problem.html",
+  "tags": [
+    "conditional-probability",
+    "discrete-probability",
+    "game-theory",
+    "uniform-distribution"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "The power of this strategy comes from an asymmetry: the $\\$X$ envelope is always in $[0, a]$, but the $\\$2X$ envelope spills above $a$ half the time. When you observe a value in $[0, a]$, that observation is more consistent with the smaller envelope, so you should switch. When you observe a value above $a$, you know you have the larger one. This is a clean example of how even a single bit of information (\"is it above $a$ or not?\") can dramatically improve your decision -- going from 50% to 75% success.\n\nIn trading, this same logic appears whenever you have a signal that is informative but noisy. You do not need to perfectly identify the state of the world; you just need your signal to shift the posterior enough to make one action dominate the other. The threshold $a$ acts as a natural decision boundary, and the Bayesian update conditional on being below that boundary is what drives the edge.",
+  "source_id": 44
 }

@@ -11,5 +11,13 @@
   "author": null,
   "upvotes": null,
   "askedIn": null,
-  "url": "https://quantvault.org/problem-1102-correct-interpretation-of-a-frequentist-confidence-interval.html"
+  "url": "https://quantvault.org/problem-1102-correct-interpretation-of-a-frequentist-confidence-interval.html",
+  "tags": [
+    "estimation"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The confidence interval misinterpretation is so pervasive that even published papers get it wrong. The conceptual trap is conflating 'the probability that the interval contains $\\theta$' (a statement about the random interval, before data collection -- this is $1-\\alpha$) with 'the probability that $\\theta$ is in this particular interval' (a statement about the fixed parameter given a realized interval -- this is either 0 or 1 in the frequentist framework).\n\nIf you want to make probability statements about unknown parameters, you need the Bayesian framework, where $\\theta$ is treated as a random variable with a prior distribution. A $95\\%$ Bayesian credible interval genuinely means 'given the data, I believe $\\theta$ is in this range with 95% posterior probability.' The frequentist confidence interval is a statement about long-run coverage of a procedure -- a subtly but importantly different claim. In quantitative finance, this distinction matters most when interpreting model parameters and their uncertainty -- especially when the parameter space is small and the idea of 'repeated experiments' is not meaningful.",
+  "source_id": 2435
 }

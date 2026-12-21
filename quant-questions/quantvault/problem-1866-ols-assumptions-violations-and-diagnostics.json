@@ -10,6 +10,22 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1866-ols-assumptions-violations-and-diagnostics.html"
+  "askedIn": [
+    "squarepoint",
+    "two-sigma",
+    "bloomberg",
+    "aqr",
+    "voleon"
+  ],
+  "url": "https://quantvault.org/problem-1866-ols-assumptions-violations-and-diagnostics.html",
+  "tags": [
+    "hypothesis-testing",
+    "regression",
+    "variance"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The practical hierarchy for OLS violations is: endogeneity is catastrophic (biased estimates), heteroscedasticity and autocorrelation are annoying but fixable (use robust standard errors), and multicollinearity is mainly a nuisance (hard to separate individual effects, but the model's predictions are still fine). Most working quants deal with heteroscedasticity and autocorrelation routinely and reach for Newey-West or White SE as a default.\n\nIn financial time series, autocorrelation in residuals is almost guaranteed if you forget to include the right lagged variables or use overlapping returns. The Newey-West correction is standard in asset pricing papers for exactly this reason. Meanwhile, endogeneity is the hard problem -- if your alpha factor is correlated with something you did not control for, your backtest looks better than reality. Instrumental variables can fix it in principle, but good instruments are rare in finance, which is why experimental and quasi-experimental designs are increasingly valued.",
+  "source_id": 96
 }

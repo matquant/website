@@ -10,6 +10,19 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1054-sum-of-weights-from-pairwise-sums.html"
+  "askedIn": [
+    "sig",
+    "five-rings",
+    "jane-street"
+  ],
+  "url": "https://quantvault.org/problem-1054-sum-of-weights-from-pairwise-sums.html",
+  "tags": [
+    "combinatorics",
+    "symmetry"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "This is a beautiful example of how symmetry can collapse a seemingly complex system into a single equation. Instead of solving for 5 individual unknowns, you notice that every weight plays the same structural role -- each one appears in exactly 4 of the 10 pairwise sums. So the sum of all pairwise sums is exactly 4 times the total weight. This double-counting argument is one of the most powerful tricks in combinatorics.\n\nThe same principle applies broadly: whenever you have symmetric aggregates of unknowns, adding them all up often produces a clean multiple of the quantity you want. In finance, this shows up when you have pairwise correlations or covariances and want to recover portfolio-level quantities. The lesson is always to ask \"what happens when I add everything up?\" before reaching for a system of equations.",
+  "source_id": 2369
 }

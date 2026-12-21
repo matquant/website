@@ -10,6 +10,21 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1451-numerical-monte-carlo-greek-estimation.html"
+  "askedIn": [
+    "jpmorgan"
+  ],
+  "url": "https://quantvault.org/problem-1451-numerical-monte-carlo-greek-estimation.html",
+  "tags": [
+    "black-scholes",
+    "greeks",
+    "monte-carlo",
+    "stochastic-calculus",
+    "variance",
+    "volatility"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The core tension in Monte Carlo Greeks is differentiating something you can only estimate stochastically. There are two philosophies: differentiate the payoff (pathwise) or differentiate the measure (likelihood ratio). Pathwise is the workhorse -- it is low variance and intuitive (just propagate sensitivities through the simulation, like backpropagation in ML). But it breaks when the payoff has jumps, like digitals or barriers, because you cannot differentiate a step function. The likelihood ratio method handles discontinuities gracefully because it never touches the payoff -- it reweights the probability instead. The price you pay is variance, sometimes a lot of it.\n\nIn practice on a derivatives desk, you almost always start with pathwise (or its cousin, adjoint algorithmic differentiation) and only switch to likelihood ratio for specific legs with discontinuous payoffs. The control variate trick -- using Black-Scholes Greeks on a matched vanilla as a baseline -- is not just a textbook exercise. It is standard practice in production Monte Carlo engines. When your exotic is \"close\" to a vanilla (e.g., a slightly path-dependent option), the correlation between the MC Greek and the vanilla Greek is very high, and the variance reduction can be enormous. This is the same principle behind importance sampling and stratification: use what you know analytically to reduce the work the simulation has to do.",
+  "source_id": 4530
 }

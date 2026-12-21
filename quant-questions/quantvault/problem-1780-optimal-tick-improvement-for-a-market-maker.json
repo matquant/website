@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1780-optimal-tick-improvement-for-a-market-maker.html"
+  "askedIn": [
+    "citadel"
+  ],
+  "url": "https://quantvault.org/problem-1780-optimal-tick-improvement-for-a-market-maker.html",
+  "tags": [
+    "convex-optimization",
+    "expected-value",
+    "market-microstructure"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "This problem captures the fundamental market-making tradeoff between fill probability and edge per fill. Every market maker faces this daily: quoting tighter gets you more fills but less profit per fill. The exponential fill-rate model is stylized but captures the empirical observation that queue priority matters enormously -- being one tick better can dramatically increase your fill rate.\n\nThe optimal solution $k^{*} = s/\\tau - 1/\\lambda$ has a clean interpretation: you should improve until your remaining spread capture ($s - k\\tau$) equals $\\tau/\\lambda$. When $\\lambda$ is large (fill rate is very sensitive to price), you should be aggressive and quote tight. When $\\lambda$ is small, the extra fills from improving are not worth the lost spread. This same rate-times-margin optimization shows up in pricing decisions across all of quantitative trading.",
+  "source_id": 2956
 }

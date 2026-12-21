@@ -10,6 +10,20 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1779-optimal-tender-price-for-a-block-trade.html"
+  "askedIn": [
+    "bank-of-america",
+    "walleye-capital"
+  ],
+  "url": "https://quantvault.org/problem-1779-optimal-tender-price-for-a-block-trade.html",
+  "tags": [
+    "convex-optimization",
+    "expected-value",
+    "game-theory",
+    "normal-distribution"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "This problem captures the fundamental tension in any bid-offer decision: you want to maximize the product of win probability and profit-per-win. Raising your bid increases the chance the seller says yes, but every dollar you add comes straight out of your margin. The FOC says the optimal bid equates the marginal benefit of higher acceptance (the hazard rate times the current margin) to the marginal cost of overpaying on inframarginal trades. This is exactly the logic behind optimal market-making spreads and auction theory more broadly.\n\nThe hazard rate formulation is especially useful because it separates the seller's \"resistance\" from the level of acceptance so far. In the logistic case, the hazard rate is proportional to $F(P)$ itself, which gives the problem a clean recursive structure. In practice, block-trade desks face this exact tradeoff daily: if you know the seller's reservation price distribution (from historical fills, broker color, etc.), you can back out the optimal bid shading. The key insight is that the optimal shade depends not on the density alone but on the hazard rate -- how fast the remaining probability of rejection is dropping as you raise your price.",
+  "source_id": 3333
 }

@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-2193-var-and-es-via-peaks-over-threshold.html"
+  "askedIn": [
+    "bank-of-america"
+  ],
+  "url": "https://quantvault.org/problem-2193-var-and-es-via-peaks-over-threshold.html",
+  "tags": [
+    "maximum-likelihood",
+    "numerical-methods",
+    "portfolio-theory"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The Peaks-Over-Threshold method is the workhorse of tail risk estimation in practice because it lets you focus modeling effort exactly where it matters -- the extreme tail -- without committing to a parametric form for the entire distribution. The Pickands-Balkema-de Haan theorem is the theoretical backbone: it says that for essentially any reasonable distribution, the excesses over a high threshold converge to a Generalized Pareto. This is the tail analog of the Central Limit Theorem, and it is why GPD-based VaR and ES formulas are so widely used in risk management.\n\nThe practical tension is in choosing the threshold $u$. Too low and the GPD approximation is poor (you are fitting a limit theorem to non-limit data). Too high and you have so few exceedances that your parameter estimates are noisy. This bias-variance trade-off is the real art in EVT applications. The shape parameter $\\xi$ is what drives everything: $\\xi > 0$ means Pareto-type (fat) tails where ES can be many multiples of VaR, $\\xi = 0$ means exponential tails, and $\\xi < 0$ means bounded tails. Financial return data almost always has $\\xi > 0$, typically in the range 0.1-0.4, which is why normal-distribution VaR systematically underestimates true tail risk.",
+  "source_id": 3373
 }

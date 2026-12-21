@@ -11,5 +11,15 @@
   "author": null,
   "upvotes": null,
   "askedIn": null,
-  "url": "https://quantvault.org/problem-195-non-transitive-dice.html"
+  "url": "https://quantvault.org/problem-195-non-transitive-dice.html",
+  "tags": [
+    "combinatorics",
+    "conditional-probability",
+    "discrete-probability"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "Non-transitive dice are a beautiful example of how pairwise comparisons can violate transitivity -- something that deeply contradicts most people's intuition. We are used to thinking \"if A beats B and B beats C, then A beats C,\" but that logic fails for random variables compared by $P(X > Y)$.\n\nThis has real applications in finance and decision theory. When comparing strategies, assets, or portfolios pairwise by $P(\\text{outperformance})$, you can get cycles. Strategy A outperforms B most of the time, B outperforms C most of the time, yet C outperforms A most of the time. This is why ranking by pairwise win rates can be misleading -- it's not a total order. In tournament design, voting theory, and even sports analytics, non-transitivity is a well-known pitfall. The takeaway: always check whether your comparison metric is transitive before using it to rank alternatives.",
+  "source_id": 2186
 }

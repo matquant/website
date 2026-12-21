@@ -10,6 +10,17 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1827-basket-return-and-dollar-p-l-calculation.html"
+  "askedIn": [
+    "old-mission"
+  ],
+  "url": "https://quantvault.org/problem-1827-basket-return-and-dollar-p-l-calculation.html",
+  "tags": [
+    "expected-value",
+    "portfolio-theory"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "Weighted portfolio returns are additive -- the basket return is just the dot product of your weight vector and the return vector. This linearity is the foundation of almost everything in portfolio math: it means you can decompose risk and P&L by position, hedge positions independently, and compute portfolio-level statistics from position-level ones.\n\nIn practice, traders constantly do this calculation in their heads. The skill is learning to identify the dominant term quickly (here, the 50%-weighted position doing +120 bps) and treating the rest as small corrections. Getting comfortable with the '1 bp on $1M = $100' conversion is also essential: 45 bps on $2M is $90 per bp times 100 bps, or equivalently $100 per bp on $1M times 45 bps times 2 = $9,000.",
+  "source_id": 3885
 }

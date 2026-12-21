@@ -10,6 +10,24 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-3667-turning-cards-until-the-first-ace.html"
+  "askedIn": [
+    "hrt",
+    "five-rings",
+    "optiver",
+    "jane-street"
+  ],
+  "url": "https://quantvault.org/problem-3667-turning-cards-until-the-first-ace.html",
+  "tags": [
+    "expected-value",
+    "indicator-variables",
+    "linearity-of-expectation",
+    "cards",
+    "symmetry"
+  ],
+  "roles": [
+    "QR",
+    "QT"
+  ],
+  "intuition": "Each non-ace is an independent-looking \"obstacle\" that sits before all four aces with probability $1/5$, because among that card and the four aces every relative order is equally likely. Linearity of expectation then gives $1 + 48/5 = 10.6$ without touching the messy distribution of $N$. The same \"one indicator per ordinary item, each ahead of all $n$ special items with probability $1/(n+1)$\" argument shows that $n$ special cards split a deck into $n + 1$ segments of equal expected length; it is the discrete analogue of uniform spacings and the workhorse for \"expected position of the first success without replacement\" questions.",
+  "source_id": 6367
 }

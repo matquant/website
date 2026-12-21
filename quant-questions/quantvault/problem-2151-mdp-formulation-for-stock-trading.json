@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-2151-mdp-formulation-for-stock-trading.html"
+  "askedIn": [
+    "two-sigma"
+  ],
+  "url": "https://quantvault.org/problem-2151-mdp-formulation-for-stock-trading.html",
+  "tags": [
+    "dynamic-programming",
+    "markov-chains",
+    "stochastic-calculus"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The MDP formulation is the bread and butter of how quants think about sequential decision-making under uncertainty. The core idea is deceptively simple: if you can define what you know (state), what you can do (actions), how the world evolves (transitions), and what you care about (rewards), then dynamic programming gives you the optimal strategy for free via the Bellman equation. This framework shows up everywhere -- from optimal execution and market making to inventory management and options hedging.\n\nThe subtle point that separates a good answer from a textbook recitation is understanding the limitations. In practice, the transition probabilities are never known exactly, and the state space for real trading problems is enormous (multiple assets, order book state, regime indicators). The MDP framework tells you what the optimal policy looks like in theory, but implementing it requires approximations -- and the choice of approximation (discretization, function approximation, constraints on the policy) is where the real skill lies. Interviewers ask this question to see if you can set up the framework cleanly and then immediately identify why the textbook version does not work out of the box.",
+  "source_id": 409
 }

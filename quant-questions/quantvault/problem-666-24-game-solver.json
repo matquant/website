@@ -10,6 +10,22 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-666-24-game-solver.html"
+  "askedIn": [
+    "citadel",
+    "bank-of-america",
+    "barclays",
+    "jpmorgan",
+    "jane-street"
+  ],
+  "url": "https://quantvault.org/problem-666-24-game-solver.html",
+  "tags": [
+    "backtracking",
+    "combinatorics",
+    "divide-and-conquer"
+  ],
+  "roles": [
+    "SWE"
+  ],
+  "intuition": "This problem is really about understanding the structure of expression trees. Any arithmetic expression built from 4 numbers and 3 binary operations corresponds to a rooted binary tree with 4 leaves. The recursive approach of \"pick two, combine, recurse\" naturally generates all such trees without you having to enumerate them explicitly. This is a powerful pattern for any problem where you need to explore all ways to combine elements pairwise.\n\nThe same recursive reduction technique appears in many algorithmic contexts: the matrix chain multiplication problem, optimal BST construction, and even some game-theoretic evaluations. The trick of using ordered pairs to handle non-commutative operations (subtraction and division) is a common pitfall -- many candidates write a solution that misses valid expressions because they only try $a - b$ and not $b - a$.",
+  "source_id": 550
 }

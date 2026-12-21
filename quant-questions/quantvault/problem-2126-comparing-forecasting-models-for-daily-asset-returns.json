@@ -10,6 +10,21 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-2126-comparing-forecasting-models-for-daily-asset-returns.html"
+  "askedIn": [
+    "optiver",
+    "pdt-partners"
+  ],
+  "url": "https://quantvault.org/problem-2126-comparing-forecasting-models-for-daily-asset-returns.html",
+  "tags": [
+    "cross-validation",
+    "hypothesis-testing",
+    "portfolio-theory",
+    "time-series",
+    "model-selection"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The deeper lesson here is that model evaluation in finance is itself a statistical inference problem with all the same pitfalls as the models being evaluated. Walk-forward CV is not just good practice -- it is the only methodologically honest way to simulate what your model would have done had you deployed it. Every shortcut (peeking at future data, not embargoing, comparing on in-sample fits) inflates performance estimates in ways that are hard to unwind later.\n\nThe multiple comparisons issue is pervasive and underappreciated. The empirical finance literature has documented that a large fraction of published factor premia disappear out-of-sample, largely because researchers implicitly search over many specifications and report the best. In a live trading context, this means a strategy that looks compelling on a backtest may simply be the winner of a noisy lottery. Internalizing this -- and building evaluation pipelines that account for it explicitly -- is what separates rigorous quant research from data mining.",
+  "source_id": 4004
 }

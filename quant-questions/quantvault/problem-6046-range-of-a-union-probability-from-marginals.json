@@ -1,0 +1,32 @@
+{
+  "slug": "problem-6046-range-of-a-union-probability-from-marginals",
+  "name": "Range of a Union Probability from Marginals",
+  "topic": "Probability",
+  "subtopics": [
+    "joint distribution",
+    "inclusion exclusion",
+    "correlation",
+    "indicator variables"
+  ],
+  "difficulty": "Medium",
+  "question": "Two names in a portfolio have default indicators $I_1$ and $I_2$ with $P(I_1) = 0.7$ and $P(I_2) = 0.8$. You are told nothing about their dependence.\n\n**(a)** What is the full range of possible values for $P(I_1 \\text{ or } I_2)$, the probability that at least one defaults?\n\n**(b)** What is the full range of possible values for the correlation between the two default indicators?",
+  "solution": "**How to Think About It:** With the marginals fixed but the joint free, the union probability is pinned only by the overlap $P(I_1 \\text{ and } I_2)$. Push the events to overlap as much as possible to make the union small; pull them apart to make it large. Those two extremes are exactly the Frechet bounds, and you can read them off without algebra. The correlation of the indicators is also an increasing function of the overlap, so the same two extremes bound it too.\n\n**Quick Estimate:** Maximum overlap: the smaller event ($I_1$, prob $0.7$) sits entirely inside the larger ($I_2$, prob $0.8$), so the union is just $0.8$. Minimum overlap: $0.7 + 0.8 = 1.5 > 1$, so the events cannot be disjoint -- they must overlap by at least $0.5$, which forces the union up to its ceiling of $1$. Independence would give an overlap of $0.56$ and a union of $0.94$, with correlation $0$; because the marginals differ, the correlation cannot reach $\\pm 1$ at either extreme.\n\n**Formal Solution:**\n\n**Part (a): Union.** Use inclusion-exclusion:\n$$P(I_1 \\cup I_2) = P(I_1) + P(I_2) - P(I_1 \\cap I_2) = 1.5 - P(I_1 \\cap I_2).$$\nThe intersection is bounded by the Frechet inequalities:\n$$\\max(0,\\, 0.7 + 0.8 - 1) \\le P(I_1 \\cap I_2) \\le \\min(0.7, 0.8),$$\ni.e. $0.5 \\le P(I_1 \\cap I_2) \\le 0.7$. Substituting the endpoints:\n- Largest intersection $0.7$ gives the smallest union $1.5 - 0.7 = 0.8$.\n- Smallest intersection $0.5$ gives the largest union $1.5 - 0.5 = 1.0$.\n\n**Part (b): Default correlation.** The same overlap $q = P(I_1 \\cap I_2)$ drives the correlation. For indicators, $\\text{Var}(I_1) = 0.7 \\cdot 0.3 = 0.21$, $\\text{Var}(I_2) = 0.8 \\cdot 0.2 = 0.16$ and $\\text{Cov}(I_1, I_2) = q - 0.7 \\cdot 0.8 = q - 0.56$, so\n$$\\rho = \\frac{q - 0.56}{\\sqrt{0.21 \\cdot 0.16}} = \\frac{q - 0.56}{\\sqrt{0.0336}},$$\nincreasing in $q$. Map the Frechet endpoints $q \\in [0.5, 0.7]$ through it:\n- $q = 0.7$ (nesting): $\\rho = 0.14/\\sqrt{0.0336} = \\sqrt{7/12} \\approx 0.764$.\n- $q = 0.5$ (least overlap): $\\rho = -0.06/\\sqrt{0.0336} = -\\sqrt{3/28} \\approx -0.327$.\n\nSo $\\rho \\in [-\\sqrt{3/28},\\ \\sqrt{7/12}] \\approx [-0.327,\\ 0.764]$. The range is not $[-1, 1]$: correlation $+1$ would need $I_1 = I_2$, impossible with different marginals, and $-1$ would need $I_2 = 1 - I_1$, impossible since $0.8 \\ne 0.3$. It is also lopsided, because both names are likely to default, so they are forced to overlap and cannot be strongly negatively correlated. Independence ($q = 0.56$, union $0.94$) sits inside both ranges.\n\n**Answer:** (a) $P(I_1 \\text{ or } I_2) \\in [0.8,\\ 1.0]$. The lower end is a perfect nesting ($I_1 \\subseteq I_2$); the upper end is the least-overlapping configuration the marginals allow, with overlap $0.5$. (b) $\\rho \\in [-\\sqrt{3/28},\\ \\sqrt{7/12}] \\approx [-0.327,\\ 0.764]$, with the same two configurations at the endpoints.",
+  "hints": [
+    "The marginals are fixed but the dependence is free -- the union moves only through the overlap term.",
+    "Write $P(I_1 \\cup I_2) = P(I_1) + P(I_2) - P(I_1 \\cap I_2)$ and ask how big and how small the intersection can be.",
+    "Frechet bounds: $\\max(0, P_1 + P_2 - 1) \\le P(I_1 \\cap I_2) \\le \\min(P_1, P_2)$.",
+    "For (b), $\\rho = \\dfrac{P(I_1 \\cap I_2) - P_1 P_2}{\\sqrt{P_1(1-P_1)\\,P_2(1-P_2)}}$ is increasing in the overlap; plug in its two Frechet endpoints."
+  ],
+  "question_format": "Calculation",
+  "intuition": "Marginals alone never determine a joint distribution -- they leave a whole family of dependence structures, and the Frechet bounds trace out its edges. This is the everyday tension in credit risk: two names' standalone default probabilities tell you almost nothing about portfolio loss until you commit to a correlation. The union is smallest when defaults are maximally clustered (one implies the other) and largest when they are spread out. The same squeeze caps the default correlation: here it can only run from about $-0.33$ to $0.76$, so a quoted correlation of $0.9$ or $-0.5$ between these two names is simply impossible. A sharp candidate names the bound structure explicitly rather than guessing at a single correlation, because that same gap between marginals and joint is what copula models and CDO tranche pricing spend all their effort trying to nail down.",
+  "askedIn": [
+    "virtu"
+  ],
+  "roles": [
+    "SWE"
+  ],
+  "author": null,
+  "upvotes": null,
+  "source_id": 6046,
+  "url": "https://quantvault.org/problems.html?id=6046"
+}

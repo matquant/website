@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1014-optimal-strategy-for-a-three-card-game.html"
+  "askedIn": [
+    "citadel",
+    "virtu"
+  ],
+  "url": "https://quantvault.org/problem-1014-optimal-strategy-for-a-three-card-game.html",
+  "tags": [
+    "dynamic-programming",
+    "expected-value"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "This problem is a three-element version of the secretary problem, and it highlights the fundamental tension in optimal stopping: early observations give you information but cost you options, while late observations leave you committed. The key insight is that the first card is worth more as a calibration point than as a payoff -- by seeing it, you learn roughly where you stand in the distribution, which lets you make a better decision on the second card.\n\nIn trading, this same logic appears constantly. When you see the first price quote for a new product, you don't immediately trade -- you use it to calibrate your model. The \"always skip the first\" heuristic is a simple rule that exploits this information asymmetry. The subtlety here is whether you know the range (i.e., know $n$): if you do, you can recognize the best card on sight and should take it immediately. If you don't, you must use relative comparisons, which is strictly less powerful.",
+  "source_id": 543
 }

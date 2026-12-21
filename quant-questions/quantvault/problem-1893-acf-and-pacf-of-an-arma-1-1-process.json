@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1893-acf-and-pacf-of-an-arma-1-1-process.html"
+  "askedIn": [
+    "citadel"
+  ],
+  "url": "https://quantvault.org/problem-1893-acf-and-pacf-of-an-arma-1-1-process.html",
+  "tags": [
+    "estimation",
+    "regression",
+    "time-series"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The ARMA(1,1) is the simplest model where an AR and MA component interact, and this interaction shows up most vividly in the first-lag ACF. A positive $\\phi$ pulls $\\rho(1)$ up (the process tends to persist), while a negative $\\theta$ pulls it down (the MA shock partially reverses). These effects compete, and when $\\theta = -\\phi$ they cancel exactly: the AR and MA factors share the same root, the model collapses to $X_t = \\varepsilon_t$, and every autocorrelation is zero, so the process is pure white noise. This is why near-cancellation is a common calibration headache: ARMA(1,1) processes with $\\phi \\approx -\\theta$ are notoriously hard to estimate, because many $(\\phi, \\theta)$ pairs near that line describe almost the same process and the likelihood surface is nearly flat.\n\nIn practice, the diagnostic use of ACF and PACF is the key takeaway. For model identification: an AR($p$) process has PACF cutting off after lag $p$ and ACF tailing off; an MA($q$) has ACF cutting off after lag $q$ and PACF tailing off; an ARMA has both tailing off without a clean cutoff. Recognizing this pattern on a correlogram is a core skill for any quant working with time series data in finance.",
+  "source_id": 2889
 }

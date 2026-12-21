@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-34-five-points-on-a-hemisphere.html"
+  "askedIn": [
+    "two-sigma"
+  ],
+  "url": "https://quantvault.org/problem-34-five-points-on-a-hemisphere.html",
+  "tags": [
+    "combinatorics",
+    "geometric-probability",
+    "symmetry"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "This problem illustrates one of the most powerful techniques in geometric probability: replacing integration over geometric objects with a discrete counting argument via symmetry.\n\nThe key insight is the antipodal trick. Each random point $P_i$ defines an antipodal pair $\\{P_i, -P_i\\}$, and by symmetry, either member of the pair is equally likely. The question \"do all five points fit in some hemisphere?\" becomes \"how many of the $2^5 = 32$ sign configurations correspond to a valid hemisphere?\"\n\nThe answer comes from Schläfli's formula, which counts how many regions $n$ hyperplanes through the origin create in $\\mathbb{R}^d$. Each region corresponds to one sign pattern that a single hemisphere can capture. For 5 planes in 3D, this gives 22 regions out of 32 total configurations, yielding the probability $11/16$.\n\nThe common mistake is the \"anchor point\" argument: fix one point as the hemisphere's boundary, note the other 4 each land on the correct side with probability $1/2$, giving $5 \\times (1/2)^4 = 5/16$. This is wrong because on a sphere one point does not pin down the bounding great circle: a valid hemisphere usually has no data point on its boundary at all, so those 'anchor' events miss most good configurations rather than covering them. The correct answer $11/16$ is more than double $5/16$, which makes sense geometrically: five points on a sphere fit in a hemisphere more often than not.",
+  "source_id": 80
 }

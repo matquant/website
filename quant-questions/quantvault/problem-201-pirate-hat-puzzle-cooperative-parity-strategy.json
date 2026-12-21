@@ -10,6 +10,19 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-201-pirate-hat-puzzle-cooperative-parity-strategy.html"
+  "askedIn": [
+    "two-sigma"
+  ],
+  "url": "https://quantvault.org/problem-201-pirate-hat-puzzle-cooperative-parity-strategy.html",
+  "tags": [
+    "discrete-probability",
+    "game-theory",
+    "number-theory",
+    "symmetry"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "No strategy can change any single pirate's odds on his own hat: it stays a fair coin, so the group can never beat 1/2. What the group can control is how the pirates' mistakes line up. The naive strategy spreads failure over ten independent coin flips. The parity strategy puts every pirate's mistake on the same configurations: all ten are wrong together on odd-parity hat sets and right together on even ones. Survival then depends on a single fair coin (the parity of the red count) instead of ten. The same idea of lining up errors drives parity checks in error-correcting codes and the Hamming-code hat puzzles.",
+  "source_id": 396
 }

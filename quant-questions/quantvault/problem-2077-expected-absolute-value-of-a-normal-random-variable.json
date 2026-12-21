@@ -1,0 +1,30 @@
+{
+  "slug": "problem-2077-expected-absolute-value-of-a-normal-random-variable",
+  "name": "Expected Absolute Value of a Normal Random Variable",
+  "topic": "Expectation",
+  "subtopics": [
+    "expected value",
+    "normal distribution"
+  ],
+  "difficulty": "Medium",
+  "question": "Let $X \\sim N(0, \\sigma^2)$. Compute $E[|X|]$ in terms of $\\sigma$, then evaluate at $\\sigma^2 = 2\\pi$.",
+  "solution": "**How to Think About It:** The absolute value kills the sign of $X$ and folds the distribution onto the positive real line. Since $X$ is symmetric around $0$, $E[|X|] = 2 \\cdot E[X \\cdot \\mathbf{1}_{X > 0}]$. The quickest path is to factor out $\\sigma$ using the scaling property of Gaussians, reduce to the standard normal case, then evaluate the resulting integral via a $u$-substitution.\n\n**Quick Estimate:** A rough bound: $E[|X|] \\leq \\sqrt{E[X^2]} = \\sigma$ by Jensen's inequality (since $|\\cdot|$ is concave on the positive reals... actually convex, so Jensen goes the other way -- but $\\sqrt{E[X^2]} = \\sigma$ gives the right order). For $\\sigma^2 = 2\\pi$, we get $\\sigma = \\sqrt{2\\pi} \\approx 2.51$, so the answer should be somewhat less than $2.51$. A rough mental model: the mean of the half-normal is about $80\\%$ of $\\sigma$, so roughly $0.8 \\times 2.51 \\approx 2$. Spoiler: the exact answer is $2$.\n\n**Approach:** Factor using $X = \\sigma Z$ where $Z \\sim N(0,1)$, then apply LOTUS to compute $E[|Z|]$.\n\n**Formal Solution:**\n\nSince $X = \\sigma Z$ with $Z \\sim N(0,1)$:\n\n$$E[|X|] = E[|\\sigma Z|] = \\sigma \\, E[|Z|]$$\n\nApply LOTUS with the standard normal density $\\phi(x) = \\frac{1}{\\sqrt{2\\pi}} e^{-x^2/2}$:\n\n$$E[|Z|] = \\int_{-\\infty}^{\\infty} |x| \\cdot \\frac{1}{\\sqrt{2\\pi}} e^{-x^2/2}\\, dx$$\n\nBoth $|x|$ and $\\phi(x)$ are even functions, so the integrand is even. Fold the integral onto $[0, \\infty)$:\n\n$$E[|Z|] = \\frac{2}{\\sqrt{2\\pi}} \\int_0^{\\infty} x \\, e^{-x^2/2}\\, dx$$\n\nSubstitute $u = x^2/2$, so $du = x\\, dx$:\n\n$$E[|Z|] = \\frac{2}{\\sqrt{2\\pi}} \\int_0^{\\infty} e^{-u}\\, du = \\frac{2}{\\sqrt{2\\pi}} \\cdot 1 = \\sqrt{\\frac{2}{\\pi}}$$\n\nTherefore:\n\n$$E[|X|] = \\sigma \\sqrt{\\frac{2}{\\pi}}$$\n\n**Answer:** $E[|X|] = \\sigma \\sqrt{\\dfrac{2}{\\pi}}$. For $\\sigma^2 = 2\\pi$, we have $\\sigma = \\sqrt{2\\pi}$, so:\n\n$$E[|X|] = \\sqrt{2\\pi} \\cdot \\sqrt{\\frac{2}{\\pi}} = \\sqrt{4} = 2$$",
+  "hints": [
+    "Write $X = \\sigma Z$ where $Z \\sim N(0,1)$. This lets you factor out $\\sigma$ and work with the standard normal instead.",
+    "Apply LOTUS: $E[|Z|] = \\int_{-\\infty}^{\\infty} |x| \\phi(x)\\, dx$. The integrand is even, so fold the integral onto $[0, \\infty)$ and multiply by $2$.",
+    "After folding, evaluate $\\frac{2}{\\sqrt{2\\pi}} \\int_0^{\\infty} x e^{-x^2/2}\\, dx$ using the substitution $u = x^2/2$, so $du = x\\, dx$."
+  ],
+  "question_format": "Calculation",
+  "intuition": "The result $E[|X|] = \\sigma \\sqrt{2/\\pi} \\approx 0.798 \\sigma$ is a number worth memorizing. It tells you the mean absolute deviation of a normal is about $80\\%$ of the standard deviation. This is useful for quick sanity checks: if someone reports a daily P&L standard deviation of $\\$1\\text{M}$, the average absolute daily move is around $\\$800\\text{K}$.\n\nThe calculation itself illustrates two techniques that come up constantly: (1) the scaling trick -- writing $X = \\sigma Z$ to reduce to the standard case -- is used everywhere in derivatives (standardizing payoffs, scaling vol) and in statistics (pivoting test statistics); and (2) exploiting symmetry to fold integrals, which appears in computing option prices, moments of symmetric distributions, and Fourier transforms. The $u = x^2/2$ substitution is also the key step in computing the Gaussian normalization constant, so this integral is closely related to the reason $\\int e^{-x^2/2} dx = \\sqrt{2\\pi}$.",
+  "askedIn": [
+    "bank-of-america",
+    "drw"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "author": null,
+  "upvotes": null,
+  "source_id": 2077,
+  "url": "https://quantvault.org/problems.html?id=2077"
+}

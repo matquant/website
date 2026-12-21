@@ -10,6 +10,22 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-481-posterior-fair-value-from-noisy-signal.html"
+  "askedIn": [
+    "old-mission",
+    "two-sigma",
+    "arrowstreet-capital",
+    "tower-research",
+    "citadel"
+  ],
+  "url": "https://quantvault.org/problem-481-posterior-fair-value-from-noisy-signal.html",
+  "tags": [
+    "bayes-theorem",
+    "conditional-probability",
+    "normal-distribution"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "This problem captures one of the most fundamental operations in quantitative finance: extracting signal from noise using Bayesian updating. The key idea is precision weighting -- your posterior mean is a weighted average of the prior mean and the observed signal, where the weights are the precisions (inverse variances). Here, because the noise variance ($\\sigma_\\epsilon^2 = 4$) is much larger than the signal variance ($\\sigma_V^2 = 1$), the prior dominates: the posterior mean is only $0.3$, pulled just 20% of the way from the prior mean toward the observation of $1.5$. In real trading, this is exactly how a market maker processes information -- a large trade (noisy signal) shifts your fair value estimate, but only in proportion to how informative you believe that trade is.\n\nThe broader principle is that noisier signals get less weight. If $\\sigma_\\epsilon$ were much smaller (say $0.1$), you would nearly trust the signal at face value and set your posterior close to $1.5$. If the noise were enormous, you would barely move from your prior. This precision-weighting framework extends directly to Kalman filters, optimal portfolio estimation, and any setting where you combine multiple noisy estimates. The common mistake is over-reacting to signals -- treating the observation as if it were the truth -- which is exactly what ignoring the prior corresponds to.",
+  "source_id": 3889
 }

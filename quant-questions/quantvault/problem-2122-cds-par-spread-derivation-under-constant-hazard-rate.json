@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-2122-cds-par-spread-derivation-under-constant-hazard-rate.html"
+  "askedIn": [
+    "citi"
+  ],
+  "url": "https://quantvault.org/problem-2122-cds-par-spread-derivation-under-constant-hazard-rate.html",
+  "tags": [
+    "conditional-probability",
+    "expected-value",
+    "stochastic-calculus"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The formula $s = (1-R)h$ is the credit markets' equivalent of \"price equals expected loss.\" Over any tiny interval $dt$, the probability of default is $h \\, dt$ and the loss given default is $1-R$, so the expected loss rate is $(1-R)h \\, dt$ -- and that is exactly what the premium leg must compensate. Under constant parameters with continuous payments, this local balance holds at every instant, so it also holds globally regardless of maturity or interest rates. The discount rate drops out because it affects both legs symmetrically.\n\nThis is why traders treat $s/(1-R)$ as a quick-and-dirty hazard rate estimate -- it works surprisingly well even when the constant-hazard assumption is only approximate. The main ways this breaks down in practice are discrete premium payments (quarterly with accrual), term structure effects in the hazard rate, and recovery uncertainty. But as a first-pass mental model for converting between spreads and default probabilities, $s \\approx (1-R)h$ is the single most useful formula in credit.",
+  "source_id": 3621
 }

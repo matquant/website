@@ -1,0 +1,32 @@
+{
+  "slug": "problem-2824-tic-tac-toe-by-random-ball-placement",
+  "name": "Tic-Tac-Toe by Random Ball Placement",
+  "topic": "Probability",
+  "subtopics": [
+    "combinatorics",
+    "conditional probability",
+    "discrete probability",
+    "inclusion exclusion",
+    "symmetry"
+  ],
+  "difficulty": "Medium",
+  "question": "You have a $3 \\times 3$ grid. You randomly drop three (distinguishable) balls into the grid, where each ball independently lands in one of the 9 squares with equal probability. The only restriction is that all three balls cannot land in the same square.\n\nWhat is the probability that the three balls form a tic-tac-toe -- that is, they occupy three squares in a row, column, or diagonal?",
+  "solution": "**How to Think About It:** This is a counting problem with a small twist: we are sampling with replacement (balls can share squares) but excluding the degenerate case where all three pile into the same cell. The grid has exactly 8 winning lines (3 rows, 3 columns, 2 diagonals), and for each line the balls must land in all three distinct squares. The numerator is easy to count; the denominator is just the full sample space minus the excluded arrangements.\n\n**Quick Estimate:** There are $9^3 = 729$ unrestricted placements and only 9 degenerate ones, so the valid sample space is 720. Each winning line requires one ball per square, giving $3! = 6$ arrangements per line. With 8 lines that is $48$ winners. A quick ratio: $48/720 \\approx 0.067$. So roughly a 1-in-15 chance -- pretty rare, which makes sense because three random balls have a lot of room to scatter.\n\n**Approach:** Straight combinatorial counting -- enumerate the sample space and favorable outcomes, then divide.\n\n**Formal Solution:**\n\n1. **Sample space.** Each of the 3 distinguishable balls is placed independently and uniformly at random into one of 9 squares. The total number of unrestricted placements is $9^3 = 729$. We subtract the 9 outcomes where all three balls land in the same square:\n\n$$|\\Omega| = 729 - 9 = 720$$\n\n2. **Winning lines.** A tic-tac-toe requires the three balls to occupy a complete row, column, or diagonal. The 8 winning lines are:\n   - 3 rows\n   - 3 columns\n   - 2 diagonals\n\n3. **Favorable outcomes per line.** For a given line of 3 squares, we need each ball in a different square of that line. The number of ways to assign 3 distinguishable balls to 3 distinct squares is $3! = 6$.\n\n4. **No double-counting.** No two distinct winning lines share all 3 squares, so no arrangement is counted twice.\n\n5. **Total favorable outcomes:**\n\n$$|W| = 8 \\times 6 = 48$$\n\n6. **Probability:**\n\n$$P(\\text{tic-tac-toe}) = \\frac{48}{720} = \\frac{1}{15}$$\n\n**Answer:** The probability of tic-tac-toe is $\\dfrac{1}{15} \\approx 0.0667$.",
+  "hints": [
+    "Think about how many winning lines exist on a $3 \\times 3$ grid (rows, columns, diagonals) and how many total ways the balls can be placed.",
+    "The balls are distinguishable, so the sample space is $9^3$ minus the degenerate cases. For each winning line, count the number of ways to assign one ball per square.",
+    "There are 8 winning lines and $3! = 6$ assignments per line. The valid sample space is $9^3 - 9 = 720$. Compute the ratio."
+  ],
+  "question_format": "Calculation",
+  "intuition": "This problem is a clean exercise in setting up the right sample space. The key modeling choice is whether the balls are distinguishable or not -- here they are, since each ball is independently dropped. That gives a uniform sample space of size $9^3$ (minus the excluded all-same-square cases). Once you frame it that way, the counting is mechanical: 8 lines, $3!$ orderings each, done. The constraint that all three balls cannot occupy the same square barely changes the denominator (removing 9 out of 729) and does not affect the numerator at all, since winning arrangements always have one ball per square.\n\nThe broader lesson is about careful sample-space construction. In interview combinatorics, most mistakes come from misidentifying whether objects are distinguishable, whether order matters, or whether sampling is with or without replacement. Getting those choices right at the start makes the counting trivial. Here, recognizing that each ball is an independent uniform draw instantly gives you the right denominator, and the rest follows.",
+  "askedIn": [
+    "sig"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "author": null,
+  "upvotes": null,
+  "source_id": 2824,
+  "url": "https://quantvault.org/problems.html?id=2824"
+}

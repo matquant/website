@@ -1,0 +1,31 @@
+{
+  "slug": "problem-6327-gas-cans-around-a-circular-track-a-lap-is-always-possible",
+  "name": "Gas Cans Around a Circular Track: A Lap Is Always Possible",
+  "topic": "Brain Teaser",
+  "subtopics": [
+    "recursion",
+    "invariants",
+    "greedy",
+    "prefix sum"
+  ],
+  "difficulty": "Medium",
+  "question": "A one-way circular race track has $N$ gas cans placed at arbitrary points along it. The cans contain arbitrary (possibly different, possibly zero) amounts of fuel, but the total fuel in all $N$ cans is exactly enough to drive one full lap. Your car starts with an empty tank, has unlimited tank capacity, and consumes fuel at a constant rate per unit distance. You may choose which can to start next to; when you reach a can you pour all of its fuel into the tank.\n\nProve that no matter how the cans are placed and how the fuel is distributed among them, you can always choose a starting can from which you complete the entire lap without running out of fuel. Describe how to find such a can.",
+  "solution": "**How to Think About It:** The problem gives a global equality (total fuel equals lap length) and asks for a local guarantee (a good starting point). Induction works by finding a can that can reach its successor, merging the two, and recursing. Alternatively, think of the cumulative fuel balance around the loop, which returns to its starting value after a lap; start right after its minimum.\n\n**Approach:** Give the induction proof for existence and the cumulative-minimum construction for finding the can.\n\n**Formal Solution:**\n\n*Step 1 -- Notation.* Number the cans $1, 2, \\ldots, N$ in driving order. Let $g_i \\ge 0$ be the fuel in can $i$ (measured in units of distance it can propel the car) and $d_i > 0$ the distance from can $i$ to can $i + 1$ (with can $N + 1$ meaning can $1$). The hypothesis is $\\sum_{i=1}^{N} g_i = \\sum_{i=1}^{N} d_i = L$, the lap length.\n\n*Step 2 -- Base case.* For $N = 1$, the single can holds $g_1 = L$, so starting there you drive the full lap.\n\n*Step 3 -- Inductive step.* Assume the claim holds for every configuration of $N$ cans, and consider $N + 1$ cans. There must be some can $i$ with $g_i \\ge d_i$: otherwise $g_i < d_i$ for every $i$ and summing gives $\\sum g_i < \\sum d_i$, contradicting the equality of totals. Now form a new configuration with $N$ cans by removing can $i + 1$ and adding its fuel to can $i$: can $i$ now holds $g_i + g_{i+1}$ and the distance from it to the next remaining can is $d_i + d_{i+1}$. The totals still match, so by the induction hypothesis some starting can completes the lap in the merged configuration. The same starting can works in the original configuration: the only difference is that on the stretch from can $i$ to can $i + 2$ the car receives $g_{i+1}$ at can $i + 1$ instead of at can $i$; since $g_i \\ge d_i$, the car reaches can $i + 1$ with a tank that is no lower than it was on arrival at can $i$, and from can $i + 1$ onward the fuel level is identical to the merged configuration. Hence a valid start exists for $N + 1$ cans, completing the induction.\n\n*Step 4 -- Finding the can directly.* Define the cumulative balance after leaving can $k$ as $B_k = \\sum_{i=1}^{k} (g_i - d_i)$, so $B_N = 0$ and $B_0 = 0$. Let $m$ be an index at which $B_m$ is minimal. Start at can $m + 1$ (can $1$ if $m = N$). Driving from can $m + 1$ and passing cans $m + 2, \\ldots$, the fuel level on arrival at can $j$ is $B_{j-1} - B_m$ for $j > m$ (before picking up can $j$), and after wrapping around it is $B_N - B_m + B_{j-1} = B_{j-1} - B_m$ for $j \\le m$. In both cases this is $\\ge 0$ by minimality of $B_m$, so the tank never runs dry and the lap is completed. (Random configurations with the total-fuel constraint confirm that this rule always succeeds.)\n\n**Answer:** Yes, always. Induction: with $N + 1$ cans some can holds enough fuel to reach the next one (else the total fuel would be less than the lap), so merging it with its successor gives an equivalent $N$-can problem, and a valid start for $N$ cans is valid for $N + 1$. Constructively, compute the running balance of fuel gained minus distance driven around the loop and start at the can immediately after the point where that balance is lowest.",
+  "hints": [
+    "Try induction on $N$. For $N = 1$ the single can holds a full lap of fuel. For $N + 1$ cans, look for a can whose fuel is enough to reach the next can.",
+    "Some can must have enough fuel to reach the next can: if every can fell short of the next one, the total fuel would be less than the lap length. Merge that can with the next one (move its fuel forward) to get an equivalent problem with $N$ cans.",
+    "Direct construction: imagine driving a lap with a full tank starting anywhere, recording the fuel level after each stretch. Start your real lap at the can just after the point where the recorded level was lowest."
+  ],
+  "question_format": "Proof",
+  "intuition": "The lap-length constraint is exactly what makes a start point exist: along the loop, fuel gained minus fuel burned sums to zero, so the cumulative fuel balance is a closed loop that returns to where it started. Any closed loop has a minimum, and starting just after that minimum keeps the balance nonnegative for the whole lap. The induction proof says the same thing locally: some can reaches the next one, so two cans can be merged into one without changing feasibility, and the problem shrinks. This is the classic \"gas station\" argument, and the cumulative-sum-minimum idea is the same one behind detecting whether a running balance ever goes negative.",
+  "askedIn": null,
+  "roles": [
+    "QR",
+    "QT",
+    "SWE"
+  ],
+  "author": null,
+  "upvotes": null,
+  "source_id": 6327,
+  "url": "https://quantvault.org/problems.html?id=6327"
+}

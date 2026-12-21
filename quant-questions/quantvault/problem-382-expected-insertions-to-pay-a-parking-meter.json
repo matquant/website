@@ -11,5 +11,17 @@
   "author": null,
   "upvotes": null,
   "askedIn": null,
-  "url": "https://quantvault.org/problem-382-expected-insertions-to-pay-a-parking-meter.html"
+  "url": "https://quantvault.org/problem-382-expected-insertions-to-pay-a-parking-meter.html",
+  "tags": [
+    "conditional-probability",
+    "expected-value",
+    "first-passage-time",
+    "geometric-distribution",
+    "independence"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "This is a classic consecutive-successes problem, and it shows up more often in quant work than you might think. Any process where a single failure resets your progress -- filling a buffer of consecutive signals, requiring multiple confirmations in a row before executing -- has this structure. The key insight is that the expected waiting time grows much faster than $r/p$ because failures are catastrophic: you do not just lose one step, you lose all accumulated progress. With $p = 0.6$ and $r = 4$, the naive estimate $4/0.6 \\approx 6.7$ badly underestimates the true answer of ~16.8 because it ignores the reset penalty.\n\nThe recursive approach ($E_k = 1 + p \\cdot E_{k+1} + (1-p) \\cdot E_0$) is the workhorse technique for these problems. It decomposes the problem into \"what happens on the next trial\" and handles the reset cleanly. The resulting formula $E = \\sum p^{-i}$ is a geometric series, which means the last term ($1/p^r$) dominates -- getting the final success in the streak is by far the hardest part, because that is when a reset is most painful.",
+  "source_id": 1791
 }

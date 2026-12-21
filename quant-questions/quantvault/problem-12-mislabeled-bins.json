@@ -10,6 +10,16 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-12-mislabeled-bins.html"
+  "askedIn": [
+    "jane-street"
+  ],
+  "url": "https://quantvault.org/problem-12-mislabeled-bins.html",
+  "tags": [
+    "combinatorics"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "This problem is really about how much information is already embedded in constraints before you take any action. With three bins and all labels wrong, the number of possible configurations is the number of derangements of three items, which is just 2. A single observation that distinguishes between two possibilities is always sufficient -- that is one bit of information. The trick is choosing *where* to draw: the bin labeled \"Mixed\" is the only one where a single ball is guaranteed to reveal the bin's identity (since it must be a single-color bin). Drawing from a single-color-labeled bin could give you a ball of the \"wrong\" color, but you would not know if the bin is mixed or purely the other color.\n\nThis kind of reasoning -- counting how many configurations survive your constraints, then figuring out the minimum number of observations to distinguish among them -- shows up constantly in quant interviews. It is the same logic behind information-theoretic arguments in coding theory and optimal experiment design. The lesson: before you start drawing or computing, always ask how many possibilities you are actually choosing between.",
+  "source_id": 2311
 }

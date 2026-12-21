@@ -1,0 +1,29 @@
+{
+  "slug": "problem-5440-uniform-sampling-game-fair-price",
+  "name": "Uniform Sampling Game - Fair Price",
+  "topic": "Coding",
+  "subtopics": [
+    "optimal stopping",
+    "dynamic programming"
+  ],
+  "difficulty": "Easy",
+  "question": "Bob plays an optimal-stopping game. A fresh value $v$ is drawn uniformly from $[0, n]$. After seeing the current draw Bob either KEEPS it (the game ends and he is paid $v$ dollars) or pays a resample fee of $d$ dollars to throw the value away and draw again. There is no limit on the number of resamples. The first draw is free; every resample after that costs $d$.\n\nBob plays the strategy that maximizes his expected net result (payout minus all resample fees). A player pays an entry price $x$ up front to play, then receives Bob's net result. The FAIR price is the $x$ at which the player's expected profit is exactly zero, i.e. the expected net result of the game under optimal play.\n\nImplement `calc_optimal_price(n, d)` returning this fair price $x$ as a float (full precision, NOT rounded to the nearest cent). You will need to work out Bob's optimal strategy yourself.\n\nI/O contract: inputs are two numbers `n` (the upper bound of the uniform draw, $n > 0$) and `d` (the per-resample fee, $0 < d < n/2$). The function returns one float, the fair entry price.\n\nExample: `calc_optimal_price(100, 8)` returns `68.0`.",
+  "solution": "**How to Think About It:** This is optimal stopping with a constant cost per redraw. Since every fresh draw faces the identical future, Bob's best rule is a single threshold $T$: keep $v$ iff $v \\ge T$. The threshold sits where Bob is indifferent between keeping $T$ and paying $d$ for one more look: the expected improvement from one more draw, $E[(v - T)^+]$, must equal $d$. Once $T$ is fixed, the fair price is expected payout minus expected fees.\n\n**Algorithm:**\n\n1. **Threshold (indifference condition):** for $v \\sim U[0, n]$, $E[(v - T)^+] = \\frac{1}{n}\\int_T^n (v - T)\\,dv = \\frac{(n - T)^2}{2n}$. Setting this equal to $d$ gives $(n - T)^2 = 2nd$, so $T = n - \\sqrt{2nd}$. The constraint $0 < d < n/2$ keeps $T \\in (0, n)$.\n2. **Expected payout:** the kept value is uniform on $[T, n]$, so $E[v \\mid v \\ge T] = (n + T)/2$.\n3. **Expected fees:** each draw stops with probability $p = (n - T)/n$, so the number of draws is Geometric($p$) with mean $n/(n - T)$. The first draw is free, so the expected number of paid resamples is $n/(n - T) - 1 = T/(n - T)$, costing $d \\cdot T/(n - T)$.\n4. **Fair price:** $x = \\dfrac{n + T}{2} - d \\cdot \\dfrac{T}{n - T}$. Substituting $n - T = \\sqrt{2nd}$ simplifies this to $x = T + d = n - \\sqrt{2nd} + d$, which is also the fixed point of the Bellman equation $V = E[\\max(v, V - d)]$ (redrawing is worth $V - d$, and the threshold is $T = V - d$). Return it at full float precision, do not round.\n\n**Code:**\n\n```python\nimport math\n\ndef calc_optimal_price(n, d):\n    T = n - math.sqrt(2 * n * d)\n    return (n + T) / 2 - d * (T / (n - T))\n```\n\n**Complexity:** $O(1)$ time and space: a square root and a few arithmetic operations.\n\n**Answer:** $T = n - \\sqrt{2nd}$ and $x = \\frac{n + T}{2} - \\frac{dT}{n - T} = n - \\sqrt{2nd} + d$. Check with $n = 100$, $d = 8$: $T = 100 - \\sqrt{1600} = 60$, expected payout $= (100 + 60)/2 = 80$, expected resamples $= 60/40 = 1.5$, so $x = 80 - 8 \\cdot 1.5 = 68$, matching $T + d = 60 + 8 = 68$.",
+  "hints": [
+    "Because the game looks the same after every resample, Bob's best play is a single threshold $T$: keep $v$ iff $v \\ge T$. Let $V$ be the value of the game; redrawing is worth $V - d$, so the threshold is $T = V - d$.",
+    "Write the Bellman equation $V = E[\\max(v, V - d)]$ for $v \\sim U[0, n]$. Equivalently, at the threshold the expected gain from one more draw, $E[(v - T)^+] = (n - T)^2/(2n)$, must equal its cost $d$. Solve for $T$.",
+    "You should get $T = n - \\sqrt{2nd}$ and $V = T + d$. Return that value as a raw float without rounding; check it on $n = 100$, $d = 8$, where $T = 60$."
+  ],
+  "question_format": "Coding",
+  "intuition": "The threshold $T = n - \\sqrt{2 n d}$ is exactly the point where the marginal benefit of one more draw equals its cost $d$. Above $T$ you keep; below it you pay to redraw. Once you fix that policy the game is a geometric process: each draw independently stops with probability $p = (n - T)/n$, giving $E[\\text{resamples}] = (1-p)/p = T/(n - T)$, and the kept value is uniform on $[T, n]$ with mean $(n + T)/2$. The fair price is just expected payout minus expected total fees. Equivalently, the fair price is the fixed point $V$ of the Bellman optimality equation $V = E[\\max(v, V - d)]$ for $v \\sim U[0, n]$: the value of playing optimally is the same number a risk-neutral player should pay to enter.",
+  "askedIn": [
+    "akuna-capital"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "author": null,
+  "upvotes": null,
+  "source_id": 5440,
+  "url": "https://quantvault.org/problems.html?id=5440"
+}

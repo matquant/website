@@ -12,6 +12,19 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-416-first-passage-probabilities-and-optimal-barriers-for-brownia.html"
+  "askedIn": [
+    "barclays"
+  ],
+  "url": "https://quantvault.org/problem-416-first-passage-probabilities-and-optimal-barriers-for-brownia.html",
+  "tags": [
+    "first-passage-time",
+    "martingale",
+    "random-walk",
+    "stochastic-calculus"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The exponential martingale trick -- turning a drifted process into a martingale by composing it with $x \\mapsto e^{-2\\mu x}$ -- is a specific instance of a much broader idea: the Girsanov change of measure. When you apply optional stopping to $e^{-2\\mu X_t}$, you are essentially computing how much the drift tilts the exit probabilities away from the purely diffusive case. The $\\mu \\to 0$ limit ($p \\to L/(L+U)$) is the gambler's ruin result for pure BM -- a beautiful sanity check, because the exit probability for pure BM is linear in starting position.\n\nThe symmetric barrier question is a stylized version of a real trading decision: how wide should your take-profit and stop-loss be? For pure drift plus noise, the surprise is that barriers cannot create edge. Optional stopping gives $E[X_\\tau] = \\mu E[\\tau]$, so expected profit per unit time is $\\mu$ at any width. What the width does change is the shape of the outcomes: win rate, payoff size and holding time. Fixing a win rate needs a width proportional to $1/|\\mu|$, so a weak signal means wide, slow barriers, while a fixed holding-time budget pushes the other way. In practice the reasons to prefer one width come from outside this model, such as costs, capital limits, or a drift that changes over time.",
+  "source_id": 3565
 }

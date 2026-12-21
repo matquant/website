@@ -10,6 +10,16 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1885-systematic-vs-idiosyncratic-risk.html"
+  "askedIn": [
+    "ubs"
+  ],
+  "url": "https://quantvault.org/problem-1885-systematic-vs-idiosyncratic-risk.html",
+  "tags": [
+    "portfolio-theory"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The pricing implication is the deep point: in a competitive market, you are only compensated for risks you cannot avoid. Idiosyncratic risk is avoidable through diversification, so no rational investor will accept a lower expected return to take less of it -- in equilibrium, idiosyncratic risk is unpriced. This is one of the cleanest no-arbitrage arguments in finance.\n\nIn practice, the distinction matters for how you think about portfolio construction, alpha, and risk attribution. When a quant strategy claims to have 'alpha,' one of the first questions is: is this return compensation for some systematic risk factor that has been mislabeled, or is it genuinely uncorrelated with known risk factors? The factor model decomposition -- $R_i = \\alpha_i + \\beta_i R_m + \\varepsilon_i$ -- is the accounting framework for separating priced (systematic) from unpriced (idiosyncratic) exposure.",
+  "source_id": 2735
 }

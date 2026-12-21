@@ -1,0 +1,32 @@
+{
+  "slug": "problem-4148-mean-and-variance-of-a-clipped-normal",
+  "name": "Mean and Variance of a Clipped Normal",
+  "topic": "Expectation",
+  "subtopics": [
+    "expected value",
+    "normal distribution",
+    "numerical methods",
+    "transformation of variables",
+    "variance"
+  ],
+  "difficulty": "Medium",
+  "question": "Let $Z \\sim N(0,1)$. Define the clipped (truncated) variable\n$$X = \\min(\\max(Z, -2),\\, 2),$$\nso $X$ equals $Z$ if $|Z| \\le 2$, equals $-2$ if $Z < -2$, and equals $2$ if $Z > 2$.\n\n1. Compute $E[X]$ and $\\text{Var}(X)$ in closed form, expressing your answer in terms of the standard normal pdf $\\phi$ and cdf $\\Phi$.\n2. Without a calculator, approximate $\\text{Var}(X)$ to two decimal places, showing your whiteboard steps.",
+  "solution": "**How to Think About It:** The clipped variable $X$ is a mixture: it equals $Z$ in the center of the distribution and takes a point mass at each tail. Because the distribution is symmetric around 0, $E[X] = 0$ immediately. For the variance, you need $E[X^2]$. Split the expectation over the three regions: left tail, center, right tail.\n\n**Quick Estimate for Var(X):** A standard normal has variance 1. Clipping replaces the tails beyond $\\pm 2$ with point masses at $\\pm 2$. Only the 4.6% of draws beyond $\\pm 2$ change. Before clipping they carried $E[Z^2 \\mathbf{1}_{|Z|>2}] = 4\\phi(2) + 2(1-\\Phi(2)) \\approx 0.216 + 0.046 \\approx 0.26$ of the total variance of 1. After clipping they sit at $|X| = 2$ and carry only $4 \\times 0.046 \\approx 0.18$. Since $E[X] = 0$, $\\text{Var}(X) \\approx 1 - 0.26 + 0.18 = 0.92$. (The exact value, derived below, is 0.9205.)\n\n**Formal Solution:**\n\n**Part 1 -- $E[X]$:**\n\nBy symmetry of the distribution around 0 (both $\\phi$ and the clipping rule are symmetric), $X$ has a symmetric distribution around 0, so:\n$$E[X] = 0.$$\n\n**Part 2 -- $\\text{Var}(X) = E[X^2]$ (since $E[X] = 0$):**\n\nDecompose by region:\n$$E[X^2] = E[X^2 \\cdot \\mathbf{1}_{Z \\le -2}] + E[X^2 \\cdot \\mathbf{1}_{|Z| \\le 2}] + E[X^2 \\cdot \\mathbf{1}_{Z \\ge 2}].$$\n\nOn the event $\\{Z \\le -2\\}$, $X = -2$, so $X^2 = 4$. By symmetry this region and $\\{Z \\ge 2\\}$ contribute equally:\n$$E[X^2 \\cdot \\mathbf{1}_{Z \\le -2}] + E[X^2 \\cdot \\mathbf{1}_{Z \\ge 2}] = 4 \\cdot P(|Z| \\ge 2) = 4(1 - P(|Z| \\le 2)) = 4(1 - (\\Phi(2) - \\Phi(-2))).$$\n\nSince $\\Phi(-2) = 1 - \\Phi(2)$, we have $P(|Z| \\le 2) = 2\\Phi(2) - 1$, so:\n$$\\text{Tail contribution} = 4(2 - 2\\Phi(2)) = 8(1 - \\Phi(2)).$$\n\nOn $\\{|Z| \\le 2\\}$, $X = Z$, so:\n$$E[X^2 \\cdot \\mathbf{1}_{|Z| \\le 2}] = E[Z^2 \\cdot \\mathbf{1}_{|Z| \\le 2}] = \\int_{-2}^{2} z^2 \\phi(z)\\, dz.$$\n\nIntegrate by parts using $z \\phi(z) = -\\phi'(z)$:\n$$\\int_{-2}^{2} z^2 \\phi(z)\\, dz = \\int_{-2}^{2} z \\cdot [z \\phi(z)]\\, dz = \\left[-z\\phi(z)\\right]_{-2}^{2} + \\int_{-2}^{2} \\phi(z)\\, dz = -2\\phi(2) - 2\\phi(2) + (2\\Phi(2) - 1) + (2\\Phi(2)-1)$$\n\nMore cleanly, use the identity $\\int_{-a}^{a} z^2 \\phi(z)\\, dz = 2\\Phi(a) - 1 - 2a\\phi(a)$ (standard result from integration by parts with $u = z$, $dv = z\\phi(z)dz$):\n$$\\int_{-2}^{2} z^2 \\phi(z)\\, dz = (2\\Phi(2) - 1) - 4\\phi(2).$$\n\nCombining:\n$$E[X^2] = (2\\Phi(2) - 1) - 4\\phi(2) + 8(1 - \\Phi(2)) = 9 - 6\\Phi(2) - 4\\phi(2).$$\n\nSince $E[X] = 0$:\n$$\\boxed{\\text{Var}(X) = (2\\Phi(2) - 1) - 4\\phi(2) + 8(1 - \\Phi(2)) = 9 - 6\\Phi(2) - 4\\phi(2).}$$\n\n**Part 3 -- Numerical Approximation:**\n\nKey values to recall: $\\Phi(2) \\approx 0.9772$, $\\phi(2) = \\frac{1}{\\sqrt{2\\pi}} e^{-2} \\approx \\frac{1}{2.507} \\times 0.135 \\approx 0.054$.\n\nCompute each piece of $E[X^2] = \\underbrace{(2\\Phi(2)-1) - 4\\phi(2)}_{\\text{center}} + \\underbrace{8(1-\\Phi(2))}_{\\text{tails}}$:\n\nCenter: $(2 \\times 0.9772 - 1) - 4 \\times 0.054 = 0.9544 - 0.216 = 0.738.$\n\nTails: $8(1 - 0.9772) = 8 \\times 0.0228 = 0.182.$\n\nTotal: $\\text{Var}(X) \\approx 0.738 + 0.182 = \\mathbf{0.92}.$\n\n(With more exact constants, $\\Phi(2) = 0.97725$ and $\\phi(2) = 0.05399$, the value is $0.9205$.)\n\n**Answer:**\n$$E[X] = 0, \\quad \\text{Var}(X) = (2\\Phi(2) - 1) - 4\\phi(2) + 8(1 - \\Phi(2)) \\approx 0.92.$$",
+  "hints": [
+    "Use symmetry first: since both $\\phi$ and the clipping bounds are symmetric around 0, $E[X] = 0$ immediately. For $\\text{Var}(X)$, you only need $E[X^2]$.",
+    "Split $E[X^2]$ into three regions: $\\{Z < -2\\}$ where $X = -2$, $\\{|Z| \\le 2\\}$ where $X = Z$, and $\\{Z > 2\\}$ where $X = 2$. The tail regions contribute $4 \\cdot P(|Z| > 2)$ to $E[X^2]$.",
+    "For the center integral $\\int_{-2}^{2} z^2 \\phi(z)\\, dz$, use integration by parts with the identity $\\int_{-a}^{a} z^2 \\phi(z)\\, dz = (2\\Phi(a) - 1) - 2a\\phi(a)$. For numerics, use $\\Phi(2) \\approx 0.977$ and $\\phi(2) \\approx 0.054$."
+  ],
+  "question_format": "Calculation",
+  "intuition": "Clipping (or truncating) a distribution has two competing effects on variance. First, it removes the extreme values from the tails, which reduces dispersion. Second, it piles probability mass at the boundary points ($\\pm 2$ here), which increases the chance of being far from the mean. For a standard normal clipped at $\\pm 2$, the net effect is a variance of about 0.92. The first effect wins: the draws beyond $\\pm 2$ carried about a quarter of the variance, and pinning them at $\\pm 2$ keeps only part of it, even though only about 4.6% of the normal's mass is outside $[-2, 2]$.\n\nThis type of calculation comes up frequently in risk management and signal processing. Winsorization (clipping outliers to a percentile threshold) is a common data cleaning technique, and understanding how it changes moments is essential for model validation. The key formula to remember is $\\text{Var}(X) = E[X^2] - (E[X])^2$, and decomposing $E[X^2]$ by region is the systematic way to handle any piecewise-linear transformation of a known distribution.",
+  "askedIn": [
+    "tower-research"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "author": null,
+  "upvotes": null,
+  "source_id": 4148,
+  "url": "https://quantvault.org/problems.html?id=4148"
+}

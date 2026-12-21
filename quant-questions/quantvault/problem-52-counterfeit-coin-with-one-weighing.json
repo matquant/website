@@ -10,6 +10,17 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-52-counterfeit-coin-with-one-weighing.html"
+  "askedIn": [
+    "worldquant"
+  ],
+  "url": "https://quantvault.org/problem-52-counterfeit-coin-with-one-weighing.html",
+  "tags": [
+    "combinatorics",
+    "information-theory"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "This is a pure information-theoretic bottleneck argument, and it shows up constantly in puzzle-style interviews and in real system design. The idea is simple: before you think about clever strategies, count how much information you need versus how much your measurement can provide. A balance scale is a ternary measurement device -- each use gives you $\\log_2 3$ bits. If you need to distinguish among $N$ hypotheses, you need at least $\\lceil \\log_3 N \\rceil$ weighings. For 9 coins with unknown direction, $N = 18$, so you need at least $\\lceil \\log_3 18 \\rceil = 3$ weighings. (Three weighings give $3^3 = 27$ outcomes, but that is only an upper bound. The classic 12-coin puzzle ($12 \\times 2 = 24$ hypotheses) is solvable in 3 weighings. Counting alone would allow 13 coins ($26 \\le 27$), but 13 fails: if the first weighing puts $k$ coins on each pan, a tip leaves $2k$ hypotheses and a balance leaves $2(13-2k)$. Two more weighings separate at most 9, and no $k$ keeps both at most 9 ($k=4$ still leaves 10 after a balance). So 12 is the true limit.)\n\nThe broader lesson: whenever someone asks \"can you do X with $k$ measurements?\", start by counting hypotheses and comparing to the measurement capacity. This kills impossible problems instantly and sets a lower bound on the number of measurements for feasible ones. In quant work, the same logic appears in experimental design, optimal question-asking (like binary search vs. ternary search), and channel capacity arguments.",
+  "source_id": 4360
 }

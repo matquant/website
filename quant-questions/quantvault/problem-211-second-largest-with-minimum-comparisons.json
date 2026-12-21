@@ -1,0 +1,36 @@
+{
+  "slug": "problem-211-second-largest-with-minimum-comparisons",
+  "name": "Second Largest with Minimum Comparisons",
+  "topic": "Coding",
+  "subtopics": [
+    "combinatorics",
+    "complexity analysis",
+    "divide and conquer",
+    "order statistics",
+    "sorting searching"
+  ],
+  "difficulty": "Hard",
+  "question": "You have an array of $n$ distinct numbers. Design an algorithm that finds the second largest element using at most $n + \\lceil \\log_2 n \\rceil - 2$ comparisons in the worst case.\n\n1. Describe the algorithm and prove it achieves this bound.\n\n2. Prove that no comparison-based algorithm can do better -- i.e., $n + \\lceil \\log_2 n \\rceil - 2$ is a lower bound on the worst-case number of comparisons needed to find the second largest.",
+  "solution": "**How to Think About It:** Finding the max alone takes $n - 1$ comparisons (this is tight). The second largest must have lost directly to the max at some point -- it can only be eliminated by the best element. So the question reduces to: among all the elements that lost to the max, find the biggest. The trick is to organize the max-finding phase so the winner beats as few distinct elements as possible, which means structuring it as a balanced tournament.\n\n**Algorithm:**\n\n**Phase 1 -- Tournament to find the maximum ($n - 1$ comparisons):**\n\nOrganize the $n$ elements into a balanced binary tournament bracket. In each round, pair up elements and keep the winner. After $\\lceil \\log_2 n \\rceil$ rounds, the overall winner is the maximum. This uses exactly $n - 1$ comparisons (each comparison eliminates one element). Crucially, the maximum defeats exactly $\\lceil \\log_2 n \\rceil$ elements during the tournament -- one per round.\n\n**Phase 2 -- Find the second largest ($\\lceil \\log_2 n \\rceil - 1$ comparisons):**\n\nThe second largest element must have lost directly to the maximum (since it can only be beaten by someone larger, and only the max is larger). The max defeated exactly $\\lceil \\log_2 n \\rceil$ elements. Find the maximum among these $\\lceil \\log_2 n \\rceil$ elements, which takes $\\lceil \\log_2 n \\rceil - 1$ comparisons.\n\n**Total:** $(n - 1) + (\\lceil \\log_2 n \\rceil - 1) = n + \\lceil \\log_2 n \\rceil - 2$.\n\n**Example for $n = 8$:**\n\n- Round 1: 4 comparisons (8 elements $\\to$ 4 winners)\n- Round 2: 2 comparisons (4 $\\to$ 2)\n- Round 3: 1 comparison (2 $\\to$ 1 champion)\n- Total Phase 1: 7 comparisons. The champion beat 3 elements (one per round).\n- Phase 2: Find the max of those 3 losers: 2 comparisons.\n- Total: $7 + 2 = 9 = 8 + 3 - 2$.\n\n**Lower Bound Proof:**\n\nAny algorithm finding the second largest must also identify the largest (otherwise it cannot be sure the element it outputs is second). Finding the largest requires at least $n - 1$ comparisons (each element except the max must lose at least once).\n\nNow, the second largest must have lost directly to the largest. Let $k$ be the number of elements the largest directly defeated. The algorithm must determine the max among these $k$ losers, requiring at least $k - 1$ additional comparisons. We need to minimize $k$ over all valid tournament structures.\n\nIn any comparison-based scheme that identifies the max, the max must win at least $\\lceil \\log_2 n \\rceil$ comparisons. This is because each comparison at most doubles the set of elements the current leader is known to beat. Starting from knowing it beats 0 others, after $j$ wins it is known to beat at most $2^j - 1$ others (accounting for transitivity). To certify it beats all $n - 1$ others requires $j \\ge \\lceil \\log_2 n \\rceil$ direct wins.\n\nSo $k \\ge \\lceil \\log_2 n \\rceil$, and the total comparisons needed is at least:\n$$(n - 1) + (\\lceil \\log_2 n \\rceil - 1) = n + \\lceil \\log_2 n \\rceil - 2$$\n\nSince the tournament algorithm achieves this bound, it is optimal.\n\n**Answer:** The tournament method finds the second largest in exactly $n + \\lceil \\log_2 n \\rceil - 2$ comparisons, and this is provably optimal. Phase 1 uses a balanced knockout tournament ($n - 1$ comparisons) while tracking each element's direct losses. Phase 2 scans the $\\lceil \\log_2 n \\rceil$ elements that lost to the champion ($\\lceil \\log_2 n \\rceil - 1$ comparisons).",
+  "hints": [
+    "The second largest can only lose to one element -- the largest. So it must appear among the elements the max directly defeated.",
+    "A balanced binary tournament ensures the max defeats exactly $\\lceil \\log_2 n \\rceil$ elements. Keep track of who lost to whom during the tournament.",
+    "For the lower bound: argue that the max must win at least $\\lceil \\log_2 n \\rceil$ direct comparisons, since each win at most doubles the number of elements it is known to beat."
+  ],
+  "question_format": "Proof",
+  "intuition": "This problem reveals a beautiful connection between information theory and algorithm design. Finding the max is cheap ($n - 1$ comparisons), but certifying the runner-up requires additional work because you need to know exactly which elements lost to the champion. The tournament structure minimizes this overhead by ensuring the champion fights as few opponents as possible -- exactly $\\lceil \\log_2 n \\rceil$ in a balanced bracket.\n\nThe lower bound argument is the real gem: it shows that any algorithm, no matter how cleverly designed, forces the eventual champion to win at least $\\lceil \\log_2 n \\rceil$ direct fights. This is because transitivity only gets you so far -- if A beats B and B beats C, you know A > C, but C never lost directly to A. The second largest could only have lost to A directly. This kind of adversary argument (\"what must any algorithm do, regardless of strategy?\") is a core technique in complexity theory and shows up in trading contexts when you ask: what is the minimum information needed to make a decision?",
+  "askedIn": [
+    "two-sigma",
+    "hrt",
+    "de-shaw",
+    "radix-trading",
+    "sig"
+  ],
+  "roles": [
+    "SWE"
+  ],
+  "author": null,
+  "upvotes": null,
+  "source_id": 211,
+  "url": "https://quantvault.org/problems.html?id=211"
+}

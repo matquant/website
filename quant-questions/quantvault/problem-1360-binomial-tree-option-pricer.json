@@ -10,6 +10,16 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1360-binomial-tree-option-pricer.html"
+  "askedIn": [
+    "jpmorgan"
+  ],
+  "url": "https://quantvault.org/problem-1360-binomial-tree-option-pricer.html",
+  "tags": [
+    "dynamic-programming"
+  ],
+  "roles": [
+    "SWE"
+  ],
+  "intuition": "The binomial tree is the workhorse numerical method for option pricing before you reach for Monte Carlo or PDE solvers. Its power comes from the recombining property: because $u \\cdot d = 1$, an up-down and a down-up reach the same node, collapsing the exponential tree into a triangular grid. This is exactly the same insight that makes dynamic programming efficient -- overlapping subproblems.\n\nThe American put is where the tree truly shines. Unlike European options (which have closed-form Black-Scholes prices), American options require checking for early exercise at every node. The backward induction naturally handles this: at each node, you compare \"exercise now\" vs. \"hold and continue,\" which is a Bellman equation. This is why trees remain the standard method for American option pricing in practice, even though Monte Carlo and finite difference methods are used for more exotic products.",
+  "source_id": 4474
 }

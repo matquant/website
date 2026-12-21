@@ -10,6 +10,21 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1816-take-it-or-leave-it-pricing-with-adverse-selection.html"
+  "askedIn": [
+    "jane-street"
+  ],
+  "url": "https://quantvault.org/problem-1816-take-it-or-leave-it-pricing-with-adverse-selection.html",
+  "tags": [
+    "conditional-probability",
+    "convex-optimization",
+    "expected-value",
+    "game-theory",
+    "market-microstructure",
+    "adverse-selection"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "The stark contrast between the two scenarios -- profit of 10 versus 0.5 -- is a clean illustration of Akerlof's lemons problem. When the seller is uninformed, they cannot condition their accept/reject decision on $V$, so you effectively buy a random box. The rebate just shifts the participation threshold, and you can extract most of the surplus by setting price equal to the threshold. But when the seller observes $V$, they act as a gatekeeper: they only sell you the low-quality boxes ($V$ small) and hold the good ones. The more you raise the price to attract high-$V$ sellers, the more you also attract sellers with $V$ just below the new threshold -- but you overpay relative to the average quality you receive. The optimal response is to post a very low price and accept that you trade infrequently, skimming only the very cheapest boxes.\n\nIn practice, this is the economics behind bid-ask spreads and why market makers widen quotes when they suspect informed flow. The rebate in this problem plays the role of a liquidity premium or make-rebate on an exchange: it shifts who participates but does not change the fundamental adverse selection logic. The key lesson is that information asymmetry is not a second-order friction -- it can reduce buyer surplus by an order of magnitude, and the optimal pricing response is counterintuitive: post a lower price, not a higher one.",
+  "source_id": 3006
 }

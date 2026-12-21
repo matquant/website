@@ -10,6 +10,19 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-258-expected-rolls-to-reach-position-10-in-a-symmetric-random-wa.html"
+  "askedIn": [
+    "optiver"
+  ],
+  "url": "https://quantvault.org/problem-258-expected-rolls-to-reach-position-10-in-a-symmetric-random-wa.html",
+  "tags": [
+    "discrete-probability",
+    "expected-value",
+    "first-passage-time",
+    "random-walk"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "This problem illustrates a subtle point about symmetric random walks. While the walk will reach any target with probability 1 (recurrence), the expected time to reach a one-sided target is infinite for a mean-zero walk -- you keep getting pulled back by symmetry. A finite answer arises only in modified games -- imposing a lower boundary, or switching to a two-barrier problem; solved exactly, those come out around $24$ rolls (reflecting at $0$, equivalently absorbing at $\\pm 10$) or $29$ rolls (clamped at $0$), with the $\\approx 21$ diffusion figure sitting below both because it ignores overshoot. For the one-sided game as stated, the expected number of rolls is infinite.\n\nThe diffusion scale $d^2/\\sigma^2$ is handy for two-sided exit times, where doubling the distance quadruples the expected time. For a one-sided target with no drift it does not apply, because the expectation is infinite. The step variance $14/3$ is notably larger than for a simple $\\pm 1$ walk (which has $\\sigma^2 = 1$), so you reach the target faster per step -- but you also have more volatility and more overshoot.",
+  "source_id": 2690
 }

@@ -10,6 +10,19 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-2220-black-scholes-monte-carlo-pricer.html"
+  "askedIn": [
+    "optiver"
+  ],
+  "url": "https://quantvault.org/problem-2220-black-scholes-monte-carlo-pricer.html",
+  "tags": [
+    "black-scholes",
+    "monte-carlo",
+    "stochastic-calculus",
+    "variance"
+  ],
+  "roles": [
+    "SWE"
+  ],
+  "intuition": "Monte Carlo pricing is one of the most important tools in quantitative finance, and this problem tests whether you truly understand the mechanics rather than just calling a library function. The key insight is that risk-neutral pricing converts an economics problem into a pure probability problem: replace the real-world drift with the risk-free rate, sample from the resulting distribution, average the discounted payoffs. For European options on a single underlying, you can sample the terminal price directly from the lognormal distribution -- no path simulation needed -- which makes the implementation trivially simple.\n\nThe real practical skill this tests is variance reduction. Naive Monte Carlo converges painfully slowly -- halving your error requires quadrupling your paths. In production, nobody runs plain vanilla MC. Antithetic variates are nearly free (you already generated the random number, just negate it) and control variates are the workhorse technique for any payoff correlated with the underlying. The deeper lesson: always look for quantities whose expectations you know analytically and use them to anchor your noisy estimate. This principle extends far beyond option pricing -- it is the core idea behind importance sampling, stratification, and quasi-Monte Carlo methods used across quant finance.",
+  "source_id": 3979
 }

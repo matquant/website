@@ -10,6 +10,19 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1-identifying-a-truth-teller-with-one-question.html"
+  "askedIn": [
+    "worldquant"
+  ],
+  "url": "https://quantvault.org/problem-1-identifying-a-truth-teller-with-one-question.html",
+  "tags": [
+    "conditional-probability",
+    "discrete-probability",
+    "game-theory",
+    "independence"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "The reason $3/4$ is both achievable and optimal comes down to information theory: you are trying to distinguish a deterministic source from a random one using a single binary observation. The truth-teller's answer is fixed (say, always \"Yes\" to the right question), so it carries zero entropy. The random answerer's response is a fair coin flip with one bit of entropy. When you observe the answer, you are running a hypothesis test between a point mass and a Bernoulli(1/2). Half the time the random answerer happens to match the truth-teller's answer, and you cannot distinguish them. The other half, the random answerer gives the opposite answer, and you know for certain you are talking to the random person. This gives you a $1/4$ information bonus on top of the $1/2$ baseline of pure guessing.\n\nThis structure appears constantly in quant interviews and trading: you have one informative signal mixed with noise, and you want to extract as much as possible from a single observation. The lesson is that even one question can be surprisingly powerful ($3/4$ beats $1/2$ by a lot), but there is a hard ceiling set by the noise source's randomness. No amount of cleverness in question design can overcome the fact that a fair coin agrees with any fixed answer exactly half the time.",
+  "source_id": 4381
 }

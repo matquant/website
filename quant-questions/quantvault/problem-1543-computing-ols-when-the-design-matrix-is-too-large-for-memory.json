@@ -10,6 +10,19 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1543-computing-ols-when-the-design-matrix-is-too-large-for-memory.html"
+  "askedIn": [
+    "citadel",
+    "voleon"
+  ],
+  "url": "https://quantvault.org/problem-1543-computing-ols-when-the-design-matrix-is-too-large-for-memory.html",
+  "tags": [
+    "matrix-operations",
+    "numerical-methods",
+    "regression"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "This problem tests whether you understand that matrix multiplication is a sum and sums can be computed incrementally. The formula $X^T X = \\sum_i x_i x_i^T$ is trivial mathematically but operationally powerful: it decouples the computation from the data size. You never need all of $X$ in memory at once -- you just need each row long enough to compute its outer product contribution.\n\nThis pattern is ubiquitous in large-scale computing. Any sufficient statistic that takes the form of a sum can be computed in a streaming fashion: sample means, covariance matrices, gradient sums. It is the theoretical foundation of MapReduce-style distributed computation. The practical lesson for quant work: when someone says \"the data is too big,\" the first question is whether the computation can be decomposed into a sum over independent pieces. If so, you stream or parallelize -- you do not reach for approximate methods.",
+  "source_id": 898
 }

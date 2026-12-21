@@ -10,6 +10,16 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-661-tyre-rotation-for-maximum-distance.html"
+  "askedIn": [
+    "tibra"
+  ],
+  "url": "https://quantvault.org/problem-661-tyre-rotation-for-maximum-distance.html",
+  "tags": [
+    "optimization"
+  ],
+  "roles": [
+    "SWE"
+  ],
+  "intuition": "The answer is the harmonic mean of $x$ and $y$, which always lies between the two values and is closer to the smaller one. This makes sense: if front tyres wear faster, the harmonic mean is pulled toward $x$ -- you cannot escape the bottleneck of the faster-wearing tyre entirely, but swapping lets you share the burden.\n\nThe general principle here is that when you have two resources consumed at different rates and you can switch between them, the optimal strategy is to equalize total consumption across all units. In this case that means every tyre does exactly half its life in front and half in rear. This equal-sharing insight recurs across quant problems -- from load balancing in distributed systems to risk budgeting across correlated assets.",
+  "source_id": 2814
 }

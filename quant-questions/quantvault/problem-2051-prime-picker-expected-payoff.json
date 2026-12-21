@@ -1,0 +1,29 @@
+{
+  "slug": "problem-2051-prime-picker-expected-payoff",
+  "name": "Prime Picker Expected Payoff",
+  "topic": "Expectation",
+  "subtopics": [
+    "discrete probability",
+    "expected value"
+  ],
+  "difficulty": "Easy",
+  "question": "An integer $n$ is chosen uniformly at random from $\\{2, 3, 4, 5, 6, 7, 8, 9, 10\\}$.\n\n- If $n$ is prime, you receive $\\$n$.\n- If $n$ is composite, you pay $\\$n/2$.\n\nWhat is the fair value of this game?",
+  "solution": "**How to Think About It:** This is a straightforward expected value calculation. List all outcomes, compute the payoff for each, weight by the uniform probability $1/9$, and add up. The only subtlety is remembering which numbers are prime: the primes in $\\{2, \\ldots, 10\\}$ are $2, 3, 5, 7$. The composites are $4, 6, 8, 9, 10$. Quick gut check: 4 primes paying their face value versus 5 composites costing half their face value, so the composites might outweigh since there are more of them.\n\n**Quick Estimate:** Sum of prime payoffs: $2 + 3 + 5 + 7 = 17$. Sum of composite penalties: $4/2 + 6/2 + 8/2 + 9/2 + 10/2 = 2 + 3 + 4 + 4.5 + 5 = 18.5$. Net: $17 - 18.5 = -1.5$. Divide by 9 outcomes: $-1.5/9 \\approx -0.167$. So the game costs you about 17 cents on average.\n\n**Approach:** Direct expected value computation.\n\n**Formal Solution:**\n\nEach of the 9 integers is equally likely with probability $1/9$. The payoff function is:\n\n| $n$ | Type | Payoff |\n|-----|------|--------|\n| 2 | Prime | $+2$ |\n| 3 | Prime | $+3$ |\n| 4 | Composite | $-2$ |\n| 5 | Prime | $+5$ |\n| 6 | Composite | $-3$ |\n| 7 | Prime | $+7$ |\n| 8 | Composite | $-4$ |\n| 9 | Composite | $-4.5$ |\n| 10 | Composite | $-5$ |\n\n$$E[\\text{payoff}] = \\frac{1}{9}(2 + 3 - 2 + 5 - 3 + 7 - 4 - 4.5 - 5)$$\n\n$$= \\frac{-1.5}{9} = -\\frac{1}{6}$$\n\n**Answer:** The fair value is $-\\$1/6 \\approx -\\$0.167$. The game is slightly unfavorable: on average you lose about 17 cents per play.",
+  "hints": [
+    "List the primes and composites in $\\{2, \\ldots, 10\\}$ separately and compute each group's total payoff.",
+    "The primes are $2, 3, 5, 7$ (payoff $= n$). The composites are $4, 6, 8, 9, 10$ (payoff $= -n/2$). Sum everything up.",
+    "Expected value $= \\frac{1}{9}(2 + 3 - 2 + 5 - 3 + 7 - 4 - 4.5 - 5)$. Simplify the numerator."
+  ],
+  "question_format": "Calculation",
+  "intuition": "This problem is pure expected value arithmetic: no clever tricks, just careful bookkeeping. The reason it shows up in trading interviews is that market makers need to compute expected values of payout structures quickly and accurately. Speed and precision on problems like this signal that you can price simple exotic payoffs on the fly.\n\nThe slightly negative EV is typical of how interview problems are designed: they want to see if you get the sign right and do not round prematurely. A common mistake is forgetting that 9 is composite (not prime) or miscounting the number of outcomes. In practice, this is the same skill as pricing a digital option with a discrete payoff schedule: enumerate states, multiply by probabilities, sum.",
+  "askedIn": [
+    "sig"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "author": null,
+  "upvotes": null,
+  "source_id": 2051,
+  "url": "https://quantvault.org/problems.html?id=2051"
+}

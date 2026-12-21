@@ -10,6 +10,17 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-2035-order-book-dynamics-and-price-formation.html"
+  "askedIn": [
+    "tower-research",
+    "bridgewater"
+  ],
+  "url": "https://quantvault.org/problem-2035-order-book-dynamics-and-price-formation.html",
+  "tags": [
+    "market-microstructure"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "The order book is the fundamental interface between supply and demand in electronic markets. Every trade, every price move, every spread fluctuation is a consequence of how passive and active orders interact. The depth at each price level acts like a buffer -- small orders get absorbed without moving the price, but large orders punch through and cause impact. This is why market makers care about queue position (being first at the best price means getting filled more often) and why execution algorithms care about sizing (sending too much at once creates unnecessary impact).\n\nThe temporary vs. permanent impact decomposition connects directly to the theory of adverse selection. A market maker posting a bid is offering a free option: if the next trade is uninformed (temporary impact only), the maker earns the spread; if the next trade is informed (permanent impact), the maker loses because the true value has shifted. The spread exists precisely to compensate for this risk. This is why spreads widen around news events and narrow in calm markets -- the probability of facing an informed counterparty changes. Understanding these mechanics is not just academic; it is the foundation of everything from optimal execution to HFT strategy design.",
+  "source_id": 659
 }

@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-531-uniform-point-in-the-unit-disk-without-rejection.html"
+  "askedIn": [
+    "tower-research"
+  ],
+  "url": "https://quantvault.org/problem-531-uniform-point-in-the-unit-disk-without-rejection.html",
+  "tags": [
+    "joint-distribution",
+    "transformation-of-variables",
+    "uniform-distribution"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The reason you cannot just set $R = U$ (uniform radius) is geometric: there is more area near the boundary of the disk than near the center. A thin annulus at radius $r$ has area proportional to $r$, so you need to oversample larger radii. The CDF $F_R(r) = r^2$ encodes exactly this -- it is the fraction of the disk's area contained within radius $r$. Taking $R = \\sqrt{U}$ is the inverse CDF trick applied to this distribution.\n\nThis pattern -- adjusting the radial distribution to account for the area element -- appears constantly in Monte Carlo simulation. The same logic applies to generating uniform points on spheres in higher dimensions (where the radial CDF becomes $r^d$ for a $d$-dimensional ball) and to importance sampling schemes where you want to concentrate samples in regions of high integrand value.",
+  "source_id": 4140
 }

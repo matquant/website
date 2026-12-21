@@ -11,5 +11,15 @@
   "author": null,
   "upvotes": null,
   "askedIn": null,
-  "url": "https://quantvault.org/problem-2204-european-call-option-with-infinite-maturity.html"
+  "url": "https://quantvault.org/problem-2204-european-call-option-with-infinite-maturity.html",
+  "tags": [
+    "black-scholes",
+    "put-call-parity",
+    "volatility"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The infinite-maturity call is a beautiful illustration of how dividends fundamentally change option economics. Without dividends, the call holder gets all the upside of the stock with no obligation to pay the strike until infinitely far in the future -- and that obligation has zero present value. So the call becomes a free ride on the stock. With dividends, the story flips: the stock continuously pays out cash that the call holder never receives. Over an infinite horizon, those foregone dividends add up to the entire stock price, making the call worthless.\n\nThis is not just a theoretical curiosity. It directly explains why American calls on dividend-paying stocks are sometimes exercised early (the European call's value is being eroded by dividend drag), and why LEAPS on high-dividend stocks trade at a noticeable discount to the intrinsic value you might naively expect. Any trader pricing long-dated options needs to internalize this dividend effect.",
+  "source_id": 1851
 }

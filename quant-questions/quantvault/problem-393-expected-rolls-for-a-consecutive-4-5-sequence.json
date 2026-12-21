@@ -10,6 +10,24 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-393-expected-rolls-for-a-consecutive-4-5-sequence.html"
+  "askedIn": [
+    "jane-street",
+    "sig",
+    "optiver",
+    "jpmorgan"
+  ],
+  "url": "https://quantvault.org/problem-393-expected-rolls-for-a-consecutive-4-5-sequence.html",
+  "tags": [
+    "conditional-probability",
+    "expected-value",
+    "first-passage-time",
+    "geometric-distribution",
+    "independence",
+    "markov-chains"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "Pattern-matching problems on random sequences are best solved with Markov states that track progress toward the target pattern. The key subtlety here is what happens when you roll a 4 while already in the \"just rolled 4\" state -- you do not reset to the beginning; you stay in the promising state. For the pattern (4, 5), this effect is mild (only one overlap possibility), and the answer turns out to be exactly 36.\n\nFor more complex patterns, the answer can differ significantly from $1/P(\\text{pattern})$. For example, the expected time to see (6, 6) is $6 \\times 6 + 6 = 42$, not 36, because after rolling a 6, another 6 makes progress toward the next attempt rather than being wasted. The Conway leading number technique or Markov chain methods generalize this to arbitrary patterns.",
+  "source_id": 2254
 }

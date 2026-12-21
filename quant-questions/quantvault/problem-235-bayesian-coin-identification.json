@@ -10,6 +10,19 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-235-bayesian-coin-identification.html"
+  "askedIn": [
+    "tower-research",
+    "drw"
+  ],
+  "url": "https://quantvault.org/problem-235-bayesian-coin-identification.html",
+  "tags": [
+    "bayes-theorem",
+    "binomial-distribution",
+    "conditional-probability"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "Bayes' theorem is the correct machinery for updating beliefs in light of evidence, and this problem shows how it works in a concrete setting. The key quantity is the likelihood ratio -- how much more (or less) probable the observed data is under each hypothesis. Here, 4 heads in 5 flips is about 2.3 times more likely under the biased coin than the fair coin, so the posterior odds for B shift by exactly that factor. This is why a practitioner thinks in likelihood ratios: they directly translate to posterior odds when the prior is symmetric.\n\nA common mistake is to look at 80% heads and jump to 'obviously Coin B' -- but with only 5 flips, you simply do not have enough data to be nearly certain. The posterior of ~70% reflects genuine remaining uncertainty. If you observed 40 heads in 50 flips, the likelihood ratio would be $(0.7/0.5)^{40} \\times (0.3/0.5)^{10} \\approx 2.3^{40} \\times 0.6^{10}$, which is astronomically large, and the posterior for B would be essentially 1. More data collapses the uncertainty -- that is Bayesian learning.",
+  "source_id": 88
 }

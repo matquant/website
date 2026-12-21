@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-245-edit-distance-levenshtein-distance.html"
+  "askedIn": [
+    "citadel"
+  ],
+  "url": "https://quantvault.org/problem-245-edit-distance-levenshtein-distance.html",
+  "tags": [
+    "divide-and-conquer",
+    "dynamic-programming",
+    "string-algorithms"
+  ],
+  "roles": [
+    "SWE"
+  ],
+  "intuition": "Edit distance is the canonical example of optimal substructure in string problems. The reason DP works here is that any optimal alignment of the full strings must also optimally align every prefix pair along the way -- you cannot improve the total cost by making a locally suboptimal choice on a subproblem. Once you see that, the recurrence writes itself: match characters for free when you can, otherwise pay 1 and recurse on the best of three reduced problems.\n\nIn practice, edit distance (or variants of it) shows up in DNA sequence alignment, spell-checking, fuzzy string matching, and -- in quant contexts -- matching financial identifiers or instrument names across databases with messy, inconsistent formatting. The two-row space optimization is worth knowing: it cuts memory from $O(mn)$ to $O(n)$ with essentially no code complexity added, which matters when strings are large. The common mistake is forgetting the base cases -- leaving the first row and column of the table unfilled produces silently wrong answers for strings that differ in length.",
+  "source_id": 179
 }

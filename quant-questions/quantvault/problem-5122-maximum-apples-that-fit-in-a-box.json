@@ -1,0 +1,31 @@
+{
+  "slug": "problem-5122-maximum-apples-that-fit-in-a-box",
+  "name": "Maximum Apples That Fit in a Box",
+  "topic": "Coding",
+  "subtopics": [
+    "greedy",
+    "sorting searching"
+  ],
+  "difficulty": "Easy",
+  "question": "There is a box with a capacity of 5000 grams. The box may already hold some items, which reduces the room left. You will add apples until the box is full.\n\nYou are given a zero-indexed array $A$ of $N$ integers. The first element $A[0] = K$ is the total weight already in the box; the remaining elements are individual apple weights. Implement the function `max_apples(A)` that returns the maximum number of apples that can be added without exceeding the 5000 gram capacity.\n\n**Constraints**\n\n- $1 \\le N \\le 100$\n- Every value is between 0 and 5000\n- Maximize the COUNT of apples, not the total weight\n\n**Examples**\n\n- $A = [4650, 150, 150, 150] \\to 2$ (room left is 350g, so two 150g apples fit, total 4950)\n- $A = [4850, 100, 30, 30, 100, 50, 100] \\to 3$ (pick 30, 30, 50)\n\n**Example**\n\n`max_apples([4850, 100, 30, 30, 100, 50, 100]) -> 3`\n\nThe box already holds 4850g, leaving 150g of room. Sorting the apples ascending (30, 30, 50, 100, 100, 100) and greedily taking the lightest fits 30 + 30 + 50 = 110g, for 3 apples; a fourth (100g) would exceed the 150g of room.",
+  "solution": "**How to Think About It:** You want the most apples, not the heaviest load, so you should always prefer light apples. This is the classic greedy exchange argument: if an optimal solution skipped a light apple in favor of a heavier one, swapping in the lighter apple never increases total weight and keeps the count the same, so sorting ascending and taking apples until you run out of room is optimal.\n\n**Algorithm:** Compute remaining capacity $5000 - K$ where $K = A[0]$. Sort the apple weights ($A[1:]$) ascending. Walk through them, subtracting each weight from the remaining capacity while it still fits, counting apples.\n\n**Code:**\n```python\ndef max_apples(A):\n    # A[0] = weight already in the box; A[1:] = individual apple weights.\n    # Box capacity is 5000 grams. Greedily take the lightest apples.\n    remaining = 5000 - A[0]\n    count = 0\n    for w in sorted(A[1:]):\n        if w <= remaining:\n            remaining -= w\n            count += 1\n        else:\n            break\n    return count\n```\n\n**Complexity:** $O(N \\log N)$ for the sort, $O(N)$ scan.\n\n**Answer:** Sort apples ascending and greedily take the lightest ones until the box is full -- the maximum count.",
+  "hints": [
+    "The objective is number of apples, not weight. Which apples should you prefer?",
+    "Sort the apples by weight ascending; a greedy exchange argument proves taking the lightest first is optimal.",
+    "Remember the first array element is the existing load, so the room available is $5000 - A[0]$, not 5000."
+  ],
+  "question_format": "Coding",
+  "intuition": "This is a fractional-feeling problem that is actually pure greedy because all you maximize is count. The subtle bug that trips candidates is the input format: the first element is pre-existing weight that must be subtracted, and a naive solution that treats every element as an apple gets the wrong answer. Whenever you maximize a count under a single linear budget, sort by cost and take cheapest-first -- the same logic powers activity-selection and many resource-packing heuristics in real systems.",
+  "askedIn": [
+    "virtu"
+  ],
+  "roles": [
+    "QR",
+    "SWE",
+    "QT"
+  ],
+  "author": null,
+  "upvotes": null,
+  "source_id": 5122,
+  "url": "https://quantvault.org/problems.html?id=5122"
+}

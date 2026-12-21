@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-211-probability-of-a-void-suit-in-a-card-hand.html"
+  "askedIn": [
+    "balyasny"
+  ],
+  "url": "https://quantvault.org/problem-211-probability-of-a-void-suit-in-a-card-hand.html",
+  "tags": [
+    "combinatorics",
+    "conditional-probability",
+    "inclusion-exclusion"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "This problem is a textbook application of inclusion-exclusion, and it illustrates why that principle is so useful: the events \"void in suit 1,\" \"void in suit 2,\" etc. overlap in complicated ways, so you cannot just add $P(A_1) + P(A_2) + \\cdots$. Inclusion-exclusion systematically corrects for double-counting. The symmetry across suits is a huge simplifier -- instead of computing $2^4 - 1 = 15$ different intersection probabilities, you only need three distinct values.\n\nThe practical lesson is that the first-order term almost always dominates. Here $4 \\cdot P(A_1) \\approx 0.0512$ while the correction from double-intersections is only $\\sim 10^{-4}$ and the triple-intersection is negligible. In quant interviews, recognizing when higher-order corrections are tiny lets you give a fast, confident estimate before grinding through the exact algebra. This pattern -- \"at least one\" over symmetric events, dominated by the singles term -- shows up constantly in problems about coincidences, collisions, and birthday-type arguments.",
+  "source_id": 2170
 }

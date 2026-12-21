@@ -1,0 +1,30 @@
+{
+  "slug": "problem-2983-optimal-coin-pair-reflipping",
+  "name": "Optimal Coin Pair Reflipping",
+  "topic": "Expectation",
+  "subtopics": [
+    "conditional probability",
+    "dynamic programming",
+    "expected value"
+  ],
+  "difficulty": "Medium",
+  "question": "Four fair coins are flipped. After seeing the outcome, you may repeatedly choose any pair of coins and reflip both. Each reflip costs you $\\$1$. When you stop, your payoff is the number of heads showing, minus the total cost of reflips.\n\n1. What is the optimal strategy?\n2. What is the expected net payoff under optimal play?",
+  "solution": "**The idea:** Even the best pair to reflip, two tails, gains only one expected head, exactly matching the dollar it costs. Every other pair does worse, and after each result the same comparison still holds, so adapting your choices cannot create a positive expected gain. Stopping immediately is optimal and leaves the initial expected payoff of $2$.\n\n**How to Think About It:** Without the cost, this problem is trivial — you keep reflipping any non-HH pair until all four coins show heads, always reaching a payoff of 4. Adding the $\\$1$ reflip cost creates a genuine optimization problem.\n\n**Key Insight:** When you reflip a pair of coins, the expected number of heads in that pair after the reflip is 1 (since each coin is fair). So reflipping is only worthwhile if the current pair has fewer than 1 head on average relative to cost — i.e., if the pair currently shows 0 heads (TT).\n\n**Analysis by cases.** After the initial flip, count the number of heads $h \\in \\{0, 1, 2, 3, 4\\}$:\n\n- **$h = 4$ (HHHH):** Stop immediately. Payoff = 4.\n- **$h = 3$ (three H, one T):** Reflipping any pair containing the T costs \\$1 and gives expected heads in that pair = 1. Currently the pair has 1H + 1T = 1 head. So expected gain = $1 - 1 = 0$, minus \\$1 cost. Not worth it. **Stop. Payoff = 3.**\n- **$h = 2$ (two H, two T):** Reflip the TT pair. Cost = \\$1. Expected heads in the reflipped pair = 1, currently 0. Expected gain = $1 - 0 - 1 = 0$. The chance of HH does not help: the option to stop afterwards is worth nothing extra, because every later reflip is also at best break-even. So you are indifferent. **Stop or reflip once — same expected payoff = 2.**\n- **$h = 1$ (one H, three T):** Pick any TT pair. Reflipping costs \\$1, expected new heads = 1 (was 0). Expected payoff after one reflip: expected total heads $\\approx 2$, having paid \\$1. Marginal expected gain = $+1 - 1 = 0$. Again break-even. **Payoff = 1.**\n- **$h = 0$ (TTTT):** Reflip any pair. Cost \\$1, expected heads gain = 1. New expected state ≈ $h = 1$ case. After one reflip, expected net = $1 - 1 = 0$ gain. **Payoff = 0.**\n\n**Conclusion:** The optimal strategy is: **always stop immediately.** The expected payoff equals the initial expected number of heads = $4 \\times 1/2 = 2$.\n\nReflipping is never strictly profitable: a reflipped pair averages 1 head and costs \\$1, so reflipping TT is exactly break-even and reflipping a pair that already shows a head loses money. The free reflips made the original problem trivial; the \\$1 cost makes reflipping pointless.\n\n**Answer:** Expected net payoff = $\\$2$ under optimal play (stop immediately).",
+  "hints": [
+    "Think about the expected number of heads you get when you reflip a pair. How does that compare to the pair's current value in each possible state?",
+    "Each reflip costs $\\$1$. The most a reflip can add is a TT pair going from 0 heads to 1 expected head; a pair that already shows a head gains nothing or loses. Is any reflip ever strictly profitable?",
+    "Track heads showing minus dollars spent. No reflip raises its expected value, so no strategy beats stopping at once, which keeps the initial expected $4 \\times \\tfrac12 = 2$. Reflipping each pair until HH would be costly: a pair that is not already HH needs $4$ tries on average, so the expected cost is $2 \\times \\tfrac34 \\times 4 = \\$6$ and the net is $4 - 6 = -\\$2$."
+  ],
+  "question_format": "Proof",
+  "intuition": "This problem tests whether you can see through a trivial setup to the real optimization question. Without cost, the problem is boring — reflip until all heads. With cost, you need to compare the expected gain from a reflip against its price.\n\nEach reflip of a pair resets two coins to fresh fair flips. The expected number of heads in a fresh pair is exactly 1, and the cost is exactly \\$1. This means reflipping a pair with 0 heads gains you 1 expected head for \\$1 (break-even), reflipping a pair with 1 head gains 0 expected heads for \\$1 (losing), and reflipping a pair with 2 heads loses 1 expected head and costs \\$1 (terrible). The optimal strategy is simply: never reflip, and your expected payoff is the initial expected head count of 2.",
+  "askedIn": [
+    "jane-street"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "author": null,
+  "upvotes": null,
+  "source_id": 2983,
+  "url": "https://quantvault.org/problems.html?id=2983"
+}

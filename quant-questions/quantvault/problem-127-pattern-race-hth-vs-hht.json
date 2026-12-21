@@ -10,6 +10,25 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-127-pattern-race-hth-vs-hht.html"
+  "askedIn": [
+    "jump-trading",
+    "sig",
+    "gts",
+    "pdt-partners",
+    "eclipse"
+  ],
+  "url": "https://quantvault.org/problem-127-pattern-race-hth-vs-hht.html",
+  "tags": [
+    "conditional-probability",
+    "first-passage-time",
+    "markov-chains",
+    "symmetry",
+    "linear-systems"
+  ],
+  "roles": [
+    "QT",
+    "QR"
+  ],
+  "intuition": "This problem is a great example of Penney's game, where two players choose three-flip patterns and race to see which appears first in a sequence of fair coin flips. A surprising result from Penney's game is that for any pattern your opponent chooses, there exists another pattern that beats it with probability greater than $1/2$ -- the game is non-transitive. Here, $HHT$ beats $HTH$ with probability $2/3$, which is a substantial edge.\n\nThe key asymmetry is about what happens after partial matches. The pattern $HHT$ has a powerful self-reinforcing property: once you see $HH$, any additional $H$s keep you in the winning state (still waiting for a $T$ to complete $HHT$). By contrast, $HTH$ is fragile -- if the sequence goes $HTT$, the partial match is completely destroyed and you start over. In Markov chain terms, $HHT$ has an absorbing-like structure that $HTH$ lacks. This asymmetry is why experienced competitors in Penney's game know to exploit prefix-suffix overlaps when choosing their patterns.",
+  "source_id": 1929
 }

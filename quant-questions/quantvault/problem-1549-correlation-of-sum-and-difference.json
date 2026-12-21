@@ -10,6 +10,20 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1549-correlation-of-sum-and-difference.html"
+  "askedIn": [
+    "citadel"
+  ],
+  "url": "https://quantvault.org/problem-1549-correlation-of-sum-and-difference.html",
+  "tags": [
+    "correlation",
+    "expected-value",
+    "independence",
+    "joint-distribution",
+    "variance"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "This problem illustrates a fundamental property of orthogonal linear transformations applied to uncorrelated random variables. When $X$ and $Y$ are i.i.d., their joint distribution has a \"round\" covariance structure ($\\sigma^2 I$). Any two orthogonal directions you project onto will produce uncorrelated outputs. The sum and difference correspond to a 45-degree rotation -- an orthogonal transformation -- so the result is zero covariance. This is not a coincidence; it is the rotational symmetry of the covariance structure doing the work.\n\nIn practice, this shows up constantly. PCA on correlated assets amounts to finding orthogonal directions (principal components) that are uncorrelated by construction. The sum-and-difference decomposition is the simplest version of this: one component captures the \"level\" (both variables moving together), the other captures the \"spread\" (one moving relative to the other). Traders use this instinctively when they decompose a pairs trade into a directional bet and a spread bet -- those two bets are uncorrelated when the underlying legs have the same variance.",
+  "source_id": 85
 }

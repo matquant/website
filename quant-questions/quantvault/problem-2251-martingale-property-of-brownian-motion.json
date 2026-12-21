@@ -12,6 +12,20 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-2251-martingale-property-of-brownian-motion.html"
+  "askedIn": [
+    "de-shaw",
+    "two-sigma"
+  ],
+  "url": "https://quantvault.org/problem-2251-martingale-property-of-brownian-motion.html",
+  "tags": [
+    "conditional-probability",
+    "independence",
+    "martingale",
+    "stochastic-calculus"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "This result is really about quadratic variation. Brownian motion accumulates variance at a constant rate -- $\\text{Var}(W_t) = t$ -- so $W_t^2$ is a submartingale that drifts upward at rate 1. Subtracting $t$ is the minimal correction that turns it into a fair game. The resulting martingale $M_t = W_t^2 - t$ is one of the canonical examples you should have on instant recall, because the same decomposition trick (split into known part plus independent increment, expand, use moment properties) works for proving martingale properties of exponential Brownian motion, compensated Poisson processes, and many other processes.\n\nIn practice, this fact underpins the Ito calculus machinery. When you apply Ito's lemma to $f(W_t) = W_t^2$, you get $d(W_t^2) = 2W_t \\, dW_t + dt$. The $dt$ term is exactly the drift you subtract, and the $2W_t \\, dW_t$ term is the martingale part. Recognizing which piece is the compensator and which is the martingale is a core skill for pricing, hedging, and building stochastic models on the desk.",
+  "source_id": 120
 }

@@ -1,0 +1,31 @@
+{
+  "slug": "problem-631-expected-value-of-the-minimum-of-two-uniforms",
+  "name": "Expected Value of the Minimum of Two Uniforms",
+  "topic": "Expectation",
+  "subtopics": [
+    "expected value",
+    "independence",
+    "order statistics",
+    "uniform distribution"
+  ],
+  "difficulty": "Easy",
+  "question": "Let $A \\sim U(0, 5)$ and $B \\sim U(0, 10)$ be independent uniform random variables. Compute $E[\\min(A, B)]$.",
+  "solution": "**How to Think About It:** When you see $E[\\min(\\cdot)]$ for independent continuous variables, your first instinct should be the survival function method: $E[X] = \\int_0^\\infty P(X > t)\\,dt$ for non-negative $X$. For a minimum of independent variables, $P(\\min(A,B) > t) = P(A > t)P(B > t)$, which factors nicely. This avoids the messier double integral approach.\n\n**Quick Estimate:** The minimum is bounded above by $A$, so $E[\\min(A,B)] < E[A] = 2.5$. The minimum is also bounded below by 0. Since $B$ has a wider support, it often exceeds $A$, so the minimum is often just $A$. But $B$ pulls the minimum down when $B < A$. Rough guess: somewhere around $2$. Let's compute exactly.\n\n**Approach:** Use the survival function identity $E[\\min(A,B)] = \\int_0^\\infty P(A > t)P(B > t)\\,dt$.\n\n**Formal Solution:** The survival functions are:\n\n- $P(A > t) = \\frac{5 - t}{5}$ for $t \\in [0, 5]$, and $0$ for $t > 5$\n- $P(B > t) = \\frac{10 - t}{10}$ for $t \\in [0, 10]$, and $0$ for $t > 10$\n\nSince $P(A > t) = 0$ for $t > 5$, the integral is:\n\n$$E[\\min(A,B)] = \\int_0^5 \\frac{(5-t)(10-t)}{50}\\,dt$$\n\nExpand the numerator:\n\n$$(5-t)(10-t) = 50 - 15t + t^2$$\n\nIntegrate:\n\n$$E[\\min(A,B)] = \\frac{1}{50}\\int_0^5 (50 - 15t + t^2)\\,dt = \\frac{1}{50}\\left[50t - \\frac{15t^2}{2} + \\frac{t^3}{3}\\right]_0^5$$\n\nPut the bracket over a common denominator of $6$ — note $250 = \\frac{1500}{6}$, $\\frac{375}{2} = \\frac{1125}{6}$, and $\\frac{125}{3} = \\frac{250}{6}$:\n\n$$= \\frac{1}{50}\\left(250 - \\frac{375}{2} + \\frac{125}{3}\\right) = \\frac{1}{50}\\cdot\\frac{1500 - 1125 + 250}{6} = \\frac{1}{50}\\cdot\\frac{625}{6}$$\n\nDecimal check: $250 - 187.5 + 41.\\overline{6} = 104.1\\overline{6} = \\frac{625}{6}$.\n\n$$E[\\min(A,B)] = \\frac{625}{6 \\times 50} = \\frac{625}{300} = \\frac{25}{12}$$\n\n**Answer:** $E[\\min(A,B)] = \\dfrac{25}{12} \\approx 2.083$.",
+  "hints": [
+    "For the expected value of a non-negative random variable, recall the survival function identity: $E[X] = \\int_0^\\infty P(X > t)\\,dt$.",
+    "For independent variables, $P(\\min(A,B) > t) = P(A > t) \\cdot P(B > t)$. Write out each survival function piecewise.",
+    "Since $P(A > t) = 0$ for $t > 5$, you only need to integrate from $0$ to $5$: $\\int_0^5 \\frac{(5-t)(10-t)}{50}\\,dt$."
+  ],
+  "question_format": "Calculation",
+  "intuition": "The survival function method is the standard tool for computing expectations of order statistics. The identity $E[X] = \\int_0^\\infty P(X > t)\\,dt$ transforms the problem from first finding the density of the minimum (by differentiating $1 - P(A > t)P(B > t)$) and then integrating against it into integrating a simple product of survival functions. For independent variables, this product factors immediately.\n\nThis technique appears everywhere in quant work -- from pricing first-to-default baskets (the minimum of correlated default times) to computing expected first-arrival times in queuing models. The key habit: whenever you see \"expected value of a minimum (or maximum),\" reach for the survival function before attempting a joint density approach.",
+  "askedIn": [
+    "citadel"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "author": null,
+  "upvotes": null,
+  "source_id": 631,
+  "url": "https://quantvault.org/problems.html?id=631"
+}

@@ -10,6 +10,24 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-376-expected-flips-for-consecutive-heads.html"
+  "askedIn": [
+    "old-mission",
+    "sig",
+    "citadel",
+    "akuna-capital"
+  ],
+  "url": "https://quantvault.org/problem-376-expected-flips-for-consecutive-heads.html",
+  "tags": [
+    "conditional-probability",
+    "expected-value",
+    "first-passage-time",
+    "geometric-distribution",
+    "independence",
+    "markov-chains"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "This problem illustrates a fundamental pattern in first-passage-time problems with \"catastrophic resets.\" The streak of consecutive heads is fragile -- a single tails destroys all accumulated progress and sends you back to zero. This asymmetry between building (one head at a time) and losing (everything at once) is why the expected time grows exponentially: each additional consecutive head doubles the expected wait, plus a constant. The recurrence $E_k = 2(E_{k-1} + 1)$ captures this perfectly.\n\nThis structure shows up constantly in quant interviews and in practice. Any process where you need a sustained run of favorable outcomes -- a trading strategy that requires $k$ consecutive winning days before triggering a signal, a system that must pass $k$ sequential checks -- will exhibit this exponential blowup. The practical lesson: requiring long unbroken streaks is extremely expensive in expectation, and robust designs should avoid conditioning on them whenever possible.",
+  "source_id": 1710
 }

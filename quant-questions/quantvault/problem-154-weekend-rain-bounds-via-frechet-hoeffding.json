@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-154-weekend-rain-bounds-via-frechet-hoeffding.html"
+  "askedIn": [
+    "jane-street"
+  ],
+  "url": "https://quantvault.org/problem-154-weekend-rain-bounds-via-frechet-hoeffding.html",
+  "tags": [
+    "conditional-probability",
+    "correlation",
+    "joint-distribution"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The Frechet-Hoeffding bounds are the universal answer to \"what can I say about the joint distribution given only the marginals?\" They show up everywhere in quantitative finance -- from bounding portfolio tail risk when you know individual asset default probabilities but not the copula, to bounding basket option prices without a correlation assumption. The key insight is that the joint probability of two events is not determined by the marginals alone; the dependence structure can move it anywhere within a well-defined interval.\n\nThe qualitative reasoning in parts 2 and 3 is the kind of thinking that separates a good interview answer from a textbook recitation. In practice, you almost never know the exact copula or joint distribution. What you do know is the direction of dependence -- are these risks positively or negatively associated? That directional judgment tells you which end of the Frechet bounds you are closer to, and that is often enough to make a trading or risk management decision.",
+  "source_id": 2984
 }

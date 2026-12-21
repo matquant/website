@@ -1,0 +1,31 @@
+{
+  "slug": "problem-6323-classifying-five-bags-of-coins-with-a-single-weighing",
+  "name": "Classifying Five Bags of Coins With a Single Weighing",
+  "topic": "Brain Teaser",
+  "subtopics": [
+    "information theory",
+    "number theory",
+    "design",
+    "pigeonhole"
+  ],
+  "difficulty": "Medium",
+  "question": "There are 5 bags, each containing 100 coins. Within any one bag all coins are of the same type: every coin in the bag weighs 9 grams, or every coin weighs 10 grams, or every coin weighs 11 grams. Different bags may be of different types, several bags may share a type, and any combination is possible. You do not know the type of any bag.\n\nYou have a digital scale that reports the exact total weight of whatever you place on it.\n\n**(a)** What is the minimum number of weighings needed to determine the type of every bag?\n\n**(b)** Describe explicitly how many coins to take from each bag and how to decode the reading.",
+  "solution": "**How to Think About It:** There are $3^5 = 243$ possible assignments of types to bags, and one weighing yields one real number. If we can make every assignment produce a different number, one weighing suffices; since zero weighings obviously cannot, the answer is one. The design problem is to pick coin counts $c_1, \\ldots, c_5$ such that the map from deviation vectors $(d_1, \\ldots, d_5) \\in \\{-1, 0, 1\\}^5$ to $\\sum_i c_i d_i$ is injective.\n\n**Quick Estimate:** With counts $1, 3, 9, 27, 81$ the deviation $\\sum c_i d_i$ ranges from $-121$ to $+121$, which is exactly $243$ integers, one per configuration. That is the tightest possible fit, so the encoding is perfectly efficient.\n\n**Formal Solution:**\n\n*Step 1 -- Lower bound.* Zero weighings give no information and there are 243 possibilities, so at least one weighing is required.\n\n*Step 2 -- The sample.* Take $1$ coin from bag $1$, $3$ coins from bag $2$, $9$ from bag $3$, $27$ from bag $4$ and $81$ from bag $5$, for $121$ coins in total. Let $d_i \\in \\{-1, 0, +1\\}$ be the per-coin deviation of bag $i$ from $10$ g (so $d_i = -1$ means 9 g coins, $d_i = +1$ means 11 g coins).\n\n*Step 3 -- The reading.* The scale shows\n$$W = 10 \\times 121 + \\sum_{i=1}^{5} 3^{\\,i-1} d_i = 1210 + D, \\qquad D = d_1 + 3 d_2 + 9 d_3 + 27 d_4 + 81 d_5 .$$\n\n*Step 4 -- Uniqueness of decoding.* $D$ is a balanced ternary numeral with digits $d_i \\in \\{-1, 0, 1\\}$. Balanced ternary representations are unique: if two different digit vectors gave the same $D$, subtracting would give $\\sum 3^{i-1} e_i = 0$ with $e_i \\in \\{-2, -1, 0, 1, 2\\}$ not all zero; taking the smallest $j$ with $e_j \\ne 0$, the sum equals $3^{j-1}(e_j + 3 \\cdot \\text{integer})$, and $e_j + 3k = 0$ is impossible for $e_j \\in \\{\\pm 1, \\pm 2\\}$. So the $243$ configurations produce $243$ distinct values of $D$, namely every integer from $-121$ to $121$.\n\n*Step 5 -- Decoding procedure.* Compute $D = W - 1210$. Then read off the digits from the least significant: $d_1 \\equiv D \\pmod 3$ interpreted in $\\{-1, 0, 1\\}$ (residue $2$ means $-1$); replace $D$ by $(D - d_1)/3$ and repeat for $d_2$, and so on up to $d_5$. Bag $i$ is light, genuine, or heavy according to $d_i = -1, 0, +1$.\n\n*Step 6 -- Example.* A reading of $W = 1196$ gives $D = -14$. Then $-14 \\equiv 1 \\pmod 3$, so $d_1 = 1$ and $D \\to (-14 - 1)/3 = -5$; $-5 \\equiv 1$, so $d_2 = 1$ and $D \\to -2$; $-2 \\equiv 1$, so $d_3 = 1$ and $D \\to -1$; $d_4 = -1$ and $D \\to 0$; $d_5 = 0$. Check: $1 + 3 + 9 - 27 + 0 = -14$. So bags 1, 2, 3 hold 11 g coins, bag 4 holds 9 g coins, bag 5 is genuine.\n\n**Answer:** (a) One weighing suffices (and is obviously necessary). (b) Take $1, 3, 9, 27, 81$ coins from bags $1$ to $5$ (121 coins), weigh them, and set $D = W - 1210$. Writing $D$ in balanced ternary, $D = d_1 + 3 d_2 + 9 d_3 + 27 d_4 + 81 d_5$ with $d_i \\in \\{-1, 0, 1\\}$, gives the type of each bag: $d_i = -1$ means 9 g, $0$ means 10 g, $+1$ means 11 g.",
+  "hints": [
+    "Each bag has three possible types, so there are $3^5 = 243$ possible configurations. One exact weight reading is a single number, so you need a sample whose weight is different for every configuration.",
+    "Let bag $i$ contribute $c_i$ coins and have deviation $d_i \\in \\{-1, 0, +1\\}$ grams per coin from 10 g. The reading minus $10 \\sum c_i$ equals $\\sum c_i d_i$. Choose the $c_i$ so that every choice of signs gives a different sum.",
+    "Powers of three do it: $c = (1, 3, 9, 27, 81)$. Then $\\sum c_i d_i$ is a balanced ternary representation, which is unique, so the 243 configurations give 243 distinct readings."
+  ],
+  "question_format": "Brain-teaser",
+  "intuition": "A weighing returns one number, so the whole game is encoding $3^5$ hypotheses into distinct numbers. Deviations of $-1, 0, +1$ per coin are digits of a balanced ternary number, and multiplying by $1, 3, 9, 27, 81$ makes the total deviation a balanced ternary representation, which is unique. The same construction underlies the classic 12-coin balance puzzle and, more broadly, the idea of designing measurements (or trades, or experiments) whose responses are linearly independent across hypotheses so that one observation separates them all.",
+  "askedIn": null,
+  "roles": [
+    "QR",
+    "QT",
+    "SWE"
+  ],
+  "author": null,
+  "upvotes": null,
+  "source_id": 6323,
+  "url": "https://quantvault.org/problems.html?id=6323"
+}

@@ -10,6 +10,16 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-2206-newton-s-method-quadratic-convergence-proof-and-stopping-rul.html"
+  "askedIn": [
+    "jpmorgan"
+  ],
+  "url": "https://quantvault.org/problem-2206-newton-s-method-quadratic-convergence-proof-and-stopping-rul.html",
+  "tags": [
+    "numerical-methods"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "Newton's method achieves quadratic convergence because it exploits first-order information (the derivative) to cancel the linear part of the error. At each step, the tangent line captures the linear behavior of $f$ perfectly, so the residual error comes from the curvature (the $f''$ term), which is second-order. This is why the convergence constant involves $f''/f'$ -- large curvature relative to slope means the linearization is less accurate, slowing convergence.\n\nIn quant work, Newton's method shows up everywhere: implied volatility solvers (inverting Black-Scholes), calibrating yield curves, fitting SABR parameters, and solving nonlinear portfolio optimization constraints. The practical lesson is that quadratic convergence means the number of correct digits roughly doubles each iteration -- so 3-4 iterations usually suffice for machine precision. But the method can fail spectacularly if your initial guess is too far from the root (the tangent line shoots off to infinity), or if $f'$ is near zero (division by a small number). Always pair Newton's method with a bracketing method as a fallback.",
+  "source_id": 4428
 }

@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1361-black-scholes-assumptions-and-the-american-call-delta.html"
+  "askedIn": [
+    "jpmorgan"
+  ],
+  "url": "https://quantvault.org/problem-1361-black-scholes-assumptions-and-the-american-call-delta.html",
+  "tags": [
+    "black-scholes",
+    "greeks",
+    "put-call-parity"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The result that delta equals $N(d_1)$ is one of the cleanest facts in all of quantitative finance, and it hides a deep idea. Under the risk-neutral measure, $N(d_2)$ is the probability the call finishes in the money, but $N(d_1)$ is something different -- it is the probability the call finishes in the money weighted by the share price, which is exactly the hedge ratio. The distinction matters: $d_1$ has the $+\\sigma^2/2$ drift term because log-normal prices are convex, and higher volatility shifts the share-weighted probability up relative to the plain probability. This is why the two terms in the Black-Scholes formula look symmetric but are not.\n\nThe early exercise result for calls on non-dividend-paying stocks is equally fundamental. The option is always worth more alive than dead because holding it preserves both the interest earned on deferring the strike payment and the downside protection against the stock dropping below $K$. The moment you introduce dividends, the calculus changes -- the stock drops at the ex-date, so there can be a benefit to exercising just before. This is why American puts (even without dividends) and American calls on dividend-paying stocks require more sophisticated pricing methods like binomial trees or free-boundary PDE approaches.",
+  "source_id": 4442
 }

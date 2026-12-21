@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1746-hyperparameter-selection-in-machine-learning.html"
+  "askedIn": [
+    "kepos-capital"
+  ],
+  "url": "https://quantvault.org/problem-1746-hyperparameter-selection-in-machine-learning.html",
+  "tags": [
+    "cross-validation",
+    "variance",
+    "model-selection"
+  ],
+  "roles": [
+    "SWE"
+  ],
+  "intuition": "Hyperparameter tuning is an instance of a broader principle in machine learning: you need a separate loop for each level of decision-making. Model parameters are learned from training data; hyperparameters control the learning process and must be selected using held-out data. Violating this separation -- even once, even accidentally -- inflates reported performance and leads to models that underperform in production.\n\nThe practical shift in the field has been toward Bayesian optimization and automated ML (AutoML) tools, because grid search does not scale and random search ignores information from previous evaluations. In quant finance specifically, where training data is scarce and overfitting is endemic, the walk-forward cross-validation discipline is especially important: a strategy that looks good under standard $k$-fold CV may be entirely an artifact of look-ahead bias.",
+  "source_id": 2655
 }

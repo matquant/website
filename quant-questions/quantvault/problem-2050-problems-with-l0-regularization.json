@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-2050-problems-with-l0-regularization.html"
+  "askedIn": [
+    "citadel"
+  ],
+  "url": "https://quantvault.org/problem-2050-problems-with-l0-regularization.html",
+  "tags": [
+    "convex-optimization",
+    "regularization",
+    "variance"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "The core lesson here is why convexity matters so much in optimization. In theory, $L_0$ is exactly what you want for sparse regression -- it directly counts non-zero coefficients. But \"exactly what you want\" is useless if you cannot compute it. The jump discontinuity at zero means the objective landscape is riddled with flat plateaus separated by cliffs, giving optimizers no useful local information about which direction to move. This is a recurring theme in quant modeling: the theoretically ideal objective is often intractable, so you work with the best tractable approximation.\n\nIn practice, this tradeoff between statistical ideality and computational feasibility shows up everywhere -- from portfolio optimization (the true Markowitz problem with integer cardinality constraints is NP-hard, so you relax it) to feature selection in alpha research (you use Lasso or elastic net, not exhaustive search). Understanding why $L_1$ is the tightest convex relaxation of $L_0$ gives you a principled reason to prefer Lasso over ad-hoc alternatives, and it helps you recognize when non-convex methods like SCAD or MCP might be worth the extra complexity.",
+  "source_id": 908
 }

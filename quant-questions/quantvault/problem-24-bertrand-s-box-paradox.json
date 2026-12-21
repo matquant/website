@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-24-bertrand-s-box-paradox.html"
+  "askedIn": [
+    "barclays"
+  ],
+  "url": "https://quantvault.org/problem-24-bertrand-s-box-paradox.html",
+  "tags": [
+    "bayes-theorem",
+    "conditional-probability",
+    "discrete-probability"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "This is the simplest version of Bertrand's Box Paradox, and it illustrates one of the most common errors in probability: ignoring the likelihood of the evidence. People see two boxes and instinctively say 50-50, but the act of observing a \\$1 bill is itself informative -- it is twice as likely if you are in the all-$1 box. Bayes' theorem is just the formal machinery for incorporating that information.\n\nThis exact pattern shows up constantly in quant work. A market maker sees a large buy order -- does it come from an informed trader or a noise trader? The order itself shifts the posterior, just like the drawn bill shifts your belief about which box you are in. Failing to update properly is the core of adverse selection, and it is exactly Bertrand's Box in disguise.",
+  "source_id": 2135
 }

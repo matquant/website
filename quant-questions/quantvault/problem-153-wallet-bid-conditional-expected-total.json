@@ -11,5 +11,17 @@
   "author": null,
   "upvotes": null,
   "askedIn": null,
-  "url": "https://quantvault.org/problem-153-wallet-bid-conditional-expected-total.html"
+  "url": "https://quantvault.org/problem-153-wallet-bid-conditional-expected-total.html",
+  "tags": [
+    "bayes-theorem",
+    "conditional-probability",
+    "expected-value",
+    "order-statistics",
+    "uniform-distribution"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "The central idea is the winner's curse in reverse. Knowing that your value is the highest among $n$ draws tells you that everyone else drew below you. Each competitor's expected amount drops from $1/2$ (the unconditional mean of $U(0,1)$) to $x_1/2$ (the mean of $U(0, x_1)$). This is a pure selection effect -- the same mechanism behind adverse selection in trading. If you are the winning bidder in an auction, the fact that you won is bad news about the item's value (because it means everyone else valued it lower).\n\nThe formula $E[T \\mid \\text{win}] = (n+1)x_1/2$ has a clean structure: it is your amount times $(n+1)/2$, a multiplicative factor that depends only on the number of participants. For a market maker, this is exactly the kind of conditional expectation you need to compute when deciding how to price a winner-take-all contract -- the naive estimate based on your private signal overstates the true expected value because it ignores the selection inherent in winning.",
+  "source_id": 2407
 }

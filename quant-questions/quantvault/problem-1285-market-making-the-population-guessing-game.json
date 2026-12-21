@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1285-market-making-the-population-guessing-game.html"
+  "askedIn": [
+    "drw"
+  ],
+  "url": "https://quantvault.org/problem-1285-market-making-the-population-guessing-game.html",
+  "tags": [
+    "game-theory",
+    "market-microstructure",
+    "adverse-selection"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "This problem is really about information theory dressed up as a trading game. Each trade the interviewer makes reveals exactly one bit of information -- whether the true value is above or below your current market. Binary search is optimal because it extracts the maximum information per query: each trade cuts the remaining uncertainty in half. The $20M$ spread constraint is the \"resolution\" of your measurement instrument -- you cannot distinguish values closer than $20M$ apart, so that is where the game naturally ends.\n\nIn practice, this game shows up constantly on trading desks in a less formal way. Any time you are making a market on something uncertain -- an illiquid bond, a bespoke derivative, a stat arb signal -- and a better-informed counterparty trades against you, you are playing this game. The lesson is the same: each trade they do tells you something, and your job is to update efficiently and minimize the total cost of learning. The traders who survive are the ones who update fast and keep tight mental \"feasible ranges\" for where fair value sits.",
+  "source_id": 1023
 }

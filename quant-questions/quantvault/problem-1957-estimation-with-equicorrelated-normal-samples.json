@@ -10,6 +10,21 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1957-estimation-with-equicorrelated-normal-samples.html"
+  "askedIn": [
+    "two-sigma"
+  ],
+  "url": "https://quantvault.org/problem-1957-estimation-with-equicorrelated-normal-samples.html",
+  "tags": [
+    "correlation",
+    "eigenvalues",
+    "hypothesis-testing",
+    "matrix-operations",
+    "maximum-likelihood",
+    "variance"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The effective sample size concept is one of the most important ideas in applied statistics, and this problem makes it concrete. When data are correlated, the raw count $n$ is misleading. Two observations with correlation 0.99 contain barely more information than one. The formula $n_{\\text{eff}} = n/(1+(n-1)r)$ quantifies exactly how much information you really have. In finance, ignoring this is a pervasive error -- analysts who test strategies on daily returns often have far fewer effective observations than they think, because returns are autocorrelated and cross-sectionally correlated within sectors.\n\nThe lower bound $r > -1/(n-1)$ has a beautiful geometric interpretation: it is the most negative correlation possible among $n$ variables that still allows them to be realizable as a joint distribution. At the boundary, all variables are perfectly negatively correlated in a balanced way -- they must sum to a constant, leaving zero uncertainty about the mean. This is the theoretical limit of 'perfect diversification' in a stylized setting.",
+  "source_id": 397
 }

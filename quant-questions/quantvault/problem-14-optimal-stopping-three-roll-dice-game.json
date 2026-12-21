@@ -10,6 +10,25 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-14-optimal-stopping-three-roll-dice-game.html"
+  "askedIn": [
+    "citadel",
+    "optiver",
+    "sig",
+    "de-shaw",
+    "virtu",
+    "headlands",
+    "point72",
+    "drw"
+  ],
+  "url": "https://quantvault.org/problem-14-optimal-stopping-three-roll-dice-game.html",
+  "tags": [
+    "conditional-probability",
+    "dynamic-programming",
+    "expected-value"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "The core principle here is that options have value. At every stage before the last, you hold the option to reject a bad outcome and try again -- and that option is worth something. Because you can always fall back on the continuation value, your effective floor rises: on roll 2 you are guaranteed at least \\$3.50 in expectation, and on roll 1 you are guaranteed at least $4.25. That rising floor means your optimal threshold also rises as you move earlier: you become pickier on roll 1 (need 5 or 6) than on roll 2 (need 4 or better), precisely because you have more runway to find a good outcome.\n\nThis pattern -- backward induction with a threshold that tightens toward the final stage -- is everywhere in quant finance. Secretary problems, optimal trade execution (when to submit a large order vs. wait for a better price), and American option early exercise all share this structure. The key insight is always the same: compute the value of continuing, and stop only when the immediate payoff beats it. If you can internalize that framing, you can set up any finite-horizon stopping problem in seconds.",
+  "source_id": 70
 }

@@ -10,6 +10,22 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-270-half-kelly-betting-with-equal-wins-and-losses.html"
+  "askedIn": [
+    "old-mission",
+    "optiver",
+    "imc"
+  ],
+  "url": "https://quantvault.org/problem-270-half-kelly-betting-with-equal-wins-and-losses.html",
+  "tags": [
+    "binomial-distribution",
+    "discrete-probability",
+    "expected-value",
+    "independence",
+    "symmetry"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "This is the classic illustration of why the geometric mean matters more than the arithmetic mean in multiplicative settings. The arithmetic mean of the per-bet multipliers is $(3/2 + 1/2)/2 = 1.0$ -- suggesting you should break even. But in a multiplicative process, it's the geometric mean $\\sqrt{(3/2)(1/2)} = \\sqrt{3/4} \\approx 0.866$ that determines your growth rate per bet. Since $0.866 < 1$, you lose money on average despite having a \"fair\" bet in additive terms.\n\nThis is directly relevant to portfolio management and the Kelly criterion. Betting half your bankroll on a fair coin is actually overbetting -- the Kelly-optimal fraction for a fair coin is zero (don't bet at all, since the edge is zero). More generally, even with a positive edge, betting too large a fraction destroys wealth because the geometric drag from losses outweighs the arithmetic gain from wins. The lesson: in any repeated multiplicative game, volatility is a drag on growth, and the drag increases with bet size. This is sometimes called \"volatility drag\" or the \"variance tax.\"",
+  "source_id": 3864
 }

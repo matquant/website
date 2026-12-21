@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-519-the-other-ball-in-the-box.html"
+  "askedIn": [
+    "hrt"
+  ],
+  "url": "https://quantvault.org/problem-519-the-other-ball-in-the-box.html",
+  "tags": [
+    "bayes-theorem",
+    "conditional-probability",
+    "discrete-probability"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "The mistake almost everyone makes is to say \"there are two boxes with blue balls, I'm in one of them, so it's 50/50.\" The flaw is ignoring the selection mechanism. The BB box produces blue balls twice as often as the BR box, so observing a blue ball makes BB twice as probable as BR. This is Bayes' theorem in its most basic form: the data you observe shifts your beliefs in proportion to how likely each hypothesis was to produce that data.\n\nThis type of reasoning shows up constantly in quant work -- in adverse selection models (a counterparty who wants to trade with you is more likely to have seen bad news than good), in signal processing (a sensor that fires more often under hypothesis A gives you more evidence for A), and in Bayesian updating generally. The ball-counting shortcut -- 3 blue balls total, 2 are in BB, so the chance is 2/3 -- is a clean sanity check that works whenever the prior is uniform and the balls are exchangeable. Whenever you catch yourself ignoring selection probabilities, stop and weight by likelihood.",
+  "source_id": 728
 }

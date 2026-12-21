@@ -10,6 +10,22 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-2233-cross-asset-market-making-with-correlated-fundamentals.html"
+  "askedIn": [
+    "two-sigma"
+  ],
+  "url": "https://quantvault.org/problem-2233-cross-asset-market-making-with-correlated-fundamentals.html",
+  "tags": [
+    "conditional-probability",
+    "convex-optimization",
+    "correlation",
+    "market-microstructure",
+    "matrix-operations",
+    "portfolio-theory",
+    "adverse-selection"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "This problem captures a real practical challenge in electronic market making: when you run books on correlated products simultaneously, you cannot manage each book in isolation. A large long in one asset effectively exposes you to moves in correlated assets even if your inventory there is zero. The optimal response is to cross-skew: shade the quotes on asset 1 in response to inventory in asset 2, with the cross-sensitivity determined by the hedge ratio $\\rho\\sigma_1/\\sigma_2$.\n\nThe deeper point is that market making with multiple correlated assets is fundamentally a portfolio problem. The inventory skew that minimizes risk is the gradient of the portfolio variance with respect to each position -- and that gradient has off-diagonal terms whenever assets are correlated. Missing these cross-terms means you are leaving systematic risk on the table. In practice, major electronic market makers (fixed income desks quoting correlated bonds, options desks managing correlated underlyings) all implement some version of this cross-skew logic.",
+  "source_id": 4576
 }

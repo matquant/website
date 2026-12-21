@@ -10,6 +10,19 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-522-three-way-duel-with-rational-players.html"
+  "askedIn": [
+    "headlands",
+    "jane-street"
+  ],
+  "url": "https://quantvault.org/problem-522-three-way-duel-with-rational-players.html",
+  "tags": [
+    "conditional-probability",
+    "expected-value",
+    "game-theory"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "This is the classic \"truel\" problem, and the most surprising result is that the weakest player has the best strategy -- and a surprisingly high win probability (nearly 40%). Alice exploits the fact that the two stronger players are bigger threats to each other than she is to either of them. By doing nothing, she guarantees that one of them is eliminated in the first round, and then she gets to shoot first in the ensuing two-player duel.\n\nThe broader lesson is about strategic patience. In game theory, having the option to \"pass\" or do nothing is genuinely valuable when other players will act in ways that benefit you. This shows up in trading contexts too: sometimes the optimal strategy is to wait and let other market participants trade against each other, then pick off the survivor. The weakest player's edge comes not from firepower but from being non-threatening enough that no one targets them first.",
+  "source_id": 2471
 }

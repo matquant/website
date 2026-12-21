@@ -10,6 +10,17 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1203-restricted-rock-paper-scissors-nash-equilibrium.html"
+  "askedIn": [
+    "jane-street"
+  ],
+  "url": "https://quantvault.org/problem-1203-restricted-rock-paper-scissors-nash-equilibrium.html",
+  "tags": [
+    "expected-value",
+    "game-theory"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The restriction on your friend creates a strict advantage for you: paper can only lose to paper, which your friend cannot play. So paper is now a 'dominant' strategy in the qualitative sense -- your friend has to play scissors to punish it, but scissors loses to rock, which creates a tension. The Nash equilibrium resolves this by having you play paper less than 50% of the time (1/3), keeping your friend from going all-in on scissors.\n\nThe expected payout of $+1/3$ means you have a real edge per round, not just a slight one. In game-theoretic terms, this comes from the asymmetry in the action spaces -- restricting one player's actions in a zero-sum game always weakly helps the opponent. This principle appears in market microstructure too: if a market maker knows one side of the market cannot hedge efficiently, they can shade their quotes to extract a structural edge, exactly as you extract 1/3 per round here.",
+  "source_id": 2266
 }

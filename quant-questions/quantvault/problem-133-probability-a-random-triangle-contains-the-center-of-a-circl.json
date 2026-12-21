@@ -10,6 +10,21 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-133-probability-a-random-triangle-contains-the-center-of-a-circl.html"
+  "askedIn": [
+    "two-sigma"
+  ],
+  "url": "https://quantvault.org/problem-133-probability-a-random-triangle-contains-the-center-of-a-circl.html",
+  "tags": [
+    "combinatorics",
+    "discrete-probability",
+    "geometric-probability",
+    "inclusion-exclusion",
+    "symmetry",
+    "uniform-distribution"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "The core trick is flipping the question: instead of asking when the triangle \"traps\" the center, ask when it fails to -- which happens exactly when all three points huddle into a semicircle. This complementary viewpoint turns a tricky geometric containment problem into a clean calculation about uniform order statistics on a circle. The anchoring argument (fix one point and ask where the others land) is a workhorse technique in geometric probability that shows up constantly in stochastic geometry, coverage problems, and even in quant settings like analyzing whether a set of hedging instruments \"spans\" a risk space.\n\nThe ellipse extension is a lesson in spotting which hypothesis is load-bearing. The tempting move is \"an ellipse is an affine image of a circle, so we are done\" -- but affine maps, while they do preserve containment, stretch arc length, so uniform-on-the-circle does not map to uniform-on-the-ellipse. What the proof really needs is central symmetry: every boundary point's antipode splits the perimeter in half. Any centrally symmetric curve gives $1/4$; drop that symmetry and the answer moves. Knowing which assumption is doing the work is what lets you reuse a result instead of re-deriving it.",
+  "source_id": 4618
 }

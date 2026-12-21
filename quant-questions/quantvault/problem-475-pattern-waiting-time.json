@@ -10,6 +10,19 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-475-pattern-waiting-time.html"
+  "askedIn": [
+    "two-sigma",
+    "virtu"
+  ],
+  "url": "https://quantvault.org/problem-475-pattern-waiting-time.html",
+  "tags": [
+    "expected-value",
+    "first-passage-time",
+    "markov-chains"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The expected waiting time for a pattern is not just about its length -- it depends on the pattern's internal structure. A pattern that overlaps with itself (like HTH, which starts and ends with H) takes longer to appear than one that does not (like HTT). The reason is restart efficiency: when you are partway through HTT and fail, you have to start completely fresh. But when you are partway through HTH and see the final H, that H could also be the start of a new attempt at HTH -- so partial progress \"recycles\" and you might think this helps, but it actually creates false starts that waste time. The Conway leading number formula $\\sum c_k \\cdot 2^k$ encodes exactly this: each self-overlap of length $k$ adds $2^k$ to the expected wait.\n\nThis self-overlap structure is identical to what the KMP string-matching algorithm computes with its failure function, so there is a deep connection between pattern-matching automata and expected stopping times. In quant work, this type of analysis shows up whenever you model sequences of events and want to know how long until a specific signal pattern triggers -- for example, waiting for a particular sequence of up/down moves in a price process, or detecting a regime-change pattern in tick data.",
+  "source_id": 3227
 }

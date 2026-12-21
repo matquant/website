@@ -10,6 +10,16 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1085-approximating-zeros-of-a-continuous-function.html"
+  "askedIn": [
+    "jpmorgan"
+  ],
+  "url": "https://quantvault.org/problem-1085-approximating-zeros-of-a-continuous-function.html",
+  "tags": [
+    "numerical-methods"
+  ],
+  "roles": [
+    "SWE"
+  ],
+  "intuition": "Root-finding is one of the most fundamental numerical tasks in quant finance -- it shows up every time you invert a pricing function (e.g., solving for implied volatility from an option price). The core tension is between reliability and speed. Bisection is the tortoise: it always wins the race, but slowly, because it only uses the sign of $f$ and ignores everything else. Newton's method is the hare: it uses local curvature information to leap toward the answer, converging blazingly fast when things go well, but it can overshoot or cycle when the function misbehaves.\n\nThe practical lesson is that you rarely want a pure method. Production-grade solvers like Brent's method are hybrids -- they try the fast interpolation step when it looks safe, and fall back to a bisection step when it does not. This \"trust but verify\" pattern appears throughout numerical computing and, more broadly, in any system where you balance aggressive optimization against safety constraints. In an interview, demonstrating this practical judgment -- not just reciting formulas -- is what separates a strong candidate.",
+  "source_id": 2725
 }

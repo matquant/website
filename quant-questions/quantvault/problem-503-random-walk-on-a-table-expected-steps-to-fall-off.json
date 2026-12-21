@@ -10,6 +10,19 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-503-random-walk-on-a-table-expected-steps-to-fall-off.html"
+  "askedIn": [
+    "imc"
+  ],
+  "url": "https://quantvault.org/problem-503-random-walk-on-a-table-expected-steps-to-fall-off.html",
+  "tags": [
+    "expected-value",
+    "first-passage-time",
+    "markov-chains",
+    "random-walk"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The symmetric case $E_x = x(L-x)$ is one of the most elegant results in random walk theory. It says the expected game duration is maximized at the center of the table and equals zero at the boundaries -- both intuitively obvious. The quadratic scaling $E \\sim L^2$ reflects the diffusive nature of random walks: it takes $O(L^2)$ steps to diffuse a distance $L$. This is the discrete analog of the continuous result that the expected exit time of Brownian motion from an interval $[0, L]$ starting at $x$ is $x(L-x)$.\n\nThe biased case introduces exponential terms $(p/q)^i$, and the expected duration is no longer symmetric in $x$. When the walk is biased toward one edge, the robot falls off that edge quickly from nearby positions, reducing the expected time. In the extreme limit $p/q \\to 0$ or $p/q \\to \\infty$, the duration becomes approximately the distance to the edge the drift points at ($L - x$ for a rightward drift, $x$ for a leftward one), which need not be the nearer edge. This same framework -- gambler's ruin with absorbing barriers -- appears in option pricing (binomial trees), population genetics (fixation times), and queueing theory (busy periods).",
+  "source_id": 2611
 }

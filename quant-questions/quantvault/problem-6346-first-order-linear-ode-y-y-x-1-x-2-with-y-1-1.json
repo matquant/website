@@ -1,0 +1,25 @@
+{
+  "slug": "problem-6346-first-order-linear-ode-y-y-x-1-x-2-with-y-1-1",
+  "name": "First-Order Linear ODE: y' + y/x = 1/x^2 with y(1) = 1",
+  "topic": "Optimization",
+  "subtopics": [],
+  "difficulty": "Easy",
+  "question": "Solve the initial value problem\n$$\\frac{dy}{dx} + \\frac{y}{x} = \\frac{1}{x^{2}}, \\qquad x > 0, \\qquad y(1) = 1.$$\nGive $y(x)$ explicitly and check your answer by substituting it back into the equation.",
+  "solution": "**How to Think About It:** A first-order linear ODE $y' + P(x)y = Q(x)$ is solved by multiplying through by the integrating factor $I(x) = \\exp\\left(\\int P\\,dx\\right)$, which turns the left side into $(I y)'$. Here $P = 1/x$ gives the especially clean factor $I = x$.\n\n**Quick Estimate:** At $x = 1$: $y' = 1/x^2 - y/x = 1 - 1 = 0$, so the solution starts flat at $1$. For large $x$ both forcing $1/x^2$ and the solution should decay, roughly like $(\\ln x)/x$, since $(xy)' = 1/x$ makes $xy$ grow logarithmically.\n\n**Formal Solution:**\n\n*Step 1 -- Integrating factor.* With $P(x) = 1/x$,\n$$I(x) = \\exp\\left(\\int \\frac{dx}{x}\\right) = e^{\\ln x} = x \\qquad (x > 0).$$\n\n*Step 2 -- Multiply and recognize a derivative.*\n$$x y' + y = \\frac{1}{x} \\quad \\Longleftrightarrow \\quad \\frac{d}{dx}\\left(x y\\right) = \\frac{1}{x}.$$\n\n*Step 3 -- Integrate.*\n$$xy = \\ln x + C \\quad \\Longrightarrow \\quad y = \\frac{\\ln x + C}{x}.$$\n\n*Step 4 -- Initial condition.* $y(1) = (\\ln 1 + C)/1 = C = 1$.\n\n*Step 5 -- Verify.* $y = \\dfrac{\\ln x + 1}{x}$ gives $y' = \\dfrac{1 - (\\ln x + 1)}{x^{2}} = -\\dfrac{\\ln x}{x^{2}}$, and $y' + \\dfrac{y}{x} = -\\dfrac{\\ln x}{x^2} + \\dfrac{\\ln x + 1}{x^2} = \\dfrac{1}{x^2}$. $\\checkmark$\n\n**Answer:** $y(x) = \\dfrac{\\ln x + 1}{x}$.",
+  "hints": [
+    "This is a first-order linear equation $y' + P(x)y = Q(x)$ with $P = 1/x$ and $Q = 1/x^2$. It is not separable, so use an integrating factor.",
+    "The integrating factor is $I(x) = e^{\\int P\\,dx} = e^{\\ln x} = x$. Multiply the whole equation by $x$ and look at the left-hand side.",
+    "$xy' + y = (xy)'$, so $(xy)' = 1/x$. Integrate, then use $y(1) = 1$."
+  ],
+  "question_format": "Calculation",
+  "intuition": "Multiplying a linear first-order equation by $e^{\\int P}$ makes the left-hand side an exact derivative, collapsing the equation to a single integration. The same integrating-factor trick solves the Ornstein-Uhlenbeck SDE (multiply by $e^{\\theta t}$), Vasicek bond pricing, and any mean-reverting signal model; the $1/x$ coefficient here is the deterministic cousin of a rate that decays with horizon.",
+  "askedIn": null,
+  "roles": [
+    "QR",
+    "QT"
+  ],
+  "author": null,
+  "upvotes": null,
+  "source_id": 6346,
+  "url": "https://quantvault.org/problems.html?id=6346"
+}

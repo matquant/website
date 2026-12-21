@@ -10,6 +10,21 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-238-biased-random-walk-reaching-position-1.html"
+  "askedIn": [
+    "virtu",
+    "five-rings"
+  ],
+  "url": "https://quantvault.org/problem-238-biased-random-walk-reaching-position-1.html",
+  "tags": [
+    "conditional-probability",
+    "discrete-probability",
+    "first-passage-time",
+    "markov-chains",
+    "random-walk"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "This problem illustrates a fundamental dichotomy in random walks: transience versus recurrence. A symmetric random walk on the integers ($p = 1/2$) is recurrent -- it returns to every state with probability $1$. When $p > 1/2$, the walk drifts to the right, so it still reaches any position to the right with certainty, but it becomes transient to the left (the probability of reaching $-1$ from $0$ is $(1-p)/p < 1$). The formula $\\min(1, p/(1-p))$ neatly captures this: the walk reaches a target in its drift direction with certainty, but reaching a target against the drift becomes exponentially harder as the distance grows.\n\nThe technique of conditioning on the first step and using translation invariance to get a polynomial equation for the hitting probability is one of the most useful tricks in stochastic processes. It appears everywhere -- Gambler's Ruin, branching processes (extinction probability), queueing theory. Whenever you have a Markov chain with spatial homogeneity and need a hitting probability, this is the first tool to reach for.",
+  "source_id": 1907
 }

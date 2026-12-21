@@ -10,6 +10,20 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1502-theta-gamma-relationship-and-delta-hedged-p-l.html"
+  "askedIn": [
+    "optiver",
+    "sig",
+    "jane-street"
+  ],
+  "url": "https://quantvault.org/problem-1502-theta-gamma-relationship-and-delta-hedged-p-l.html",
+  "tags": [
+    "black-scholes",
+    "greeks",
+    "volatility"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The theta-gamma relationship is arguably the single most important identity in options trading. It says that owning an option (being long gamma) is like renting convexity: theta is the daily rent, and gamma gains are the payoff you collect when the underlying moves. The daily P&L is literally a bet on whether today's realized variance exceeds the implied variance that was priced into the option. Summed over many days, a delta-hedged option position is a pure volatility trade.\n\nThis is why traders say \"you can't have gamma for free.\" If implied vol is 20% and you buy the option, you need the stock to actually move at a 20%+ annualized pace to break even. Every quiet day costs you theta. Every volatile day pays you gamma. The formula makes this accounting precise and shows exactly how the scorecard works -- dollar gamma times the variance gap. Understanding this cold is table stakes for any options desk interview.",
+  "source_id": 58
 }

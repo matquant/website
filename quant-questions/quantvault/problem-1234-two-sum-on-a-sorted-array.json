@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1234-two-sum-on-a-sorted-array.html"
+  "askedIn": [
+    "citadel"
+  ],
+  "url": "https://quantvault.org/problem-1234-two-sum-on-a-sorted-array.html",
+  "tags": [
+    "complexity-analysis",
+    "sorting-searching",
+    "two-pointers-sliding"
+  ],
+  "roles": [
+    "SWE"
+  ],
+  "intuition": "The two-pointer technique on a sorted array is one of the most fundamental algorithmic patterns. The reason it works is monotonicity: moving the left pointer right can only increase the sum, and moving the right pointer left can only decrease it. This means each comparison eliminates either the current left element or the current right element from further consideration, guaranteeing linear progress.\n\nThis pattern generalizes far beyond two-sum. Three-sum reduces to fixing one element and running two-pointer on the rest. Container-with-most-water, trapping-rain-water, and many interval problems use the same inward-converging pointer idea. In quant interviews, the sorting + two-pointer combo comes up in problems about finding pairs of assets with a target correlation, matching trades, or efficiently computing pairwise statistics on ordered data.",
+  "source_id": 465
 }

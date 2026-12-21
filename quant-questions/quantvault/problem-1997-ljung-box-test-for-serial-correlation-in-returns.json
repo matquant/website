@@ -10,6 +10,22 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1997-ljung-box-test-for-serial-correlation-in-returns.html"
+  "askedIn": [
+    "citadel",
+    "two-sigma",
+    "jane-street",
+    "barclays",
+    "renaissance"
+  ],
+  "url": "https://quantvault.org/problem-1997-ljung-box-test-for-serial-correlation-in-returns.html",
+  "tags": [
+    "hypothesis-testing",
+    "time-series",
+    "variance"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The Ljung-Box test answers a simple question: do past returns help predict future returns? It pools evidence across multiple lags because predictability might lurk at any horizon. The tricky part in finance is that returns exhibit volatility clustering -- big moves follow big moves -- which makes the raw autocorrelations noisier than the standard theory assumes. If you use textbook critical values, you'll see \"serial correlation\" that is really just excess kurtosis messing with your variance estimates.\n\nThis is a recurring theme in financial econometrics: most classical tests assume i.i.d. or at least homoskedastic errors, and most financial data violates that. The fix is always the same conceptually -- estimate the variance of your test statistic under the actual data-generating process, not the convenient textbook one. HAC adjustments, wild bootstraps, and robust standard errors are all manifestations of this principle.",
+  "source_id": 2903
 }

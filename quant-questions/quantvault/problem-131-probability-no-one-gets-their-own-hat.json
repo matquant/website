@@ -10,6 +10,20 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-131-probability-no-one-gets-their-own-hat.html"
+  "askedIn": [
+    "goldman-sachs",
+    "citadel",
+    "citi"
+  ],
+  "url": "https://quantvault.org/problem-131-probability-no-one-gets-their-own-hat.html",
+  "tags": [
+    "combinatorics",
+    "conditional-probability",
+    "inclusion-exclusion"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "This is the derangement problem, one of the oldest and most elegant results in combinatorics. The remarkable fact is that the probability of a complete mismatch barely depends on $n$ at all -- it converges to $1/e$ so fast that by $n = 5$ you are already within $0.0013$ of the limit (about $0.3\\%$). The reason is that inclusion-exclusion produces the partial sums of the exponential series, and the exponential series converges extremely rapidly thanks to the $k!$ in the denominator.\n\nIn quant interviews, derangements show up as a vehicle for testing whether you can wield inclusion-exclusion cleanly and whether you recognize the connection to the exponential function. The broader lesson is that when you have $n$ overlapping \"bad\" events that are exchangeable, inclusion-exclusion often telescopes into something beautiful. Practically, the $1/e$ rule of thumb is useful in any matching or assignment context -- roughly 37% of the time, a random assignment has zero correct matches.",
+  "source_id": 2044
 }

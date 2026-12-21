@@ -10,6 +10,22 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-2017-missing-data-imputation-and-regression-pipeline.html"
+  "askedIn": [
+    "two-sigma",
+    "squarepoint"
+  ],
+  "url": "https://quantvault.org/problem-2017-missing-data-imputation-and-regression-pipeline.html",
+  "tags": [
+    "cross-validation",
+    "feature-engineering",
+    "regression",
+    "variance",
+    "model-selection",
+    "pandas"
+  ],
+  "roles": [
+    "SWE"
+  ],
+  "intuition": "Linear interpolation for missing data implicitly assumes the underlying signal is smooth and the missingness is not informative -- i.e., the data is missing because of a sensor gap or a calendar gap, not because the value was extreme. In financial data this is often defensible for price series (a missing close price on a holiday can be linearly interpolated from adjacent days) but dangerous for event-driven data (a missing earnings report is not missing at random). Always ask why values are missing before choosing an imputation method.\n\nThe MSE-as-MLE argument is one of the most useful things to internalize in statistics: it tells you that OLS is not just a computational convenience but the statistically principled estimator when noise is Gaussian. The moment noise becomes heavy-tailed (as it often is in financial returns), MSE underweights outliers in the objective but overweights them in practice because a single large residual dominates. That is why practitioners use Huber loss or LAD regression for robustness. Forward selection is the simplest feature selection algorithm but suffers from a well-known flaw: it cannot remove a feature once added, so it can get stuck with an early bad choice. Regularization methods like Lasso are generally preferred in high-dimensional settings because they perform continuous feature shrinkage rather than discrete inclusion.",
+  "source_id": 447
 }

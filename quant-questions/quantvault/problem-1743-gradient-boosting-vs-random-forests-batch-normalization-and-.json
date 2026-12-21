@@ -10,6 +10,17 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1743-gradient-boosting-vs-random-forests-batch-normalization-and-.html"
+  "askedIn": [
+    "citadel"
+  ],
+  "url": "https://quantvault.org/problem-1743-gradient-boosting-vs-random-forests-batch-normalization-and-.html",
+  "tags": [
+    "classification",
+    "variance"
+  ],
+  "roles": [
+    "SWE"
+  ],
+  "intuition": "The bias-variance decomposition is the lens that unifies part (a). Random Forests and Gradient Boosting are almost mirror images: forests average out variance (individual trees are erratic but the average is stable), while boosting accumulates corrections to reduce bias (individual trees are weak but together they home in on the signal). In practice, gradient boosting tends to win on structured tabular data when tuned well, while random forests win on robustness and speed. Knowing when to reach for each is a real skill.\n\nMomentum (part c) and batch normalization (part b) are both addressing the same underlying problem in deep learning: the loss surface is ill-conditioned, meaning gradients point in very different directions and scales depending on where you are. Momentum smooths the update signal over time. Batch normalization smooths the input distributions across layers. Together they explain why modern deep networks train as fast as they do -- the raw gradient signal alone would converge much more slowly without these stabilizers.",
+  "source_id": 534
 }

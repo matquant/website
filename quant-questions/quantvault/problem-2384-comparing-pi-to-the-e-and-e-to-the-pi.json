@@ -1,0 +1,28 @@
+{
+  "slug": "problem-2384-comparing-pi-to-the-e-and-e-to-the-pi",
+  "name": "Comparing Pi to the e and e to the Pi",
+  "topic": "Brain Teaser",
+  "subtopics": [
+    "numerical methods"
+  ],
+  "difficulty": "Easy",
+  "question": "Which is larger: $\\pi^e$ or $e^{\\pi}$?\n\nProve your answer.",
+  "solution": "**How to Think About It:** You have two expressions with mixed bases and exponents. Direct computation is messy -- $\\pi^e \\approx 22.46$ and $e^{\\pi} \\approx 23.14$ are close enough that you cannot eyeball it. The right move is to reduce the comparison to something cleaner. Since the logarithm is strictly increasing, comparing $\\pi^e$ vs. $e^{\\pi}$ is equivalent to comparing $\\ln(\\pi^e) = e \\ln \\pi$ vs. $\\ln(e^{\\pi}) = \\pi$. Dividing both sides by $e\\pi$, this becomes: is $\\frac{\\ln \\pi}{\\pi}$ greater or less than $\\frac{\\ln e}{e} = \\frac{1}{e}$?\n\n**Quick Estimate:** $\\ln \\pi \\approx 1.145$, so $\\ln(\\pi)/\\pi \\approx 1.145/3.14 \\approx 0.365$. And $1/e \\approx 0.368$. Very close, but $1/e$ is slightly larger, suggesting $e^{\\pi} > \\pi^e$.\n\n**Approach:** Study the function $f(x) = \\ln(x)/x$ and find its maximum.\n\n**Formal Solution:**\n\nDefine $f(x) = \\dfrac{\\ln x}{x}$ for $x > 0$. Take the derivative:\n\n$$f'(x) = \\frac{1 - \\ln x}{x^2}$$\n\nSetting $f'(x) = 0$ gives $\\ln x = 1$, i.e., $x = e$. Since $f'(x) > 0$ for $x < e$ and $f'(x) < 0$ for $x > e$, the function $f$ has a global maximum at $x = e$.\n\nSince $\\pi > e$, we have $\\pi \\neq e$ and:\n\n$$f(\\pi) = \\frac{\\ln \\pi}{\\pi} < \\frac{\\ln e}{e} = \\frac{1}{e} = f(e)$$\n\nMultiplying both sides by $e\\pi > 0$:\n\n$$e \\ln \\pi < \\pi$$\n\nExponentiating (since $\\exp$ is strictly increasing):\n\n$$\\pi^e < e^{\\pi}$$\n\n**Answer:** $e^{\\pi}$ is larger than $\\pi^e$.\n\n**Remark:** This argument actually proves the stronger result that $x^e < e^x$ for all $x > 0$ with $x \\neq e$. The function $f(x) = \\ln(x)/x$ is uniquely maximized at $x = e$, so $e$ is the \"best base\" in the sense that $e^{1/e} \\geq x^{1/x}$ for all $x > 0$.",
+  "hints": [
+    "Comparing the two expressions directly is hard. Take logarithms to turn the comparison into something algebraic.",
+    "After taking logs, you are comparing $\\frac{\\ln \\pi}{\\pi}$ vs. $\\frac{1}{e}$. Both are values of $f(x) = \\frac{\\ln x}{x}$ -- study this function.",
+    "Find where $f(x) = \\frac{\\ln x}{x}$ is maximized. Its derivative $f'(x) = \\frac{1 - \\ln x}{x^2}$ is zero at $x = e$, and this is a global maximum."
+  ],
+  "question_format": "Calculation",
+  "intuition": "The deep reason $e^{\\pi} > \\pi^e$ is that the function $x^{1/x}$ (equivalently $\\ln(x)/x$) is uniquely maximized at $x = e$. This means $e$ is special: among all positive reals, $e$ raised to the power $1/e$ is the largest. So for any $x \\neq e$, the \"cross-exponentiation\" $e^x$ always beats $x^e$.\n\nThis is a classic interview warm-up that tests whether you can convert a messy comparison into clean calculus. The technique -- take logs, study the resulting function, find its extremum -- is a universal trick for comparing expressions involving exponents. It shows up in information theory (why natural log is natural), in optimization (why $e$ appears in growth problems), and in quick mental math for sanity-checking numerical results.",
+  "askedIn": [
+    "five-rings"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "author": null,
+  "upvotes": null,
+  "source_id": 2384,
+  "url": "https://quantvault.org/problems.html?id=2384"
+}

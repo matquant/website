@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-2007-maximizing-a-quadratic-form.html"
+  "askedIn": [
+    "citadel"
+  ],
+  "url": "https://quantvault.org/problem-2007-maximizing-a-quadratic-form.html",
+  "tags": [
+    "convex-optimization",
+    "eigenvalues",
+    "matrix-operations"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The Rayleigh quotient is one of those results that appears constantly in quant work -- it shows up in PCA (the first principal component is the eigenvector of the covariance matrix with the largest eigenvalue), in portfolio optimization (the max-Sharpe direction under certain setups), and in numerical linear algebra. The punchline is simple: on the unit sphere, a quadratic form is just a weighted average of the eigenvalues, with weights given by how much of $x$ points along each eigendirection. The maximum is achieved by pointing entirely along the direction of the largest eigenvalue.\n\nThe non-symmetric reduction is worth remembering as a trick: any matrix $A$ can be split into symmetric and skew-symmetric parts, and quadratic forms are completely blind to the skew-symmetric part. This means when you see $x^\\top A x$, you can always symmetrize $A$ first without changing the problem -- a useful simplification in optimization and stability analysis.",
+  "source_id": 479
 }

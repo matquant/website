@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-325-aces-before-kings-probability-via-exchangeability.html"
+  "askedIn": [
+    "citi"
+  ],
+  "url": "https://quantvault.org/problem-325-aces-before-kings-probability-via-exchangeability.html",
+  "tags": [
+    "conditional-probability",
+    "discrete-probability",
+    "symmetry"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "The power of exchangeability arguments is that they let you ignore irrelevant randomness. The 44 non-special cards are just noise that gets interspersed randomly -- they do not affect the relative order of aces and kings. Once you condition on the positions of the 8 specials and note that all internal orderings of those 8 are equally likely, the problem collapses to a trivial symmetry argument: which of the 8 equally likely positions is last?\n\nThis style of reasoning appears constantly in probability puzzles and in market microstructure. For example, the probability that the bid-ask spread closes on the ask side (buyer arrives last among $n$ buyers and $m$ sellers) has the same structure: condition on the set of arrivals, use exchangeability, ask which side has the last arrival. Getting comfortable with \"strip away the irrelevant randomness and use symmetry on what remains\" is a core interview skill. The common mistake is to attempt a full enumeration over all $\\binom{52}{4}$ positions of the aces, which is correct but tedious -- the symmetry argument gives you $1/2$ in two sentences.",
+  "source_id": 3675
 }

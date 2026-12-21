@@ -11,5 +11,14 @@
   "author": null,
   "upvotes": null,
   "askedIn": null,
-  "url": "https://quantvault.org/problem-701-correlation-under-linear-transformations.html"
+  "url": "https://quantvault.org/problem-701-correlation-under-linear-transformations.html",
+  "tags": [
+    "correlation",
+    "variance"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "Correlation is a dimensionless measure of linear co-movement -- it has been engineered to be unit-free by construction. This is precisely why it is so useful: you can correlate daily returns in dollars with daily returns in yen and the answer does not depend on the exchange rate. The covariance alone would change if you switched units; correlation stays the same.\n\nThe subtlety worth memorizing: this invariance holds for positive scaling constants. If the scaling constant is negative (e.g., $-8X$ instead of $8X$), the sign of the correlation flips. And the invariance is only to linear (affine) transformations -- if you replace $X$ with $X^2$, you will generally change the correlation. These edge cases come up on quant interviews more often than the basic version, so know them cold.",
+  "source_id": 1836
 }

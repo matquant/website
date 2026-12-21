@@ -10,6 +10,21 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1867-ols-coefficient-confidence-intervals.html"
+  "askedIn": [
+    "citadel"
+  ],
+  "url": "https://quantvault.org/problem-1867-ols-coefficient-confidence-intervals.html",
+  "tags": [
+    "hypothesis-testing",
+    "matrix-operations",
+    "maximum-likelihood",
+    "normal-distribution",
+    "regression",
+    "variance"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The confidence interval for a regression coefficient is really just a noise-to-signal ratio in disguise. The 'signal' is how spread out your $x$-values are (captured by $S_{xx}$) -- more spread means the slope is easier to pin down. The 'noise' is the residual variance $\\sigma^2$. The ratio $\\sigma^2/S_{xx}$ is the variance of your slope estimate, and the confidence interval is just the estimate plus or minus a few standard errors.\n\nIn practice, the formula itself matters less than understanding when it breaks. In finance, the two biggest killers are serial correlation (which makes the effective sample size much smaller than $n$) and heteroscedasticity (which means some observations are much noisier than others). Both problems don't bias the point estimate but destroy the confidence interval's coverage. A 95% CI that actually covers 60% of the time is worse than useless -- it gives false confidence. That's why robust standard errors (Newey-West, White) are standard practice on any trading desk.",
+  "source_id": 561
 }

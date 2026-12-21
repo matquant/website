@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-146-total-score-of-a-random-partitioning-game.html"
+  "askedIn": [
+    "citadel"
+  ],
+  "url": "https://quantvault.org/problem-146-total-score-of-a-random-partitioning-game.html",
+  "tags": [
+    "combinatorics",
+    "indicator-variables",
+    "symmetry"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The trick is recognizing that a product $k_1 \\times k_2$ is just the number of cross-pairs between the two sides of a partition. Once you see that, the whole problem collapses: you are summing up pair separations across all steps, and every pair gets separated exactly once. The total is just the number of pairs, $\\binom{n}{2}$, no matter what random choices you make. This is a beautiful example of an invariant -- a quantity that looks like it depends on the process but actually does not.\n\nThis indicator variable technique is one of the most powerful tools in combinatorics and probability interviews. Whenever you see a score or cost that depends on some complicated random process, ask yourself: can I decompose it into contributions from individual elements or pairs? If each contribution is deterministic (or has a simple expectation), the whole sum becomes easy to analyze. The same idea shows up in sorting (counting inversions), random graphs (counting edges), and even in finance when you decompose portfolio variance into pairwise covariance contributions.",
+  "source_id": 633
 }

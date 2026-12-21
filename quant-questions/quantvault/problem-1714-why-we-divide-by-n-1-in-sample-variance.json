@@ -10,6 +10,21 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1714-why-we-divide-by-n-1-in-sample-variance.html"
+  "askedIn": [
+    "citadel",
+    "two-sigma",
+    "renaissance",
+    "walleye-capital"
+  ],
+  "url": "https://quantvault.org/problem-1714-why-we-divide-by-n-1-in-sample-variance.html",
+  "tags": [
+    "expected-value",
+    "independence",
+    "variance"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The deeper lesson here is about the cost of estimation. Whenever you estimate a parameter from data and then use that same estimate to compute residuals, the residuals are systematically too small. The sample mean $\\bar{X}$ is literally the point that minimizes $\\sum(X_i - c)^2$ over all $c$, so deviations from $\\bar{X}$ are guaranteed to be smaller than deviations from the true $\\mu$. Bessel's correction ($n-1$ instead of $n$) is the simplest instance of a general principle: you lose one degree of freedom for every parameter you estimate from the data before computing residuals.\n\nThis principle shows up constantly in practice. In linear regression with $p$ predictors, the unbiased variance estimate divides by $n - p - 1$, not $n$. In time series, fitting an AR(p) model costs $p$ degrees of freedom. The common interview mistake is to just say \"degrees of freedom\" without explaining why -- the proof above shows exactly where the $n-1$ comes from: the subtracted term $n(\\bar{X} - \\mu)^2$ has expectation $\\sigma^2$, which is the precise cost of not knowing $\\mu$.",
+  "source_id": 143
 }

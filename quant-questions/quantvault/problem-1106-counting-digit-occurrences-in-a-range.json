@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1106-counting-digit-occurrences-in-a-range.html"
+  "askedIn": [
+    "jane-street",
+    "belvedere-trading"
+  ],
+  "url": "https://quantvault.org/problem-1106-counting-digit-occurrences-in-a-range.html",
+  "tags": [
+    "combinatorics",
+    "number-theory"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "The core idea is a counting technique that shows up constantly in competitive programming and quant interviews: instead of iterating over the objects you are counting (here, the numbers $1$ to $N$), iterate over the positions where the thing you are counting can appear (here, digit positions). At each position, you can compute the contribution in $O(1)$ using the structure of the number $N$ itself. This \"contribution by position\" trick turns an $O(N)$ or $O(N \\log N)$ brute force into an $O(\\log N)$ closed-form calculation.\n\nThis pattern generalizes well beyond digit counting. Anytime you are asked \"how many times does X appear across all items in a range,\" think about fixing the location/slot where X can appear and counting how many items put X there. In trading contexts, similar decomposition ideas appear when computing aggregate statistics over large order books or when analyzing the distribution of tick-level features across millions of price updates -- you rarely want to scan every entry when the structure lets you compute the answer directly.",
+  "source_id": 3025
 }

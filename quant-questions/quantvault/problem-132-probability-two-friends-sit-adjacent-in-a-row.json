@@ -10,6 +10,17 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-132-probability-two-friends-sit-adjacent-in-a-row.html"
+  "askedIn": [
+    "sig"
+  ],
+  "url": "https://quantvault.org/problem-132-probability-two-friends-sit-adjacent-in-a-row.html",
+  "tags": [
+    "combinatorics",
+    "discrete-probability"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "The cleanest way to think about adjacent-pair probabilities is the \"fix one, count neighbors\" trick. Once you fix one person's seat, the other person is uniformly distributed over the remaining seats, so you just need the fraction that are adjacent. This avoids the factorial counting that trips people up.\n\nThe deeper pattern here is that for any adjacency question in a row of $n$ seats, the probability two specific people are adjacent is $2(n-1)/(n(n-1)) = 2/n$. For $n = 10$, that is $2/10 = 1/5$. For a circular table, every seat has exactly 2 neighbors, so the probability becomes $2/(n-1)$ -- slightly higher because end effects disappear. These formulas are worth memorizing; they come up often in interview warm-ups and serve as quick sanity checks for more complex seating problems.",
+  "source_id": 19
 }

@@ -12,6 +12,17 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-2262-robust-kalman-filtering-handling-outlier-measurements.html"
+  "askedIn": [
+    "squarepoint"
+  ],
+  "url": "https://quantvault.org/problem-2262-robust-kalman-filtering-handling-outlier-measurements.html",
+  "tags": [
+    "numerical-methods",
+    "estimation"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The core vulnerability of the standard Kalman filter is that it treats all innovations as equally informative -- it simply scales their influence by the Kalman gain. That gain is computed assuming Gaussian noise, and Gaussian tails are thin: a $5\\sigma$ observation is essentially impossible under the model. But in real data, $5\\sigma$ events happen all the time due to model misspecification, data errors, or genuine fat tails. When one arrives, the filter chases it, and recovery takes many subsequent steps. All three robust approaches are ways of saying the same thing with different math: beyond some level of surprise, stop believing the measurement.\n\nThe deeper lesson is about the choice of loss function. Quadratic loss gives the optimal estimator under Gaussian assumptions, but it is maximally non-robust -- unbounded sensitivity to outliers. Heavy-tailed models and Huber loss are ways of building in the prior belief that extreme residuals are more likely to be noise than signal. This same trade-off appears everywhere in quantitative finance: in robust regression for factor models, in winsorization of return data, in trimmed-mean estimators. When your data is messy -- and financial data almost always is -- the optimal Gaussian estimator is often the worst practical choice.",
+  "source_id": 217
 }

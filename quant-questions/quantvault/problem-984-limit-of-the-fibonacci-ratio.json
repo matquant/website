@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-984-limit-of-the-fibonacci-ratio.html"
+  "askedIn": [
+    "citadel",
+    "bridgewater",
+    "jump-trading"
+  ],
+  "url": "https://quantvault.org/problem-984-limit-of-the-fibonacci-ratio.html",
+  "tags": [
+    "numerical-methods"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "This problem illustrates a powerful technique: if a sequence is defined by a recurrence, plug a limit into the recurrence and solve for it algebraically. That step only produces a candidate, because it assumes the limit exists. The second step is to show that iterating the recurrence contracts toward the candidate. Here each step divides the distance to $\\varphi$ by at least $\\varphi$, so the proof takes two lines.\n\nThe golden ratio $\\varphi \\approx 1.618$ shows up everywhere in mathematics and nature, but its appearance here has a clean algebraic reason: it is the unique positive solution to $x^2 = x + 1$, which is precisely the Fibonacci recurrence rewritten as a fixed-point equation. In quant work, the same pair of steps (write a self-consistency equation, then check that iterating it converges) appears in Markov chain stationary distributions and in fixed-point calibration routines.",
+  "source_id": 607
 }

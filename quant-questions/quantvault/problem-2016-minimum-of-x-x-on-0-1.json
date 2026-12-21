@@ -10,6 +10,16 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-2016-minimum-of-x-x-on-0-1.html"
+  "askedIn": [
+    "citadel"
+  ],
+  "url": "https://quantvault.org/problem-2016-minimum-of-x-x-on-0-1.html",
+  "tags": [
+    "optimization"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The function $x^x$ is a nice example of how rewriting in exponential form unlocks standard calculus tools. The key insight is that the behavior of $x^x$ near zero is governed by the competition between $x \\to 0$ (pulling the base down) and the exponent $x \\to 0$ (pulling toward 1, since anything to the zeroth power is 1). The exponent wins -- $x \\ln x \\to 0$ -- so the function approaches 1, not 0. This is a common trick in analysis: when you have a $0^0$-type indeterminate form, convert to $e^{\\text{something}}$ and analyze the exponent.\n\nIn quant work, this kind of careful limit analysis shows up whenever you are working with likelihood functions or entropy-type expressions where you need to handle edge cases near zero probability. The habit of checking boundary behavior before diving into algebra is what separates clean solutions from messy ones.",
+  "source_id": 573
 }

@@ -1,0 +1,29 @@
+{
+  "slug": "problem-1790-last-marble-standing",
+  "name": "Last Marble Standing",
+  "topic": "Probability",
+  "subtopics": [
+    "combinatorics",
+    "conditional probability",
+    "discrete probability",
+    "symmetry"
+  ],
+  "difficulty": "Medium",
+  "question": "An urn contains $r$ red marbles, $b$ blue marbles, and $g$ green marbles. You draw marbles one at a time, uniformly at random, without replacement.\n\nWhat is the probability that immediately after the last red marble is drawn, there is still at least one blue marble AND at least one green marble remaining in the urn?\n\nDerive a general formula, then evaluate it for $r = 10$, $b = 20$, $g = 30$.",
+  "solution": "**How to Think About It:** The key move is to stop thinking about the draw sequence and instead think about the position of the last marble of each color in a random permutation. Drawing $r + b + g$ marbles without replacement is exactly the same as choosing a uniformly random ordering of all of them. You need the last red to come before the last blue and before the last green -- equivalently, you want red NOT to be the last color still standing among the relevant pairs. Inclusion-exclusion on the two bad events handles this cleanly.\n\n**Quick Estimate:** For $r = 10$, $b = 20$, $g = 30$: the last red is the last among all $r + b + g = 60$ marbles with probability $10/60 = 1/6$ -- that is the probability both other colors run out first, which is a lower bound on the bad events. The answer should be comfortably above $1/2$ because red is the smallest group. Rough bracket: probably between $0.55$ and $0.65$.\n\n**Approach:** Reformulate as a permutation problem, identify the two bad events, and apply inclusion-exclusion.\n\n**Formal Solution:**\n\nModel the process as a uniformly random permutation of all $r + b + g$ marbles. Define:\n\n- $\\text{last}(C)$ = the position of the last marble of color $C$ in the permutation.\n\nWe want the event: $\\text{last}(R) < \\text{last}(B)$ and $\\text{last}(R) < \\text{last}(G)$ -- i.e., after the last red is drawn, at least one blue and one green still remain.\n\nDefine the two bad events:\n$$A: \\text{last}(G) < \\text{last}(R) \\quad \\text{(all greens drawn before the last red)}$$\n$$B: \\text{last}(B) < \\text{last}(R) \\quad \\text{(all blues drawn before the last red)}$$\n\nBy inclusion-exclusion:\n$$P(\\text{good}) = 1 - P(A \\cup B) = 1 - P(A) - P(B) + P(A \\cap B)$$\n\n**Computing $P(A)$:** Among the $r + g$ marbles that are red or green, the last one is equally likely to be any of them by symmetry. So:\n$$P(A) = P(\\text{last of } \\{R, G\\} \\text{ is red}) = \\frac{r}{r + g}$$\n\n**Computing $P(B)$:** By the same symmetry argument on red and blue marbles:\n$$P(B) = \\frac{r}{r + b}$$\n\n**Computing $P(A \\cap B)$:** Both bad events occur if and only if the overall last marble among all three colors is red -- i.e., red's last position exceeds both the last green and last blue. Among all $r + b + g$ marbles, the very last one is equally likely to be any marble, so:\n$$P(A \\cap B) = \\frac{r}{r + b + g}$$\n\n**General formula:**\n$$\\boxed{P(\\text{good}) = 1 - \\frac{r}{r+g} - \\frac{r}{r+b} + \\frac{r}{r+b+g}}$$\n\n**Numerical case $r = 10$, $b = 20$, $g = 30$:**\n$$1 - \\frac{10}{40} - \\frac{10}{30} + \\frac{10}{60} = 1 - \\frac{1}{4} - \\frac{1}{3} + \\frac{1}{6} = \\frac{12 - 3 - 4 + 2}{12} = \\frac{7}{12}$$\n\n**Answer:** $\\dfrac{7}{12} \\approx 0.583$",
+  "hints": [
+    "Think about the problem as a random permutation of all marbles. The position of the last marble of each color is what matters -- not the full draw sequence.",
+    "Use inclusion-exclusion on the two bad events: event $A$ (all greens drawn before the last red) and event $B$ (all blues drawn before the last red). Each bad event has a clean symmetry argument.",
+    "For $P(A)$: among the $r + g$ red and green marbles, each is equally likely to be the last one drawn. So $P(A) = r/(r+g)$. Apply the same logic for $P(B)$ and $P(A \\cap B)$."
+  ],
+  "question_format": "Calculation",
+  "intuition": "The elegant trick here is the \"last marble of each color\" symmetry. In a uniformly random permutation, the last element among any fixed subset is equally likely to be any member of that subset. This is because you only need to know the relative order of the subset, and every ordering is equally likely. So asking \"is the last red before the last green?\" reduces to \"is the last marble in the red-green subset red?\" -- which is just $r/(r+g)$. No combinatorial counting needed.\n\nThis symmetry argument -- focusing on the last (or first) element of a color group -- is a recurring device in urn and permutation problems. It shows up in runs problems, in the \"last success\" family of optimal stopping results, and in race-to-the-bottom models in market microstructure. The inclusion-exclusion structure here is also worth internalizing: \"at least one of each surviving\" is most naturally attacked by complementing to \"some color runs out first,\" then deducing the overlap.",
+  "askedIn": null,
+  "roles": [
+    "QT"
+  ],
+  "author": null,
+  "upvotes": null,
+  "source_id": 1790,
+  "url": "https://quantvault.org/problems.html?id=1790"
+}

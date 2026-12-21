@@ -10,6 +10,17 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-2087-straddle-gamma-across-price-movement.html"
+  "askedIn": [
+    "apt-research"
+  ],
+  "url": "https://quantvault.org/problem-2087-straddle-gamma-across-price-movement.html",
+  "tags": [
+    "black-scholes",
+    "greeks"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The bell-shaped gamma profile of a straddle is one of the most important shapes in options trading. It tells you that a straddle is primarily a bet on near-the-money realized volatility. If the stock sits near the strike, you collect gamma P&L from every move. If it drifts far away, your gamma evaporates and you are left with a directional position that bleeds theta.\n\nThe time dependence is equally important in practice. As expiry approaches, gamma concentrates at the strike like a sharpening spike. This creates enormous hedging demands for market makers with ATM positions near expiry -- a phenomenon called \"pin risk.\" If a large open interest sits at a strike near expiry, the gamma effect can cause the stock to be pinned to that strike as delta-hedgers buy on dips and sell on rallies. Understanding the gamma profile across price and time is essential for anyone trading or hedging options.",
+  "source_id": 2624
 }

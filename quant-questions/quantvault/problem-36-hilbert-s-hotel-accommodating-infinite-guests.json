@@ -11,5 +11,13 @@
   "author": null,
   "upvotes": null,
   "askedIn": null,
-  "url": "https://quantvault.org/problem-36-hilbert-s-hotel-accommodating-infinite-guests.html"
+  "url": "https://quantvault.org/problem-36-hilbert-s-hotel-accommodating-infinite-guests.html",
+  "tags": [
+    "combinatorics"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "Hilbert's Hotel is the canonical example of how infinite sets violate our finite intuitions. The core lesson is that a countably infinite set can be placed in one-to-one correspondence with a proper subset of itself -- a property that is literally impossible for any finite set. This is not just a party trick: it is the foundation of how mathematicians think about \"size\" for infinite collections, and it underpins Cantor's theory of cardinality.\n\nIn quant interviews, this problem tests whether you understand the distinction between finite and infinite, and whether you can construct explicit bijections rather than just waving your hands. The escalation across the three parts mirrors a real mathematical skill: Part 1 is a warm-up, Part 2 requires a slightly cleverer mapping, and Part 3 forces you to confront the fact that a countable union of countable sets is countable -- a result that also appears when arguing that the rationals are countable, or that certain sigma-algebras are well-defined. If you can do Part 3 cleanly, you are demonstrating genuine comfort with the foundations of measure theory and probability.",
+  "source_id": 1784
 }

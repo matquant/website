@@ -10,6 +10,20 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-2092-the-roll-spread-estimator.html"
+  "askedIn": [
+    "bank-of-america",
+    "jpmorgan",
+    "drw"
+  ],
+  "url": "https://quantvault.org/problem-2092-the-roll-spread-estimator.html",
+  "tags": [
+    "conditional-probability",
+    "market-microstructure",
+    "random-walk"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "The Roll estimator exploits a beautiful identification trick: even though you cannot observe the true price or the spread directly, the bid-ask bounce leaves a statistical fingerprint in the serial correlation of price changes. A trade at the ask followed by a trade at the bid creates a negative return, and vice versa -- this systematic reversal pattern is what makes the first-order autocovariance negative, with magnitude exactly equal to the squared half-spread.\n\nIn practice, this is one of the simplest tools in the market microstructure toolkit. It requires only transaction prices (no quotes needed), which makes it valuable for historical data where quote data is unavailable. The main pitfall is that real markets violate the i.i.d. trade-direction assumption -- informed traders create persistent order flow, which introduces positive serial correlation that partially offsets the bid-ask bounce effect, causing the Roll estimator to understate the true spread.",
+  "source_id": 3416
 }

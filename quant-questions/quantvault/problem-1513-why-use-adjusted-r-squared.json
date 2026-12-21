@@ -11,5 +11,15 @@
   "author": null,
   "upvotes": null,
   "askedIn": null,
-  "url": "https://quantvault.org/problem-1513-why-use-adjusted-r-squared.html"
+  "url": "https://quantvault.org/problem-1513-why-use-adjusted-r-squared.html",
+  "tags": [
+    "cross-validation",
+    "regression",
+    "variance"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The failure mode of $R^2$ is a specific instance of in-sample overfitting: you can always fit the training data better by adding parameters, but the improvements are illusory. Adjusted $R^2$ was one of the first attempts to penalize model complexity, predating more modern approaches like AIC, BIC, and cross-validation. All of these methods share the same philosophy: the benefit of a new parameter must exceed some threshold cost.\n\nIn quantitative finance, this issue is acute. A factor model with 50 factors will have a high $R^2$ on historical data almost by construction, but most of those factors are data-mined noise. The Fama-French and other parsimonious factor models are valuable precisely because they explain a lot of variation with very few parameters -- and because their factors have economic interpretations that survive out-of-sample. The lesson: always pair in-sample fit metrics with out-of-sample validation.",
+  "source_id": 2429
 }

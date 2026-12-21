@@ -10,6 +10,25 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-425-glosten-milgrom-zero-profit-bid-ask-quotes.html"
+  "askedIn": [
+    "citadel",
+    "barclays",
+    "bank-of-america",
+    "hrt",
+    "drw"
+  ],
+  "url": "https://quantvault.org/problem-425-glosten-milgrom-zero-profit-bid-ask-quotes.html",
+  "tags": [
+    "bayes-theorem",
+    "conditional-probability",
+    "expected-value",
+    "game-theory",
+    "market-microstructure",
+    "adverse-selection"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "This is the foundational model of why bid-ask spreads exist: adverse selection. The market maker faces a mix of counterparties -- some who know more than she does and some who trade for reasons unrelated to value. Every time she is hit, she must ask: is this person trading because they know something, or is it just noise? The spread is the price she charges for bearing that uncertainty. It is not a transaction cost in the usual sense -- it is an information rent extracted by informed traders from the market maker, passed through to noise traders via wider quotes.\n\nThe key quantitative insight is that the spread is proportional to $(1 - q)$, the fraction of informed flow, and to $p(1 - p)$, the prior uncertainty about the asset. If you already know the asset is worth 1 (or 0), informed traders cannot hurt you, so the spread vanishes. If half the traders are informed and you have maximum uncertainty ($p = 1/2$), the spread is widest. This is why you see spreads blow out around earnings announcements (high $1 - q$, high $p(1-p)$) and tighten for heavily traded blue chips (low $1-q$ relative to noise volume). In practice, market makers estimate $q$ from flow toxicity metrics like VPIN, and the Glosten-Milgrom framework is the theoretical backbone behind those tools.",
+  "source_id": 2873
 }

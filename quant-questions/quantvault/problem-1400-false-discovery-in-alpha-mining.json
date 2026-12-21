@@ -10,6 +10,19 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1400-false-discovery-in-alpha-mining.html"
+  "askedIn": [
+    "worldquant"
+  ],
+  "url": "https://quantvault.org/problem-1400-false-discovery-in-alpha-mining.html",
+  "tags": [
+    "discrete-probability",
+    "hypothesis-testing",
+    "independence",
+    "normal-distribution"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "This problem captures the fundamental curse of large-scale testing: when you run enough independent experiments, rare events become common. At a 5% significance level, one in twenty null strategies will look real. Run a thousand tests and you drown in false positives. This is not an abstract statistical concern -- it is arguably the central challenge in quantitative finance. Every quant shop runs thousands of backtests, and the ones that \"work\" are overwhelmingly noise unless you correct for multiplicity.\n\nThe Bonferroni correction is the simplest fix: divide your significance level by the number of tests. It is conservative (it controls the probability of even one false discovery, which is a strict standard), but it is robust and requires no assumptions beyond the ability to bound marginal p-values. In practice, quant firms often use less conservative methods like Benjamini-Hochberg (which controls the false discovery rate rather than the family-wise error rate), or they use out-of-sample validation as the ultimate multiplicity correction. But Bonferroni is the baseline that every researcher should understand, and it teaches the key lesson: significance thresholds must scale with the number of tests you run.",
+  "source_id": 4325
 }

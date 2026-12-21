@@ -1,0 +1,27 @@
+{
+  "slug": "problem-1822-secure-message-delivery-with-padlocks",
+  "name": "Secure Message Delivery with Padlocks",
+  "topic": "Brain Teaser",
+  "subtopics": [],
+  "difficulty": "Medium",
+  "question": "You need to send a confidential document to a colleague via an untrusted messenger service. You can send items in a padlock box. The rules:\n\n- Anything inside an **unlocked** box will be stolen by the messenger (including any locks you place inside).\n- You and your colleague each own one high-security padlock. Each padlock has exactly one key, held only by the person who placed that lock.\n- Keys cannot be sent through the messenger (they would be stolen from an unlocked box, and you cannot lock a key inside a box whose lock requires that same key to open).\n\nDesign a protocol that guarantees your colleague receives the document, even though the messenger is completely untrusted.",
+  "solution": "**How to Think About It:** This is a logic puzzle about secure communication without shared secrets -- essentially the physical analogue of a key-exchange problem. The naive approach fails: you lock the box and send it, but your colleague has no key to open it. You cannot send the key either, because the messenger steals anything in an unlocked box. The trick is realizing that the box can make multiple trips, and both parties can add and remove their own locks.\n\n**Key Insight:** The box does not have to be opened by the recipient on the first delivery. You can layer locks and peel them off in the right order over multiple round trips.\n\n**The Method:**\n\n1. **You** place the document in the box, lock it with **your** padlock, and send it to your colleague. (The messenger cannot open the locked box.)\n\n2. **Your colleague** receives the locked box. He cannot open it (he does not have your key). Instead, he adds **his own** padlock to the box alongside yours, and sends it back to you. (The box now has two locks; it is still secure.)\n\n3. **You** receive the doubly-locked box. You remove **your** padlock (you have the key) and send the box back. (The box now has only your colleague's padlock.)\n\n4. **Your colleague** receives the box with only his own padlock. He unlocks it with his key and retrieves the document.\n\nAt every stage the box is locked, so the messenger never has access to the contents.\n\n**Practical Considerations:**\n\n- This requires **three** deliveries (you to colleague, colleague to you, you to colleague).\n- The protocol assumes the messenger does not tamper with or destroy the box -- only that he steals unlocked contents.\n- The box must support multiple padlocks simultaneously (both can be attached at once).\n\n**Answer:** Send the document in a box locked with your padlock. Your colleague adds his padlock and returns it. You remove your padlock and send it back. Your colleague removes his padlock and has the document. Three trips, zero shared secrets.",
+  "hints": [
+    "The box can travel back and forth more than once -- you are not limited to a single delivery.",
+    "Both padlocks can be on the box at the same time. Think about what your colleague can do when he receives a box he cannot open.",
+    "The sequence is: you lock, colleague adds his lock, you remove your lock, colleague removes his lock. Three trips total."
+  ],
+  "question_format": "Proof",
+  "intuition": "This puzzle is the physical version of the Shamir three-pass protocol in cryptography. The core idea is that two commutative operations (locking and unlocking) can be layered and peeled in a way that transfers a secret without ever sharing a key. In the cryptographic version, \"locking\" is encryption and \"unlocking\" is decryption, and the requirement is that the operations commute (i.e., encrypt-with-A then encrypt-with-B can be undone by decrypt-with-A then decrypt-with-B, regardless of order).\n\nThis shows up in quant interviews not because you will implement Shamir's protocol on a trading desk, but because it tests whether you can reason about constraints and invariants. The key invariant is: the document is always behind at least one lock. The protocol maintains this invariant through every step while ensuring that by the end, the only remaining lock belongs to the recipient.",
+  "askedIn": [
+    "belvedere-trading",
+    "gts"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "author": null,
+  "upvotes": null,
+  "source_id": 1822,
+  "url": "https://quantvault.org/problems.html?id=1822"
+}

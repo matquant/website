@@ -10,6 +10,26 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-92-expected-number-of-uniforms-to-exceed-one.html"
+  "askedIn": [
+    "hrt",
+    "five-rings",
+    "citadel",
+    "de-shaw",
+    "virtu",
+    "goldman-sachs"
+  ],
+  "url": "https://quantvault.org/problem-92-expected-number-of-uniforms-to-exceed-one.html",
+  "tags": [
+    "discrete-probability",
+    "expected-value",
+    "first-passage-time",
+    "uniform-distribution",
+    "independence"
+  ],
+  "roles": [
+    "QR",
+    "QT"
+  ],
+  "intuition": "This is one of the most beautiful results in elementary probability: the number $e$ appears not from exponential growth or compound interest, but from the volumes of simplices. The $n$-simplex has volume $1/n!$, and summing these volumes over all $n$ gives the Taylor series for $e$. Compare a near miss: if the draws were Exp(1) instead of Uniform(0,1), $N-1$ would be the Poisson(1) number of arrivals in $[0,1]$ and $E[N]$ would be exactly 2. Uniform draws are smaller on average (mean $1/2$, not 1), so it takes more of them to pass 1, and the answer rises to $e$.\n\nThis problem is a perennial favorite in quant interviews because it tests geometric intuition (simplex volumes), series recognition ($\\sum 1/n! = e$), and the ability to connect a seemingly hard stopping-time problem to a simple formula. The technique of computing $P(N > n)$ via simplex volumes generalizes to many other \"how many draws until...\" problems.",
+  "source_id": 7
 }

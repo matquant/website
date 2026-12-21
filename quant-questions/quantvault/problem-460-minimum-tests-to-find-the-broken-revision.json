@@ -10,6 +10,19 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-460-minimum-tests-to-find-the-broken-revision.html"
+  "askedIn": [
+    "jpmorgan"
+  ],
+  "url": "https://quantvault.org/problem-460-minimum-tests-to-find-the-broken-revision.html",
+  "tags": [
+    "combinatorics",
+    "divide-and-conquer",
+    "information-theory",
+    "sorting-searching"
+  ],
+  "roles": [
+    "SWE"
+  ],
+  "intuition": "This is the most fundamental information-theoretic argument in computer science: if you have $N$ possibilities and each test gives a binary (yes/no) answer, you need at least $\\lceil \\log_2 N \\rceil$ tests. Each test carries at most 1 bit of information, and you need $\\log_2 N$ bits to specify which of the $N$ candidates is the answer.\n\nIn practice, this is exactly how `git bisect` works -- you tell it a known-good commit and a known-bad commit, and it binary-searches through the history to find the first broken commit in $O(\\log n)$ tests. The same logic applies to any monotone search: if you know the answer changes from \"no\" to \"yes\" at some unknown point in a sorted sequence, binary search finds that threshold optimally.",
+  "source_id": 2678
 }

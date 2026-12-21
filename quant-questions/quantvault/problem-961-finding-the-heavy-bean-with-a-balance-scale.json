@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-961-finding-the-heavy-bean-with-a-balance-scale.html"
+  "askedIn": [
+    "radix-trading"
+  ],
+  "url": "https://quantvault.org/problem-961-finding-the-heavy-bean-with-a-balance-scale.html",
+  "tags": [
+    "combinatorics",
+    "information-theory",
+    "number-theory"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "The key principle here is that a balance scale is a ternary (base-3) information source, not binary. Each weighing has three outcomes, so it conveys $\\log_2 3 \\approx 1.58$ bits of information. To identify one item out of $n$, you need $\\lceil \\log_3 n \\rceil$ weighings in the best case. The optimal strategy is always the same: divide into three groups as equally as possible, weigh two groups, and the outcome tells you which third to recurse on.\n\nThis shows up constantly in puzzle interviews and is worth internalizing as a pattern. The generalization matters too: if the odd item could be heavier OR lighter (and you don't know which), the problem becomes harder because you need to distinguish $2n$ possibilities (which bean, and which direction). That variant requires $\\lceil \\log_3 2n \\rceil$ weighings and a more careful strategy where you track which beans have been on which side. For the simpler \"known heavier\" version, the pure trisection approach always works.",
+  "source_id": 1849
 }

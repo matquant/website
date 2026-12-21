@@ -10,6 +10,19 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1033-quickselect-finding-the-k-th-smallest-element.html"
+  "askedIn": [
+    "citadel",
+    "jane-street"
+  ],
+  "url": "https://quantvault.org/problem-1033-quickselect-finding-the-k-th-smallest-element.html",
+  "tags": [
+    "complexity-analysis",
+    "divide-and-conquer",
+    "sorting-searching"
+  ],
+  "roles": [
+    "SWE"
+  ],
+  "intuition": "The key insight in Quickselect is that selection is strictly easier than sorting. Sorting must process every element at every level of recursion -- you need both halves ordered. Selection only cares about one element's final rank, so you throw away the irrelevant half immediately. That halving at each level is what makes the work geometric: $n + n/2 + n/4 + \\cdots = 2n$.\n\nIn quant work, this pattern -- 'do I need the full sorted order, or just a quantile?' -- comes up constantly. Computing the median P&L, finding the 95th percentile of a loss distribution, or locating the $k$-th largest position: these are all selection problems, not sorting problems. If your dataset has a million rows and you want the 99th percentile, Quickselect gives you the answer in $O(n)$ instead of $O(n \\log n)$. The randomization trick (pick a random pivot) is also a canonical example of how randomness can eliminate worst-case behavior in practice without any additional bookkeeping.",
+  "source_id": 613
 }

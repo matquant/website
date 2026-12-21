@@ -1,0 +1,26 @@
+{
+  "slug": "problem-6348-nonhomogeneous-odes-y-y-y-1-and-y-y-y-x",
+  "name": "Nonhomogeneous ODEs: y'' + y' + y = 1 and y'' + y' + y = x",
+  "topic": "Optimization",
+  "subtopics": [],
+  "difficulty": "Easy",
+  "question": "Find the general solution of each nonhomogeneous equation.\n\n**(a)** $y'' + y' + y = 1$\n\n**(b)** $y'' + y' + y = x$\n\n**(c)** For equation (b), find the solution with $y(0) = 0$ and $y'(0) = 0$, and give $y(1)$ to three decimal places.\n\nYou may use that the homogeneous equation $y'' + y' + y = 0$ has general solution $y_h = e^{-x/2}\\left(c_1\\cos\\frac{\\sqrt3}{2}x + c_2\\sin\\frac{\\sqrt3}{2}x\\right)$.",
+  "solution": "**How to Think About It:** Because the operator $L[y] = y'' + y' + y$ is linear, the general solution is $y = y_h + y_p$: the full homogeneous family plus a single particular solution. With polynomial forcing and $0$ not a root of $r^2 + r + 1$, a polynomial of matching degree always works as $y_p$.\n\n**Quick Estimate:** For large $x$ the homogeneous part $e^{-x/2}(\\cdots)$ dies out, so the particular solution is the long-run behavior. For (a) the long-run level must satisfy $y = 1$ (all derivatives zero). For (b), if $y \\approx x + b$ then $y' = 1$, $y'' = 0$, and $1 + x + b = x$ forces $b = -1$.\n\n**Formal Solution:**\n\n**Part (a): $y'' + y' + y = 1$**\n\n*Step 1 -- Particular solution.* Try $y_p = A$ (constant). Then $y_p'' = y_p' = 0$ and the equation gives $A = 1$. So $y_p = 1$.\n\n*Step 2 -- General solution.*\n$$y = e^{-x/2}\\left(c_1\\cos\\tfrac{\\sqrt3}{2}x + c_2\\sin\\tfrac{\\sqrt3}{2}x\\right) + 1.$$\n\n**Part (b): $y'' + y' + y = x$**\n\n*Step 1 -- Particular solution.* Try $y_p = Ax + B$. Then $y_p' = A$, $y_p'' = 0$, and\n$$0 + A + (Ax + B) = x \\quad \\Longrightarrow \\quad Ax + (A + B) = x.$$\nMatching coefficients: $A = 1$ and $A + B = 0$, so $B = -1$. Thus $y_p = x - 1$.\n\n*Step 2 -- Check.* $y_p'' + y_p' + y_p = 0 + 1 + (x - 1) = x$. $\\checkmark$\n\n*Step 3 -- General solution.*\n$$y = e^{-x/2}\\left(c_1\\cos\\tfrac{\\sqrt3}{2}x + c_2\\sin\\tfrac{\\sqrt3}{2}x\\right) + x - 1.$$\n\n*Remark.* Why does a polynomial ansatz work? $L$ maps polynomials of degree $n$ to polynomials of degree $n$ (the $y$ term preserves the degree because $0$ is not a characteristic root), so matching coefficients is a solvable triangular system.\n\n**Part (c): Initial conditions $y(0) = 0$, $y'(0) = 0$ for (b)**\n\n*Step 1 -- Fix $c_1$.* At $x = 0$ the homogeneous part equals $c_1$ and $y_p = -1$, so $y(0) = c_1 - 1 = 0$ and $c_1 = 1$.\n\n*Step 2 -- Fix $c_2$.* Differentiating, $y'(x) = e^{-x/2}\\left[\\left(-\\tfrac12 c_1 + \\tfrac{\\sqrt3}{2} c_2\\right)\\cos\\tfrac{\\sqrt3}{2}x - \\left(\\tfrac{\\sqrt3}{2} c_1 + \\tfrac12 c_2\\right)\\sin\\tfrac{\\sqrt3}{2}x\\right] + 1$, so $y'(0) = -\\tfrac12 c_1 + \\tfrac{\\sqrt3}{2} c_2 + 1 = 0$. With $c_1 = 1$ this gives $c_2 = -\\tfrac{1}{\\sqrt3} \\approx -0.577$.\n\n*Step 3 -- Evaluate.*\n$$y(x) = e^{-x/2}\\left(\\cos\\tfrac{\\sqrt3}{2}x - \\tfrac{1}{\\sqrt3}\\sin\\tfrac{\\sqrt3}{2}x\\right) + x - 1,$$\nand $y(1) = e^{-1/2}\\,(0.6479 - 0.4398) \\approx 0.6065 \\times 0.2081 \\approx 0.126$. Check: $y(0) = 1 - 1 = 0$ and $y'(0) = -\\tfrac12 - \\tfrac12 + 1 = 0$.\n\n**Answer:** (a) $y = e^{-x/2}\\left(c_1\\cos\\frac{\\sqrt3}{2}x + c_2\\sin\\frac{\\sqrt3}{2}x\\right) + 1$. (b) $y = e^{-x/2}\\left(c_1\\cos\\frac{\\sqrt3}{2}x + c_2\\sin\\frac{\\sqrt3}{2}x\\right) + x - 1$. (c) $y = e^{-x/2}\\left(\\cos\\frac{\\sqrt3}{2}x - \\frac{1}{\\sqrt3}\\sin\\frac{\\sqrt3}{2}x\\right) + x - 1$, so $y(1) \\approx 0.126$.",
+  "hints": [
+    "For a linear equation, general solution $=$ (general solution of the homogeneous equation) $+$ (any one particular solution). You already have the homogeneous part, so only a particular solution is needed.",
+    "Method of undetermined coefficients: when the forcing term is a polynomial and $0$ is not a characteristic root, try a polynomial of the same degree. For (a) try a constant $y_p = A$.",
+    "For (b) try $y_p = Ax + B$. Substituting gives $A + (Ax + B) = x$; match the coefficients of $x$ and of $1$.",
+    "For (c), use $y(0) = 0$ first: the particular solution contributes $-1$ at $x = 0$, which fixes $c_1$. Then impose $y'(0) = 0$, remembering that $y_p' = 1$, to get $c_2$."
+  ],
+  "question_format": "Calculation",
+  "intuition": "Linear superposition splits every forced linear ODE into a transient (the decaying homogeneous oscillation) plus a steady response shaped like the forcing: constant forcing gives a constant, linear forcing gives a line with a lag. That lag ($y_p = x - 1$ trails the input $x$ by one unit) is the same phenomenon as the phase lag of an exponentially weighted moving average or a filtered signal: a system with memory responds to a ramp with a delayed ramp.",
+  "askedIn": null,
+  "roles": [
+    "QR",
+    "QT"
+  ],
+  "author": null,
+  "upvotes": null,
+  "source_id": 6348,
+  "url": "https://quantvault.org/problems.html?id=6348"
+}

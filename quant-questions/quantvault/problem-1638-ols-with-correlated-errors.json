@@ -10,6 +10,19 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1638-ols-with-correlated-errors.html"
+  "askedIn": [
+    "sixie-capital-management"
+  ],
+  "url": "https://quantvault.org/problem-1638-ols-with-correlated-errors.html",
+  "tags": [
+    "correlation",
+    "estimation",
+    "regression",
+    "variance"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The core lesson here is that OLS is remarkably robust for point estimation but fragile for inference. The formula $\\hat{\\beta} = (X^T X)^{-1} X^T y$ does not \"know\" about the error covariance -- it just projects. So the estimates stay unbiased. But the standard errors are computed under a specific assumption about $\\text{Cov}(\\varepsilon)$, and when that assumption is wrong, so are the standard errors -- with the direction set by how $\\Omega$ lines up with $X$, which in the usual time-series setup means they come out too small.\n\nIn finance, this matters constantly. Time series residuals are almost always positively autocorrelated at some lag, which means naive OLS standard errors are too small and you will find \"significant\" predictors that are actually noise. This is one of the main reasons quant researchers use Newey-West standard errors as a default -- it is cheap insurance against correlated errors destroying your inference.",
+  "source_id": 2719
 }

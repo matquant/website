@@ -10,6 +10,19 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1920-breusch-pagan-heteroskedasticity-test.html"
+  "askedIn": [
+    "two-sigma",
+    "pdt-partners"
+  ],
+  "url": "https://quantvault.org/problem-1920-breusch-pagan-heteroskedasticity-test.html",
+  "tags": [
+    "hypothesis-testing",
+    "maximum-likelihood",
+    "regression"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The Breusch-Pagan test captures a simple idea: if heteroskedasticity is present, then the size of the OLS residuals should be predictable from observable variables. Regressing squared residuals on those variables and checking the $R^2$ is the most natural way to formalize this. The $nR^2$ form makes it computationally trivial -- you just need two OLS regressions.\n\nIn practice, detecting heteroskedasticity matters because it affects inference, not estimation. OLS point estimates are still consistent under heteroskedasticity, but confidence intervals and hypothesis tests based on the usual standard errors are invalid. If the BP test rejects, you have two choices: use heteroskedasticity-robust (White) standard errors, or model the variance function explicitly (e.g., GLS or GARCH). The BP test helps you decide whether you need to bother.",
+  "source_id": 4541
 }

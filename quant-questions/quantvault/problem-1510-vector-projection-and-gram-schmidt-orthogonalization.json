@@ -10,6 +10,17 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1510-vector-projection-and-gram-schmidt-orthogonalization.html"
+  "askedIn": [
+    "citadel"
+  ],
+  "url": "https://quantvault.org/problem-1510-vector-projection-and-gram-schmidt-orthogonalization.html",
+  "tags": [
+    "linear-systems",
+    "matrix-operations"
+  ],
+  "roles": [
+    "SWE"
+  ],
+  "intuition": "Projection and Gram-Schmidt are the workhorses behind half of applied linear algebra. OLS regression is projection of $Y$ onto the column space of $X$. PCA finds the directions of maximum variance by orthogonalizing the covariance eigenvectors. Signal processing decomposes signals into orthogonal frequency components. In every case, the logic is the same: decompose a vector into \"the part we care about\" (the projection) and \"the rest\" (the residual).\n\nThe connection to QR decomposition is practically important. QR is how most numerical software actually solves least-squares problems -- it is more stable than forming $X^T X$ and inverting it (the normal equations approach). When you call `numpy.linalg.lstsq`, it uses QR (or SVD) under the hood. Understanding that QR is just Gram-Schmidt in matrix form helps you see why it works and when it might fail (e.g., when columns of $X$ are nearly collinear, the $R$ matrix becomes nearly singular).",
+  "source_id": 105
 }

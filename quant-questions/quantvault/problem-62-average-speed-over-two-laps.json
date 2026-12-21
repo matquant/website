@@ -10,6 +10,17 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-62-average-speed-over-two-laps.html"
+  "askedIn": [
+    "belvedere-trading",
+    "jane-street"
+  ],
+  "url": "https://quantvault.org/problem-62-average-speed-over-two-laps.html",
+  "tags": [
+    "relative-motion"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "This is the canonical example of why the harmonic mean, not the arithmetic mean, is the right average for rates over equal distances. The arithmetic mean weights the two speeds equally; the harmonic mean weights them by the time spent at each speed. Since the car spends more time at the lower speed (the slow lap takes twice as long), the time-weighted average is pulled below the midpoint.\n\nThe general principle: when you are averaging rates over equal amounts of the denominator quantity (distance, in this case), use the harmonic mean. When you are averaging over equal amounts of the numerator quantity (time), use the arithmetic mean. Confusing these is a common mistake in finance too -- for example, averaging growth rates over equal time periods (arithmetic mean of returns) versus averaging rates over equal investment amounts (harmonic mean, relevant for dollar-cost averaging). Getting the right type of average requires asking: what is held constant across the legs being averaged?",
+  "source_id": 2515
 }

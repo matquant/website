@@ -10,6 +10,19 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-459-minimal-market-spread-under-correlation-uncertainty.html"
+  "askedIn": [
+    "jane-street"
+  ],
+  "url": "https://quantvault.org/problem-459-minimal-market-spread-under-correlation-uncertainty.html",
+  "tags": [
+    "convex-optimization",
+    "expected-value",
+    "joint-distribution",
+    "market-microstructure"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "The key insight is that XOR is just a linear function of the joint probability $P(A \\cap B)$, which in turn is linear in the correlation $\\rho$. So the entire problem reduces to: $E[Y]$ is an affine function of $\\rho$, and you are optimizing an affine function over an interval. That is about as simple as robust optimization gets -- the extrema are always at the endpoints.\n\nThe market-making part illustrates a general principle: when you face model uncertainty (here, unknown correlation), the width of your spread is determined by the range of fair values under that uncertainty. The more parameter uncertainty you have, the wider you must quote. In practice, this is exactly why correlation products (basket options, dispersion trades) tend to have wide bid-ask spreads -- the correlation parameter is hard to pin down, and the pricing is sensitive to it. The factor $\\sqrt{p(1-p)\\,q(1-q)}$ tells you that the spread is largest when both events have probability near 0.5 (maximum Bernoulli variance) and shrinks when either event is near-certain or near-impossible.",
+  "source_id": 3139
 }

@@ -10,6 +10,20 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1956-estimating-the-hurst-exponent-via-rescaled-range-analysis.html"
+  "askedIn": [
+    "jane-street",
+    "worldquant",
+    "two-sigma"
+  ],
+  "url": "https://quantvault.org/problem-1956-estimating-the-hurst-exponent-via-rescaled-range-analysis.html",
+  "tags": [
+    "monte-carlo",
+    "time-series",
+    "mean-reversion"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The Hurst exponent is one of the oldest tools for detecting long-range dependence, going back to the hydrologist Harold Hurst studying Nile river floods. The core idea is elegant: if you walk along the cumulative deviations from the mean, how far do you wander? For a random walk, the answer scales like $\\sqrt{n}$, but persistent series wander further and mean-reverting series wander less. In quant finance, this matters because a persistent series has exploitable momentum, while a mean-reverting series has exploitable reversion -- but only if the dependence is real and not an artifact of the estimator.\n\nThe practical lesson is that raw $R/S$ analysis is too optimistic about long-range dependence: even pure Gaussian noise reads about $0.56$ over the block sizes you can actually use, because short blocks fall short of the $\\sqrt{n}$ law. The usual story blames heavy tails and volatility clustering, but simulation shows heavy tails do not raise $\\hat{H}$ and clustering moves it by only a few thousandths. This is why experienced practitioners never trust a single Hurst estimate. They compare it against shuffled-data benchmarks (which preserve the marginal distribution but destroy temporal structure), use Detrended Fluctuation Analysis (which is more robust to non-stationarity), or run variance ratio tests as a cross-check. The gap between the Hurst exponent of the original data and the shuffled data is far more informative than the raw $\\hat{H}$ alone.",
+  "source_id": 3130
 }

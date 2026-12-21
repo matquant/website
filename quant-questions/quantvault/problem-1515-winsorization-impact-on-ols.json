@@ -10,6 +10,22 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1515-winsorization-impact-on-ols.html"
+  "askedIn": [
+    "tower-research"
+  ],
+  "url": "https://quantvault.org/problem-1515-winsorization-impact-on-ols.html",
+  "tags": [
+    "discrete-probability",
+    "expected-value",
+    "normal-distribution",
+    "portfolio-theory",
+    "regression",
+    "transformation-of-variables",
+    "variance"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "Winsorization is one of the oldest tricks in robust statistics, and this problem shows exactly why quants use it. The normal mixture here is a stylized version of real return distributions: most of the time returns behave nicely, but occasionally you get a blow-up event (earnings surprise, flash crash, regime shift) that generates a draw from the fat-tailed component. These rare extremes have outsized influence on sample statistics -- a single $5\\sigma$ return can move the sample variance by 25x its fair share, making Sharpe estimates and regression coefficients unstable across estimation windows.\n\nClipping at $c = 3$ is a surgical fix. For the well-behaved component ($\\sigma = 1$), the cutoff is at $3\\sigma$ and barely binds. For the heavy-tail component ($\\sigma = 5$), the cutoff is at $0.6\\sigma$ and aggressively trims about 45% of the mass. This is the right behavior: winsorization selectively tames the problematic component. The trade-off is always bias vs. stability, and in practice with fat-tailed financial data, the stability gain dominates. This is why production quant systems almost universally winsorize or truncate returns before feeding them into regressions or portfolio optimizers.",
+  "source_id": 4226
 }

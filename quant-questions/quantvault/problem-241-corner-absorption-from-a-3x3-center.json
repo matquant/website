@@ -12,6 +12,19 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-241-corner-absorption-from-a-3x3-center.html"
+  "askedIn": [
+    "citadel"
+  ],
+  "url": "https://quantvault.org/problem-241-corner-absorption-from-a-3x3-center.html",
+  "tags": [
+    "first-passage-time",
+    "markov-chains",
+    "random-walk",
+    "symmetry"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The striking pattern here is that every cell's corner probability is either $\\tfrac{1}{2}$ or $0$, with no intermediate values. The $0$s come from parity: each step changes the column and the row by $1$, so column $+$ row keeps its parity, and both corners have column $+$ row even. A cell with odd column $+$ row can never reach a corner. The $\\tfrac{1}{2}$s come from the last step: from an even cell the token always arrives at row $3$ in column $1$ or $3$, and from there the final move is a fair coin between a corner and the center column. Five of the nine central cells are even, so the average is $\\tfrac{5}{2} \\cdot \\tfrac{1}{9} = \\tfrac{5}{18}$.\n\nThis is a nice illustration of how boundary conditions in bounded random walks can create sharp, non-intuitive partitions of the state space. In practice, similar parity arguments show up when analyzing lattice-based option models (binomial trees) where the reachable terminal nodes depend on the number of steps and the starting position. Recognizing parity early saves you from grinding through unnecessary algebra.",
+  "source_id": 2861
 }

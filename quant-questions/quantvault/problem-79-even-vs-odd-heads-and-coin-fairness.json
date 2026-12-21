@@ -10,6 +10,21 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-79-even-vs-odd-heads-and-coin-fairness.html"
+  "askedIn": [
+    "hrt",
+    "jane-street"
+  ],
+  "url": "https://quantvault.org/problem-79-even-vs-odd-heads-and-coin-fairness.html",
+  "tags": [
+    "binomial-distribution",
+    "generating-functions",
+    "independence",
+    "number-theory",
+    "symmetry"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "The generating function trick $P(\\text{even}) - P(\\text{odd}) = f(-1)$ is one of the most useful identities in discrete probability. It shows up whenever you need to reason about the parity of a count. The deep reason it works is that $(-1)^k$ acts as a \"parity filter\" -- it adds even terms and subtracts odd terms. Evaluating the PGF at $z = -1$ applies this filter automatically.\n\nThe really elegant part is Part 3. Independence means the joint PGF factors into a product, and a product of real numbers is zero only when at least one factor is zero. This is a beautiful connection between algebraic structure (factorization) and probabilistic structure (independence). In practice, this kind of reasoning appears in signal processing (where you test whether a system has a zero at a particular frequency), in characteristic function arguments, and in any setting where you need to infer properties of individual components from an aggregate observation.",
+  "source_id": 713
 }

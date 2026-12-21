@@ -1,0 +1,29 @@
+{
+  "slug": "problem-798-python-yield-and-c-friend-static-keywords",
+  "name": "Python yield and C++ friend/static Keywords",
+  "topic": "Coding",
+  "subtopics": [
+    "data structures",
+    "python"
+  ],
+  "difficulty": "Easy",
+  "question": "This problem covers three keywords that come up constantly in systems and quant coding interviews.\n\n**(a)** Explain the `yield` keyword in Python. What does it do, how does it differ from `return`, and why would you use it?\n\n**(b)** Explain the `friend` keyword in C++. What does it grant, and what are the typical use cases?\n\n**(c)** Explain the `static` keyword in C++. It has several distinct meanings depending on context -- cover at least three of them.",
+  "solution": "**How to Think About It:** These are language-mechanics questions. The interviewer is testing whether you actually write code in these languages or just know them superficially. For each keyword, lead with the core idea in one sentence, then give the key use case. Don't recite a definition -- explain *why* the feature exists.\n\n---\n\n**Part (a): Python `yield`**\n\n`yield` turns a function into a generator -- instead of computing all results and returning them at once, execution is suspended at each `yield` and resumed on the next call to `next()`.\n\n```python\ndef countdown(n):\n    while n > 0:\n        yield n\n        n -= 1\n\nfor x in countdown(5):\n    print(x)  # prints 5, 4, 3, 2, 1\n```\n\nKey properties:\n- The function returns a generator object when called. No code runs yet.\n- Each `next()` call runs until the next `yield`, then suspends.\n- Local state (variables, position) is preserved between calls.\n- Memory-efficient: you never hold all values in memory simultaneously.\n\nWhen to use it: large data pipelines, infinite sequences, lazy evaluation. Classic examples: reading large files line by line, implementing coroutines, building itertools-style utilities.\n\n---\n\n**Part (b): C++ `friend`**\n\n`friend` grants a non-member function or an external class access to the private and protected members of the class that declares the friendship.\n\n```cpp\nclass Matrix {\n    double data[4][4];\npublic:\n    friend Matrix operator*(const Matrix& a, const Matrix& b);  // friend function\n    friend class MatrixSerializer;  // friend class\n};\n```\n\nKey points:\n- Friendship is declared *inside* the class granting access -- the granting class is in control.\n- It is not symmetric (A friends B does not mean B friends A) and not transitive.\n- Common use cases: operator overloading (especially `<<` for stream output), tightly coupled utility classes (serializers, test fixtures), factory patterns.\n\n---\n\n**Part (c): C++ `static`**\n\n`static` has four distinct meanings depending on context:\n\n1. **Static member variable**: shared across all instances of the class. Useful for counters, caches, constants.\n```cpp\nclass Foo {\n    static int instance_count;  // one copy, shared by all Foo objects\n};\n```\n\n2. **Static member function**: can be called without an object instance. Cannot access non-static members (no `this` pointer).\n```cpp\nFoo::reset_counter();  // no object needed\n```\n\n3. **Static local variable**: initialized once, persists across function calls. Classic use: Meyers singleton pattern.\n```cpp\nConfig& Config::get() {\n    static Config instance;  // created once, on first call\n    return instance;\n}\n```\n\n4. **Static at file scope (in a .cpp file)**: limits the symbol's linkage to the current translation unit -- other .cpp files cannot see it. Prefer anonymous namespaces in modern C++, but `static` still works.\n\n**Answer:** `yield` creates lazy generators in Python; `friend` grants private-member access to external functions/classes in C++; `static` in C++ means one of four things depending on context -- shared class state, no-instance method, persistent local variable, or translation-unit-local symbol.",
+  "hints": [
+    "For `yield`: think about what happens to memory if you use a list vs. generating values one at a time.",
+    "For `friend`: it is not about inheritance -- it is about granting controlled access across the normal encapsulation boundary.",
+    "For `static`: there are (at least) four distinct meanings -- static member variable, static member function, static local variable, and file-scope static. Cover each one separately."
+  ],
+  "question_format": "Conceptual",
+  "intuition": "The `yield` keyword is one of Python's most useful features for production code. In quant work, you often process data streams that are too large to hold in memory -- market tick data, simulation paths, feature pipelines. Generators let you express these as clean, readable functions without materializing the full result. The mental model is: a generator is a resumable function. Every `yield` is a checkpoint.\n\nThe C++ `static` keyword is a classic interview gotcha because it is genuinely overloaded -- the same word means four different things in four different contexts. The common thread is persistence or restriction: static things either outlive their normal scope (local static), are shared rather than per-instance (member static), or are restricted to their file (file-scope static). Candidates who conflate these contexts or give only one meaning signal shallow C++ knowledge.",
+  "askedIn": [
+    "hft"
+  ],
+  "roles": [
+    "SWE"
+  ],
+  "author": null,
+  "upvotes": null,
+  "source_id": 798,
+  "url": "https://quantvault.org/problems.html?id=798"
+}

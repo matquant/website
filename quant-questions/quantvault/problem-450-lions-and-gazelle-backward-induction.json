@@ -10,6 +10,17 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-450-lions-and-gazelle-backward-induction.html"
+  "askedIn": [
+    "jane-street",
+    "citadel"
+  ],
+  "url": "https://quantvault.org/problem-450-lions-and-gazelle-backward-induction.html",
+  "tags": [
+    "game-theory"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "This problem is a beautiful example of backward induction in game theory -- the same reasoning that drives subgame perfect equilibrium in sequential games. Each lion solves the game \"from the end\" before making its decision. The parity structure emerges because each action flips the game between two regimes: safe (even, stalemate) and dangerous (odd, someone acts).\n\nThis pattern appears throughout finance and trading. Market makers face analogous reasoning: taking a position (eating) exposes you to adverse selection (being eaten). Whether it's safe to act depends on how many other rational agents remain and what they'll do in response. The key lesson is that in sequential games with rational agents, you must reason backward from the terminal state, not forward from the current one. The answer is often surprisingly simple once you identify the recursive structure.",
+  "source_id": 2303
 }

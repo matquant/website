@@ -11,5 +11,14 @@
   "author": null,
   "upvotes": null,
   "askedIn": null,
-  "url": "https://quantvault.org/problem-1580-fisher-information-for-exponential-samples.html"
+  "url": "https://quantvault.org/problem-1580-fisher-information-for-exponential-samples.html",
+  "tags": [
+    "independence",
+    "maximum-likelihood"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "Fisher Information tells you the precision with which you can estimate a parameter from data. For the exponential distribution, a nice feature is that the second derivative of the log-likelihood is a constant -- it does not depend on the observed data at all. This means the Fisher Information equals the observed information for every sample, which is unusual and makes the exponential distribution particularly clean for inference.\n\nThe formula $I(\\lambda) = n/\\lambda^2$ has a natural interpretation: larger $\\lambda$ (shorter expected waiting times) means less information per observation, because the data is more concentrated near zero and there is less \"spread\" to learn from. More observations always help linearly. The Cramer-Rao lower bound says no unbiased estimator can have variance below $\\lambda^2/n$, which is exactly achieved by the MLE in the large-sample limit.",
+  "source_id": 2449
 }

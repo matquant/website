@@ -10,6 +10,20 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-67-birthday-problem.html"
+  "askedIn": [
+    "sig",
+    "tower-research",
+    "drw"
+  ],
+  "url": "https://quantvault.org/problem-67-birthday-problem.html",
+  "tags": [
+    "discrete-probability",
+    "independence",
+    "symmetry"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "The birthday problem is really a problem about collisions, and it teaches you that collisions happen much sooner than most people expect. The reason is combinatorial: the number of pairs grows like $n^2$, so you only need $n$ on the order of $\\sqrt{N}$ (where $N$ is the number of possible values) to get a collision with decent probability. For 365 days, $\\sqrt{365} \\approx 19$, and the exact crossover is 23.\n\nThis square-root scaling shows up everywhere in quantitative work. In hashing and computer science, it is the basis of the \"birthday attack\" -- if a hash function has $N$ possible outputs, you only need about $\\sqrt{N}$ random inputs to find a collision. In finance, the same logic applies when you are looking for coincidences in data: if you track 50 stocks, there are 1,225 pairs, so spurious correlations are almost guaranteed. Anytime you hear \"what are the odds that two of these match,\" your first instinct should be to count the pairs, not the individuals.",
+  "source_id": 79
 }

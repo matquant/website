@@ -10,6 +10,19 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-226-winning-from-deuce-with-a-weaker-serve.html"
+  "askedIn": [
+    "wincent-capital-management"
+  ],
+  "url": "https://quantvault.org/problem-226-winning-from-deuce-with-a-weaker-serve.html",
+  "tags": [
+    "conditional-probability",
+    "first-passage-time",
+    "independence",
+    "markov-chains"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "This is a random walk on a small state space with absorbing barriers. The \"win by 2\" rule means the game from deuce is a memoryless renewal process -- every return to deuce is a fresh start, so the win probability satisfies a single self-referencing equation. The beautiful shortcut is to notice that the game must eventually end in a two-point streak (either $pp$ or $qq$), and the probability of that streak being yours is $p^2 / (p^2 + q^2)$, which simplifies to $p^2 / (1 - 2pq)$.\n\nThis pattern shows up constantly in quant interviews and in practice: any time you have a symmetric stopping rule on a biased random walk, the weaker side's disadvantage is amplified. At 40% per point you might expect roughly a 40% chance, but the \"win by 2\" rule drops you to about 31%. The general formula $p^2/(p^2 + q^2)$ is worth memorizing -- it applies to tennis deuce, overtime scoring, and any repeated head-to-head contest with a \"must win by 2\" rule.",
+  "source_id": 2622
 }

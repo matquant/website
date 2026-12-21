@@ -10,6 +10,19 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-21-acute-triangle-from-random-points-on-a-circle.html"
+  "askedIn": [
+    "sig",
+    "citadel"
+  ],
+  "url": "https://quantvault.org/problem-21-acute-triangle-from-random-points-on-a-circle.html",
+  "tags": [
+    "geometric-probability",
+    "symmetry",
+    "uniform-distribution"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "The probability 1/4 is surprisingly low -- three-quarters of all inscribed triangles are obtuse. The reason is geometric: for the triangle to be acute, every arc must be less than a semicircle, meaning the three points must be \"spread out\" around the circle. But random points on a circle tend to cluster, leaving one large gap. In fact, the largest of the three arcs exceeds a fraction $t \\ge \\tfrac12$ of the circle with probability $3(1-t)^2$, which is already $\\tfrac34$ at $t = \\tfrac12$.\n\nThis problem illustrates a general pattern in geometric probability: uniform random configurations tend to be \"degenerate\" in some sense more often than intuition suggests. The same flavor appears in problems about random convex hulls, random simplices containing the origin, and coverage problems on the circle. The inscribed angle theorem converts a geometric question (acute triangle?) into a combinatorial one (all arcs short?), which is a powerful technique that shows up repeatedly in competition math and stochastic geometry.",
+  "source_id": 46
 }

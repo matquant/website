@@ -1,0 +1,29 @@
+{
+  "slug": "problem-658-c-const-pointer-declarations",
+  "name": "C++: const Pointer Declarations",
+  "topic": "Coding",
+  "subtopics": [
+    "data structures"
+  ],
+  "difficulty": "Easy",
+  "question": "In C++, what is the difference between these three declarations?\n\n```cpp\nconst char* p1;\nchar const* p2;\nchar* const p3;\n```\n\nWhich can you reassign? Which let you modify the underlying characters?",
+  "solution": "**How to Think About It:** The trick to reading C++ `const` declarations is to apply the right-to-left rule: read from the variable name outward, parsing each token as it appears. The word `const` modifies whatever is immediately to its left, and if nothing is to its left, it modifies what is immediately to its right. The key question in each case is: does `const` bind to the `char` (the data is immutable) or to the `*` (the pointer itself is immutable)?\n\n**Algorithm:**\n\nFor each declaration, read right-to-left from the variable name:\n\n- `const char* p1`: Reading right-to-left, `p1` is a `*` (pointer) to `char` that is `const`. Nothing is to the left of `const`, so it binds to the `char` on its right: it modifies the character. **The characters are immutable; the pointer can be reassigned.**\n\n- `char const* p2`: Identical to `const char*`. Here `const` sits immediately to the right of `char` (and still before the `*`), so it binds to the `char`: it modifies the character. **Same semantics as `p1`.**\n\n- `char* const p3`: Here `const` sits immediately to the right of `*`, so it binds to the pointer: it modifies the pointer itself, not the data. **The pointer cannot be reassigned; the characters it points to can be modified.**\n\n**Summary table:**\n\n| Declaration | Pointer reassignable? | Data modifiable? |\n|---|---|---|\n| `const char*` | Yes | No |\n| `char const*` | Yes | No |\n| `char* const` | No | Yes |\n\n**Code examples:**\n```cpp\nconst char* p1 = \"hello\";\np1 = \"world\";   // OK: pointer reassigned\n// *p1 = 'H';   // ERROR: data is const\n\nchar buf[] = \"hello\";\nchar* const p3 = buf;\n*p3 = 'H';      // OK: data is mutable\n// p3 = buf + 1; // ERROR: pointer is const\n```\n\n**Answer:** `const char*` and `char const*` are identical: both are pointers to immutable characters (pointer can be moved, data cannot be changed). `char* const` is a constant pointer to mutable characters (pointer cannot be moved, data can be changed). `const` binds to whatever is immediately to its left; if nothing is to its left, it binds to the right.",
+  "hints": [
+    "Apply the right-to-left reading rule: starting from the variable name, read each token outward and ask what `const` is binding to.",
+    "`const` modifies whatever is immediately to its left, or, if nothing is to its left, whatever is immediately to its right. So in `const char*` and in `char const*`, ask: does `const` attach to `char` or to `*`?",
+    "The critical distinction: if `const` comes before the `*`, the data is immutable (pointer-to-const). If `const` comes after the `*`, the pointer itself is immutable (const-pointer)."
+  ],
+  "question_format": "Conceptual",
+  "intuition": "This is a purely syntactic question, but it tests whether you understand how C++ declaration parsing works. The right-to-left rule is not arbitrary: it reflects the C declarator grammar, where types are built up by reading modifiers outward from the identifier. `const` binding to `char` versus binding to `*` has completely different runtime implications: one prevents you from writing through the pointer, the other prevents you from redirecting the pointer entirely.\n\nIn practice this matters for API design and correctness guarantees. A function that takes `const char*` promises it will not modify your string. A `char* const` member in a class means the pointer is fixed at construction but the buffer it points to can be mutated. The compiler catches direct violations, but misreading which part is `const` (for example, assuming a `char* const` parameter protects your buffer) leads to wrong assumptions about who can modify what. The habit of reading declarations right-to-left will serve you in any C or C++ codebase.",
+  "askedIn": [
+    "tower-research",
+    "de-shaw"
+  ],
+  "roles": [
+    "SWE"
+  ],
+  "author": null,
+  "upvotes": null,
+  "source_id": 658,
+  "url": "https://quantvault.org/problems.html?id=658"
+}

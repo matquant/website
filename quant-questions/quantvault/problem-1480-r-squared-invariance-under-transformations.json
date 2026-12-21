@@ -10,6 +10,17 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1480-r-squared-invariance-under-transformations.html"
+  "askedIn": [
+    "tower-research"
+  ],
+  "url": "https://quantvault.org/problem-1480-r-squared-invariance-under-transformations.html",
+  "tags": [
+    "correlation",
+    "regression"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "$R^2$ measures the fraction of variance in $Y$ explained by the linear relationship with $X$. This is a purely geometric quantity -- the angle between $Y$ (centered) and the column space of $X$ (centered). Rescaling $X$, shifting $Y$, or adding redundant predictors all leave this angle unchanged. The fitted values are the same, the residuals are the same, and $R^2$ is the same.\n\nThis invariance is practically important in regression modeling. It means you do not need to worry about units or centering when interpreting $R^2$ (though you should worry about them for interpreting coefficients). It also means that adding collinear features is useless for improving fit -- a mistake that trips up many junior analysts who throw in correlated features hoping to boost $R^2$. In multiple regression, $R^2$ can only increase with genuinely new information (a variable not in the current column space), which is why adjusted $R^2$ penalizes for additional predictors.",
+  "source_id": 92
 }

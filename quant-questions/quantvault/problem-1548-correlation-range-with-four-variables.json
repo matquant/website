@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1548-correlation-range-with-four-variables.html"
+  "askedIn": [
+    "citadel"
+  ],
+  "url": "https://quantvault.org/problem-1548-correlation-range-with-four-variables.html",
+  "tags": [
+    "correlation",
+    "eigenvalues",
+    "matrix-operations"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The core idea is that correlations are not free parameters you can set independently -- they are constrained by geometry. Each random variable can be represented as a unit vector in some inner product space, and the correlation between two variables is the cosine of the angle between their vectors. Once you fix the angles between most pairs of vectors, the remaining angles are constrained by the geometry of the space. In four dimensions with five of six pairwise angles fixed, the sixth has very little room to move.\n\nThis shows up constantly in portfolio construction and risk modeling. If you know how most of your assets correlate with each other, the remaining correlations are already partially determined. A risk manager who plugs in an \"unreasonable\" correlation into a matrix (one that violates the PSD condition) will get nonsensical results -- negative variances for some portfolios, for instance. The PSD check via determinants and eigenvalues is the standard tool for catching these errors. In practice, estimated correlation matrices from noisy data often fail to be PSD, which is why techniques like nearest-PSD-matrix projection (Higham's algorithm) or shrinkage estimators are essential in production systems.",
+  "source_id": 831
 }

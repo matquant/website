@@ -11,5 +11,14 @@
   "author": null,
   "upvotes": null,
   "askedIn": null,
-  "url": "https://quantvault.org/problem-202-poisson-limit-of-lottery-winners.html"
+  "url": "https://quantvault.org/problem-202-poisson-limit-of-lottery-winners.html",
+  "tags": [
+    "binomial-distribution",
+    "poisson-process"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "This is the canonical example of the Poisson limit theorem (also called the law of rare events). Whenever you have a large number of independent trials, each with a small probability of success, and the expected count stays bounded, the Binomial converges to a Poisson. In quant interviews, this pattern appears constantly -- the number of defaults in a large portfolio, the number of extreme moves in a trading day, the number of arrivals in a short window. The moment you see \"many independent things, each unlikely to fire, fixed expected count,\" jump straight to Poisson.\n\nThe subtle point people miss is that the Poisson approximation is not just a computational shortcut -- it tells you something structural. Once the limit is Poisson, the exact value of $N$ does not matter much. Whether there are 100 players or 10,000, the distribution of winners looks nearly the same, because the only thing that matters is the rate $\\lambda = 2$. This is why Poisson models are so robust in practice: the fine details of the mechanism wash out, and only the rate survives.",
+  "source_id": 2178
 }

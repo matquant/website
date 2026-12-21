@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-2172-revenue-optimization-with-poisson-demand.html"
+  "askedIn": [
+    "two-sigma"
+  ],
+  "url": "https://quantvault.org/problem-2172-revenue-optimization-with-poisson-demand.html",
+  "tags": [
+    "convex-optimization",
+    "expected-value",
+    "poisson-process"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "This problem captures a fundamental tension in pricing: maximizing revenue per transaction versus maintaining volume. The unconstrained optimum $p^{*} = 1/\\beta$ depends only on the demand elasticity $\\beta$, not on the base demand $\\lambda_0$ -- that is because the Poisson rate is log-linear in price, so the revenue function has the same shape regardless of scale. The vacancy constraint introduces an occupancy floor, which is a real-world concern for hotels, rental platforms, and market makers (who face an analogous problem with fill rates). When base demand is low relative to the vacancy tolerance, you must sacrifice some per-unit revenue to keep the lights on. This same tradeoff appears in market making: a wider spread maximizes per-trade profit but reduces fill rate, and there is an optimal balance that depends on flow intensity.",
+  "source_id": 3160
 }

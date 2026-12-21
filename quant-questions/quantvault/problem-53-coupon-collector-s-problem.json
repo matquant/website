@@ -10,6 +10,21 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-53-coupon-collector-s-problem.html"
+  "askedIn": [
+    "tower-research",
+    "drw",
+    "optiver"
+  ],
+  "url": "https://quantvault.org/problem-53-coupon-collector-s-problem.html",
+  "tags": [
+    "expected-value",
+    "geometric-distribution",
+    "indicator-variables",
+    "coupon-collector"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "The coupon collector problem is one of the cleanest illustrations of linearity of expectation in action. Instead of trying to track the full joint distribution of which coupons you have after $t$ boxes (a combinatorial nightmare), you decompose the process into independent geometric phases. Each phase has a simple expected duration, and the total is just the sum. The reason the answer grows like $n \\ln n$ (for $n$ coupon types) is that the harmonic series $H_n = 1 + 1/2 + \\cdots + 1/n \\approx \\ln n$ shows up naturally -- the last few coupons are disproportionately expensive to collect.\n\nThis pattern appears constantly in quant work. Any time you are waiting for a set of independent rare events to all occur (a market maker seeing quotes from every exchange, a monitoring system confirming all sensors are alive, a simulation hitting every corner case), the waiting time scales like $n \\ln n$, not $n$. The practical takeaway: the last 20% of coverage takes roughly as long as the first 80%. That log factor is the cost of completeness.",
+  "source_id": 1843
 }

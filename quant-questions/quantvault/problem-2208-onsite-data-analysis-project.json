@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-2208-onsite-data-analysis-project.html"
+  "askedIn": [
+    "two-sigma"
+  ],
+  "url": "https://quantvault.org/problem-2208-onsite-data-analysis-project.html",
+  "tags": [
+    "cross-validation",
+    "feature-engineering",
+    "model-selection"
+  ],
+  "roles": [
+    "SWE"
+  ],
+  "intuition": "This problem tests the skill that separates junior and senior data scientists: the ability to go from zero to insight under time pressure with unfamiliar data. In real quant work, you frequently get handed a new dataset -- a new signal, a client's portfolio, an anomaly in production -- and need to make sense of it quickly. The candidates who do best are the ones who resist the urge to jump to the fanciest model and instead spend time understanding what they are looking at. A simple model on well-understood, clean data almost always beats a complex model on data you have not explored.\n\nThe other meta-lesson is about communication. On a trading desk, your analysis is only valuable if you can explain it to someone who did not do the work. Structuring your approach as a narrative -- here is what I see, here is what I think it means, here is what I would do next -- is exactly how senior quants present to portfolio managers and risk committees.",
+  "source_id": 385
 }

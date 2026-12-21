@@ -10,6 +10,20 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-2028-nonparametric-walk-forward-backtest-protocol.html"
+  "askedIn": [
+    "jane-street"
+  ],
+  "url": "https://quantvault.org/problem-2028-nonparametric-walk-forward-backtest-protocol.html",
+  "tags": [
+    "cross-validation",
+    "monte-carlo",
+    "portfolio-theory",
+    "variance",
+    "model-selection"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "This problem captures the single most important skill in quantitative research: not fooling yourself. The walk-forward protocol is the time-series analog of cross-validation -- it forces you to make decisions using only past data, then measures performance on genuinely unseen future data. The nonparametric bootstrap is critical because financial returns have fat tails, skewness, and serial dependence that violate the normality assumptions baked into standard Sharpe ratio t-tests.\n\nThe multiple testing dimension is where most practitioners get burned. If you test 100 signals and pick the best one, the expected Sharpe of the winner is large even if all signals are pure noise. Benjamini-Hochberg provides a principled way to separate real signal from noise while still being less draconian than Bonferroni. In practice, the biggest danger is not the statistical correction itself but the informal look-ahead that happens before the formal test -- you chose which signals to test because they \"looked promising\" in the data. No amount of walk-forward discipline fixes that selection bias. Serious quant shops separate the signal discovery team from the signal evaluation team for exactly this reason.",
+  "source_id": 2995
 }

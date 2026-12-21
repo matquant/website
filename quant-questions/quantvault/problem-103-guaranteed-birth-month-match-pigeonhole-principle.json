@@ -10,6 +10,16 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-103-guaranteed-birth-month-match-pigeonhole-principle.html"
+  "askedIn": [
+    "jane-street"
+  ],
+  "url": "https://quantvault.org/problem-103-guaranteed-birth-month-match-pigeonhole-principle.html",
+  "tags": [
+    "combinatorics"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "The pigeonhole principle is deceptively simple but shows up everywhere in combinatorics, computer science, and even trading. The key insight is the difference between 'probable' and 'guaranteed' -- a probabilistic argument would give you confidence, but the pigeonhole gives you certainty. Any time someone asks 'how many X do you need to be sure that Y?', think worst-case and the pigeonhole principle.\n\nThe general formula $(k-1) \\times h + 1$ is worth remembering. In the context of trading, analogous logic appears in coverage arguments: if you have $h$ different risk scenarios and want to guarantee your hedge covers at least $k$ of them, you need your portfolio to account for at least $(k-1) \\times h + 1$ scenario-instrument pairs. The same structure underlies many combinatorial bounds in algorithmic trading and mechanism design.",
+  "source_id": 2531
 }

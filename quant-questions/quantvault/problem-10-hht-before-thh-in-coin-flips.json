@@ -10,6 +10,27 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-10-hht-before-thh-in-coin-flips.html"
+  "askedIn": [
+    "citi",
+    "sig",
+    "drw",
+    "worldquant",
+    "five-rings",
+    "belvedere-trading"
+  ],
+  "url": "https://quantvault.org/problem-10-hht-before-thh-in-coin-flips.html",
+  "tags": [
+    "conditional-probability",
+    "first-passage-time",
+    "independence",
+    "markov-chains",
+    "random-walk",
+    "linear-systems"
+  ],
+  "roles": [
+    "QT",
+    "QR"
+  ],
+  "intuition": "This is a beautiful example of how sequence structure creates asymmetry in Penney's game. The critical mechanism is the \"trap\" structure: once the sequence enters state $T$, HHT can never win. To build HH from scratch, you need two consecutive heads. But if T ever appears between your heads, you land in state $T$ or $TH$, and from $TH$ the next H completes THH. So HHT can only win if the game starts H-H (probability $1/4$), leading to state $HH$ where HHT is guaranteed. Any other opening gives THH the eventual win.\n\nPenney's game is a famous example of non-transitive competition: for any three-letter sequence your opponent picks, you can always find another sequence that beats it with probability $> 1/2$. This has direct connections to tournament design, non-transitive dice, and market microstructure problems where the order of information arrival determines outcomes. In a betting context, if someone offers you even money on HHT vs. THH, you should take THH -- your expected gain is $3/4 - 1/4 = 1/2$ per unit staked, and the Kelly fraction $f^{*} = 2p - 1 = 1/2$ says stake half your bankroll.",
+  "source_id": 2850
 }

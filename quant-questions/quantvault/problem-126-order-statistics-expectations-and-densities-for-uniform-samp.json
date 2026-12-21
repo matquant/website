@@ -10,6 +10,20 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-126-order-statistics-expectations-and-densities-for-uniform-samp.html"
+  "askedIn": [
+    "two-sigma"
+  ],
+  "url": "https://quantvault.org/problem-126-order-statistics-expectations-and-densities-for-uniform-samp.html",
+  "tags": [
+    "discrete-probability",
+    "expected-value",
+    "order-statistics",
+    "transformation-of-variables",
+    "uniform-distribution"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The connection between order statistics of the uniform distribution and the Beta distribution is one of the most useful facts in probability. It says that if you want to model a \"middle value\" or a \"top quantile\" from a sample, Beta distributions are your natural language. And the mean $k/(n+1)$ is beautifully interpretable: it is just the fraction of the way through $[0,1]$ you would expect the $k$-th-ranked point to sit.\n\nThis result has direct applications in quantitative finance. The order statistics of $n$ i.i.d. uniform random variables are the building blocks for empirical CDFs and quantile estimation. In risk management, the $k$-th smallest loss from $n$ scenarios is approximately Beta-distributed, which lets you put confidence intervals on VaR estimates. The gap argument also appears in analysis of trading auctions and bid-ask ladder models, where you care about where the next trade price lands relative to a set of resting orders.",
+  "source_id": 335
 }

@@ -10,6 +10,20 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-498-race-to-three-heads.html"
+  "askedIn": [
+    "jane-street",
+    "virtu"
+  ],
+  "url": "https://quantvault.org/problem-498-race-to-three-heads.html",
+  "tags": [
+    "conditional-probability",
+    "discrete-probability",
+    "first-passage-time",
+    "independence"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "The deep skill this problem tests is not setting up an 18-state Markov chain -- any patient candidate can do that -- it is knowing how to get a number without the grind. Two tools do the work. Role-swap symmetry: in any two-player race with identical rules, your win probability in a state equals one minus your opponent's win probability in the mirrored state, which instantly halves the system. One-round expansion: step the game forward one full round and you land in a handful of states you can price coarsely -- and if one branch is (approximately) the mirror of where you started, the unknown P appears on both sides and a one-line linear equation nails it. Here that recursion gives 0.572 against an exact answer of 0.5706, and the same trick prices most streak-race and pattern-race games to a couple decimal places in interview time.\n\nThe general lesson for market-adjacent interviews: interviewers rarely want the linear algebra -- they want to see you decompose one step, recognize self-similarity, and control the error of your approximations. Notice also the error accounting: the roughest branch estimate was off by 0.03, but its 1/4 weight shrank the damage below one point. Knowing where your estimate is soft, and how much that softness can move the final number, is exactly the judgment trading floors screen for.",
+  "source_id": 2831
 }

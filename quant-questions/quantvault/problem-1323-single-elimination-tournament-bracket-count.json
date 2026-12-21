@@ -10,6 +10,17 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1323-single-elimination-tournament-bracket-count.html"
+  "askedIn": [
+    "imc",
+    "citadel"
+  ],
+  "url": "https://quantvault.org/problem-1323-single-elimination-tournament-bracket-count.html",
+  "tags": [
+    "combinatorics"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "The core idea is an overcounting-then-symmetry argument that shows up constantly in combinatorics. You start by counting a structured arrangement (assigning labeled teams to tree leaves), then divide out the symmetries that produce identical outcomes. Here the symmetry is simple: in any match, it does not matter which team is \"home\" or \"away,\" so swapping the two sides of any pairing does not create a new bracket. Since this swap is independent at each of the $N - 1$ internal nodes, you divide by $2^{N-1}$.\n\nThis same pattern -- count labeled arrangements, divide by a symmetry group -- appears throughout quant work. Counting distinct partitions of a portfolio into groups, enumerating non-redundant hedging strategies, or figuring out how many distinct ways a matching engine can pair off $N$ orders all use the same logic. The lesson: whenever you see \"how many distinct ways,\" ask yourself what the symmetry group is and use Burnside or simple division to remove the overcounting.",
+  "source_id": 4721
 }

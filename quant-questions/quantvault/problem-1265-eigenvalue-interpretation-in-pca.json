@@ -10,6 +10,19 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1265-eigenvalue-interpretation-in-pca.html"
+  "askedIn": [
+    "two-sigma"
+  ],
+  "url": "https://quantvault.org/problem-1265-eigenvalue-interpretation-in-pca.html",
+  "tags": [
+    "eigenvalues",
+    "matrix-operations",
+    "pca-svd",
+    "variance"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "PCA is fundamentally about finding a low-dimensional subspace that preserves as much of the data's variability as possible. The eigenvalues tell you exactly how much variance each direction captures, and the rapid decay of eigenvalues (here: 50, 30, 10, then 97 dimensions sharing just 10) is typical of real-world data -- most of the action happens in a few directions, and the rest is noise.\n\nIn quant finance, PCA on a covariance matrix of asset returns typically reveals that the first 3-5 components explain 70-90% of the variance, corresponding to market-wide factors (market beta, sector rotation, term structure shifts). The remaining eigenvalues represent idiosyncratic noise. This decomposition is the foundation of factor models, risk attribution, and dimensionality reduction for portfolio construction. A practical rule of thumb: if you can explain 90%+ of variance with $k$ components, you can safely work in $k$ dimensions instead of 100.",
+  "source_id": 109
 }

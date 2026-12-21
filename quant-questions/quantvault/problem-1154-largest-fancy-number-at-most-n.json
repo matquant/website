@@ -10,6 +10,21 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1154-largest-fancy-number-at-most-n.html"
+  "askedIn": [
+    "hft",
+    "hrt",
+    "jump-trading",
+    "gts"
+  ],
+  "url": "https://quantvault.org/problem-1154-largest-fancy-number-at-most-n.html",
+  "tags": [
+    "dynamic-programming",
+    "greedy",
+    "number-theory"
+  ],
+  "roles": [
+    "SWE"
+  ],
+  "intuition": "This problem is an instance of the general digit-DP pattern: \"find the largest number $\\leq N$ satisfying some digit constraint.\" The structure is always the same -- walk through $N$'s digits, maintain a tight bound, and at each position where you are forced below $N$, greedily maximize the suffix. The bijection between fancy numbers and binary numbers is a nice structural insight (it tells you there are $2^k - 1$ fancy numbers with at most $k$ base-4 digits), but you do not actually need it to implement the algorithm; the greedy scan works directly.\n\nIn broader quant and CS contexts, digit DP shows up whenever you need to count or find extremes over integers with digit-level constraints -- think counting primes below $N$ (sieve variants), finding integers with specific digit sums (Bayesian scoring), or constructing valid IDs within a range. The key habit is always the same: convert to the relevant base, scan from high to low significance, and decide at each digit whether to stay tight or branch down.",
+  "source_id": 751
 }

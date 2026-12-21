@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1945-detecting-the-direction-of-time-in-a-price-series.html"
+  "askedIn": [
+    "tower-research"
+  ],
+  "url": "https://quantvault.org/problem-1945-detecting-the-direction-of-time-in-a-price-series.html",
+  "tags": [
+    "random-walk",
+    "regression",
+    "time-series"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The deep principle here is that real markets are not symmetric random walks -- they have a thermodynamic arrow of time baked into their microstructure and behavioral dynamics. The most important asymmetry is the leverage effect: bad news (negative returns) amplifies future uncertainty more than good news. This is partly mechanical (as a stock falls, its debt-to-equity ratio rises, making it riskier) and partly behavioral (fear is a stronger and faster emotion than greed, so sell-offs are sharper and more volatile than rallies). This asymmetry shows up as a negative cross-correlation between returns and future squared returns -- a lead-lag signature that moves to the other lag when you reverse the tape (and changes sign there, because reversing the prices also negates every return).\n\nThis question tests whether you understand the difference between a theoretical model (GBM) and real market data. In practice, every quant needs to know these stylized facts -- they drive everything from volatility modeling (EGARCH vs. GARCH) to options pricing (why the skew exists) to risk management (why drawdowns cluster and are sharper than rallies). If you cannot distinguish forward from backward time in a real price series, you do not yet understand what makes markets tick.",
+  "source_id": 670
 }

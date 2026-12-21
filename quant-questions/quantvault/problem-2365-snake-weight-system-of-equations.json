@@ -1,0 +1,26 @@
+{
+  "slug": "problem-2365-snake-weight-system-of-equations",
+  "name": "Snake Weight System of Equations",
+  "topic": "Brain Teaser",
+  "subtopics": [
+    "linear systems"
+  ],
+  "difficulty": "Easy",
+  "question": "A man catches a rattlesnake. The head weighs 12 ounces. The tail weighs half the weight of the body. The body weighs 1.5 times the combined weight of the head and tail.\n\nHow much does the entire snake weigh in ounces?",
+  "solution": "**How to Think About It:** Three parts — head, body, tail. The head is pinned directly (12 oz); the body and tail are each defined *relative* to the others, so this is a small linear system. The heuristic is **substitution**: express the two unknowns in terms of one, collapse to a single equation, solve. The trap is trying to guess-and-add without noticing that the body is defined against the *head+tail combined*, not against the whole snake — read the dependency chain before writing anything.\n\n**Quick Estimate:** Do the fixed-point in your head in two moves. The body is $1.5\\times(\\text{head}+\\text{tail})$, and the tail is half the body — so the tail feeds back into the body's own definition. Ignore the tail for a first pass: body $\\approx 1.5\\times 12 = 18$. Now the tail is about half of that, $\\approx 9$, which bumps the head+tail combined to $\\approx 21$, so body $\\approx 1.5\\times 21 \\approx 31$; tail climbs to $\\approx 16$, combined $\\approx 28$, body $\\approx 1.5\\times 28 \\approx 42$... the iteration is still climbing, which tells you the naive $18$ was a big underestimate. Close it exactly: the tail is $0.75$ of the *body* worth of feedback, so $b = 18 + 0.75b \\Rightarrow 0.25b = 18 \\Rightarrow b = 72$. Then tail $= 36$, total $= 12 + 72 + 36 = 120$ oz. The lesson of the estimate: the self-referential tail term roughly *quadruples* the body from the $18$ first guess.\n\n**Approach:** Set up two equations, substitute the tail into the body.\n\n**Formal Solution:**\n\nLet $b$ = body weight, $t$ = tail weight (ounces); head $= 12$.\n\n$$t = \\tfrac{1}{2}b, \\qquad b = 1.5\\,(12 + t).$$\n\nSubstitute the first into the second:\n\n$$b = 1.5\\left(12 + \\tfrac{b}{2}\\right) = 18 + 0.75\\,b \\;\\Rightarrow\\; 0.25\\,b = 18 \\;\\Rightarrow\\; \\boxed{b = 72}.$$\n\nThen $t = 72/2 = 36$, and\n\n$$\\text{total} = 12 + 72 + 36 = \\boxed{120 \\text{ oz}}.$$\n\n**Answer:** The snake weighs **120 ounces**.",
+  "hints": [
+    "Introduce variables for the two unknowns (body and tail weight) and translate each sentence of the problem into an equation.",
+    "You have two equations: $t = b/2$ and $b = 1.5(12 + t)$. Substitute the first into the second to eliminate $t$.",
+    "After solving, you get $b = 72$ and $t = 36$. Add all three parts: $12 + 72 + 36$."
+  ],
+  "question_format": "Calculation",
+  "intuition": "This is a pure algebra brain-teaser dressed up as a word problem. The trap is trying to solve for all three variables at once -- but the head is already given, so there are really only two unknowns. The key step is recognizing that the body and tail are defined in terms of each other, so substitution immediately collapses the system to one equation in one unknown.\n\nIn an interview context, these problems test whether you can quickly translate natural-language constraints into math and solve a linear system under time pressure. The faster path is to spot the substitution immediately rather than setting up a full 3x3 system. Recognizing which variables are free vs. determined is a useful skill that shows up in more complex financial modeling contexts too.",
+  "askedIn": null,
+  "roles": [
+    "QT"
+  ],
+  "author": null,
+  "upvotes": null,
+  "source_id": 2365,
+  "url": "https://quantvault.org/problems.html?id=2365"
+}

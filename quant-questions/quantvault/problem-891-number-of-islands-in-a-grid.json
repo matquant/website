@@ -1,0 +1,32 @@
+{
+  "slug": "problem-891-number-of-islands-in-a-grid",
+  "name": "Number of Islands in a Grid",
+  "topic": "Coding",
+  "subtopics": [
+    "data structures",
+    "graph algorithms"
+  ],
+  "difficulty": "Easy",
+  "question": "Given an `m x n` 2D grid of `'1'`s (land) and `'0'`s (water), count the number of islands. An island is a group of adjacent land cells connected horizontally or vertically (not diagonally). Land cells on the grid boundary are not wrapped -- the grid is surrounded by water.\n\nImplement the function with signature `num_islands(grid)`, where `grid` is a 2D list of the single-character strings `'0'` and `'1'`. Return the number of islands as an `int`.\n\n**Constraints:**\n\n- $1 \\leq m, n \\leq 300$\n- `grid[i][j]` is `'0'` or `'1'`\n\n**Example 1:**\n\n```\nInput: grid = [\n  [\"1\",\"1\",\"1\",\"1\",\"0\"],\n  [\"1\",\"1\",\"0\",\"1\",\"0\"],\n  [\"1\",\"1\",\"0\",\"0\",\"0\"],\n  [\"0\",\"0\",\"0\",\"0\",\"0\"]\n]\nOutput: 1\n```\n\n**Example 2:**\n\n```\nInput: grid = [\n  [\"1\",\"1\",\"0\",\"0\",\"0\"],\n  [\"1\",\"1\",\"0\",\"0\",\"0\"],\n  [\"0\",\"0\",\"1\",\"0\",\"0\"],\n  [\"0\",\"0\",\"0\",\"1\",\"1\"]\n]\nOutput: 3\n```\n\n**Example**\n\n`num_islands([[\"1\",\"1\",\"0\",\"0\",\"0\"],[\"1\",\"1\",\"0\",\"0\",\"0\"],[\"0\",\"0\",\"1\",\"0\",\"0\"],[\"0\",\"0\",\"0\",\"1\",\"1\"]]) -> 3`\n\nThe top-left 2x2 block of land forms one island, the single land cell in the middle forms a second, and the two connected cells in the bottom-right form a third -- three connected components in total.",
+  "solution": "**How to Think About It:** This is a connected components problem on a grid graph. Each land cell is a node, and edges connect horizontally/vertically adjacent land cells. The number of islands is just the number of connected components. Scan the grid, and whenever you hit an unvisited `'1'`, run a flood fill (DFS/BFS) to mark all connected land cells as visited, then increment your island count.\n\n**Algorithm:**\n\n1. Iterate over every cell in the grid.\n2. When you find a `'1'` that has not been visited, increment the island counter.\n3. Flood fill from that cell, marking all reachable `'1'` cells as visited (here we overwrite them with `'0'` in place, avoiding a separate visited array).\n4. Continue scanning.\n\nNote: the judge calls the function named `num_islands` (snake_case), taking the grid as its single argument and returning an `int`. The implementation below uses an **iterative** DFS with an explicit stack to avoid Python recursion-limit issues on large all-land grids.\n\n**Code:**\n\n```python\ndef num_islands(grid):\n    if not grid or not grid[0]:\n        return 0\n\n    m, n = len(grid), len(grid[0])\n    count = 0\n\n    def dfs(i, j):\n        stack = [(i, j)]\n        grid[i][j] = '0'\n        while stack:\n            r, c = stack.pop()\n            for nr, nc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n                if 0 <= nr < m and 0 <= nc < n and grid[nr][nc] == '1':\n                    grid[nr][nc] = '0'\n                    stack.append((nr, nc))\n\n    for i in range(m):\n        for j in range(n):\n            if grid[i][j] == '1':\n                count += 1\n                dfs(i, j)\n\n    return count\n```\n\n**Walkthrough with Example 2:**\n\n```\n1 1 0 0 0\n1 1 0 0 0\n0 0 1 0 0\n0 0 0 1 1\n```\n\n- Scan hits `(0,0)` = `'1'`. Island #1. Flood fills `(0,0)`, `(0,1)`, `(1,0)`, `(1,1)` -- all set to `'0'`.\n- Continue scanning. Next `'1'` at `(2,2)`. Island #2. Floods just `(2,2)`.\n- Next `'1'` at `(3,3)`. Island #3. Floods `(3,3)`, `(3,4)`.\n- Result: 3 islands.\n\n**Complexity:**\n\n- **Time:** $O(m \\times n)$ -- each cell is visited a constant number of times.\n- **Space:** $O(m \\times n)$ worst case for the explicit stack (a grid that is all land).\n\n**Answer:** Count connected components of `'1'` cells via flood fill. Scan the grid; on each unvisited `'1'`, increment the counter and flood-fill to mark all connected land. Time $O(m \\times n)$.",
+  "hints": [
+    "This is a connected components problem on a grid graph. Each island is one connected component of `'1'` cells.",
+    "Use DFS or BFS: when you find an unvisited `'1'`, flood-fill outward in all four directions to mark the entire island as visited.",
+    "You can avoid a separate visited array by overwriting visited `'1'` cells with `'0'` in-place. Each cell is processed at most once, giving $O(m \\times n)$ total time."
+  ],
+  "question_format": "Coding",
+  "intuition": "Counting islands is really just counting connected components in a graph, which is one of the most fundamental graph algorithms. The grid is just a convenient representation -- each cell is a node, and adjacency gives you edges. DFS flood-fill is the natural approach because it directly answers the question: starting from a land cell, how far can you reach?\n\nThis pattern -- flood-fill to find connected regions -- appears everywhere: image segmentation, cluster detection in spatial data, identifying connected trading venues in a network, or finding contiguous time periods of some market regime. The variant with 8-directional connectivity (including diagonals) reduces the island count because diagonal land cells merge into one component. The choice of 4 vs. 8 connectivity is a modeling decision that depends on your definition of adjacency.",
+  "askedIn": [
+    "citadel",
+    "aqr",
+    "imc",
+    "jane-street"
+  ],
+  "roles": [
+    "SWE"
+  ],
+  "author": null,
+  "upvotes": null,
+  "source_id": 891,
+  "url": "https://quantvault.org/problems.html?id=891"
+}

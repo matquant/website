@@ -1,0 +1,29 @@
+{
+  "slug": "problem-609-c-unordered-map-default-value-behavior",
+  "name": "C++ unordered_map Default Value Behavior",
+  "topic": "Coding",
+  "subtopics": [
+    "data structures"
+  ],
+  "difficulty": "Easy",
+  "question": "In C++, you can write `my_map[key]++` even when `key` has never been inserted into the map. The `[]` operator silently creates a new entry rather than throwing an error.\n\nWhat are the requirements on the key type and value type for this to work? Describe what happens mechanically when you access a non-existent key, and explain what would happen with a custom key type that has no hash function defined.",
+  "solution": "**How to Think About It:** This is a question about C++'s design philosophy for associative containers. The `[]` operator on `std::unordered_map` is not just a lookup -- it is a lookup-or-insert. When the key is absent, the map inserts a new entry with a default-constructed value. For `int`, default construction gives 0, so `my_map[key]++` is equivalent to inserting 0 and then incrementing to 1. The requirements fall into two categories: the key must be something the hash table can actually use, and the value must be something it can construct without arguments.\n\n**Key Insight:** The requirements are compile-time, not runtime. If your key type is missing a hash or equality operator, the code will not compile at all -- there is no runtime exception to catch.\n\n**The Requirements:**\n\n1. **Value type V must be default-constructible.** When a new key is inserted via `[]`, the map calls `V()` to initialize the value. All primitive types (`int`, `double`, `bool`) satisfy this -- they zero-initialize. Standard containers (`std::vector`, `std::string`) also satisfy this. A class with a user-defined constructor that requires arguments does NOT satisfy this without also providing a no-argument constructor.\n\n2. **Key type K must be hashable.** `std::unordered_map` needs `std::hash<K>` to be defined. For built-in types and `std::string`, this exists by default. For a custom struct or class, you must provide a `std::hash` specialization:\n\n```cpp\nstruct MyKey { int a; int b; };\n\nnamespace std {\n    template<> struct hash<MyKey> {\n        size_t operator()(const MyKey& k) const {\n            return hash<int>()(k.a) ^ (hash<int>()(k.b) << 1);\n        }\n    };\n}\n```\n\n3. **Key type K must support equality comparison.** The map needs `operator==` to handle hash collisions. Built-in types have this. For custom types, add `bool operator==(const MyKey& other) const`.\n\n**What happens without these:**\n- Missing `std::hash<K>`: compilation error, `std::hash` is not defined for your type.\n- Missing `operator==`: compilation error.\n- Non-default-constructible V: compilation error when `operator[]` is instantiated.\n\n**Practical note:** If you only want to look up keys without inserting, prefer `find()` or `at()`. The `[]` operator's silent-insert behavior is a common source of subtle bugs -- iterating over a map while using `[]` for membership checks will pollute the map with zero-valued entries.\n\n**Answer:** Key type K requires `std::hash<K>` and `operator==`. Value type V requires a no-argument (default) constructor. All violations are caught at compile time.",
+  "hints": [
+    "Think about what `operator[]` does when it does not find the key -- it has to create a new entry somehow.",
+    "The map needs to be able to (1) hash the key to find the right bucket, and (2) construct a default value for the new entry.",
+    "For a custom struct as key, you need to specialize `std::hash<MyStruct>` and provide `operator==`. Without these, the code will fail to compile."
+  ],
+  "question_format": "Conceptual",
+  "intuition": "The silent-insert behavior of `operator[]` is one of those C++ design choices that is useful until it isn't. It makes frequency counting (`map[word]++`) and accumulation (`map[key] += val`) completely natural. But it also means you can accidentally grow a map by just checking whether a key exists with `if (map[key] == 0)` -- that check inserts the key. Senior engineers typically default to `find()` for pure lookups and reserve `[]` for cases where default-insertion is intentional.\n\nThe compile-time enforcement of hash and equality requirements is a feature, not a bug. It means you get a clear error message rather than silent undefined behavior. The rule of thumb: if you want to use a custom type as a hash map key, you need to provide three things -- a hash function, an equality operator, and a clear definition of what 'equal' means for your type. Getting the hash function right (minimizing collisions, distributing well) is a small algorithmic problem in itself.",
+  "askedIn": [
+    "citadel",
+    "jump-trading"
+  ],
+  "roles": [
+    "SWE"
+  ],
+  "author": null,
+  "upvotes": null,
+  "source_id": 609,
+  "url": "https://quantvault.org/problems.html?id=609"
+}

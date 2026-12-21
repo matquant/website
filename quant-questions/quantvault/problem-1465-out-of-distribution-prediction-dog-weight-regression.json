@@ -11,5 +11,14 @@
   "author": null,
   "upvotes": null,
   "askedIn": null,
-  "url": "https://quantvault.org/problem-1465-out-of-distribution-prediction-dog-weight-regression.html"
+  "url": "https://quantvault.org/problem-1465-out-of-distribution-prediction-dog-weight-regression.html",
+  "tags": [
+    "cross-validation",
+    "variance"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "Out-of-distribution generalization is one of the most important failure modes in applied machine learning, and this problem illustrates it cleanly. A model learns a mapping from inputs to outputs on its training population. When the test data comes from a different population, the learned mapping may be completely wrong -- not because the model is poorly fit, but because the right mapping is fundamentally different for the new population.\n\nIn quantitative finance, this problem is everywhere. A factor model calibrated on US equities from 2010-2020 may fail badly applied to emerging market equities or to a post-2022 rate environment. A credit scoring model trained on pre-crisis data will be miscalibrated post-crisis. The discipline of asking 'is my test data from the same distribution as my training data?' before trusting any model prediction is essential for any practitioner.",
+  "source_id": 2422
 }

@@ -10,6 +10,17 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1289-minimax-card-number-assignment.html"
+  "askedIn": [
+    "citadel",
+    "jane-street"
+  ],
+  "url": "https://quantvault.org/problem-1289-minimax-card-number-assignment.html",
+  "tags": [
+    "game-theory"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "This is the equalizing principle at the heart of minimax strategy: when your opponent can exploit any imbalance, the optimal defense is to remove all imbalances. Here the opponent targets whichever value $k$ has the largest product $k \\cdot n_k$, so you want to flatten those products. That forces the counts to be inversely proportional to the payoffs -- higher-payoff numbers appear on fewer cards. The result is that the opponent gains almost nothing from their knowledge of your distribution, because every guess yields roughly the same expected payoff.\n\nThis pattern shows up constantly in quantitative work. Market makers setting quotes across strike prices, poker players balancing bluff-to-value ratios, and portfolio managers allocating risk across correlated bets all face the same structure: an adversary (the market, an opponent, tail risk) will exploit the weakest link, so you equalize exposure across all links. The common mistake is to think you should minimize the total expected payoff in a cooperative sense -- but because the opponent best-responds, minimizing the maximum is what matters.",
+  "source_id": 469
 }

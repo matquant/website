@@ -1,0 +1,32 @@
+{
+  "slug": "problem-3250-longest-increasing-subsequence-with-reconstruction",
+  "name": "Longest Increasing Subsequence with Reconstruction",
+  "topic": "Coding",
+  "subtopics": [
+    "complexity analysis",
+    "dynamic programming",
+    "sorting searching"
+  ],
+  "difficulty": "Hard",
+  "question": "Given an array of $n$ integers, return the **length** of a **strictly** longest increasing subsequence (LIS).\n\nImplement the function:\n\n```python\ndef lis_length(nums):\n    ...\n```\n\n- `nums` is a list of integers.\n- Return an **int**: the length of the strictly increasing subsequence of maximum length.\n\nYour solution must run in $O(n \\log n)$ time and $O(n)$ space.\n\n**Constraints:**\n\n- $0 \\le n \\le 10^5$\n- Array elements can be any 32-bit integer (including negatives and duplicates)\n- \"Strictly increasing\" means no two equal elements are allowed in the subsequence\n- The empty array has LIS length `0`\n\n**Example**\n\n```\nlis_length([10, 9, 2, 5, 3, 7, 101, 18]) -> 4\n```\n\nA longest strictly increasing subsequence is `[2, 3, 7, 18]` (or `[2, 3, 7, 101]`), which has 4 elements, so the returned length is `4`.",
+  "solution": "**How to Think About It:** The brute-force approach checks all $2^n$ subsequences -- hopeless. The classic DP gives $O(n^2)$, fine for small $n$ but too slow at $n = 10^5$. The key insight is patience sorting: maintain an array `tails` where `tails[i]` holds the smallest possible tail value of any strictly increasing subsequence of length $i+1$ found so far. This array is always sorted, so you can binary search it for each new element, giving $O(n \\log n)$.\n\nThis problem only asks for the **length**, so no predecessor tracking / reconstruction is needed -- the answer is simply `len(tails)` after processing every element.\n\n**Algorithm:**\n\n1. Maintain a sorted array `tails` of the smallest tail values for each achievable subsequence length.\n2. For each `x` in `nums`, binary search `tails` with `bisect_left` for the leftmost position `pos` where `tails[pos] >= x`.\n   - If `pos == len(tails)`, `x` is larger than every tail, so it extends the longest subsequence: append `x`.\n   - Otherwise, replace `tails[pos]` with `x` (a smaller tail for a subsequence of that length).\n3. The final `len(tails)` is the LIS length.\n\nUsing `bisect_left` (not `bisect_right`) enforces **strict** increase: an element equal to an existing tail overwrites it rather than extending, so duplicates never lengthen the subsequence.\n\nWhy does `tails` stay sorted? The smallest tail of a length-$k$ subsequence must be strictly less than the smallest tail of a length-$(k+1)$ subsequence, otherwise you could extend the shorter one. Binary search exploits this invariant.\n\n**Code:**\n\n```python\nfrom bisect import bisect_left\n\n\ndef lis_length(nums):\n    # Return the LENGTH of a strictly longest increasing subsequence of nums.\n    # Patience sorting: tails[i] = smallest possible tail value of an\n    # increasing subsequence of length i+1. tails stays sorted, so each new\n    # element is placed via binary search in O(log n).\n    tails = []\n    for x in nums:\n        pos = bisect_left(tails, x)  # leftmost tail >= x (strictly increasing)\n        if pos == len(tails):\n            tails.append(x)\n        else:\n            tails[pos] = x\n    return len(tails)\n```\n\n**Edge Cases:**\n\n- **Empty array**: the loop never runs, `tails` stays empty, returns `0`.\n- **Single element**: `tails` becomes `[x]`, returns `1`.\n- **All equal elements**: `bisect_left` returns position `0` every time, so `tails` never grows beyond length 1. Returns `1` -- correct, since strict increase forbids equal elements.\n- **Already sorted**: each element extends `tails`, so the length equals `n`.\n- **Reverse sorted**: each element overwrites `tails[0]`, so the length is `1`.\n\n**Complexity:**\n\n- **Time**: $O(n \\log n)$ -- $n$ elements, each doing one $O(\\log n)$ binary search.\n- **Space**: $O(n)$ -- `tails` has at most $n$ entries.",
+  "hints": [
+    "Think about what information you need to maintain as you scan left to right. For each possible subsequence length, what single value is most useful to track?",
+    "If you keep track of the smallest tail element for increasing subsequences of each length, this array stays sorted -- so you can binary search it. That is the core of patience sorting.",
+    "To reconstruct the actual subsequence (not just its length), store a predecessor pointer for each element when you place it. After the scan, walk backward from the last element of the longest subsequence."
+  ],
+  "question_format": "Coding",
+  "intuition": "Patience sorting gets its name from the card game Patience (Solitaire). Imagine dealing cards into piles where you can only place a card on top of a pile whose top card is greater than or equal to the card you are dealing, and you always choose the leftmost valid pile (or start a new pile if none works). The number of piles at the end equals the LIS length. The reason is subtle: each pile corresponds to a \"level\" in the subsequence hierarchy, and the invariant that pile tops are increasing means you can always stitch together one element from each pile into a valid increasing subsequence.\n\nThis pattern shows up constantly in algorithm design: maintaining a compact summary of the search space (here, the `tails` array) that supports fast updates. The same \"replace the first element that is too big\" idea appears in problems about scheduling, covering, and greedy optimization. The reconstruction trick -- storing predecessor pointers during the forward pass and walking them backward -- is a universal technique for recovering solutions from DP and greedy algorithms. In interviews, forgetting reconstruction is the most common mistake; candidates find the length but cannot produce the actual subsequence.",
+  "askedIn": [
+    "two-sigma",
+    "bank-of-america",
+    "jump-trading"
+  ],
+  "roles": [
+    "SWE"
+  ],
+  "author": null,
+  "upvotes": null,
+  "source_id": 3250,
+  "url": "https://quantvault.org/problems.html?id=3250"
+}

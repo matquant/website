@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-2029-numerical-function-minimization-via-gradient-descent.html"
+  "askedIn": [
+    "citadel",
+    "goldman-sachs"
+  ],
+  "url": "https://quantvault.org/problem-2029-numerical-function-minimization-via-gradient-descent.html",
+  "tags": [
+    "convex-optimization",
+    "numerical-methods"
+  ],
+  "roles": [
+    "SWE"
+  ],
+  "intuition": "Gradient descent is conceptually simple -- walk downhill -- but the practical details matter. The finite difference step $h$ is a Goldilocks problem: too large and the derivative approximation is inaccurate (truncation error), too small and floating-point arithmetic kills you (cancellation error). For central differences, the sweet spot is around $h \\sim 10^{-5}$.\n\nThe deeper lesson is about the hierarchy of optimization methods. Gradient descent uses only first-order information (the slope) and converges linearly. Newton's method uses second-order information (the curvature) and converges quadratically, but it can misbehave when the curvature is wrong (non-convex regions). In quant work, you encounter this tradeoff constantly -- calibrating option pricing models, fitting yield curves, or optimizing portfolio weights. The choice between methods depends on the cost of function evaluations, the smoothness of the objective, and how close you need to get to the true optimum.",
+  "source_id": 484
 }

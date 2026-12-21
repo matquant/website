@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-193-maximum-of-multiple-dice-rolls.html"
+  "askedIn": [
+    "akuna-capital"
+  ],
+  "url": "https://quantvault.org/problem-193-maximum-of-multiple-dice-rolls.html",
+  "tags": [
+    "combinatorics",
+    "discrete-probability",
+    "order-statistics"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "The key principle here is that the CDF of the maximum of independent random variables factors cleanly: $P(\\max \\leq r) = \\prod P(X_i \\leq r)$. This is one of those identities that looks almost too simple, but it follows directly from the equivalence \"the max is at most $r$\" $\\Leftrightarrow$ \"every variable is at most $r$\". Once you have the CDF, the PMF is just a discrete difference. This trick generalizes far beyond dice -- it is the foundation of order statistic theory, used whenever you care about extremes of a sample.\n\nIn practice, max and min distributions show up constantly in quant work: the maximum drawdown of a strategy, the first passage time of a price process, the worst-case loss across a portfolio of positions. The discrete version here is a clean entry point, but the continuous analog -- where $P(M_k \\leq x) = F(x)^k$ for any CDF $F$ -- is what you will use in modeling. The common mistake is trying to count outcomes directly (\"how many ways can the max be exactly 4?\") rather than reaching for the CDF, which collapses the problem to a one-liner.",
+  "source_id": 1995
 }

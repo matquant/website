@@ -10,6 +10,20 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-2068-ridge-vs-lasso-shrinkage-in-the-svd-basis.html"
+  "askedIn": [
+    "jane-street"
+  ],
+  "url": "https://quantvault.org/problem-2068-ridge-vs-lasso-shrinkage-in-the-svd-basis.html",
+  "tags": [
+    "cross-validation",
+    "eigenvalues",
+    "matrix-operations",
+    "regularization",
+    "variance"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "Ridge and Lasso represent two fundamentally different philosophies about how signals are structured. Ridge says: \"I think predictive power is spread diffusely across many features, so I will keep all of them but dampen the noisy directions.\" Lasso says: \"I think only a few features truly matter, so I will zero out the rest.\" In the SVD basis, this becomes visually clear -- Ridge applies a smooth S-curve of shrinkage factors that never quite hit zero, while Lasso chops everything below a threshold. For quant applications with correlated factor exposures, Ridge's \"shrink everything a little\" approach tends to produce more stable and robust portfolios than Lasso's \"pick one representative from each cluster\" behavior.\n\nThe cross-validation piece is equally important and often butchered in practice. The most common mistake is using a single CV loop to both select the regularization parameter and estimate out-of-sample performance. This is circular -- you are measuring how well you did after peeking at the answers to choose your method. Nested CV (or a held-out final test set that is never touched during tuning) is the only way to get an honest $R^2$ estimate. In finance, this distinction is the difference between a backtest that looks great and a strategy that actually makes money.",
+  "source_id": 3038
 }

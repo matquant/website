@@ -10,6 +10,16 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-35-four-switches-one-light-bulb.html"
+  "askedIn": [
+    "bank-of-america"
+  ],
+  "url": "https://quantvault.org/problem-35-four-switches-one-light-bulb.html",
+  "tags": [
+    "combinatorics"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "This is fundamentally an information-theoretic problem disguised as a physical puzzle. You have four possibilities to distinguish, which requires $\\log_2 4 = 2$ bits of information. A single yes/no observation (is the light on?) gives you only 1 bit, and because the switches cannot be changed after you enter, extra visits add no new information about which switch it is. The clever trick is recognizing that the bulb's temperature is a second independent channel that also carries 1 bit (warm vs. cool). By encoding switch identities across both channels simultaneously, you extract 2 bits in one visit.\n\nThis pattern, finding hidden dimensions of information in a seemingly constrained observation, shows up constantly in quant work. In trading, the price of an option tells you the market's implied volatility, but the bid-ask spread tells you something about liquidity and adverse selection. A single data point carries multiple signals if you know where to look. The lesson from this puzzle is always to ask: what else can I observe, and how do I design my experiment to make every observable dimension count?",
+  "source_id": 2328
 }

@@ -12,6 +12,19 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-155-absorption-probability-on-a-finite-random-walk.html"
+  "askedIn": [
+    "citadel"
+  ],
+  "url": "https://quantvault.org/problem-155-absorption-probability-on-a-finite-random-walk.html",
+  "tags": [
+    "first-passage-time",
+    "markov-chains",
+    "random-walk",
+    "symmetry"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "The key insight is that the absorbing barriers create a \"leak\" in the random walk's recurrence. On an infinite line, a symmetric walk returns to every state with probability 1. But barriers intercept the walk before it can return, and the closer you are to a barrier, the more likely it absorbs you first. From position 16, you are only 16 steps from the barrier at 0, so there is a $1/17$ chance of being absorbed before making it back one step to 17. From position 18, you are 82 steps from the barrier at 100, so only a $1/83$ chance of being absorbed on that side.\n\nThis decomposition -- first step, then gambler's ruin from each neighbor -- is a standard technique for return-time problems on finite chains. It shows up whenever you need to compute recurrence properties in the presence of absorbing states, for instance when analyzing stopping times in sequential testing or computing expected holding times in market microstructure models.",
+  "source_id": 979
 }

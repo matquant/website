@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-152-variance-and-expectation-inequality.html"
+  "askedIn": [
+    "two-sigma",
+    "five-rings"
+  ],
+  "url": "https://quantvault.org/problem-152-variance-and-expectation-inequality.html",
+  "tags": [
+    "expected-value",
+    "variance"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "This inequality is the probabilistic version of \"the square of the average is less than the average of the squares,\" and it captures a fundamental property of spread. Any time a random variable has uncertainty -- any non-trivial distribution -- the second moment exceeds the square of the first moment by exactly the variance. This shows up everywhere in quantitative finance: the expected value of a squared return (which drives P&L of gamma positions) always exceeds the square of the expected return. This is why owning convexity (being long gamma) has positive expected value in the presence of uncertainty -- you benefit from the gap between $E[X^2]$ and $(E[X])^2$. Jensen's inequality is the general version of this principle and is one of the most useful tools in a quant's toolkit.",
+  "source_id": 435
 }

@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1733-eigenvalues-of-the-all-ones-matrix.html"
+  "askedIn": [
+    "citadel",
+    "squarepoint"
+  ],
+  "url": "https://quantvault.org/problem-1733-eigenvalues-of-the-all-ones-matrix.html",
+  "tags": [
+    "eigenvalues",
+    "matrix-operations"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "This problem is really about recognizing rank-1 structure. Any matrix of the form $uv^T$ has rank 1, one nonzero eigenvalue equal to $v^T u$ (or equivalently the trace), and a null space of dimension $n-1$. This pattern shows up constantly -- in PCA (the leading term of the SVD is rank 1), in covariance estimation (sample covariance of a single factor is rank 1), and in perturbation theory (rank-1 updates via the Sherman-Morrison formula).\n\nThe deeper lesson is that the spectral decomposition of simple structured matrices should be instant pattern recognition, not a characteristic polynomial calculation. In an interview, the moment you see \"all entries are 1\" you should say \"rank 1, eigenvalues are $n$ and $0$.\" Interviewers are testing whether you have geometric intuition about matrices or whether you mechanically compute $\\det(J - \\lambda I) = 0$.",
+  "source_id": 960
 }

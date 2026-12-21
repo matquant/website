@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1163-maximum-drawdown-in-a-sliding-window.html"
+  "askedIn": [
+    "citadel"
+  ],
+  "url": "https://quantvault.org/problem-1163-maximum-drawdown-in-a-sliding-window.html",
+  "tags": [
+    "data-structures",
+    "two-pointers-sliding",
+    "streaming-algorithms"
+  ],
+  "roles": [
+    "SWE"
+  ],
+  "intuition": "Max drawdown is one of the most important risk metrics in quantitative finance -- it measures the worst peak-to-trough loss over a period. Computing it efficiently over sliding windows is a real production task: risk systems need to monitor rolling drawdowns across thousands of instruments in real time.\n\nThe algorithmic insight is that drawdown has a \"mergeable\" structure. Unlike some statistics (like median), you can combine drawdown information from two adjacent intervals efficiently. The cross-interval contribution is just the left side's max minus the right side's min, which is exactly what a segment tree is built to track. This same merge-based thinking applies to other rolling risk metrics like max run-up, peak-to-trough timing, and underwater duration.",
+  "source_id": 483
 }

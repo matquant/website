@@ -10,6 +10,17 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1003-numerically-stable-log-sum-exp-and-softmax.html"
+  "askedIn": [
+    "citadel"
+  ],
+  "url": "https://quantvault.org/problem-1003-numerically-stable-log-sum-exp-and-softmax.html",
+  "tags": [
+    "classification",
+    "numerical-methods"
+  ],
+  "roles": [
+    "SWE"
+  ],
+  "intuition": "This problem tests whether you understand the single most important trick in numerical computing with exponentials. Every neural network framework, every softmax classifier, every Boltzmann sampler uses the same idea: shift by the maximum before exponentiating. The reason it works is that $\\log \\sum e^{x_i}$ is translation-invariant up to an additive constant -- adding $c$ to every $x_i$ just adds $c$ to the result. By choosing $c = -\\max(x)$, you pin the largest exponent to 1 and push everything else toward zero, which is exactly the safe zone for floating point.\n\nThe cross-entropy piece illustrates a subtler point: even after you have a stable softmax, chaining $-\\log(\\text{softmax})$ can lose precision when the probability is very close to 1, because $\\log(1 - \\epsilon) \\approx -\\epsilon$ requires full precision in $\\epsilon$. The log-softmax formulation $-x_t + \\text{LSE}(x)$ sidesteps this entirely. In production ML code, `log_softmax` is always a single fused operation for exactly this reason. If you see someone computing `np.log(softmax(x))` in a training loop, that's a code smell.",
+  "source_id": 2952
 }

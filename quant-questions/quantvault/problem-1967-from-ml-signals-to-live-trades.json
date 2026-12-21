@@ -10,6 +10,16 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1967-from-ml-signals-to-live-trades.html"
+  "askedIn": [
+    "citadel"
+  ],
+  "url": "https://quantvault.org/problem-1967-from-ml-signals-to-live-trades.html",
+  "tags": [
+    "portfolio-theory"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The gap between a trading signal and a live trade is where most of the real engineering lives. A model that says \"buy\" gives you almost no actionable information by itself -- you need to decide how much to buy, how to buy it without moving the market, and what to do when things go wrong. The best quant trading systems treat the signal as just one input to a much larger decision engine that incorporates risk budgets, execution constraints, and regime awareness.\n\nThe most common mistake junior quants make is optimizing the signal in isolation and treating everything downstream as plumbing. In reality, a mediocre signal with excellent execution and risk management will outperform a brilliant signal with poor infrastructure. Interviewers ask this question to see if you understand that production trading is a systems problem, not a modeling problem.",
+  "source_id": 929
 }

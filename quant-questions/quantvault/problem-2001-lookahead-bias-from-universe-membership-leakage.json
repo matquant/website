@@ -10,6 +10,17 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-2001-lookahead-bias-from-universe-membership-leakage.html"
+  "askedIn": [
+    "worldquant"
+  ],
+  "url": "https://quantvault.org/problem-2001-lookahead-bias-from-universe-membership-leakage.html",
+  "tags": [
+    "variance",
+    "model-selection"
+  ],
+  "roles": [
+    "SWE"
+  ],
+  "intuition": "The deepest lesson here is that data leakage is not just about whether future returns appear in your formula -- it is about whether any decision in your pipeline depends on information you would not have had in real time. Universe membership is the most common offender because it feels like metadata, not data. Researchers think \"I am just standardizing across stocks\" without asking \"which stocks?\" But the answer to \"which stocks\" can encode enormous amounts of future information: halts, delistings, index changes, and corporate actions are all correlated with returns. This is why production quant systems enforce strict point-in-time data architectures where every piece of data has a \"knowledge timestamp\" and queries are filtered by it.\n\nThe broader pattern is that any preprocessing step that touches the cross section -- winsorizing, z-scoring, median-filling, even simple filtering -- can introduce leakage if the conditioning set is determined with future information. The audit procedure described here generalizes: reconstruct any suspicious feature using only point-in-time information, compare to the logged version, and check whether the discrepancy predicts returns. If it does, you have leakage. This is a standard part of alpha validation at systematic trading firms, and missing it is one of the most expensive mistakes in quantitative finance.",
+  "source_id": 4274
 }

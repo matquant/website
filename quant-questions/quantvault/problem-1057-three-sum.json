@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1057-three-sum.html"
+  "askedIn": [
+    "tower-research",
+    "hft"
+  ],
+  "url": "https://quantvault.org/problem-1057-three-sum.html",
+  "tags": [
+    "sorting-searching",
+    "two-pointers-sliding"
+  ],
+  "roles": [
+    "SWE"
+  ],
+  "intuition": "Three-sum is one of the most common interview problems because it tests multiple skills at once: recognizing that a higher-order problem reduces to a simpler one (three-sum to two-sum), knowing that sorting unlocks efficient techniques (two pointers), and handling the fiddly implementation detail of deduplication.\n\nThe broader pattern -- fix one variable, solve the reduced problem efficiently -- appears constantly in algorithm design. Four-sum reduces to three-sum, which reduces to two-sum. In quantitative finance, a similar decomposition shows up when you optimize over multiple instruments: fix one position, optimize the rest, then sweep over the fixed variable. The two-pointer technique itself is a workhorse for any sorted-array problem where you are searching for pairs satisfying a constraint.",
+  "source_id": 676
 }

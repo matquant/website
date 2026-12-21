@@ -1,0 +1,28 @@
+{
+  "slug": "problem-6336-the-snowplow-problem-when-did-it-start-snowing",
+  "name": "The Snowplow Problem: When Did It Start Snowing?",
+  "topic": "Brain Teaser",
+  "subtopics": [
+    "relative motion",
+    "numerical methods"
+  ],
+  "difficulty": "Medium",
+  "question": "One morning it starts snowing at a heavy and constant rate. At noon a snowplow sets out to clear a road. The plow removes snow at a constant rate: the volume of snow it clears per unit time is the same at all times, so the deeper the snow, the slower the plow moves.\n\nBy 1:00 pm the plow has traveled $2$ miles; by 2:00 pm it has traveled a total of $3$ miles.\n\nAt what time did it start snowing?",
+  "solution": "**How to Think About It:** Translate the two physical statements into an ODE. Constant snowfall makes depth linear in elapsed time; constant clearing rate makes speed inversely proportional to depth. Integrating the speed gives distance as a logarithm, and the two observed distances leave one unknown, the start time.\n\n**Quick Estimate:** If the snow started $T$ hours before noon, the distance after $t$ hours is proportional to $\\ln\\frac{t+T}{T}$, so the ratio $D(2)/D(1)$ depends on $T$ alone. It runs from $1$ (snow just started: almost all the distance comes in the first hour) to $2$ (snow started long ago: both hours look alike), and we need $3/2$. Try round values: $T = 1$ gives $\\ln 3/\\ln 2 \\approx 1.58$, too high, and $T = 0.5$ gives $\\ln 5/\\ln 3 \\approx 1.47$, slightly low. Interpolating gives $T \\approx 0.65$ hours, so expect a start roughly $35$ to $40$ minutes before noon.\n\n**Formal Solution:**\n\n*Step 1 -- Model.* Let snow begin $T$ hours before noon and let $t \\ge 0$ be hours after noon. Snow depth is $h(t) = c\\,(t + T)$ for a constant $c$. The plow clears a constant volume per hour, so $v(t)\\,h(t) = \\text{const}$, giving\n$$v(t) = \\frac{k}{t + T}$$\nfor some constant $k > 0$.\n\n*Step 2 -- Distance traveled.*\n$$D(t) = \\int_0^{t} \\frac{k\\,ds}{s + T} = k \\ln\\frac{t + T}{T}.$$\n\n*Step 3 -- Impose the observations.*\n$$k \\ln\\frac{1 + T}{T} = 2, \\qquad k \\ln\\frac{2 + T}{T} = 3.$$\nDividing the second by the first eliminates $k$:\n$$\\frac{\\ln\\frac{2+T}{T}}{\\ln\\frac{1+T}{T}} = \\frac{3}{2} \\quad \\Longrightarrow \\quad \\left(\\frac{2 + T}{T}\\right)^{2} = \\left(\\frac{1 + T}{T}\\right)^{3}.$$\n\n*Step 4 -- Solve.* Multiply through by $T^3$:\n$$T(2 + T)^2 = (1 + T)^3 \\;\\Longrightarrow\\; T^3 + 4T^2 + 4T = T^3 + 3T^2 + 3T + 1 \\;\\Longrightarrow\\; T^2 + T - 1 = 0.$$\nThe positive root is\n$$T = \\frac{\\sqrt{5} - 1}{2} \\approx 0.618 \\text{ hours} \\approx 37.1 \\text{ minutes}.$$\n\n*Step 5 -- Interpret.* The snow started about $37$ minutes before noon, i.e. at roughly $11{:}23$ am. (For completeness, $k = 2/\\ln\\frac{1+T}{T} = 2/\\ln(1 + \\phi) \\approx 2.08$ miles, where $\\phi = (1+\\sqrt5)/2$ and $\\frac{1+T}{T} = \\phi^{2}$.)\n\n**Answer:** Snow started $T = \\dfrac{\\sqrt{5} - 1}{2}$ hours $\\approx 37$ minutes before noon, at about $11{:}23$ am.",
+  "hints": [
+    "Let the snow have started $T$ hours before noon, and measure time $t$ in hours after noon. Since it snows at a constant rate, the depth at time $t$ is proportional to $t + T$.",
+    "Constant volume cleared per hour means (speed) times (depth) is constant, so the plow's speed is $v(t) = \\dfrac{k}{t + T}$. Distance traveled is the integral of $v$.",
+    "Write $\\int_0^1 \\frac{k\\,dt}{t+T} = 2$ and $\\int_0^2 \\frac{k\\,dt}{t+T} = 3$. Divide to eliminate $k$, then clear the logarithms by exponentiating: $\\left(\\frac{2+T}{T}\\right)^2 = \\left(\\frac{1+T}{T}\\right)^3$."
+  ],
+  "question_format": "Calculation",
+  "intuition": "The plow's speed is inversely proportional to how long it has been snowing, so distance grows like a logarithm of elapsed time, and the two distance readings pin down the unknown start through a ratio of logs. Modelling a rate that is inversely proportional to an accumulating stock is the same structure as market impact models where execution speed falls as accumulated inventory grows, and the golden-ratio answer is a nice reminder that clean numbers hide in messy word problems.",
+  "askedIn": null,
+  "roles": [
+    "QR",
+    "QT"
+  ],
+  "author": null,
+  "upvotes": null,
+  "source_id": 6336,
+  "url": "https://quantvault.org/problems.html?id=6336"
+}

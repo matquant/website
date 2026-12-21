@@ -1,0 +1,28 @@
+{
+  "slug": "problem-5416-odd-length-strings-containing-a-vowel",
+  "name": "Odd-Length Strings Containing a Vowel",
+  "topic": "Coding",
+  "subtopics": [
+    "string algorithms",
+    "arrays"
+  ],
+  "difficulty": "Easy",
+  "question": "Given an array of strings `arr`, count how many strings `s` have ODD length AND contain at least one vowel (a, e, i, o, u, case-insensitive).\n\nComplete:\n```\ncount(arr: List[str]) -> int\n```\nExample: `count(['abc', 'xy', 'Hi', 'rhythm'])` returns `1` -- only 'abc' (length 3, contains 'a') satisfies both conditions; 'Hi' (len 2), 'rhythm' (len 6) and 'xy' (len 2) have even length. The empty string has length 0 (even) so never counts.",
+  "solution": "**How to Think About It:** Two independent per-string predicates joined by AND — the heuristic is a **single streaming pass with short-circuit evaluation**, no sorting or precomputation. Odd length is $O(1)$; the vowel test is a membership scan that `any(...)` aborts at the first vowel, so worst case (no vowels) it reads the whole string but typically stops early. The one subtle point is **case-insensitivity done right**: rather than lowercasing every string (which allocates a copy per string), put both cases into the vowel set once. Order matters for cost too — testing `len(s) % 2 == 1` *first* skips the character scan entirely for even-length strings.\n\n**Quick Estimate:** Trace the spec `['abc','xy','Hi','rhythm']`. Filter by odd length first: `'abc'` (3, odd ✓), `'xy'` (2 ✗), `'Hi'` (2 ✗), `'rhythm'` (6 ✗) — only `'abc'` survives. Vowel check on `'abc'`: `'a'` is a vowel ✓. Count $= \\boxed{1}$, matching the spec. Sanity on the empty string mentioned in the prompt: `len('') = 0` is even, filtered out before any vowel scan — never counted.\n\n**Approach:** One `sum` over a generator with both predicates.\n\n**Formal Solution:** Precompute the vowel set `V = set('aeiouAEIOU')` so membership is $O(1)$ and case is handled without transforming the input. Then sum `1` over each string satisfying both conditions:\n\n```python\ndef count(arr):\n    V = set('aeiouAEIOU')\n    return sum(1 for s in arr if len(s) % 2 == 1 and any(c in V for c in s))\n```\n\nThe `and` short-circuits: `len(s) % 2 == 1` gates the vowel scan, so even-length strings cost $O(1)$; `any(c in V for c in s)` stops at the first vowel. The empty string has even length $0$, so it is excluded, as required.\n\nComplexity $\\boxed{O(\\sum_s |s|)\\text{ time (worst case)},\\ O(1)\\text{ extra space}}$ — the vowel set is a fixed 10 elements.\n\n**Answer:** One pass counting odd-length strings that contain a vowel; the example returns `1`.",
+  "hints": [
+    "Two independent predicates per string: odd length, and contains a vowel. AND them.",
+    "Use a set of both-case vowels (or lowercase each char) and `any(...)` so the scan short-circuits on the first vowel."
+  ],
+  "question_format": "Coding",
+  "intuition": "A warm-up filter-and-count: the answer is just how many array elements pass two cheap boolean tests, so one linear sweep with a short-circuiting vowel check does it.",
+  "askedIn": [
+    "sig"
+  ],
+  "roles": [
+    "SWE"
+  ],
+  "author": null,
+  "upvotes": null,
+  "source_id": 5416,
+  "url": "https://quantvault.org/problems.html?id=5416"
+}

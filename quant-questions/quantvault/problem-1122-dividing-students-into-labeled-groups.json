@@ -10,6 +10,17 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1122-dividing-students-into-labeled-groups.html"
+  "askedIn": [
+    "jane-street",
+    "imc"
+  ],
+  "url": "https://quantvault.org/problem-1122-dividing-students-into-labeled-groups.html",
+  "tags": [
+    "combinatorics"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "Partition-into-groups problems come in two flavors: labeled groups and unlabeled groups. The labeled version (this problem) is simpler because every assignment of people to group numbers is distinct. The unlabeled version requires dividing by $k!$ to account for the fact that swapping entire groups does not create a new partition. Always ask yourself: does it matter which group is which? If the groups have names, roles, or numbers, they are labeled. If they are interchangeable (\"just divide into teams of 3\"), they are unlabeled.\n\nThis distinction appears in quantitative problems more often than you might expect. In combinatorics interview questions, the most common mistake is forgetting to divide by $k!$ for unlabeled groups (or dividing when you should not). The multinomial coefficient $\\binom{n}{n_1, n_2, \\ldots, n_k}$ is the workhorse formula for distributing distinct objects into labeled bins of specified sizes.",
+  "source_id": 1895
 }

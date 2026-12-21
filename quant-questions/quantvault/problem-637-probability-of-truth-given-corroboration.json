@@ -10,6 +10,19 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-637-probability-of-truth-given-corroboration.html"
+  "askedIn": [
+    "sig",
+    "virtu"
+  ],
+  "url": "https://quantvault.org/problem-637-probability-of-truth-given-corroboration.html",
+  "tags": [
+    "bayes-theorem",
+    "conditional-probability",
+    "discrete-probability"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "This is a classic Bayesian reasoning problem that tests whether you can identify all scenarios consistent with an observation. The trap is thinking Bob's confirmation simply multiplies Alice's credibility -- it does not. Bob's confirmation is ambiguous: it happens both when everyone is honest and when everyone is lying. The confirmation actually makes Alice's truthfulness LESS certain than her raw $p_A$ if the \"both lying\" scenario is likely enough.\n\nNotice the result: even though Bob claims Alice is truthful, the posterior probability of truth is only $3/7 \\approx 43\\%$, which is actually higher than Alice's prior $1/3 \\approx 33\\%$. Bob's confirmation helps, but not as much as you might hope, because Bob is also unreliable. This has direct parallels in trading: corroborating signals from unreliable sources (noisy indicators) improve your estimate but less than independent reliable signals would. The formula $p_A p_B / [p_A p_B + (1-p_A)(1-p_B)]$ is just Bayes in odds form -- prior odds $p_A/(1-p_A)$ times the likelihood ratio $p_B/(1-p_B)$ -- for one independent binary report, and it appears in information aggregation models throughout market microstructure.",
+  "source_id": 2287
 }

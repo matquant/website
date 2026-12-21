@@ -1,0 +1,29 @@
+{
+  "slug": "problem-475-design-tic-tac-toe",
+  "name": "Design Tic-Tac-Toe",
+  "topic": "Coding",
+  "subtopics": [
+    "data structures"
+  ],
+  "difficulty": "Medium",
+  "question": "Implement a function `run_ops(n, moves)` that simulates a Tic-Tac-Toe game on an $n \\times n$ board with two players.\n\n- `n`: the board size.\n- `moves`: a list of moves, where each move is `[row, col, player]`, applied in order. `player` is `1` or `2`.\n\nFor each move, place the player's mark at `(row, col)` and record a result:\n\n- The player number (1 or 2) if that move wins the game by completing an entire row, column, or diagonal with their marks.\n- `0` otherwise.\n\nReturn the list of results, one per move, in order.\n\n**Constraints:**\n\n- $2 \\leq n \\leq 100$\n- `player` is either `1` or `2`\n- $0 \\leq \\text{row}, \\text{col} < n$\n- Each move is on an empty square\n- At most $n^2$ moves\n\nDesign your solution so that processing each move runs in $O(1)$ time.\n\n**Example**\n\n```\nrun_ops(3, [[0,0,1],[0,2,2],[2,2,1],[1,1,2],[2,0,1],[1,0,2],[2,1,1]]) -> [0, 0, 0, 0, 0, 0, 1]\n```\n\nPlayer 1's seventh move at `(2,1)` completes the bottom row (cells `(2,0)`, `(2,1)`, `(2,2)` are all Player 1), so that move returns `1`; all earlier moves return `0`.",
+  "solution": "**How to Think About It:** The brute-force approach checks the entire board after every move -- scan the row, column, and both diagonals to see if any are completely filled by one player. That is $O(n)$ per move. Can we do better? The key observation is that we do not need to know the full board state. We only need to know, for each row, column, and diagonal, how many marks each player has placed. If we track running sums, we can check for a win in $O(1)$ after each move.\n\nThe trick is to use a single counter per line: player 1 adds $+1$, player 2 adds $-1$. A row/column/diagonal is complete when its sum reaches $+n$ (player 1 wins) or $-n$ (player 2 wins). This avoids maintaining separate counters per player.\n\n**Algorithm:**\n\n1. Maintain arrays `rows[n]` and `cols[n]`, and two scalars `diag` and `anti`, all initialized to 0.\n2. For each move `[row, col, player]` in order:\n   - Compute `val = +1` if player 1, `-1` if player 2.\n   - Add `val` to `rows[row]` and `cols[col]`.\n   - If `row == col`, add `val` to `diag`.\n   - If `row + col == n - 1`, add `val` to `anti`.\n   - If any of these four counters has absolute value $n$, append `player` to the results; otherwise append `0`.\n3. Return the list of results.\n\n**Contract note:** The judge calls `run_ops(n, moves)` and compares the returned list of per-move results (one integer per move) to the expected list. Return the list -- do not print.\n\n**Code:**\n\n```python\ndef run_ops(n, moves):\n    # n: board size. moves: list of [row, col, player] applied in order to an n x n\n    # Tic-Tac-Toe board. For each move return the winner (1 or 2) if that move\n    # completes a full row, column, or diagonal, else 0. Return the list of results,\n    # one per move, in order.\n    rows = [0] * n\n    cols = [0] * n\n    diag = 0\n    anti = 0\n    results = []\n    for row, col, player in moves:\n        val = 1 if player == 1 else -1\n        rows[row] += val\n        cols[col] += val\n        if row == col:\n            diag += val\n        if row + col == n - 1:\n            anti += val\n        if (abs(rows[row]) == n or abs(cols[col]) == n or\n                abs(diag) == n or abs(anti) == n):\n            results.append(player)\n        else:\n            results.append(0)\n    return results\n```\n\n**Complexity:**\n\n- **Time:** $O(1)$ per move (a constant number of additions and comparisons), $O(m)$ over all $m$ moves.\n- **Space:** $O(n)$ for the `rows` and `cols` arrays; the diagonal counters are $O(1)$.\n\n**Answer:** Use $+1/-1$ tallies for each row, column, and diagonal. A win occurs when any tally reaches $\\pm n$. Collect one result per move (the winning player or `0`) and return the list.",
+  "hints": [
+    "You do not need to store the full board. Think about what information is sufficient to detect a win -- what makes a row, column, or diagonal complete?",
+    "If you keep a running count of marks per row, column, and diagonal, you can check for a win in constant time. Consider using $+1$ for one player and $-1$ for the other.",
+    "Maintain arrays `rows[n]` and `cols[n]` plus two diagonal counters. After each move, update the relevant counters and check if any has absolute value equal to $n$."
+  ],
+  "question_format": "Coding",
+  "intuition": "The core idea is a classic space-time tradeoff: instead of scanning $O(n)$ cells after every move, we maintain just enough bookkeeping to answer the win query instantly. The $+1/-1$ encoding is elegant because it collapses two players into a single counter per line. A sum of $+n$ means player 1 filled the line; $-n$ means player 2 did; anything in between means neither has. This is the same \"aggregate counter\" pattern that shows up everywhere in systems design -- instead of recalculating from scratch, maintain a running summary and update it incrementally.\n\nIn interview settings, this problem tests whether you can identify that a win only depends on a one-dimensional summary (row/column/diagonal counts) rather than the full two-dimensional board state. The follow-up question is usually about generalizing to $k$-in-a-row on an $n \\times n$ board, which is genuinely harder because the number of \"lines\" to track is no longer $O(n)$. For the standard $n$-in-a-row version, the $+1/-1$ counter approach is the cleanest solution.",
+  "askedIn": [
+    "citadel",
+    "jane-street"
+  ],
+  "roles": [
+    "SWE"
+  ],
+  "author": null,
+  "upvotes": null,
+  "source_id": 475,
+  "url": "https://quantvault.org/problems.html?id=475"
+}

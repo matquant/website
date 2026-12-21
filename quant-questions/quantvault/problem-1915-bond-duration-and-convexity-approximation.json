@@ -10,6 +10,19 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1915-bond-duration-and-convexity-approximation.html"
+  "askedIn": [
+    "citi",
+    "jpmorgan",
+    "schonfeld",
+    "barclays"
+  ],
+  "url": "https://quantvault.org/problem-1915-bond-duration-and-convexity-approximation.html",
+  "tags": [
+    "fixed-income"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "Duration and convexity are really just the bond-world names for delta and gamma. A bond's price is a smooth, decreasing, convex function of yield. Duration captures the slope (how much price moves per unit yield change), and convexity captures the curvature (how that slope itself changes). Because the curve bows upward away from the tangent line, a bondholder always does slightly better than the linear (duration-only) approximation predicts -- yields go up and you lose less than expected, yields go down and you gain more than expected. This is the \"convexity advantage.\"\n\nIn practice, traders hedge duration continuously but are willing to pay for convexity. A portfolio that is duration-neutral but long convexity makes money on big moves in either direction -- exactly like being long a straddle. The duration-convexity approximation is the fixed-income equivalent of delta-gamma hedging in options, and understanding when it breaks down (large moves, embedded optionality, low-rate environments) is essential for managing a bond book in stressed markets.",
+  "source_id": 3617
 }

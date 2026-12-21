@@ -10,6 +10,19 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-113-monty-hall-with-100-doors.html"
+  "askedIn": [
+    "sig"
+  ],
+  "url": "https://quantvault.org/problem-113-monty-hall-with-100-doors.html",
+  "tags": [
+    "bayes-theorem",
+    "conditional-probability",
+    "discrete-probability",
+    "symmetry"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "The reason switching is so powerful is that the host is not a random agent -- he has perfect information and is constrained to only open goat doors. His actions are a giant information funnel: he takes the 99% probability mass spread across the doors you didn't pick and compresses it into a single door. Your original pick, made in ignorance, is frozen at 1%. Scaling up from 3 doors to 100 makes this crystal clear, which is why this variant is such a great teaching tool.\n\nIn quant interviews, this problem tests whether you understand conditional probability at a gut level. The broader lesson is about information asymmetry: when someone with superior information takes a constrained action (like a market maker posting a quote, or an informed trader choosing *not* to trade certain names), you can infer a lot from what they did and what they chose not to do. The Monty Hall problem is the simplest possible model of learning from the actions of an informed agent.",
+  "source_id": 195
 }

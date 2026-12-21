@@ -1,0 +1,34 @@
+{
+  "slug": "problem-1899-polya-urn-free-kicks",
+  "name": "Polya Urn Free Kicks",
+  "topic": "Probability",
+  "subtopics": [
+    "binomial distribution",
+    "combinatorics",
+    "conditional probability",
+    "discrete probability",
+    "symmetry"
+  ],
+  "difficulty": "Easy",
+  "question": "Cristiano Ronaldo is practicing free kicks. He takes 100 shots total. He scores his first free kick and misses his second. For $n \\geq 3$, the probability that he scores the $n$th free kick equals the fraction of the first $n-1$ kicks that he scored. For example, if he has scored 17 of his first 30, the probability he scores the 31st is $17/30$.\n\nFind the probability that Ronaldo scores exactly 40 of the 100 free kicks.",
+  "solution": "**How to Think About It:** This is a Polya urn. After kicks 1 and 2 the urn holds one goal ball and one miss ball, and each kick draws a ball and adds another of the same color, which is exactly \"score with probability goals so far over kicks so far.\" The heuristic is to write out the probability of one full sequence: the numerators only rearrange, so every order of the same counts is equally likely. Then count the orders. That count cancels the sequence probability and leaves a flat distribution, so the number 40 does not matter.\n\n**Quick Estimate:** Try 4 kicks. After goal, miss, the last two kicks go: GG has probability $\\frac12\\cdot\\frac23=\\frac13$, GM has $\\frac12\\cdot\\frac13=\\frac16$, MG has $\\frac12\\cdot\\frac13=\\frac16$, and MM has $\\frac12\\cdot\\frac23=\\frac13$. So 3 total goals has probability $\\frac13$, 2 goals has $\\frac16+\\frac16=\\frac13$, and 1 goal has $\\frac13$: flat across 3 values. With 100 kicks the possible totals are 1 through 99, which suggests $\\frac{1}{99}\\approx 0.0101$.\n\n**Approach:** Compute the probability of one fixed sequence, show it depends only on the counts, and multiply by the number of sequences with those counts.\n\n**Formal Solution:**\n\nTake $n$ kicks in total and $k$ goals, where $1\\leq k\\leq n-1$ because the first kick is a goal and the second is a miss. Among kicks $3,\\dots,n$ there are $j=k-1$ goals and $m=n-k-1$ misses, so $j+m=n-2$.\n\n*One sequence.* Fix any order of those $j$ goals and $m$ misses. Kick $t$ has denominator $t-1$, so the denominators multiply to $2\\cdot 3\\cdots(n-1)=(n-1)!$. Before the $i$-th goal in kicks $3,\\dots,n$ there are $i$ goals on the board, so that kick contributes numerator $i$. Before the $i$-th miss there are $i$ misses on the board, and the probability of missing is misses so far over kicks so far, so that kick also contributes numerator $i$. Therefore\n\n$$P(\\text{this sequence})=\\frac{j!\\,m!}{(n-1)!},$$\n\nwhich does not depend on the order.\n\n*Count the sequences.* There are $\\binom{n-2}{j}=\\frac{(n-2)!}{j!\\,m!}$ orders.\n\n*Multiply.*\n\n$$P(k\\text{ goals in }n\\text{ kicks})=\\frac{(n-2)!}{j!\\,m!}\\cdot\\frac{j!\\,m!}{(n-1)!}=\\frac{1}{n-1}.$$\n\nSo the goal count is uniform on $\\{1,\\dots,n-1\\}$.\n\n*Check by recurrence.* Conditioning on kick $n$ gives\n\n$$p(k,n)=\\frac{k-1}{n-1}\\,p(k-1,n-1)+\\frac{n-1-k}{n-1}\\,p(k,n-1).$$\n\nIf $p(\\cdot,n-1)=\\frac{1}{n-2}$ on $\\{1,\\dots,n-2\\}$, the right side is $\\frac{(k-1)+(n-1-k)}{(n-1)(n-2)}=\\frac{1}{n-1}$. The two edge cases work too, because the coefficient of the out-of-range term is $0$ at $k=1$ and at $k=n-1$. Starting from $p(1,2)=1$, this matches the formula for every $n$.\n\n**Answer:** With $n=100$ and $k=40$:\n\n$$\\boxed{P(\\text{exactly 40 goals in 100 kicks})=\\frac{1}{99}}$$",
+  "hints": [
+    "The specific number 40 is a red herring. Try computing $p(k,n)$ for small values of $n$ and see if you notice a pattern across different values of $k$.",
+    "Set up a recurrence by conditioning on the $n$th kick. If kick $n$ is a goal, there were $k-1$ goals in the first $n-1$ kicks; if a miss, there were $k$ goals in the first $n-1$.",
+    "For $n = 4$, you should find $p(1,4) = p(2,4) = p(3,4) = 1/3$. The conjecture $p(k,n) = 1/(n-1)$ can be verified by substitution into the recurrence."
+  ],
+  "question_format": "Calculation",
+  "intuition": "This is a Polya urn process, one of the most elegant models in probability. The key property is exchangeability: the probability of any particular sequence of goals and misses depends only on the total counts, not on the order. Combined with the count of sequences, this makes the number of goals $k$ after $n$ kicks is uniformly distributed over $\\{1, 2, \\ldots, n-1\\}$, regardless of what $k$ is. The answer $1/(n-1)$ is completely independent of $k$ -- whether you ask for 2 goals or 98 goals out of 100, the probability is the same.\n\nPolya urns show up in Bayesian nonparametrics (the Chinese restaurant process), in models of preferential attachment (rich-get-richer dynamics), and in adaptive clinical trial design. The deep reason the uniform distribution appears is that the Polya urn with 1 success and 1 failure ball is equivalent to drawing a random bias $p \\sim \\text{Uniform}(0,1)$ and then flipping a coin with that bias. The Beta(1,1) prior is uniform, and the resulting marginal distribution over counts is uniform. This is a beautiful instance of de Finetti's theorem in action.",
+  "askedIn": [
+    "worldquant",
+    "akuna-capital",
+    "belvedere-trading"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "author": null,
+  "upvotes": null,
+  "source_id": 1899,
+  "url": "https://quantvault.org/problems.html?id=1899"
+}

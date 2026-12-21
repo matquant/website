@@ -1,0 +1,29 @@
+{
+  "slug": "problem-3766-k-disjoint-maximum-sum-subarrays",
+  "name": "K Disjoint Maximum-Sum Subarrays",
+  "topic": "Coding",
+  "subtopics": [
+    "dynamic programming"
+  ],
+  "difficulty": "Hard",
+  "question": "Given an array $a_1, a_2, \\ldots, a_n$ of integers (possibly negative) and an integer $K \\geq 1$, consider all ways to choose $K$ non-overlapping non-empty contiguous subarrays. **Return only the maximum achievable total sum, as a single integer** -- you do not need to report which subarrays achieve it, and no list or set of intervals is expected.\n\nImplement the function with signature:\n\n```python\ndef max_k_subarray_sum(a, K):\n    ...\n```\n\nwhere `a` is the list of integers and `K` is the number of subarrays to select.\n\n**Constraints:**\n- $1 \\leq K \\leq n$\n- $-10^9 \\leq a_i \\leq 10^9$\n- Subarrays must be non-empty and non-overlapping (disjoint)\n\n**Example 1:**\nInput: `a = [1, -2, 3, 5, -1, 4, -3, 2]`, `K = 2`\nOutput: `13`\nExplanation: Take `[3, 5, -1, 4]` (sum 11) and `[2]` (sum 2), for a total of 13.\n\n**Example 2:**\nInput: `a = [-1, -2, -3]`, `K = 1`\nOutput: `-1`\nExplanation: Must select at least one subarray; the maximum single element is -1.\n\nDesign an $O(nK)$-time algorithm using rolling arrays, which needs only $O(K)$ extra space. Handle edge cases ($K$ larger than the number of positive segments, all-negative arrays).\n\n**Example**\n\n`max_k_subarray_sum([10, -1, 10], 2) -> 20`\n\nThe two disjoint subarrays `[10]` and `[10]` (skipping the `-1` gap) sum to 20; merging them into one subarray would incur the `-1` and only give 19.",
+  "solution": "**How to Think About It:** This extends Kadane's algorithm (maximum subarray, $K = 1$) to $K$ disjoint subarrays. At each position $i$ you are in one of two states: either the $j$-th subarray currently *ends* at $i$, or the $j$ completed subarrays all end at or before $i$. This gives a 2-state DP.\n\n**Algorithm:**\n\nDefine two rolling arrays over positions:\n- `cur[j]` = max sum using exactly $j$ subarrays where the $j$-th subarray **ends exactly at the current position**\n- `best[j]` = max sum using exactly $j$ subarrays where all $j$ subarrays **end at or before the current position**\n\n**Transitions** (processing each element $x = a_i$, iterating $j$ from $K$ down to $1$ so that `best[j-1]` still holds the previous position's value):\n\n$$\\texttt{cur}[j] = \\max(\\texttt{cur}[j],\\; \\texttt{best}[j-1]) + x$$\n\nEither extend the current $j$-th subarray, or start a fresh $j$-th subarray here on top of $j-1$ finished ones.\n\n$$\\texttt{best}[j] = \\max(\\texttt{best}[j],\\; \\texttt{cur}[j])$$\n\nClose (or keep) the $j$-th subarray at the current position.\n\n**Base cases:** `best[0] = 0`, all other entries $-\\infty$.\n\n**Final answer:** `best[K]` after processing all $n$ elements -- a single integer.\n\n**Code:**\n\n```python\ndef max_k_subarray_sum(a, K):\n    # Max total sum of K non-overlapping non-empty contiguous subarrays.\n    n = len(a)\n    INF = float('inf')\n    # cur[j]  = best sum with j subarrays, j-th subarray ends exactly at current position\n    # best[j] = best sum with j subarrays, all ending at or before current position\n    cur = [-INF] * (K + 1)\n    best = [-INF] * (K + 1)\n    best[0] = 0\n    for x in a:\n        # iterate j high->low so best[j-1] still refers to previous position\n        for j in range(K, 0, -1):\n            cur[j] = max(cur[j], best[j - 1]) + x\n            best[j] = max(best[j], cur[j])\n    return best[K]\n```\n\n**Complexity:** Time $O(nK)$ (outer loop over $n$, inner over $K$); space $O(K)$ with rolling arrays.\n\n**Edge cases:**\n- **All-negative array:** works correctly — it selects the $K$ least-negative singletons, so the answer can be negative (e.g. `[-1,-2,-3], K=1 -> -1`).\n- **$K = n$:** every element becomes its own subarray, answer = sum of all elements.\n- **$K = 1$:** reduces to Kadane's algorithm.",
+  "hints": [
+    "Generalize Kadane's algorithm: at each position, you are either inside the $j$-th subarray or in a gap. Define two DP states accordingly.",
+    "The transition for \"inside subarray $j$ ending at position $i$\" is: $\\texttt{end}[j] = \\max(\\texttt{end}[j], \\texttt{gap}[j-1]) + a_i$ -- either extend the current subarray or start a new one from the gap state.",
+    "Process $j$ from $K$ down to 1 in the inner loop (like the 1D knapsack trick) to use rolling arrays and achieve $O(K)$ space for the value computation."
+  ],
+  "question_format": "Coding",
+  "intuition": "This problem generalizes the classic maximum subarray (Kadane's algorithm) to multiple disjoint subarrays. The key modeling insight is that you need two states per subarray count: \"currently building\" and \"in a gap.\" The transition between these states captures the decision to start, extend, or close a subarray.\n\nThe $O(nK)$ complexity comes from the fact that for each of $n$ positions, you make a constant-time decision for each of $K$ subarray slots. The rolling-array trick (processing $j$ in reverse) collapses the space from $O(nK)$ to $O(K)$ for the value computation, just like in the 0-1 knapsack optimization. In practice, this pattern appears in portfolio optimization when selecting $K$ non-overlapping trading windows to maximize cumulative P&L, or in signal processing when isolating $K$ bursts of activity in a noisy time series.",
+  "askedIn": [
+    "hrt",
+    "squarepoint"
+  ],
+  "roles": [
+    "SWE"
+  ],
+  "author": null,
+  "upvotes": null,
+  "source_id": 3766,
+  "url": "https://quantvault.org/problems.html?id=3766"
+}

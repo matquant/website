@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-524-trade-by-trade-realized-p-l-engine-with-fifo-matching.html"
+  "askedIn": [
+    "citadel"
+  ],
+  "url": "https://quantvault.org/problem-524-trade-by-trade-realized-p-l-engine-with-fifo-matching.html",
+  "tags": [
+    "complexity-analysis",
+    "data-structures",
+    "two-pointers-sliding"
+  ],
+  "roles": [
+    "SWE"
+  ],
+  "intuition": "FIFO matching is how most trading desks and tax systems (like the IRS default method) track cost basis. The reason it matters in practice is that the order you match trades against inventory changes your realized P&L timing, even though the total P&L over the life of the position is the same. FIFO front-loads the oldest cost basis, which is usually what regulators and risk systems expect. LIFO or average-cost matching would give different intermediate P&L paths but identical terminal P&L.\n\nThe max drawdown tracker is a classic streaming algorithm pattern: maintain a running maximum and compare each new value against it. This same pattern appears in risk systems (tracking portfolio drawdown), in algorithmic problems (maximum subarray variants), and in performance attribution. The broader lesson is that many quantities that seem like they require storing the full history can actually be computed in $O(1)$ space with the right running statistics.",
+  "source_id": 2912
 }

@@ -10,6 +10,20 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-54-expected-number-of-fixed-points-in-a-random-permutation.html"
+  "askedIn": [
+    "jane-street",
+    "five-rings"
+  ],
+  "url": "https://quantvault.org/problem-54-expected-number-of-fixed-points-in-a-random-permutation.html",
+  "tags": [
+    "combinatorics",
+    "expected-value",
+    "indicator-variables",
+    "variance"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "This problem is the poster child for indicator random variables and linearity of expectation. The beauty is that linearity works regardless of dependence -- you never need to think about the complicated joint structure of the permutation. Each position contributes $1/n$ in expectation, and $n$ positions add up to 1. Period.\n\nThe variance calculation is more subtle because it requires pairwise joint probabilities, but the answer is equally clean: variance is also 1, independent of $n$. This is a strong hint that the distribution is Poisson(1) in the limit, which it is. In quant work, this technique of decomposing a complex count into indicators is used constantly -- counting exceedances, default events, signal hits, or pattern matches in sequences. Whenever you need the expected count of \"how many things satisfy property X,\" reach for indicators first.",
+  "source_id": 69
 }

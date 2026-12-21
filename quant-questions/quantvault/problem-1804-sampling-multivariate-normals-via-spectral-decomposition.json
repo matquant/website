@@ -10,6 +10,20 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1804-sampling-multivariate-normals-via-spectral-decomposition.html"
+  "askedIn": [
+    "two-sigma"
+  ],
+  "url": "https://quantvault.org/problem-1804-sampling-multivariate-normals-via-spectral-decomposition.html",
+  "tags": [
+    "eigenvalues",
+    "matrix-operations",
+    "normal-distribution",
+    "transformation-of-variables",
+    "variance"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The fundamental trick behind all multivariate normal sampling is the same: find any matrix $A$ such that $A A^\\top = \\Sigma$, then multiply independent standard normals by $A$. Cholesky and spectral decomposition are just two different ways to factor $\\Sigma$. The spectral version is geometrically transparent -- the eigenvectors define the axes of the covariance ellipsoid, the eigenvalues define how stretched each axis is, and sampling amounts to generating noise along each axis independently and rotating into the original frame.\n\nThis shows up constantly in quant work. Risk models (like Barra or Axioma) often deliver covariance matrices that are singular or nearly singular because the number of factors is smaller than the number of assets. Cholesky will choke on these; spectral decomposition handles them naturally and also lets you do truncated sampling -- keep only the top $k$ eigenvectors and you get fast, approximate simulation that captures most of the variance. This is the backbone of scenario generation and Monte Carlo in production risk systems.",
+  "source_id": 390
 }

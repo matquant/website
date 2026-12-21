@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1293-newton-s-method-for-square-roots.html"
+  "askedIn": [
+    "citadel",
+    "voleon",
+    "goldman-sachs"
+  ],
+  "url": "https://quantvault.org/problem-1293-newton-s-method-for-square-roots.html",
+  "tags": [
+    "numerical-methods"
+  ],
+  "roles": [
+    "SWE"
+  ],
+  "intuition": "Newton's method for square roots is one of the oldest algorithms in mathematics -- the Babylonians were using it 4,000 years ago, long before anyone formalized calculus. The reason it works so well is the beautiful self-correcting structure: if your guess overshoots $\\sqrt{c}$, then $c/x$ undershoots by a complementary amount, and averaging the two kills most of the error. The quadratic convergence means you go from a rough guess to machine precision in about 5 iterations, which is why this is the basis for how CPUs actually compute square roots.\n\nIn quant interviews, this problem tests whether you can apply Newton's method mechanically and whether you understand convergence analysis. The deeper lesson is about quadratic convergence as a property of Newton's method at simple roots -- it shows up whenever you are iteratively solving nonlinear equations in calibration (fitting vol surfaces, solving for implied vol, finding fixed points in equilibrium models). Knowing that convergence is quadratic tells you the iteration is reliable and fast, which matters when you need to price thousands of options in real time.",
+  "source_id": 987
 }

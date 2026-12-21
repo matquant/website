@@ -11,5 +11,17 @@
   "author": null,
   "upvotes": null,
   "askedIn": null,
-  "url": "https://quantvault.org/problem-373-expected-distance-to-escape-a-room.html"
+  "url": "https://quantvault.org/problem-373-expected-distance-to-escape-a-room.html",
+  "tags": [
+    "conditional-probability",
+    "expected-value",
+    "first-passage-time",
+    "independence",
+    "uniform-distribution"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "This problem is a textbook example of the restart argument. Whenever a random process can return you to its starting state -- a failed attempt, a rejected trade, a reconnection event -- you can write a self-referential equation for the expected cost: total cost = cost this round + (probability of restarting) x (total cost again). The key step is recognizing the memoryless restart: after a loop, the system has no memory of what happened, so the remaining expected distance is exactly $E[D]$ again, not some reduced version of it.\n\nIn quant work this pattern shows up constantly: expected number of trials until success (geometric distribution), expected time to fill an order under random rejections, first-passage times in Markov chains, and ruin probability calculations. The algebraic move -- writing $E[D]$ on both sides and solving -- is the same every time. Once you spot the restart structure, the rest is just arithmetic.",
+  "source_id": 1932
 }

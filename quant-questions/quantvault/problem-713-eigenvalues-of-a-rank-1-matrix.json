@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-713-eigenvalues-of-a-rank-1-matrix.html"
+  "askedIn": [
+    "two-sigma",
+    "hrt"
+  ],
+  "url": "https://quantvault.org/problem-713-eigenvalues-of-a-rank-1-matrix.html",
+  "tags": [
+    "eigenvalues",
+    "matrix-operations"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The key insight here is that rank and eigenvalues are intimately connected. A rank-1 matrix can only stretch vectors along one direction -- everything else gets annihilated. So once you know the rank, you know $n-1$ eigenvalues immediately (they are all zero), and you only need to find one more.\n\nThis shows up constantly in quant work. Principal component analysis produces low-rank covariance approximations, and understanding how eigenvalues behave under rank-1 updates is central to Kalman filtering, online regression, and covariance estimation. The Sherman-Morrison formula -- which tells you how the inverse of a matrix changes after a rank-1 update -- is built on exactly this structure. Any time you see an outer product $\\mathbf{u}\\mathbf{v}^T$ in a financial model, your first instinct should be: rank 1, one interesting eigenvalue equal to the inner product $\\mathbf{v}^T \\mathbf{u}$, everything else is noise.",
+  "source_id": 101
 }

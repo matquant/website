@@ -10,6 +10,19 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-357-counting-proper-parenthesizations-catalan-numbers.html"
+  "askedIn": [
+    "citadel",
+    "five-rings",
+    "de-shaw"
+  ],
+  "url": "https://quantvault.org/problem-357-counting-proper-parenthesizations-catalan-numbers.html",
+  "tags": [
+    "combinatorics",
+    "generating-functions"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "The Catalan number formula $\\frac{1}{n+1}\\binom{2n}{n}$ appears everywhere in combinatorics -- counting binary trees, triangulations of polygons, monotone lattice paths that stay below the diagonal, and many more. The reflection bijection that proves it is one of the most beautiful arguments in discrete math: you show that every bad path corresponds uniquely to an unrestricted path in a shifted lattice, which is trivial to count. In quant interviews, Catalan numbers show up whenever you see a \"never cross a boundary\" constraint on a sequential process. The key mental move is: don't try to count valid objects directly; count everything and subtract the bad ones, using a clever bijection to make the bad ones easy to count.",
+  "source_id": 2004
 }

@@ -1,0 +1,32 @@
+{
+  "slug": "problem-3978-standard-normal-mgf-and-even-moments",
+  "name": "Standard Normal MGF and Even Moments",
+  "topic": "Expectation",
+  "subtopics": [
+    "expected value",
+    "generating functions",
+    "normal distribution"
+  ],
+  "difficulty": "Medium",
+  "question": "Let $X \\sim N(0,1)$.\n\n1. Show that the moment generating function is $M_X(t) = e^{t^2/2}$, and use it to derive a recursion for the even moments $E[X^{2n}]$ in terms of $E[X^{2n-2}]$.\n\n2. Compute $E[X^2]$, $E[X^4]$, and $E[X^6]$ explicitly.\n\n3. In a quantitative research context, explain how you would use these moment calculations to sanity-check simulated samples that are purportedly standard normal (e.g., from a random number generator), using hypothesis tests.",
+  "solution": "**How to Think About It:** The MGF is the Swiss Army knife for computing moments -- the $n$-th moment is just the $n$-th derivative of the MGF evaluated at $t = 0$. For the standard normal, the MGF has a beautifully simple form ($e^{t^2/2}$), and differentiating it reveals a recursion: each even moment is $(2n-1)$ times the previous one. These are the \"double factorial\" moments. Once you know this pattern, you can rattle off $E[X^2] = 1$, $E[X^4] = 3$, $E[X^6] = 15$ without computation.\n\n**Quick Estimate:** By symmetry, all odd moments are zero. The even moments grow as $(2n-1)!! = 1 \\cdot 3 \\cdot 5 \\cdots (2n-1)$. So $E[X^2] = 1$, $E[X^4] = 3$, $E[X^6] = 15$, $E[X^8] = 105$, etc.\n\n**Formal Solution:**\n\n*Part (a): Deriving the MGF*\n\n$$M_X(t) = E[e^{tX}] = \\int_{-\\infty}^{\\infty} e^{tx} \\cdot \\frac{1}{\\sqrt{2\\pi}} e^{-x^2/2} \\, dx = \\frac{1}{\\sqrt{2\\pi}} \\int_{-\\infty}^{\\infty} e^{-(x^2 - 2tx)/2} \\, dx$$\n\nComplete the square in the exponent:\n$$x^2 - 2tx = (x - t)^2 - t^2$$\n\nSo:\n$$M_X(t) = \\frac{e^{t^2/2}}{\\sqrt{2\\pi}} \\int_{-\\infty}^{\\infty} e^{-(x-t)^2/2} \\, dx = e^{t^2/2}$$\n\nsince the remaining integral is the total probability of a $N(t, 1)$ density, which equals 1.\n\n$$\\boxed{M_X(t) = e^{t^2/2}}$$\n\n*Deriving the recursion:*\n\nThe MGF can be expanded as a power series:\n$$M_X(t) = e^{t^2/2} = \\sum_{n=0}^{\\infty} \\frac{(t^2/2)^n}{n!} = \\sum_{n=0}^{\\infty} \\frac{t^{2n}}{2^n \\cdot n!}$$\n\nBut also, by definition:\n$$M_X(t) = \\sum_{k=0}^{\\infty} \\frac{E[X^k]}{k!} t^k$$\n\nComparing coefficients of $t^{2n}$:\n$$\\frac{E[X^{2n}]}{(2n)!} = \\frac{1}{2^n \\cdot n!}$$\n\nSo:\n$$E[X^{2n}] = \\frac{(2n)!}{2^n \\cdot n!} = (2n-1)!!$$\n\nwhere $(2n-1)!! = 1 \\cdot 3 \\cdot 5 \\cdots (2n-1)$ is the double factorial.\n\nThe recursion follows immediately:\n$$E[X^{2n}] = (2n-1) \\cdot E[X^{2n-2}]$$\n\nAlternatively, differentiate the MGF: $M_X'(t) = t \\cdot M_X(t)$, which gives the recursion $E[X^{2n}] = (2n-1) E[X^{2n-2}]$ by comparing Taylor coefficients.\n\n*Part (b): Explicit moments*\n\nUsing the recursion with $E[X^0] = 1$:\n$$E[X^2] = 1 \\cdot E[X^0] = 1$$\n$$E[X^4] = 3 \\cdot E[X^2] = 3$$\n$$E[X^6] = 5 \\cdot E[X^4] = 15$$\n\n*Part (c): Sanity-checking simulated normals*\n\nGiven a sample $X_1, \\ldots, X_N$ that should be i.i.d. $N(0,1)$, you can test normality by checking whether the sample moments match the theoretical values:\n\n1. **Variance check:** The sample second moment $\\hat{m}_2 = \\frac{1}{N}\\sum X_i^2$ should be close to 1. Under the null, $N \\hat{m}_2 \\sim \\chi^2_N$, so a z-test on $\\hat{m}_2$ works for large $N$.\n\n2. **Kurtosis check:** The sample fourth moment ratio (excess kurtosis) is $\\hat{\\kappa} = \\hat{m}_4 / \\hat{m}_2^2 - 3$, which should be near 0 for a normal. Under the null, $\\hat{\\kappa}$ has asymptotic variance $24/N$, so $\\hat{\\kappa} / \\sqrt{24/N}$ is approximately $N(0,1)$.\n\n3. **Sixth moment check:** Similarly, $\\hat{m}_6 / \\hat{m}_2^3$ should be close to 15. This catches heavier-tailed deviations that kurtosis might miss.\n\n4. **Jarque-Bera test:** Combine the skewness ($\\hat{m}_3/\\hat{m}_2^{3/2}$, should be 0) and kurtosis checks into a single chi-squared test with 2 degrees of freedom.\n\nIn practice, for RNG validation you would also check: uniformity of the CDF transform (Kolmogorov-Smirnov), serial correlation of the samples, and whether extreme quantiles appear at the right frequency.\n\n**Answer:** (a) $M_X(t) = e^{t^2/2}$, with recursion $E[X^{2n}] = (2n-1) \\cdot E[X^{2n-2}]$. (b) $E[X^2] = 1$, $E[X^4] = 3$, $E[X^6] = 15$. (c) Compare sample moments against theoretical values using z-tests (for individual moments) or the Jarque-Bera test (for skewness and kurtosis jointly), with asymptotic variance formulas derived from the moments themselves.",
+  "hints": [
+    "To derive the MGF, complete the square in the exponent $-(x^2 - 2tx)/2$ inside the integral.",
+    "Expand both $e^{t^2/2}$ and the MGF definition as power series in $t$, then match the coefficient of $t^{2n}$ to read off $E[X^{2n}]$.",
+    "For part (c), think about what statistics you would compute from a sample and compare to their theoretical values. The excess kurtosis $E[X^4]/E[X^2]^2 - 3 = 0$ is a classic normality check."
+  ],
+  "question_format": "Proof",
+  "intuition": "The double factorial formula $E[X^{2n}] = (2n-1)!!$ is one of those results worth memorizing. It tells you that the tails of the normal distribution are fully characterized by a simple recursive pattern. The recursion $E[X^{2n}] = (2n-1) \\cdot E[X^{2n-2}]$ has a combinatorial interpretation: it counts the number of ways to pair up $2n$ objects (the \"perfect matchings\" of a complete graph), which connects to Isserlis' theorem (Wick's theorem in physics) for computing expectations of products of jointly normal random variables.\n\nThe practical application in part (c) is genuinely useful. When you build a Monte Carlo engine or use a third-party RNG, checking that $\\hat{m}_4 \\approx 3$ and $\\hat{m}_6 \\approx 15$ is a fast sanity check that catches common bugs (off-by-one errors in Box-Muller, bad seeds, truncation issues). The Jarque-Bera test packages the skewness and kurtosis checks into a single test statistic, making it the go-to quick normality diagnostic in quant research.",
+  "askedIn": [
+    "optiver",
+    "flow-traders",
+    "goldman-sachs"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "author": null,
+  "upvotes": null,
+  "source_id": 3978,
+  "url": "https://quantvault.org/problems.html?id=3978"
+}

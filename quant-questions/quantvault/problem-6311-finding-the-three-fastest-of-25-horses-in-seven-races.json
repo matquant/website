@@ -1,0 +1,33 @@
+{
+  "slug": "problem-6311-finding-the-three-fastest-of-25-horses-in-seven-races",
+  "name": "Finding the Three Fastest of 25 Horses in Seven Races",
+  "topic": "Brain Teaser",
+  "subtopics": [
+    "sorting searching"
+  ],
+  "difficulty": "Medium",
+  "question": "You have 25 horses. Each horse runs at its own constant speed, all 25 speeds are distinct, and a horse's speed never changes from race to race. Your track has exactly 5 lanes, so a race can involve at most 5 horses at a time, and you have no stopwatch: the only information a race gives you is the finishing order of the horses in that race.\n\n**(a)** What is the minimum number of races needed to identify the single fastest horse?\n\n**(b)** What is the minimum number of races needed to identify the three fastest horses, in order? Describe a strategy that achieves this number and explain why no smaller number can work.",
+  "solution": "**How to Think About It:** With no stopwatch, races only give ordinal information, so this is a comparison-based selection problem where each \"comparison\" ranks 5 items at once. Think about what each race can rule out. A horse is out of the top 3 as soon as three horses are known (directly or by transitivity) to be faster than it.\n\n**Approach:** Race in groups, race the winners, then use transitivity to shrink the candidate pool for places 2 and 3 to five horses, and race them.\n\n**Formal Solution:**\n\n*Step 1 -- Group races (races 1 to 5).* Split the 25 horses into 5 groups of 5 and race each group. Within each group we now know the full order. Label the groups so that their winners are $A_1, B_1, C_1, D_1, E_1$ and the horses of group $A$ in finishing order are $A_1, A_2, \\ldots, A_5$, and similarly for the other groups.\n\n*Step 2 -- Race of winners (race 6).* Race $A_1, B_1, C_1, D_1, E_1$. Relabel the groups so this race finishes in the order $A_1, B_1, C_1, D_1, E_1$. Then $A_1$ is the fastest horse of all: it beat every other group winner, and each group winner beat every horse in its group. This settles part (a): six races suffice for the fastest horse. Fewer cannot work: call a horse *unbeaten* if it has never finished behind another horse. You cannot name the fastest horse while two horses are unbeaten, since either could be faster than everyone. All 25 start unbeaten, and one race can make at most 4 of them beaten (its winner loses to nobody in it), so getting down to one unbeaten horse takes at least $24/4 = 6$ races.\n\n*Step 3 -- Eliminate by transitivity.* Which horses can still be second or third overall?\n\n- Groups $D$ and $E$: their winners $D_1$ and $E_1$ already lost to $A_1, B_1, C_1$, so every horse in $D$ and $E$ has at least 3 faster horses. All 10 are out.\n- Group $C$: $C_1$ lost to $A_1$ and $B_1$, so $C_1$ could still be third. But $C_2$ is behind $C_1, B_1, A_1$, so $C_2, \\ldots, C_5$ are out.\n- Group $B$: $B_1$ could be second, $B_2$ could be third (behind $B_1$ and $A_1$ only). $B_3$ is behind $B_2, B_1, A_1$, so $B_3, B_4, B_5$ are out.\n- Group $A$: $A_2$ could be second, $A_3$ could be third. $A_4$ is behind $A_1, A_2, A_3$, so $A_4, A_5$ are out.\n\nExactly five candidates remain for places 2 and 3: $A_2, A_3, B_1, B_2, C_1$.\n\n*Step 4 -- Final race (race 7).* Race those five horses. The first two finishers are the second- and third-fastest horses overall.\n\n*Step 5 -- Why 6 races are not enough for the top 3.* Answer every race like an adversary who stays consistent with all earlier results: the winner is an unbeaten horse (one who has raced before, if there is one), and the rest finish in any order consistent with what is already known. Making an unbeaten horse win is always consistent, because nobody is known to be faster than it.\n\n- Against these answers a race removes at most (number of unbeaten horses in it) $- 1 \\le 4$ horses from the unbeaten pool. Six races must remove $24$, so every race has to be five unbeaten horses. In particular, a horse that has lost never races again.\n- Race 6 must include a horse that raced before: if all five were newcomers, the other $20$ horses would still contain an unbeaten horse after race 5, leaving two unbeaten horses at the end. So the adversary lets a veteran win race 6; call it $X$, the fastest horse.\n- Let $R$ be the runner-up in $X$'s first race and $W$ the runner-up in race 6. Each has lost only to $X$. $R$ never races again, and $W$ was unbeaten before race 6, so $W$ was not in $X$'s first race and the two never met. Nothing orders $R$ against $W$.\n\nEither could be second, so six races cannot even pin down the top two, let alone the top three in order. Seven is the minimum.\n\n**Answer:** (a) 6 races. (b) 7 races: 5 group races, 1 race of the group winners (its winner is fastest overall), then 1 race among $A_2, A_3, B_1, B_2, C_1$ whose top two are the second- and third-fastest horses.",
+  "hints": [
+    "Every horse has to run at least once before you can say anything about it, and a race only tells you relative order. Start by racing the horses in 5 groups of 5.",
+    "Race the 5 group winners against each other. The winner of that race is the fastest horse overall. Now think about which horses could still possibly be second or third: any horse that already has 3 or more horses known to be faster than it is out.",
+    "After ranking the groups by their winners (A fastest, then B, then C, then D, E), only 5 horses remain in contention for places 2 and 3: A2, A3, B1, B2, C1. One more race among those five settles it, for a total of 7."
+  ],
+  "question_format": "Brain-teaser",
+  "intuition": "Each race gives you an ordering of 5 horses, and the trick is to arrange races so that every result eliminates as many horses as possible from contention. After the group races and the race of winners, transitivity (\"faster than a horse that is faster than X\") knocks out 19 of the 24 non-winners, leaving exactly one 5-horse race to sort out second and third. The same reasoning drives tournament-style selection algorithms and the design of comparison-based selection under limited comparisons: the goal is to squeeze the candidate set as fast as possible using only ordinal information, exactly like ranking signals by pairwise backtests when you can only compare a few at a time.",
+  "askedIn": [
+    "jane-street",
+    "virtu",
+    "gts",
+    "optiver"
+  ],
+  "roles": [
+    "QR",
+    "QT",
+    "SWE"
+  ],
+  "author": null,
+  "upvotes": null,
+  "source_id": 6311,
+  "url": "https://quantvault.org/problems.html?id=6311"
+}

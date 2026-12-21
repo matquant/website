@@ -10,6 +10,17 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1618-maximum-non-overlapping-interval-scheduling.html"
+  "askedIn": [
+    "citi"
+  ],
+  "url": "https://quantvault.org/problem-1618-maximum-non-overlapping-interval-scheduling.html",
+  "tags": [
+    "data-structures",
+    "greedy"
+  ],
+  "roles": [
+    "SWE"
+  ],
+  "intuition": "Interval scheduling is the canonical example of greedy algorithms done right. The earliest-finish-time rule works because it is the most conservative choice -- by finishing as early as possible, you maximize the remaining time window for future tasks. Any other rule (shortest job, earliest start) can be tricked by adversarial inputs. The exchange argument is the standard proof technique for greedy algorithms: you show that swapping any optimal choice for the greedy choice never makes things worse.\n\nThe multi-machine extension is equally elegant. Instead of asking \"does this task fit after the last one?\" you ask \"does this task fit on any machine?\" -- and a min-heap answers that in logarithmic time. This pattern shows up constantly in systems design and scheduling: any time you have $m$ parallel resources and want to pack jobs efficiently, a priority queue on resource availability is the go-to data structure. In quantitative finance, similar scheduling logic appears in order execution (routing orders across venues with different latencies) and in parallel simulation architectures.",
+  "source_id": 3721
 }

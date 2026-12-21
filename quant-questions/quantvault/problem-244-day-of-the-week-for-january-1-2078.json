@@ -10,6 +10,16 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-244-day-of-the-week-for-january-1-2078.html"
+  "askedIn": [
+    "jump-trading"
+  ],
+  "url": "https://quantvault.org/problem-244-day-of-the-week-for-january-1-2078.html",
+  "tags": [
+    "number-theory"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "Calendar arithmetic boils down to modular arithmetic. The key insight is that you only need to track two quantities: the number of years elapsed (each contributes +1 day mod 7) and the number of leap years in the range (each contributes an additional +1 day). Everything else cancels out because 52 full weeks is exactly 364 days.\n\nThis type of problem shows up in interviews to test mental math discipline -- can you systematically enumerate the leap years without making an off-by-one error? The common mistake is miscounting the leap years at the boundaries. A quick sanity check: in any 54-year span starting from a leap year, you expect about $54/4 = 13.5$ leap years, so 13 or 14 is reasonable. Counting confirms 14.",
+  "source_id": 2390
 }

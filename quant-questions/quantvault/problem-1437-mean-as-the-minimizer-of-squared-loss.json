@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1437-mean-as-the-minimizer-of-squared-loss.html"
+  "askedIn": [
+    "citadel"
+  ],
+  "url": "https://quantvault.org/problem-1437-mean-as-the-minimizer-of-squared-loss.html",
+  "tags": [
+    "convex-optimization",
+    "expected-value",
+    "variance"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The mean and median are not just descriptive statistics -- they are optimizers of specific loss functions. The mean minimizes $L_2$ loss (sum of squared deviations), and the median minimizes $L_1$ loss (sum of absolute deviations). This optimization framing is not just a theoretical curiosity: it tells you exactly why the mean is sensitive to outliers (a single extreme point can shift it arbitrarily far) while the median is robust (moving one point far from the others does not change it at all).\n\nIn quant work, this shows up in regression. Ordinary least squares (OLS) minimizes the sum of squared residuals -- so the fitted model is pulled toward outlier observations just like the mean is pulled toward outlier data points. Quantile regression minimizes a weighted $L_1$ loss and produces estimates robust to extreme residuals. Understanding which loss function you are minimizing tells you immediately what your estimator is sensitive to.",
+  "source_id": 952
 }

@@ -10,6 +10,19 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-137-simpson-s-paradox-with-poisson-scoring.html"
+  "askedIn": [
+    "optiver"
+  ],
+  "url": "https://quantvault.org/problem-137-simpson-s-paradox-with-poisson-scoring.html",
+  "tags": [
+    "conditional-probability",
+    "discrete-probability",
+    "independence",
+    "poisson-process"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "Simpson's paradox is one of the most important concepts in quantitative analysis, and it bites people in finance constantly. The core issue is that conditional statistics (performance within each regime) and marginal statistics (aggregate performance) can tell opposite stories when the conditioning variable is correlated with both the treatment and the outcome.\n\nIn trading, this manifests as follows: a strategy might outperform its benchmark in bull markets AND in bear markets, yet underperform over the full period. How? If it slightly outperforms during short bull periods but slightly underperforms during long bear periods, the aggregate is dominated by the longer regime. Conversely, a strategy with a lower conditional win rate in each regime can have a higher overall win rate if it is disproportionately deployed in the regime where winning is easier. The lesson is: never evaluate a strategy solely on aggregate metrics without understanding the regime decomposition, and never evaluate solely on conditional metrics without understanding the regime frequencies.",
+  "source_id": 3992
 }

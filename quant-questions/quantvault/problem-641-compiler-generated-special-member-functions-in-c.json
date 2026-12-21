@@ -1,0 +1,28 @@
+{
+  "slug": "problem-641-compiler-generated-special-member-functions-in-c",
+  "name": "Compiler-Generated Special Member Functions in C++",
+  "topic": "Coding",
+  "subtopics": [
+    "data structures"
+  ],
+  "difficulty": "Easy",
+  "question": "You define an empty class in C++:\n\n```cpp\nclass A {};\n```\n\nNo constructors, no destructor, no operators -- nothing. What member functions will the compiler generate for you automatically? What does each one do, and when does the compiler stop generating them?",
+  "solution": "**How to Think About It:** This is a standard C++ interview question that tests whether you understand the \"Rule of Five\" (and its history). The compiler's job is to make basic operations work on your class even if you don't write anything -- but it can only do that safely when there's nothing non-trivial to manage. The moment you take ownership of a resource (say, a raw pointer), the compiler's auto-generated versions become wrong, and you have to write your own.\n\n**The Six Auto-Generated Functions**\n\nFor `class A {};`, the compiler generates all six special member functions:\n\n1. **Default constructor** `A()` -- constructs an object with no arguments. Does nothing for an empty class.\n\n2. **Copy constructor** `A(const A&)` -- constructs a new object as a copy. Performs member-wise copy of all data members.\n\n3. **Copy assignment operator** `A& operator=(const A&)` -- assigns from another existing object. Performs member-wise copy assignment.\n\n4. **Move constructor** `A(A&&)` *(C++11)* -- constructs from an rvalue (typically a temporary). Performs member-wise move.\n\n5. **Move assignment operator** `A& operator=(A&&)` *(C++11)* -- move-assigns from an rvalue. Performs member-wise move assignment.\n\n6. **Destructor** `~A()` -- cleans up when the object goes out of scope. Does nothing for an empty class.\n\n**When Does the Compiler Stop Generating Them?**\n\nC++11 introduced suppression rules to prevent the compiler from silently generating incorrect code:\n\n- If you declare a **destructor, copy constructor, or copy assignment**, the compiler does *not* implicitly generate move operations.\n- If you declare a **move constructor or move assignment**, the compiler does *not* implicitly generate the other move operation, and suppresses implicit copy operations.\n- The default constructor is suppressed if you declare *any* constructor.\n\nPractical implication: if your class manages a resource (owns a pointer, holds a file handle), you need to think about all five copy/move/destroy operations. That's the **Rule of Five**: if you need to explicitly define any one of the destructor, copy constructor, copy assignment, move constructor, or move assignment, you almost certainly need to define all five.\n\n**Answer:** Six functions are generated: default constructor, copy constructor, copy assignment, move constructor, move assignment, and destructor. The set actually generated for any class is the subset of these six left after applying the suppression rules in order. Note the legacy quirk: declaring only a destructor still implicitly generates the copy operations (this is deprecated) but suppresses both move operations; declaring any move operation suppresses both copy operations and the other move operation; and declaring any constructor suppresses the default constructor. C++11's suppression rules mean declaring any one of the five copy/move/destroy operations may prevent the compiler from generating the others.",
+  "hints": [
+    "Count the operations: construction, copying, moving, destruction. For each, there may be more than one function.",
+    "Remember that C++11 added move semantics -- the list grew from four to six in modern C++.",
+    "The 'Rule of Five' describes when you should define these yourself: if you define one (because you manage a resource), you probably need all five."
+  ],
+  "question_format": "Conceptual",
+  "intuition": "The compiler-generated functions exist so that simple structs and value types \"just work\" without boilerplate. For `int x = 5; int y = x;`, copy semantics are obvious. The compiler extends this to user-defined types by doing member-wise copies. This is correct as long as your members are themselves value types or RAII wrappers.\n\nThe Rule of Five is where things get interesting. If your class holds a raw pointer to heap memory, the compiler-generated copy constructor will copy the pointer -- both objects now own the same memory, and you'll get a double free when they both destruct. That's a bug the compiler can't detect. The rule reminds you: as soon as you write a destructor that does anything non-trivial, you're taking ownership of a resource, and you must handle all five resource-management operations explicitly. In modern C++, the preferred solution is often to use `std::unique_ptr` or `std::shared_ptr` and let the zero-overhead wrappers handle it -- then the compiler-generated defaults are correct again.",
+  "askedIn": [
+    "citadel"
+  ],
+  "roles": [
+    "SWE"
+  ],
+  "author": null,
+  "upvotes": null,
+  "source_id": 641,
+  "url": "https://quantvault.org/problems.html?id=641"
+}

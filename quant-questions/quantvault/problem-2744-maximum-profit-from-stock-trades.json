@@ -1,0 +1,31 @@
+{
+  "slug": "problem-2744-maximum-profit-from-stock-trades",
+  "name": "Maximum Profit from Stock Trades",
+  "topic": "Coding",
+  "subtopics": [
+    "dynamic programming",
+    "greedy"
+  ],
+  "difficulty": "Easy",
+  "question": "You are given a list `prices`, where `prices[i]` is the stock price on day `i`.\n\nImplement the function:\n\n```python\ndef max_profit(prices):\n    ...\n```\n\nReturn a two-element list `[single, unlimited]`:\n\n- `single` — the maximum profit from a **single** buy-then-sell (buy on one day, sell on a later day). If no profitable trade exists, this is `0`.\n- `unlimited` — the maximum total profit with **unlimited** buy/sell transactions, where you must sell before re-buying. This equals the sum of every upward price move.\n\n**Example**\n\n`max_profit([7, 1, 5, 3, 6, 4]) -> [5, 7]`\n\nFor a single trade, buy at 1 and sell at 6 for a profit of 5. With unlimited trades, capture every rise: (5-1) + (6-3) = 7.",
+  "solution": "**Two independent sub-problems on the same price series.**\n\n**Single transaction** — scan left to right tracking the minimum price seen so far. At each day, the best sale is `price - min_so_far`; keep the largest such value. This is the classic O(n) best-time-to-buy-and-sell.\n\n**Unlimited transactions** — the maximum total profit equals the sum of all positive consecutive differences `prices[i] - prices[i-1]`. Capturing every upward step is equivalent to buying at every local minimum and selling at every local maximum.\n\nBoth scans are O(n) time, O(1) space, and are computed independently, then returned together as `[single, unlimited]`.\n\n```python\ndef max_profit(prices):\n    # prices[i] is the stock price on day i.\n    # Return [single, unlimited]:\n    #   single    = max profit with ONE buy-then-sell (0 if no profit possible)\n    #   unlimited = max total profit with unlimited buy/sell (sell before re-buying)\n    if not prices:\n        return [0, 0]\n\n    # Single transaction: track min price seen so far.\n    min_price = prices[0]\n    single = 0\n    for p in prices[1:]:\n        if p - min_price > single:\n            single = p - min_price\n        if p < min_price:\n            min_price = p\n\n    # Unlimited transactions: sum every positive consecutive gain.\n    unlimited = 0\n    for i in range(1, len(prices)):\n        diff = prices[i] - prices[i - 1]\n        if diff > 0:\n            unlimited += diff\n\n    return [single, unlimited]\n```",
+  "hints": [
+    "For Part 1: at each day you decide to sell, what is the best day to have bought? You want the minimum price seen before today.",
+    "For Part 1: scan left to right, maintaining the minimum price seen so far. At each step, compute profit if you sell today and update your best result.",
+    "For Part 2: the maximum profit from unlimited trades equals the sum of all positive consecutive differences -- you can always decompose an optimal solution into a series of up-moves."
+  ],
+  "question_format": "Coding",
+  "intuition": "Part 1 is a classic one-pass trick: instead of checking all pairs (buy day, sell day), you notice that for a fixed sell day, the optimal buy day is the minimum of everything before it. Maintain that running minimum and you reduce the problem to a single scan.\n\nPart 2 has a beautiful mathematical structure. Any profit-maximizing sequence of trades on a price series can be rewritten as a sum of consecutive day-over-day gains, because buying at a local minimum and selling at a local maximum is the same as collecting each positive daily increment in between. This decomposition shows that the greedy strategy -- collect every up-move -- is globally optimal. It also illustrates why transaction costs change the problem fundamentally: with a cost per trade, you would need to consolidate small up-moves into fewer larger trades, requiring dynamic programming.",
+  "askedIn": [
+    "da-vinci-derivatives",
+    "virtu",
+    "squarepoint"
+  ],
+  "roles": [
+    "SWE"
+  ],
+  "author": null,
+  "upvotes": null,
+  "source_id": 2744,
+  "url": "https://quantvault.org/problems.html?id=2744"
+}

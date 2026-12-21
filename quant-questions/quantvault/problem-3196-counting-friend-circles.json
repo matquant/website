@@ -1,0 +1,31 @@
+{
+  "slug": "problem-3196-counting-friend-circles",
+  "name": "Counting Friend Circles",
+  "topic": "Coding",
+  "subtopics": [
+    "complexity analysis",
+    "data structures",
+    "graph algorithms"
+  ],
+  "difficulty": "Medium",
+  "question": "You are given an $n \\times n$ adjacency matrix $M$ where $M[i][j] = 1$ means person $i$ and person $j$ are friends. Friendship is symmetric ($M[i][j] = M[j][i]$) and reflexive ($M[i][i] = 1$). A \"friend circle\" is a group of people who are all connected directly or transitively -- if A is friends with B, and B is friends with C, then A, B, and C are all in the same circle even if A and C are not directly friends.\n\nImplement:\n\n```python\ndef find_circle_num(M):\n    ...\n```\n\n`M` is an $n \\times n$ symmetric 0/1 matrix. **Return** the total number of friend circles (connected components) as an integer.\n\n**Constraints:**\n- $1 \\le n \\le 1000$\n- $M[i][j] \\in \\{0, 1\\}$\n- $M[i][j] = M[j][i]$ for all $i, j$\n- $M[i][i] = 1$ for all $i$\n\n**Example 1:**\n\nInput:\n```\nM = [[1, 1, 0],\n     [1, 1, 0],\n     [0, 0, 1]]\n```\nOutput: `2`\n\nExplanation: Persons 0 and 1 are friends (same circle). Person 2 is alone. Two circles total.\n\n**Example 2:**\n\nInput:\n```\nM = [[1, 1, 0],\n     [1, 1, 1],\n     [0, 1, 1]]\n```\nOutput: `1`\n\nExplanation: Person 0 is friends with 1, and 1 is friends with 2, so all three are transitively connected. One circle.\n\n**Example**\n\n`find_circle_num([[1, 1, 0], [1, 1, 1], [0, 1, 1]]) -> 1`\n\nAll three people are transitively connected through person 1, forming a single friend circle.",
+  "solution": "**How to Think About It:** This is the classic \"number of connected components\" problem, dressed up with a social-network story. The adjacency matrix is a graph where each person is a node and each friendship is an undirected edge. Friend circles are exactly the connected components. Two standard ways to count them: (1) run DFS/BFS from each unvisited node, incrementing a counter each time; or (2) use a Union-Find (disjoint set) structure to merge connected nodes and count the remaining distinct roots.\n\n**Contract:** The entry function is `find_circle_num(M)`. It takes the $n \\times n$ symmetric 0/1 matrix and must **return** the integer count of connected components. (Note: it must be named exactly `find_circle_num` -- a helper with a different name will not be called by the grader.)\n\n**Algorithm (Union-Find):** Initialize each person as their own parent. For each pair $(i, j)$ with $i < j$ and $M[i][j] = 1$, union their sets. At the end, count the number of distinct roots.\n\n**Solution (Union-Find, the entry function):**\n\n```python\ndef find_circle_num(M):\n    # M is an n x n symmetric 0/1 adjacency matrix (M[i][i] == 1).\n    # Return the number of connected components (friend circles).\n    n = len(M)\n    parent = list(range(n))\n\n    def find(x):\n        while parent[x] != x:\n            parent[x] = parent[parent[x]]\n            x = parent[x]\n        return x\n\n    def union(a, b):\n        ra, rb = find(a), find(b)\n        if ra != rb:\n            parent[ra] = rb\n\n    for i in range(n):\n        for j in range(i + 1, n):\n            if M[i][j] == 1:\n                union(i, j)\n\n    return len({find(i) for i in range(n)})\n```\n\n**Alternative (DFS):**\n\n```python\ndef find_circle_num_dfs(M):\n    n = len(M)\n    visited = [False] * n\n    count = 0\n\n    def dfs(i):\n        visited[i] = True\n        for j in range(n):\n            if M[i][j] == 1 and not visited[j]:\n                dfs(j)\n\n    for i in range(n):\n        if not visited[i]:\n            dfs(i)\n            count += 1\n    return count\n```\n\n**Complexity:**\n\n- **DFS/BFS:** Time $O(n^2)$ -- every matrix entry is examined once across all traversals. Space $O(n)$ for the visited array (plus $O(n)$ recursion stack in the worst case).\n- **Union-Find:** Time $O(n^2 \\cdot \\alpha(n))$, effectively $O(n^2)$ since the inverse Ackermann $\\alpha(n) \\le 5$ for any practical $n$. Space $O(n)$ for the parent array.\n\nBoth are $O(n^2)$ overall, which is optimal since you must read the entire matrix. DFS is simpler; Union-Find shines when edges arrive incrementally.",
+  "hints": [
+    "Think about what \"friend circle\" means in graph terms -- what standard graph concept does it correspond to?",
+    "For the DFS approach, consider using a visited array and starting a new traversal from each unvisited node. For Union-Find, think about merging sets whenever $M[i][j] = 1$.",
+    "In Union-Find, use path compression and union by rank to keep operations nearly $O(1)$. Count the number of distinct roots at the end."
+  ],
+  "question_format": "Coding",
+  "intuition": "This problem is a thin wrapper around one of the most fundamental graph concepts: counting connected components. The friendship matrix is just an adjacency matrix, and a \"friend circle\" is a connected component. Recognizing this translation instantly is the key skill -- many interview problems disguise standard graph questions behind domain-specific language (social networks, network connectivity, equivalence classes). Once you see through the disguise, you reach for one of two standard tools: DFS/BFS traversal or Union-Find.\n\nIn practice, the choice between DFS and Union-Find depends on context. If you have the full adjacency matrix upfront, DFS is dead simple and hard to mess up. But if friendships arrive as a stream of edges (\"person A just befriended person B -- how many circles now?\"), Union-Find is far superior because you can process each new edge in nearly constant time without re-traversing the graph. This streaming scenario comes up constantly in real systems -- monitoring cluster connectivity, tracking regime changes in correlation networks, or maintaining equivalence classes as new data arrives.",
+  "askedIn": [
+    "two-sigma",
+    "aqr"
+  ],
+  "roles": [
+    "SWE"
+  ],
+  "author": null,
+  "upvotes": null,
+  "source_id": 3196,
+  "url": "https://quantvault.org/problems.html?id=3196"
+}

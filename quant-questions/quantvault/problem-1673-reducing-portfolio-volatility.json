@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1673-reducing-portfolio-volatility.html"
+  "askedIn": [
+    "two-sigma"
+  ],
+  "url": "https://quantvault.org/problem-1673-reducing-portfolio-volatility.html",
+  "tags": [
+    "correlation",
+    "portfolio-theory",
+    "variance"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The fundamental result in portfolio theory is that diversification is a free lunch -- combining imperfectly correlated assets always reduces risk without proportionally reducing expected return. But the free lunch has a floor: once idiosyncratic risk is diversified away, you are left with systematic risk that is proportional to the average pairwise correlation of your holdings. No amount of diversification removes that floor.\n\nThis is why factor hedging is so valuable. If your portfolio has a large beta to the market (which most equity portfolios do), you are carrying a lot of risk that could be cheaply hedged using index futures. The residual risk after hedging the dominant factors is much smaller, and what remains diversifies away quickly as you add more stocks. In practice, the most sophisticated portfolio construction combines all of these layers: naive diversification for idiosyncratic risk, covariance-aware optimization for correlation structure, and explicit factor hedging for the systematic exposures that drive most of the P&L volatility.",
+  "source_id": 423
 }

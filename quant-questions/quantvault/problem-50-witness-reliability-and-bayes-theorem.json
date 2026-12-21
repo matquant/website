@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-50-witness-reliability-and-bayes-theorem.html"
+  "askedIn": [
+    "drw"
+  ],
+  "url": "https://quantvault.org/problem-50-witness-reliability-and-bayes-theorem.html",
+  "tags": [
+    "bayes-theorem",
+    "conditional-probability",
+    "discrete-probability"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "This is one of the most classic examples of Bayesian updating and it illustrates a point that trips up many people: the reliability of evidence depends on the base rate. Here the witness is only 60% accurate, which is barely better than a coin flip. But because red cars already make up 65% of the population, the testimony pushes the posterior from 65% to about 74% -- a modest update.\n\nThe really interesting case is when the base rate and the evidence conflict. If red cars were rare (say $r = 0.1$) but the witness says red with $a = 0.6$ accuracy, the posterior would be $0.06/(0.06 + 0.36) \\approx 14\\%$ -- the witness says red but the car is still probably blue. This is the same phenomenon as the false positive paradox in medical testing: unreliable evidence about rare events is dominated by false positives. In a trading context, this is exactly how you should think about analyst recommendations or news signals -- always weight the signal reliability against the base rate.",
+  "source_id": 2013
 }

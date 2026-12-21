@@ -12,6 +12,19 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-71-brownian-motion-exit-from-an-interval.html"
+  "askedIn": [
+    "blackrock"
+  ],
+  "url": "https://quantvault.org/problem-71-brownian-motion-exit-from-an-interval.html",
+  "tags": [
+    "first-passage-time",
+    "martingale",
+    "random-walk",
+    "stochastic-calculus"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "This problem is the continuous-time analog of the gambler's ruin. A gambler starts with $b$ dollars and plays a fair game until they either go broke or reach a total of $a + b$ dollars. The probability of reaching the target is $b/(a+b)$ -- exactly the same formula, because the discrete random walk converges to Brownian motion in the limit. The hitting probability depends only on relative distances to the barriers, not on the volatility or the time scale. This is a deep consequence of the scale invariance of Brownian motion.\n\nThe result $E[\\tau] = ab$ is worth memorizing -- it shows up constantly in barrier option pricing, mean-reversion trading, and interview problems. The key technique is the \"two-martingale trick\": use $B_t$ for probabilities and $B_t^2 - t$ for expectations of stopping times. Any time you see a Brownian motion with absorbing barriers, these two applications of OST should be your first move. In practice, this framework extends to pricing double-barrier options and computing expected holding times for mean-reverting positions between profit targets and stop losses.",
+  "source_id": 2206
 }

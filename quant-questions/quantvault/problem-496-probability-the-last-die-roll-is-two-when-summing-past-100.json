@@ -10,6 +10,20 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-496-probability-the-last-die-roll-is-two-when-summing-past-100.html"
+  "askedIn": [
+    "optiver"
+  ],
+  "url": "https://quantvault.org/problem-496-probability-the-last-die-roll-is-two-when-summing-past-100.html",
+  "tags": [
+    "conditional-probability",
+    "discrete-probability",
+    "first-passage-time",
+    "independence",
+    "random-walk"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "This problem is a clean application of the Key Renewal Theorem from probability. When a random walk with positive integer steps crosses a large threshold, the probability that the crossing step has value $k$ is proportional to $k$ -- larger steps are more likely to be the one that pushes you over because they can reach the boundary from farther away. Specifically, a step of size $k$ works from any of $k$ different positions near the boundary, and by the renewal theorem each of those positions is visited equally often (with probability $1/\\mu$). So the probability is just $k/(\\text{number of faces} \\times \\mu) = k/21$.\n\nThis shows up in real quantitative work whenever you model threshold crossings -- for instance, in limit order books where a sequence of trades pushes the price past a level, or in risk management where cumulative losses breach a VaR threshold. The general lesson is that crossing events are biased toward large increments, not uniform across step sizes. A common mistake is assuming each die face is equally likely to be the last throw (giving $1/6$), but that ignores the geometry of the boundary.",
+  "source_id": 2691
 }

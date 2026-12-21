@@ -10,6 +10,20 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-60-two-children-and-a-boy.html"
+  "askedIn": [
+    "akuna-capital",
+    "morgan-stanley"
+  ],
+  "url": "https://quantvault.org/problem-60-two-children-and-a-boy.html",
+  "tags": [
+    "bayes-theorem",
+    "conditional-probability",
+    "discrete-probability",
+    "independence"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "The answer $1/3$ feels wrong because most people implicitly read the problem as: \"I looked at one of the children and saw a boy -- what's the chance the other is also a boy?\" That version gives $1/2$ -- knowing one specific child is a boy tells you nothing about the other. But the problem is asking something different: given that the pair of children contains at least one boy (without identifying which one), what is the probability both are boys? Conditioning on a set-level event (the pair has at least one boy) is weaker than conditioning on an individual (this specific child is a boy), and the weaker condition leaves more uncertainty -- hence the lower probability.\n\nThis is a classic example of how the precise framing of information matters enormously in probability. In market-making or signal processing, a similar subtlety arises constantly: did you observe a specific signal, or do you merely know that at least one of several possible signals fired? The distinction changes the posterior. Getting this right is the difference between correct Bayesian reasoning and a systematically biased intuition.",
+  "source_id": 2404
 }

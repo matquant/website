@@ -10,6 +10,22 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-196-optimal-card-betting-with-a-known-deck.html"
+  "askedIn": [
+    "sig",
+    "de-shaw",
+    "imc",
+    "jane-street"
+  ],
+  "url": "https://quantvault.org/problem-196-optimal-card-betting-with-a-known-deck.html",
+  "tags": [
+    "conditional-probability",
+    "dynamic-programming",
+    "expected-value",
+    "portfolio-theory"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "Everything here turns on which objective you are optimizing. Maximizing expected wealth is linear in your bankroll, so the value function is linear too, and a linear function on $[0, W]$ is maximized at an endpoint: you either shove or you pass, never anything in between. That is the opposite of the Kelly answer, which maximizes expected LOG wealth and gives the smooth interior fraction $f = |r-b|/(r+b)$. Same game, different utility, completely different policy -- so the first thing to do with any bet-sizing question is pin down what is being maximized.\n\nThe second lesson is that a positive one-step edge is not by itself a reason to bet. Capital here has option value: every dollar you keep is a dollar you can double once the deck runs out of black cards, and that endgame is worth so much that even a $26/27$ shot at the next card does not justify risking it. The exact criterion compares continuation values, $r\\,V(r-1,b)$ against $b\\,V(r,b-1)$, and it comes out negative at every state with a black card left. Traders meet the same structure whenever a trade competes with a better use of the same capital later: the hurdle is not \"is this positive EV\" but \"does it beat what this capital is being saved for.\" Worth noting too that the $\\$10.08$ figure is driven by rare all-red tails paying $2^j$ -- an expectation dominated by tiny-probability, huge-payoff events, which is exactly why expected wealth is usually the wrong objective for a real bankroll.",
+  "source_id": 206
 }

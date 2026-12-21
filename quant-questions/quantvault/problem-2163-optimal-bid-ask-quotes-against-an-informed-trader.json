@@ -10,6 +10,19 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-2163-optimal-bid-ask-quotes-against-an-informed-trader.html"
+  "askedIn": [
+    "optiver"
+  ],
+  "url": "https://quantvault.org/problem-2163-optimal-bid-ask-quotes-against-an-informed-trader.html",
+  "tags": [
+    "convex-optimization",
+    "expected-value",
+    "market-microstructure",
+    "adverse-selection"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "This problem illustrates the fundamental theorem of market microstructure: a market maker facing only perfectly informed traders cannot survive. Every trade is adversely selected -- the informed trader has a free option to transact only when it benefits them, and that option is entirely funded by the market maker. The math formalizes what intuition says immediately: widening the spread always reduces losses, so the \"optimal\" spread is infinitely wide (capped here at [0, 100] by the support of $V$).\n\nIn practice, real market makers profit because their order flow is a mix of informed and uninformed (noise) traders. The uninformed traders -- hedgers, index rebalancers, retail flow -- pay the spread without having an informational edge, and their losses subsidize the market maker's losses on the informed trades. The optimal spread then balances the revenue from noise traders against the adverse selection cost from informed ones. Models like Glosten-Milgrom and Kyle make this explicit. When you see a wide bid-ask spread in the real market, it is often a signal that the market maker believes a large fraction of incoming flow is informed -- they are widening defensively, exactly as this model predicts.",
+  "source_id": 166
 }

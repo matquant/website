@@ -10,6 +10,19 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-612-monte-carlo-estimation-of-pi-and-e.html"
+  "askedIn": [
+    "citadel",
+    "goldman-sachs"
+  ],
+  "url": "https://quantvault.org/problem-612-monte-carlo-estimation-of-pi-and-e.html",
+  "tags": [
+    "monte-carlo",
+    "normal-distribution",
+    "uniform-distribution"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "Monte Carlo estimation reduces computing a deterministic quantity to simulating a random experiment with the right expected value. The art is finding the right experiment. For $\\pi$, it's geometric (area ratios). For $e$, it's combinatorial (the simplex volume identity $P(U_1 + \\cdots + U_n \\le 1) = 1/n!$ is one of the most elegant facts in probability).\n\nIn practice, Monte Carlo is the workhorse of quantitative finance -- pricing exotic derivatives, computing VaR, simulating portfolio scenarios. The $1/\\sqrt{N}$ convergence rate is both its strength (works in any dimension, unlike quadrature which suffers the curse of dimensionality) and its weakness (slow convergence for high precision). Understanding variance reduction techniques is what separates a good quant from a great one: the same computational budget can yield 10-100x better estimates with antithetic variables or control variates.",
+  "source_id": 594
 }

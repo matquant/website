@@ -10,6 +10,19 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-424-generate-uniform-1-7-from-uniform-1-5.html"
+  "askedIn": [
+    "citadel",
+    "pdt-partners"
+  ],
+  "url": "https://quantvault.org/problem-424-generate-uniform-1-7-from-uniform-1-5.html",
+  "tags": [
+    "discrete-probability",
+    "monte-carlo",
+    "uniform-distribution"
+  ],
+  "roles": [
+    "SWE"
+  ],
+  "intuition": "This is the canonical example of rejection sampling for discrete distributions. The fundamental issue is that 5 and 7 are coprime, so no finite number of base-5 \"digits\" can produce a range that is a multiple of 7. You deal with this by generating a range larger than you need, carving out the biggest chunk divisible by 7, and throwing away the rest.\n\nThis pattern is ubiquitous in practice. Random number generators in standard libraries use exactly this technique when converting from one range to another. The efficiency depends on how much you waste: here you reject $4/25 = 16\\%$ of attempts. You could reduce waste by using more calls (e.g., three calls give $125$ outcomes, and $\\lfloor 125/7 \\rfloor = 17$, using $119/125 = 95.2\\%$), but the marginal improvement shrinks quickly. In an interview, the two-call version is clean and sufficient.",
+  "source_id": 570
 }

@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1456-omitted-variable-bias-and-suppressor-variables.html"
+  "askedIn": [
+    "citadel"
+  ],
+  "url": "https://quantvault.org/problem-1456-omitted-variable-bias-and-suppressor-variables.html",
+  "tags": [
+    "correlation",
+    "regression",
+    "variance"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "This problem illustrates a concept that trips up a lot of quants: zero marginal correlation does not mean zero partial effect. The variable $X_2$ has no raw correlation with $Y$, but once you control for $X_1$, it has a negative effect. This is the classic suppressor variable setup. In practice, suppressors show up in macro factor models all the time -- a factor can appear useless in a univariate regression but turn highly significant (and with the opposite sign you might expect) once correlated factors are included. The takeaway: always look at partial effects in multivariate regressions, not just raw correlations.\n\nThe omitted variable bias formula $b_1 = b_2 + \\hat{\\gamma} \\cdot \\beta_2$ is one of the most useful tools in applied econometrics. It tells you exactly how to decompose the difference between coefficients across nested models. In strategy research, this comes up when you evaluate whether adding a control variable to a predictive regression inflates or deflates your signal coefficient -- and by how much. A common mistake is assuming that if $\\text{corr}(Y, X_2) \\approx 0$, adding $X_2$ to the model barely changes anything. This problem shows that is wrong: when $X_2$ is correlated with $X_1$, its inclusion can substantially shift the $X_1$ coefficient even if $X_2$ appears uninformative on its own.",
+  "source_id": 833
 }

@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-43-parity-of-the-last-element-in-a-set-reduction-game.html"
+  "askedIn": [
+    "quadeye"
+  ],
+  "url": "https://quantvault.org/problem-43-parity-of-the-last-element-in-a-set-reduction-game.html",
+  "tags": [
+    "combinatorics",
+    "number-theory",
+    "symmetry"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "This problem is a classic example of finding a monovariant or invariant -- a quantity attached to the game state that cannot change in certain ways no matter what moves you make. Once you identify the right invariant (here, the parity of the count of odd numbers), the answer falls out immediately. The skill being tested is not algebraic manipulation but the ability to abstract away the specifics of the operation and ask: what is conserved?\n\nThis pattern appears constantly in quant interviews and in practice. In market microstructure, conserved quantities appear in zero-sum games between buyers and sellers. In options books, Greeks like delta aggregate across trades in ways that depend on invariants. In algorithm design, loop invariants are exactly this idea formalized. Any time you see a process that looks chaotic at the step level but must produce a deterministic global outcome, look for the invariant first.",
+  "source_id": 2656
 }

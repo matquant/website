@@ -10,6 +10,23 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-56-gambler-s-ruin-on-a-fair-coin.html"
+  "askedIn": [
+    "jump-trading",
+    "sig",
+    "hrt",
+    "drw",
+    "wincent-capital-management"
+  ],
+  "url": "https://quantvault.org/problem-56-gambler-s-ruin-on-a-fair-coin.html",
+  "tags": [
+    "conditional-probability",
+    "first-passage-time",
+    "markov-chains",
+    "random-walk"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "The gambler's ruin is the simplest non-trivial Markov chain absorption problem, and its punchline is surprisingly clean: on a fair game, your win probability is just the fraction of the total bankroll you start with. This is because a fair random walk is a martingale -- your expected wealth never changes, so your probability of hitting the upper barrier must equal $k/n$ to keep the expected value consistent. If it were anything else, the martingale property would be violated.\n\nThis result shows up constantly in quant work. Any time you model something as a symmetric random walk between two boundaries -- a trader's P&L hitting a stop-loss or profit target, a particle diffusing between walls, an inventory level triggering a rebalance -- the exit probabilities are linear in the starting position. The biased coin version ($p \\neq 1/2$) is equally important and the answer becomes exponential rather than linear, which is why even a tiny edge compounds dramatically over many bets. The key interview trap: candidates often try to compute the probability by summing over paths, which is hopeless. The recurrence/martingale approach is the only clean way.",
+  "source_id": 39
 }

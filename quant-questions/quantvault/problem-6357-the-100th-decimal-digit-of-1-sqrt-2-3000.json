@@ -1,0 +1,28 @@
+{
+  "slug": "problem-6357-the-100th-decimal-digit-of-1-sqrt-2-3000",
+  "name": "The 100th Decimal Digit of (1 + sqrt 2)^3000",
+  "topic": "Brain Teaser",
+  "subtopics": [
+    "number theory",
+    "symmetry"
+  ],
+  "difficulty": "Medium",
+  "question": "What is the 100th digit after the decimal point in the decimal expansion of\n\n$$\\left(1 + \\sqrt{2}\\right)^{3000}?$$\n\nGive the digit and justify it without a computer.",
+  "solution": "**How to Think About It:** A 3000th power of an irrational number looks hopeless until you notice its algebraic conjugate. Adding $(1 - \\sqrt{2})^{3000}$ kills every $\\sqrt{2}$ term and leaves an integer; and because $|1 - \\sqrt{2}| < 1$, the conjugate term is astronomically small. That pins down the fractional part almost exactly.\n\n**Quick Estimate:** $\\log_{10} |1 - \\sqrt{2}| = \\log_{10}(0.4142) \\approx -0.383$, so $(1 - \\sqrt{2})^{3000} \\approx 10^{-1148}$. The number is an integer minus $10^{-1148}$, so its first 1148 decimal digits are all 9. In particular the 100th one is 9.\n\n**Formal Solution:**\n\n*Step 1 -- The conjugate sum is an integer.* By the binomial theorem,\n\n$$(1 + \\sqrt{2})^n + (1 - \\sqrt{2})^n = \\sum_{k=0}^{n} \\binom{n}{k} \\left(\\sqrt{2}\\right)^k \\left(1 + (-1)^k\\right) = 2 \\sum_{k \\text{ even}} \\binom{n}{k} 2^{k/2},$$\n\nwhich is an integer. Call it $N$ for $n = 3000$.\n\n*Step 2 -- The conjugate term is tiny and positive.* Since $1 - \\sqrt{2} \\approx -0.4142$ and $3000$ is even,\n\n$$0 < (1 - \\sqrt{2})^{3000} = (\\sqrt{2} - 1)^{3000} < (0.5)^{3000} = 2^{-3000} < 10^{-900}.$$\n\n(In fact it is about $10^{-1148}$.)\n\n*Step 3 -- Read off the digits.* Therefore\n\n$$(1 + \\sqrt{2})^{3000} = N - \\varepsilon, \\qquad 0 < \\varepsilon < 10^{-900}.$$\n\nA number of the form $N - \\varepsilon$ with $N$ an integer and $0 < \\varepsilon < 10^{-900}$ has decimal expansion $(N - 1).999\\ldots9\\ldots$ with at least 900 consecutive 9s after the decimal point. The 100th digit after the decimal point is therefore 9.\n\n*Remark.* If the exponent were odd, $(1 - \\sqrt{2})^n$ would be negative, the number would be $N + \\varepsilon$, and the answer would be 0 instead. The parity of the exponent matters.\n\n**Answer:** The 100th digit after the decimal point is $9$.",
+  "hints": [
+    "You cannot compute the number directly (it has about 1149 digits before the decimal point). Look for a companion quantity that cancels the irrational part.",
+    "Consider $(1 + \\sqrt{2})^n + (1 - \\sqrt{2})^n$. Expand both by the binomial theorem: what happens to the odd powers of $\\sqrt{2}$?",
+    "$|1 - \\sqrt{2}| \\approx 0.414$, so $(1 - \\sqrt{2})^{3000}$ is a positive number smaller than $10^{-1000}$. Hence $(1 + \\sqrt{2})^{3000} = (\\text{integer}) - (\\text{tiny positive})$."
+  ],
+  "question_format": "Calculation",
+  "intuition": "The conjugate $1 - \\sqrt{2}$ is the whole trick: the sum $(1+\\sqrt{2})^n + (1-\\sqrt{2})^n$ is an integer because the odd powers of $\\sqrt{2}$ cancel, and $|1-\\sqrt{2}| < 1$ makes the conjugate term vanish exponentially. So $(1+\\sqrt{2})^{3000}$ sits just below an integer, and its decimal expansion is a very long run of 9s. Conjugate pairs and \"integer minus tiny\" arguments are standard weapons in number-theory brain teasers, and the same algebra underlies closed forms for Fibonacci-type recurrences and Pell equations.",
+  "askedIn": null,
+  "roles": [
+    "QR",
+    "QT"
+  ],
+  "author": null,
+  "upvotes": null,
+  "source_id": 6357,
+  "url": "https://quantvault.org/problems.html?id=6357"
+}

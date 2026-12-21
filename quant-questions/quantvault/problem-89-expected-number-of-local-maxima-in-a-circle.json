@@ -10,6 +10,19 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-89-expected-number-of-local-maxima-in-a-circle.html"
+  "askedIn": [
+    "citadel"
+  ],
+  "url": "https://quantvault.org/problem-89-expected-number-of-local-maxima-in-a-circle.html",
+  "tags": [
+    "discrete-probability",
+    "expected-value",
+    "indicator-variables",
+    "symmetry"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "This is a textbook application of linearity of expectation combined with symmetry. The power of this approach is that you reduce a seemingly complex global question (how many local maxima are there in a circular arrangement?) to a trivial local question (what is the probability that one specific person is the tallest of three?). You never need to think about the joint distribution of neighboring indicators.\n\nThe result $n/3$ is elegant and appears frequently as a building block in more complex problems. For instance, the expected number of local minima is also $n/3$ by the same argument. Together, local maxima and minima account for $2n/3$ of the $n$ people on average, leaving $n/3$ who are \"in between\" (taller than one neighbor, shorter than the other). This three-way split into $n/3$ each is a consequence of the symmetry among the 3 possible ranks within a triple.",
+  "source_id": 55
 }

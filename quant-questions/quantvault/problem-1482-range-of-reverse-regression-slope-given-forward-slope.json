@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1482-range-of-reverse-regression-slope-given-forward-slope.html"
+  "askedIn": [
+    "squarepoint"
+  ],
+  "url": "https://quantvault.org/problem-1482-range-of-reverse-regression-slope-given-forward-slope.html",
+  "tags": [
+    "correlation",
+    "regression",
+    "variance"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The identity $bc = r^2$ is one of those elegant facts that connects regression to correlation in a fundamental way. It tells you that the two regression slopes are not independent -- they are linked through the strength of the linear relationship. When the correlation is weak, the two slopes diverge (one can be large while the other is small). When the correlation is perfect, they converge to the same value.\n\nIn practice this matters when people naively invert a regression. If you estimate $y = bx$ and then claim $x = y/b$, you are implicitly assuming $r^2 = 1$. The correct reverse regression slope is $c = r^2/b$, which is never farther from zero than $1/b$ -- and strictly closer whenever $r^2 < 1$. This is the \"regression to the mean\" effect -- and it is the reason you cannot just flip a regression equation to go the other direction.",
+  "source_id": 1063
 }

@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-2-poisoned-bottle-identification-with-binary-testing.html"
+  "askedIn": [
+    "worldquant",
+    "point72"
+  ],
+  "url": "https://quantvault.org/problem-2-poisoned-bottle-identification-with-binary-testing.html",
+  "tags": [
+    "combinatorics",
+    "sorting-searching"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "This problem is really about information theory dressed up as a logic puzzle. Each tester is a binary channel -- they either die (1) or survive (0). With 10 independent binary channels and one round of testing, you can distinguish at most $2^{10} = 1024$ outcomes. That is exactly the information-theoretic capacity of your system. The binary encoding scheme is not just one clever trick -- it is the optimal scheme, using every bit of information the testers can provide.\n\nThis pattern shows up constantly in quantitative work. Whenever you need to identify one item out of $N$ possibilities using binary tests, you need $\\lceil \\log_2 N \\rceil$ tests. It is the same principle behind binary search, error-correcting codes, and even how computers address memory. In a trading context, you might use the same logic to design a minimal set of diagnostic trades that pinpoint which of $N$ possible market regimes is active, or to determine the source of a PnL discrepancy across $N$ books using the fewest reconciliation checks.\n\n**Trader's Intuition (Mapping Perspective):**\n\nA good trader sees this immediately as a one-to-one mapping problem. You have 1000 objects to label and a single observation window — you assign labels at the start, wait 24 hours, and read the result. The key insight is recognizing that $2^{10} = 1024 > 1000$: ten binary digits give you enough labels for all 1000 bottles with room to spare.\n\nThis is the same structure as \"a biased coin has probability $1/1000$ of landing heads — how many flips do you need to identify which coin out of 1000 is biased?\" The connection is $2^{10} = 1024 \\approx 1000$ — ten bits of information suffice. The binary encoding is not a clever trick; it is the natural mapping from the problem's structure. Once you see it as a labeling problem, the binary assignment writes itself.",
+  "source_id": 4327
 }

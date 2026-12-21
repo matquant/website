@@ -1,0 +1,25 @@
+{
+  "slug": "problem-6340-bernoulli-s-inequality-via-taylor-s-theorem",
+  "name": "Bernoulli's Inequality via Taylor's Theorem",
+  "topic": "Optimization",
+  "subtopics": [],
+  "difficulty": "Medium",
+  "question": "Prove that for every real $x > -1$ and every integer $n \\ge 2$,\n$$(1 + x)^{n} \\;\\ge\\; 1 + nx.$$\nIdentify exactly when equality holds. Give a proof based on Taylor's theorem with remainder; a second proof by induction is welcome but not required.",
+  "solution": "**How to Think About It:** The right-hand side $1 + nx$ is the tangent line to $f(x) = (1 + x)^n$ at $x = 0$. Taylor's theorem writes $f$ as that tangent line plus a second-order remainder, so the inequality holds as soon as the remainder is nonnegative, which is a sign check on $f''$.\n\n**Approach:** Expand $f(x) = (1+x)^n$ to first order about $0$ with the Lagrange form of the remainder, then show the remainder term is $\\ge 0$ whenever $x > -1$. Confirm with induction.\n\n**Formal Solution:**\n\n*Step 1 -- Taylor expansion with Lagrange remainder.* Let $f(x) = (1 + x)^n$, which is infinitely differentiable on $(-1, \\infty)$. For any $x > -1$ there exists $\\xi$ strictly between $0$ and $x$ (so $\\xi > -1$) such that\n$$f(x) = f(0) + f'(0)\\,x + \\frac{f''(\\xi)}{2}\\,x^{2}.$$\n\n*Step 2 -- Compute the terms.*\n$$f(0) = 1, \\qquad f'(x) = n(1+x)^{n-1} \\Rightarrow f'(0) = n, \\qquad f''(\\xi) = n(n-1)(1+\\xi)^{n-2}.$$\n\n*Step 3 -- Sign of the remainder.* Since $n \\ge 2$, $n(n-1) > 0$; since $\\xi > -1$, $(1 + \\xi)^{n-2} > 0$ (for $n = 2$ it equals $1$). Therefore\n$$\\frac{f''(\\xi)}{2}x^{2} = \\frac{n(n-1)}{2}(1+\\xi)^{n-2}x^{2} \\ge 0,$$\nand consequently $(1 + x)^n = 1 + nx + (\\text{nonnegative}) \\ge 1 + nx$.\n\n*Step 4 -- Equality.* The remainder is zero exactly when $x^2 = 0$, so for $n \\ge 2$ equality holds only at $x = 0$. For $x > -1$, $x \\ne 0$, the inequality is strict.\n\n*Step 5 -- Induction check (alternative proof).* Base case $n = 2$: $(1+x)^2 = 1 + 2x + x^2 \\ge 1 + 2x$. Inductive step: if $(1+x)^k \\ge 1 + kx$, multiply by $1 + x > 0$:\n$$(1+x)^{k+1} \\ge (1 + kx)(1 + x) = 1 + (k+1)x + kx^{2} \\ge 1 + (k+1)x.$$\nThe hypothesis $x > -1$ is used precisely to keep $1 + x$ positive so the inequality direction is preserved.\n\n**Answer:** For all $x > -1$ and integers $n \\ge 2$, $(1+x)^n \\ge 1 + nx$, because the Taylor remainder $\\frac{n(n-1)}{2}(1+\\xi)^{n-2}x^2$ is nonnegative; equality holds only at $x = 0$.",
+  "hints": [
+    "Let $f(x) = (1+x)^n$ and expand around $x_0 = 0$ to first order. Taylor's theorem says $f(x) = f(0) + f'(0)x + \\frac{f''(\\xi)}{2}x^2$ for some $\\xi$ strictly between $0$ and $x$.",
+    "Compute $f(0) = 1$, $f'(0) = n$, and $f''(\\xi) = n(n-1)(1+\\xi)^{n-2}$. What sign does the remainder have when $\\xi > -1$?",
+    "For the induction route: if $(1+x)^k \\ge 1 + kx$, multiply both sides by $1 + x > 0$ and drop the $kx^2$ term."
+  ],
+  "question_format": "Proof",
+  "intuition": "Bernoulli's inequality says the tangent line of the convex function $(1+x)^n$ at $0$ lies below the curve, and Taylor's theorem makes that precise: the gap is a nonnegative second-order remainder. It is the discrete cousin of $e^x \\ge 1 + x$ and underlies compounding comparisons (compound interest beats simple interest), the AM-GM inequality, and lower bounds like $(1 - p)^n \\ge 1 - np$ used in union-bound arguments and survival-probability estimates.",
+  "askedIn": null,
+  "roles": [
+    "QR",
+    "QT"
+  ],
+  "author": null,
+  "upvotes": null,
+  "source_id": 6340,
+  "url": "https://quantvault.org/problems.html?id=6340"
+}

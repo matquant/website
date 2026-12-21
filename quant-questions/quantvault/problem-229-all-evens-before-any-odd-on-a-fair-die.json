@@ -10,6 +10,23 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-229-all-evens-before-any-odd-on-a-fair-die.html"
+  "askedIn": [
+    "imc",
+    "flow-traders"
+  ],
+  "url": "https://quantvault.org/problem-229-all-evens-before-any-odd-on-a-fair-die.html",
+  "tags": [
+    "conditional-probability",
+    "discrete-probability",
+    "first-passage-time",
+    "geometric-distribution",
+    "independence",
+    "combinatorics",
+    "order-statistics"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "The key insight is to ignore repeated values and focus on the order of first appearances. Each face of a fair die has the same probability, so by symmetry, the six faces are equally likely to appear in any order as \"firsts.\" The problem reduces to: in a random permutation of 6 items (3 labeled \"even\" and 3 labeled \"odd\"), what is the probability the evens come first? This is just $1 / \\binom{6}{3} = 1/20$.\n\nThis \"first-appearance permutation\" trick is extremely powerful and shows up constantly in interview problems about collecting items, coupon-collector variants, and racing processes. Whenever you have a fair die (or any symmetric setup) and ask \"does event A happen before event B,\" check whether the problem reduces to a question about the ordering of first appearances. It usually does, and the symmetry makes the answer clean. The common mistake is to try conditioning on the number of rolls and doing geometric series -- it works but is far more painful than necessary.",
+  "source_id": 2760
 }

@@ -10,6 +10,22 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-22-airplane-boarding-problem.html"
+  "askedIn": [
+    "worldquant",
+    "schonfeld",
+    "point72"
+  ],
+  "url": "https://quantvault.org/problem-22-airplane-boarding-problem.html",
+  "tags": [
+    "conditional-probability",
+    "discrete-probability",
+    "expected-value",
+    "indicator-variables",
+    "symmetry"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "The $1/2$ result is one of those beautiful facts in combinatorial probability that feels like magic until you see the recursive structure. The key insight is that passenger 1's random choice either resolves the problem immediately (by sitting in seat 1 or seat $n$) or transfers the same problem to a smaller instance. Since the two immediate-resolution cases contribute equally ($1/n$ each, one favorable and one unfavorable), and the recursive cases all evaluate to $1/2$ by induction, the answer is exactly $1/2$ regardless of $n$.\n\nThe expected displacement count growing like $\\ln n$ is reminiscent of coupon collector and harmonic series problems. Each passenger $k \\ge 2$ has probability $1/(n-k+2)$ of being displaced (tiny for early passengers, rising to $1/2$ for the very last one), the first passenger misses their own seat with probability $(n-1)/n$, and summing these probabilities gives a harmonic sum, $H_{n-1}$. In practice, this means that even in a large plane, only about $\\ln n \\approx 5$-$6$ passengers out of hundreds will end up in the wrong seat -- the disruption stays logarithmically bounded despite the first passenger's random choice.",
+  "source_id": 4361
 }

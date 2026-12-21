@@ -10,6 +10,16 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-478-pirate-gold-division-extending-the-pattern.html"
+  "askedIn": [
+    "tibra"
+  ],
+  "url": "https://quantvault.org/problem-478-pirate-gold-division-extending-the-pattern.html",
+  "tags": [
+    "game-theory"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "This puzzle is a masterclass in backward induction and the power of credible threats. Each pirate can perfectly predict the future -- they know exactly what happens if the current proposal fails. The proposer exploits this by identifying the pirates in the worst position (those who get nothing in the next scenario) and buying their votes for the minimum price. It is ruthlessly efficient: you never pay more than you have to, and you never bribe someone who would vote for you anyway.\n\nThe deeper lesson for quant work is about understanding outside options. In any negotiation or mechanism design problem, the equilibrium price of someone's cooperation depends on their alternative. Here, a pirate's alternative is what they get if the proposer dies -- and if that alternative is 0, their vote costs just 1 coin. This same logic appears in auction theory (bidding just above the second-highest valuation), options pricing (the value of exercising versus holding), and compensation negotiations. The pattern also has a surprising endgame: with only 100 coins, the proposer profits up to $n = 200$ (keeping a single coin). At 201 and 202 pirates the most senior pirate survives with nothing, at 203 he is thrown overboard, and beyond that he survives only at crew sizes $200 + 2^k$ -- kept alive by doomed pirates who vote yes for free, because survival is worth more than gold.",
+  "source_id": 2555
 }

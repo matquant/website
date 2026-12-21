@@ -10,6 +10,21 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-585-expected-rolls-to-see-an-odd-number.html"
+  "askedIn": [
+    "imc",
+    "optiver"
+  ],
+  "url": "https://quantvault.org/problem-585-expected-rolls-to-see-an-odd-number.html",
+  "tags": [
+    "expected-value",
+    "geometric-distribution",
+    "independence",
+    "discrete-probability",
+    "first-passage-time"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "This problem is the simplest possible case of the geometric distribution: you repeat independent trials until you get a success, and the expected wait time is $1/p$. The key insight is recognizing that each roll is memoryless -- no matter how many even numbers you have seen, the next roll still has a 50% chance of being odd. There is no \"building up\" toward a success.\n\nThis pattern shows up constantly in quant interviews and in practice. Whenever you are waiting for the first occurrence of an event that happens independently with probability $p$ on each trial -- first trade execution, first default in a portfolio, first tick crossing a threshold -- the expected wait is $1/p$. The first-step analysis method (condition on what happens on the first trial) is also a fundamental technique worth internalizing, since it generalizes to problems where the geometric formula does not directly apply.",
+  "source_id": 2544
 }

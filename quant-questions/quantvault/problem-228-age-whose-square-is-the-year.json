@@ -11,5 +11,13 @@
   "author": null,
   "upvotes": null,
   "askedIn": null,
-  "url": "https://quantvault.org/problem-228-age-whose-square-is-the-year.html"
+  "url": "https://quantvault.org/problem-228-age-whose-square-is-the-year.html",
+  "tags": [
+    "number-theory"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "This is a constraint-satisfaction puzzle disguised as a word problem. The key move is translating the narrative into a mathematical constraint: $x^2 \\in [1870, 1970]$. Once you do that, the answer is immediate because there is only one perfect square in that 100-year window. The broader lesson: when a puzzle gives you a \"remarkable coincidence\" (age squared equals year), your first step should be to pin down the feasible range. Perfect squares grow quadratically while the constraint window is linear, so there is typically at most one solution.",
+  "source_id": 2344
 }

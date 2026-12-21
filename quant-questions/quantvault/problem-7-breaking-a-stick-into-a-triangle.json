@@ -10,6 +10,21 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-7-breaking-a-stick-into-a-triangle.html"
+  "askedIn": [
+    "two-sigma",
+    "citadel",
+    "wincent-capital-management"
+  ],
+  "url": "https://quantvault.org/problem-7-breaking-a-stick-into-a-triangle.html",
+  "tags": [
+    "geometric-probability",
+    "order-statistics",
+    "uniform-distribution",
+    "stick-breaking"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "This is a classic geometric probability problem that illustrates a powerful simplification: when pieces sum to a constant, the triangle inequality reduces to a simple \"no piece exceeds half the total\" condition. The problem then becomes a ratio-of-areas calculation in the space of break points.\n\nThe result $1/4$ is surprisingly clean and worth remembering. The same setup appears in many guises: it is equivalent to asking for the probability that three uniformly random points on a circle form a triangle containing the center (all three arcs shorter than half the circumference), or that a uniformly random point in the 2-simplex lies in its middle sub-triangle (the one joining the edge midpoints). These geometric probability arguments (setting up a sample space, identifying the feasible region, and computing its volume) are a staple of quant interviews and show up in problems ranging from order-statistic distributions to random convex hulls.",
+  "source_id": 35
 }

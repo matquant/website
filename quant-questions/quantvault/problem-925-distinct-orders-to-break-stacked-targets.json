@@ -11,5 +11,13 @@
   "author": null,
   "upvotes": null,
   "askedIn": null,
-  "url": "https://quantvault.org/problem-925-distinct-orders-to-break-stacked-targets.html"
+  "url": "https://quantvault.org/problem-925-distinct-orders-to-break-stacked-targets.html",
+  "tags": [
+    "combinatorics"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "The core insight is recognizing that a constrained ordering problem can often be recast as a simpler counting problem by identifying what choices are actually free. Here, the within-column order is completely forced, so the only degree of freedom is the interleaving of columns -- which reduces to counting anagrams (multinomial permutations). This is the same structure that appears whenever you merge $r$ pre-sorted sequences into one: the number of valid interleavings is a multinomial coefficient.\n\nThis type of reduction shows up frequently in combinatorics and probability on quant interviews. Whenever you see a problem with partial ordering constraints (some events must happen before others, but not all), ask yourself: what is the group of symmetries that the constraints remove? Here, permutations within each column are removed, giving the $n_i!$ terms in the denominator. The pattern generalizes to lattice path counting, ballot problems, and scheduling problems -- all of which boil down to multinomials or their relatives.",
+  "source_id": 2033
 }

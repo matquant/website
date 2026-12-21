@@ -10,6 +10,17 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1794-quantile-regression-check-loss-kkt-conditions-and-scalable-o.html"
+  "askedIn": [
+    "barclays"
+  ],
+  "url": "https://quantvault.org/problem-1794-quantile-regression-check-loss-kkt-conditions-and-scalable-o.html",
+  "tags": [
+    "convex-optimization",
+    "numerical-methods"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "Quantile regression is the natural generalization of median regression: instead of penalizing squared deviations (which targets the mean), you penalize asymmetric absolute deviations, and the degree of asymmetry ($\\tau$ vs $1-\\tau$) controls which quantile you are targeting. This gives you a way to model the entire conditional distribution of $y$ given $x$, not just its conditional mean -- which is enormously useful in risk management (value-at-risk is a quantile), economics (distributional treatment effects), and forecasting (prediction intervals).\n\nThe LP connection is fundamental: because the loss is piecewise linear, the solution always lies at a vertex of the feasible polytope (a basic feasible solution), which means at most $p$ of the $n$ residuals are exactly zero at the optimum. This is the quantile regression analog of OLS having a unique solution: generically, $p$ observations are 'pinned' to the fitted line. The Huberized approximation for large-scale problems trades a tiny bias for dramatically faster convergence -- a classic bias-variance tradeoff in optimization.",
+  "source_id": 3578
 }

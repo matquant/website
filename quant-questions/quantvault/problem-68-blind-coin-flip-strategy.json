@@ -10,6 +10,19 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-68-blind-coin-flip-strategy.html"
+  "askedIn": [
+    "citadel",
+    "drw"
+  ],
+  "url": "https://quantvault.org/problem-68-blind-coin-flip-strategy.html",
+  "tags": [
+    "combinatorics",
+    "number-theory",
+    "symmetry"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "The trick here is that knowing the total count $k$ is enough to engineer certainty, even when you have zero information about individual coins. By choosing a group of exactly $k$ coins and flipping them all, you are essentially creating a complementary transformation: whatever heads were NOT in your group (there are $k - h$ of them) is exactly matched by the flipped tails in your group (also $k - h$). The unknown $h$ appears symmetrically on both sides and cancels -- the two groups always equalize.\n\nThis kind of argument shows up broadly in combinatorics and information theory: you can sometimes guarantee a global property (balance between two groups) without any local information (which specific coins are heads). In trading and risk, a similar flavor appears in hedging arguments -- you can neutralize a risk you cannot directly observe by taking a position sized to match the aggregate exposure, even when you do not know the breakdown. The lesson is that aggregate constraints, combined with the right structural move, can pin down outcomes that seem to require information you do not have.",
+  "source_id": 586
 }

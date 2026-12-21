@@ -11,5 +11,14 @@
   "author": null,
   "upvotes": null,
   "askedIn": null,
-  "url": "https://quantvault.org/problem-912-count-even-product-triplets.html"
+  "url": "https://quantvault.org/problem-912-count-even-product-triplets.html",
+  "tags": [
+    "combinatorics",
+    "number-theory"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "Complementary counting is one of the most powerful tools in combinatorics precisely because it converts a multi-case problem into a single easy case. Here, 'even product' has three sub-cases involving at least one even number, while 'odd product' has exactly one sub-case: all three numbers are odd. The hard count becomes trivial once you flip to the complement.\n\nThis trick appears constantly in probability and combinatorics: instead of computing $P(\\text{at least one success})$ directly, compute $1 - P(\\text{no successes})$. The structure is identical -- you are always looking for the one 'pure' case that is easy to count, then subtracting.",
+  "source_id": 2553
 }

@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-120-optimal-stopping-for-maximum-of-uniforms.html"
+  "askedIn": [
+    "worldquant",
+    "headlands"
+  ],
+  "url": "https://quantvault.org/problem-120-optimal-stopping-for-maximum-of-uniforms.html",
+  "tags": [
+    "dynamic-programming",
+    "uniform-distribution"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "This problem is the prototype for all optimal stopping problems in quant finance -- from American option exercise to when to stop interviewing candidates (the secretary problem). The core principle is that at each decision point, you compare what you have in hand against the expected value of continuing, and the comparison reduces to a simple threshold. The decreasing thresholds (earlier steps have higher cutoffs) reflect the option value of waiting: when you have many draws left, you can afford to be picky because the chance of seeing something better is high. As you run out of observations, you become less selective.\n\nIn practice, this exact structure shows up when deciding whether to execute a trade now or wait for a better price, when to exercise a Bermudan option, or when to stop a sequential testing procedure. The recursion $V_t = (1 + V_{t+1}^2)/2$ is elegant because it makes the cost of being greedy transparent -- each step you wait, the threshold drops, and the marginal value of one more observation shrinks. The big mistake people make is either always waiting (hoping for a perfect draw) or stopping too early (not recognizing how much the option to continue is worth).",
+  "source_id": 4398
 }

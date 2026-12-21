@@ -11,5 +11,16 @@
   "author": null,
   "upvotes": null,
   "askedIn": null,
-  "url": "https://quantvault.org/problem-1559-detecting-multicollinearity-in-ols.html"
+  "url": "https://quantvault.org/problem-1559-detecting-multicollinearity-in-ols.html",
+  "tags": [
+    "correlation",
+    "linear-systems",
+    "regression",
+    "eigenvalues"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The fundamental issue with multicollinearity is that $X^T X$ becomes ill-conditioned, making $(X^T X)^{-1}$ unstable. Small perturbations in the data lead to wildly different coefficient estimates. This is why eigenvalue-based diagnostics are correct: they directly measure the geometry of the column space. The condition number in particular has a clean interpretation -- it tells you how many decimal places of precision you lose when inverting the matrix.\n\nThe pairwise correlation trap is a classic beginner mistake. In practice, the Variance Inflation Factor (VIF) is the industry standard for detecting multicollinearity beyond pairwise. VIF for predictor $j$ is $1/(1 - R^2_j)$ where $R^2_j$ is from regressing $X_j$ on all other predictors -- it measures how well each predictor is explained by the rest, capturing multi-way dependencies that correlation matrices miss.",
+  "source_id": 2424
 }

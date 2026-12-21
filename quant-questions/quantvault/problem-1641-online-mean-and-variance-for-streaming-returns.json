@@ -10,6 +10,19 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1641-online-mean-and-variance-for-streaming-returns.html"
+  "askedIn": [
+    "citi"
+  ],
+  "url": "https://quantvault.org/problem-1641-online-mean-and-variance-for-streaming-returns.html",
+  "tags": [
+    "complexity-analysis",
+    "numerical-methods",
+    "variance",
+    "streaming-algorithms"
+  ],
+  "roles": [
+    "SWE"
+  ],
+  "intuition": "The naive formula for variance, $\\text{Var}(X) = E[X^2] - (E[X])^2$, is numerically unstable because you are subtracting two large, nearly equal numbers. Welford's algorithm sidesteps this by tracking the sum of squared deviations from the current mean, which stays well-conditioned even for millions of observations. This is not just an academic concern -- in production quant systems processing tick data, the naive formula can produce negative variances due to floating-point errors.\n\nThe NaN handling is also practically important. In real returns data, instruments go ex-dividend, get halted, or simply have no trades on certain days. You want each instrument's statistics computed over its own valid data, not contaminated by imputation. Keeping a per-instrument count is the clean way to do this, and it falls out naturally from the online update structure.",
+  "source_id": 3628
 }

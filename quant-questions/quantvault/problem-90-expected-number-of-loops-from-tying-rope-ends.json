@@ -10,6 +10,22 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-90-expected-number-of-loops-from-tying-rope-ends.html"
+  "askedIn": [
+    "citadel",
+    "de-shaw",
+    "jane-street",
+    "virtu",
+    "schonfeld"
+  ],
+  "url": "https://quantvault.org/problem-90-expected-number-of-loops-from-tying-rope-ends.html",
+  "tags": [
+    "expected-value",
+    "indicator-variables",
+    "symmetry"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "This problem is a beautiful application of linearity of expectation to a process that seems complicated at first glance. The topology of the connected components keeps changing as you tie ends together, but you don't need to track any of that. The only thing that matters at each step is: does the second end I pick belong to the same piece as the first? And that probability is always $1/(\\text{remaining ends} - 1)$, because there is always exactly one partner that would close the loop. This \"one dangerous partner\" structure is what makes the problem clean.\n\nThe result -- that $N$ ropes produce only about $\\frac{1}{2}\\ln(2N)$ loops -- is surprisingly small. With 100 ropes you expect roughly 3 loops; with 1000, roughly 4. The reason is that most tying steps merge two separate chains rather than closing a loop, because the one loop-closing partner is drowned out by all the other free ends. This same indicator-variable technique shows up constantly in combinatorics and interview problems: whenever a complex random process produces discrete events (loops, records, cycles), define an indicator for each opportunity and sum the probabilities. You never need to track the full state.",
+  "source_id": 546
 }

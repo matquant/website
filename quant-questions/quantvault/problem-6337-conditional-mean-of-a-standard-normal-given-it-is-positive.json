@@ -1,0 +1,29 @@
+{
+  "slug": "problem-6337-conditional-mean-of-a-standard-normal-given-it-is-positive",
+  "name": "Conditional Mean of a Standard Normal Given It Is Positive",
+  "topic": "Expectation",
+  "subtopics": [
+    "expected value",
+    "normal distribution",
+    "conditional probability"
+  ],
+  "difficulty": "Easy",
+  "question": "Let $X \\sim N(0, 1)$ be a standard normal random variable. Compute\n$$E[X \\mid X > 0]$$\nby direct integration. Give the exact value and a decimal approximation.",
+  "solution": "**How to Think About It:** A conditional expectation given an event is the partial expectation over that event divided by the event's probability. The partial expectation is a Gaussian integral that the substitution $u = x^2/2$ kills instantly; the only trap is forgetting to divide by $P(X > 0) = 1/2$.\n\n**Quick Estimate:** Given $X > 0$, the density is $2\\phi(x)$ on $(0, \\infty)$: decreasing and right-skewed, so its mean sits above its median $0.674$ (the standard normal's 75th percentile) but well below $1$. Something around $0.8$ is a good guess.\n\n**Formal Solution:**\n\n*Step 1 -- Write the definition.*\n$$E[X \\mid X > 0] = \\frac{E[X \\mathbf{1}_{\\{X>0\\}}]}{P(X > 0)} = \\frac{\\int_0^{\\infty} x\\,\\phi(x)\\,dx}{1/2}, \\qquad \\phi(x) = \\frac{1}{\\sqrt{2\\pi}} e^{-x^2/2}.$$\n\n*Step 2 -- Evaluate the numerator.* Substitute $u = x^2/2$, $du = x\\,dx$:\n$$\\int_0^{\\infty} \\frac{x}{\\sqrt{2\\pi}} e^{-x^2/2}\\,dx = \\frac{1}{\\sqrt{2\\pi}} \\int_0^{\\infty} e^{-u}\\,du = \\frac{1}{\\sqrt{2\\pi}}.$$\nEquivalently, note $\\phi'(x) = -x\\phi(x)$, so $\\int_0^\\infty x\\phi(x)\\,dx = \\phi(0) - \\phi(\\infty) = \\phi(0) = 1/\\sqrt{2\\pi}$.\n\n*Step 3 -- Divide by the probability.*\n$$E[X \\mid X > 0] = \\frac{1/\\sqrt{2\\pi}}{1/2} = \\frac{2}{\\sqrt{2\\pi}} = \\sqrt{\\frac{2}{\\pi}} \\approx 0.7979.$$\n\n*Step 4 -- Cross-checks.* By symmetry $E[X \\mid X < 0] = -\\sqrt{2/\\pi}$, and the law of total expectation gives $\\tfrac12\\sqrt{2/\\pi} - \\tfrac12\\sqrt{2/\\pi} = 0 = E[X]$. Also $E|X| = \\sqrt{2/\\pi}$, a standard half-normal fact. (A common slip is to report $1/\\sqrt{2\\pi} \\approx 0.399$, which is $E[X^{+}] = E[\\max(X,0)]$, not the conditional mean.)\n\n**Answer:** $E[X \\mid X > 0] = \\sqrt{2/\\pi} \\approx 0.798$.",
+  "hints": [
+    "By definition, $E[X \\mid X > 0] = \\dfrac{E[X \\cdot \\mathbf{1}_{\\{X > 0\\}}]}{P(X > 0)}$, and $P(X > 0) = 1/2$ by symmetry.",
+    "The numerator is $\\int_0^{\\infty} x \\cdot \\frac{1}{\\sqrt{2\\pi}} e^{-x^2/2}\\,dx$. The factor $x$ is (up to sign) the derivative of the exponent, so substitute $u = x^2/2$.",
+    "$\\int_0^\\infty x e^{-x^2/2}\\,dx = 1$, so the numerator is $1/\\sqrt{2\\pi}$; divide by $1/2$. Do not forget the division: $1/\\sqrt{2\\pi} \\approx 0.40$ is $E[X^{+}]$, not the conditional mean."
+  ],
+  "question_format": "Calculation",
+  "intuition": "The average of the positive half of a bell curve is $\\sqrt{2/\\pi} \\approx 0.80$: less than one standard deviation, because most of the positive mass sits close to zero. This quantity is the mean of the half-normal distribution, equals $E|X|$ for a standard normal, and is the building block for expected shortfall, the expected absolute return $\\sigma\\sqrt{2/\\pi}$ used to convert realized absolute moves into volatility estimates, and the value of an at-the-money forward straddle to first order.",
+  "askedIn": null,
+  "roles": [
+    "QR",
+    "QT"
+  ],
+  "author": null,
+  "upvotes": null,
+  "source_id": 6337,
+  "url": "https://quantvault.org/problems.html?id=6337"
+}

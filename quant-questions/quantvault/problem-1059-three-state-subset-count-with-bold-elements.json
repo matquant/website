@@ -11,5 +11,13 @@
   "author": null,
   "upvotes": null,
   "askedIn": null,
-  "url": "https://quantvault.org/problem-1059-three-state-subset-count-with-bold-elements.html"
+  "url": "https://quantvault.org/problem-1059-three-state-subset-count-with-bold-elements.html",
+  "tags": [
+    "combinatorics"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "This is a combinatorics counting problem dressed up in unusual notation. The bold/non-bold distinction adds a third state per element, turning a binary (in/out) problem into a ternary one. Recognizing this immediately collapses the problem to $3^n$.\n\nThe broader pattern -- counting objects where each component has $k$ independent states -- appears constantly in quant interviews. Binary strings of length $n$ have $2^n$ possibilities; ternary strings have $3^n$; the number of functions from a set of size $n$ to a set of size $k$ is $k^n$. Any time you can decompose a combinatorial object into independent per-element decisions, the total count is the product of per-element counts.",
+  "source_id": 2106
 }

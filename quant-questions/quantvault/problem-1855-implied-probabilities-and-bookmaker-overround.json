@@ -10,6 +10,17 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1855-implied-probabilities-and-bookmaker-overround.html"
+  "askedIn": [
+    "old-mission",
+    "drw"
+  ],
+  "url": "https://quantvault.org/problem-1855-implied-probabilities-and-bookmaker-overround.html",
+  "tags": [
+    "game-theory"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "Decimal odds are just compressed probability estimates with a margin layered on top. Every sportsbook, prediction market, and options desk does the same thing: quote prices that sum to more than 1 (or, equivalently, quote bid-ask spreads) so that balanced two-sided flow generates a risk-free profit. The overround is the sports analogue of the bid-ask spread on an options market -- it is the price you pay for immediacy and liquidity. A 0.69% overround is unusually tight; recreational sportsbooks often run 4-8%, and regulated bookmakers in certain markets run 10% or more. Knowing how to back out the overround instantly is a basic sanity check when looking at any quoted odds.\n\nThe no-arbitrage range is the key practical insight. It formalizes the idea that the book does not need to know the true probability exactly -- it just needs to post odds wide enough that no bettor can guarantee positive expected value regardless of the true outcome. The width of that safe zone is exactly the overround. This same logic underpins option market making: a market maker posts a bid-ask spread wide enough that, regardless of which direction the stock moves, the flow does not systematically exploit them. The bigger the overround (or spread), the more protected the book (or market maker), but the less attractive the market is to bettors (or traders).",
+  "source_id": 3895
 }

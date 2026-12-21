@@ -10,6 +10,20 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-29-expected-payoff-of-the-red-black-card-game.html"
+  "askedIn": [
+    "squarepoint",
+    "schonfeld"
+  ],
+  "url": "https://quantvault.org/problem-29-expected-payoff-of-the-red-black-card-game.html",
+  "tags": [
+    "conditional-probability",
+    "dynamic-programming",
+    "expected-value",
+    "martingale"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "The full deck guarantees a fallback of \\$1. Stopping after an opening red raises the expectation to \\$1.50. After an opening black, two reds in a row give another chance to stop above the fallback. That adds about $1/24$ dollars and gives an estimate of \\$1.54.\n\nThe useful idea is to price a few favorable stopping chances. Every extra chance can help without sacrificing the fallback. This gets within about 2.83% of optimal play without computing a large table.",
+  "source_id": 1032
 }

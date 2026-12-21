@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1839-delta-of-a-digital-call-option.html"
+  "askedIn": [
+    "optiver",
+    "jump-trading"
+  ],
+  "url": "https://quantvault.org/problem-1839-delta-of-a-digital-call-option.html",
+  "tags": [
+    "black-scholes",
+    "greeks"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The digital call's delta being unbounded near expiry is one of the most practically important results in options pricing. It illustrates a general principle: discontinuous payoffs create infinite sensitivities, which makes them unhedgeable in the Black-Scholes framework. The model assumes you can continuously rebalance, but when delta is changing infinitely fast, no finite rebalancing frequency can keep up. This is why the market prices digital options with an implied vol skew that differs from vanilla options -- the price embeds the cost of the hedging difficulty. In real trading, you always think of a digital as a limiting case of a call spread, which keeps the greeks finite and manageable.",
+  "source_id": 131
 }

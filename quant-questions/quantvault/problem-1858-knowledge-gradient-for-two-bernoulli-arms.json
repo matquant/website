@@ -10,6 +10,19 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1858-knowledge-gradient-for-two-bernoulli-arms.html"
+  "askedIn": [
+    "citadel",
+    "jane-street"
+  ],
+  "url": "https://quantvault.org/problem-1858-knowledge-gradient-for-two-bernoulli-arms.html",
+  "tags": [
+    "bayes-theorem",
+    "conditional-probability",
+    "dynamic-programming"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "The knowledge gradient captures a simple economic idea: information is valuable only if it can change your action. If arm 1 is so far ahead that even a failure on arm 1 would not make you switch, then sampling arm 1 is worthless -- you should either sample arm 2 (hoping a success promotes it) or skip sampling entirely. The EVOI formula quantifies this: it is the probability of a decision-changing outcome times the value gained from switching.\n\nThis framework extends naturally to multi-step exploration problems. In practice, the one-step KG policy is near-optimal for problems with a small number of remaining samples. It is widely used in Bayesian optimization, clinical trial design, and optimal learning in operations research. The key practical takeaway: explore the arm that has the highest chance of overturning your current best guess, weighted by how much that overturn would be worth.",
+  "source_id": 2963
 }

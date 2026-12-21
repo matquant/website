@@ -10,6 +10,20 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-30-expected-sum-of-rolls-in-the-coupon-collector-problem.html"
+  "askedIn": [
+    "hrt"
+  ],
+  "url": "https://quantvault.org/problem-30-expected-sum-of-rolls-in-the-coupon-collector-problem.html",
+  "tags": [
+    "expected-value",
+    "first-passage-time",
+    "geometric-distribution",
+    "indicator-variables",
+    "coupon-collector"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "Wald's identity is one of those results that feels too good to be true the first time you see it. The stopping time $N$ clearly depends on which values you rolled -- if you keep rolling 1s, $N$ is large. So it seems like the sum should depend on the correlation between $N$ and the roll values. But the identity works because of a cancellation: conditional on being in phase $k$ (having seen $k$ distinct faces), every roll still has the same marginal distribution -- it is uniform on $\\{1, \\ldots, 6\\}$ regardless of which faces you have already collected. The stopping rule depends on the identity of the faces, not their numeric values, so there is no systematic bias toward high or low rolls in longer sequences.\n\nIn quant work, Wald's identity shows up whenever you have a random sum with a random number of terms -- total P&L from a random number of trades, aggregate loss from a random number of insurance claims, etc. The key check is always: are the individual terms i.i.d. with finite mean, and does the stopping time have finite expectation?",
+  "source_id": 168
 }

@@ -10,6 +10,19 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-2191-two-sided-market-making-with-overround.html"
+  "askedIn": [
+    "old-mission",
+    "flow-traders"
+  ],
+  "url": "https://quantvault.org/problem-2191-two-sided-market-making-with-overround.html",
+  "tags": [
+    "convex-optimization",
+    "expected-value",
+    "market-microstructure"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "This problem captures the fundamental tension in market making: you want to quote wide spreads to protect against adverse selection, but wider spreads mean fewer customers trade with you. The overround (the amount by which your implied probabilities exceed 1) acts as your vig, but only customers with extreme beliefs -- the ones most likely to be right -- actually trade against you. Your profit is the overround minus the adverse selection cost.\n\nThe optimal odds $O^{*} = 1/\\sqrt{p}$ have a beautiful interpretation: you set implied probabilities equal to $\\sqrt{p}$ and $\\sqrt{1-p}$ rather than $p$ and $1-p$. This \"square-root compression\" shades all probabilities toward $1/2$, which is exactly the qualitative adjustment a market maker makes in practice -- widen the market symmetrically to protect against informed flow. The fact that the optimal profit $3 - 2\\sqrt{p} - 2\\sqrt{1-p}$ is always positive shows that a monopolist market maker can always find profitable odds, no matter how uncertain the event. This result breaks down if customers are informed (beliefs correlated with the true $p$) or if there is competition forcing tighter spreads.",
+  "source_id": 3914
 }

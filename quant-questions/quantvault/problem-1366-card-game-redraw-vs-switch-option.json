@@ -10,6 +10,22 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-1366-card-game-redraw-vs-switch-option.html"
+  "askedIn": [
+    "akuna-capital",
+    "jump-trading",
+    "imc",
+    "citadel"
+  ],
+  "url": "https://quantvault.org/problem-1366-card-game-redraw-vs-switch-option.html",
+  "tags": [
+    "conditional-probability",
+    "discrete-probability",
+    "expected-value",
+    "game-theory"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "The punchline is that the switch option is worth about twice the redraw option -- $\\frac{2500}{99} \\approx \\$25.25$ versus $\\frac{122500}{9801} \\approx \\$12.50$. Many people wrongly conclude that switching is worthless (you cannot see $d$, so swapping \"cannot help\"), or that the two options must be equivalent by symmetry. Both intuitions fail because you see your own card before deciding. Conditional on a bad card, your expected payoff is $V_{\\text{keep}}(c) < 0$; redrawing lifts you back to roughly zero (a gain of about $|V_{\\text{keep}}|$), while switching carries you all the way to $-V_{\\text{keep}}(c) > 0$ (a gain of $2|V_{\\text{keep}}|$). Reversing a losing position is worth twice as much as exiting it.\n\nIn practice, problems like this show up whenever you have an option to abandon versus an option to reverse a position. A trader long a losing stock can sell (flatten: the P&L stops here) or go short (reverse: profit if the adverse move continues) -- and the payoff swing from reversing is double that of flattening. The key discipline is to compute conditional expected values given what you actually know -- not to reason qualitatively about whether \"switching seems better.\" Writing down $V_{\\text{keep}}(c)$, $V_{\\text{redraw}}(c)$, and $V_{\\text{switch}}(c) = -V_{\\text{keep}}(c)$ explicitly is what exposes the factor of two.",
+  "source_id": 4680
 }

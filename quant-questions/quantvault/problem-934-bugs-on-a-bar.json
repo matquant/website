@@ -1,0 +1,31 @@
+{
+  "slug": "problem-934-bugs-on-a-bar",
+  "name": "Bugs on a Bar",
+  "topic": "Expectation",
+  "subtopics": [
+    "discrete probability",
+    "expected value",
+    "symmetry"
+  ],
+  "difficulty": "Medium",
+  "question": "100 bugs are placed on a 1-meter bar, each at a position drawn independently and uniformly at random from the interval $[0, 1]$ (a continuous random point, not a fixed grid of spots). Each bug independently picks a direction (left or right, 50/50) and starts walking at 1 m/min. When two bugs collide, they instantly reverse directions. A bug falls off the bar when it reaches either end.\n\nWhat is the expected time until all bugs have fallen off the bar?",
+  "solution": "**How to Think About It:** This is the classic \"ants on a stick\" puzzle, and the whole thing hinges on one beautiful observation. When two identical bugs collide and reverse, the outcome is indistinguishable from the two bugs passing straight through each other. Think about it: before the collision you have a bug moving left and a bug moving right at the same speed. After the \"collision\" (reversal), you still have a bug moving left and a bug moving right at the same speed. Since the bugs are identical, relabeling them changes nothing. This means you can pretend each bug walks in a straight line to the edge, completely ignoring all other bugs. The time until the bar is clear is just the maximum of 100 independent fall-off times.\n\n**Quick Estimate:** With collisions ignorable, the bar is clear when the slowest of $100$ independent bugs falls off. A bug at $x \\sim \\text{Uniform}(0,1)$ needs time $x$ if it walks left and $1-x$ if it walks right; both are uniform on $(0,1)$, so every bug's time is uniform. The maximum of $n$ uniforms leaves, on average, one of $n+1$ equal gaps above it, a gap of $1/(n+1) = 1/101 \\approx 0.01$. So the clearing time is about $1 - 0.01 = 0.99$ minutes, just under a minute.\n\n**Approach:** Use the pass-through equivalence to reduce to the maximum of 100 i.i.d. Uniform$(0,1)$ random variables.\n\n**Formal Solution:**\n\n*Step 1 -- Pass-through equivalence.* When two identical particles collide and reverse at equal speeds, the trajectories of the \"particles\" (ignoring labels) are identical to trajectories where particles pass through each other. Since bugs are indistinguishable, each bug effectively walks in a straight line to an edge. The set of occupied positions is the same in both pictures at every moment, so the bar empties at exactly the moment the last pass-through bug walks off.\n\n*Step 2 -- Distribution of a single bug's time.* Bug $i$ is at position $X_i \\sim U(0,1)$ and independently chooses direction $D_i \\in \\{L, R\\}$ with equal probability. Its fall-off time is:\n\n$$T_i = X_i \\cdot \\mathbf{1}_{D_i = L} + (1 - X_i) \\cdot \\mathbf{1}_{D_i = R}$$\n\nFor $0 \\leq t \\leq 1$:\n\n$$P(T_i \\leq t) = P(D_i = L)P(X_i \\leq t) + P(D_i = R)P(1 - X_i \\leq t) = \\frac{t}{2} + \\frac{t}{2} = t$$\n\nSo $T_i \\sim U(0,1)$.\n\n*Step 3 -- Maximum of independent uniforms.* The total clearing time is $M = \\max_{1 \\leq i \\leq 100} T_i$. By independence:\n\n$$P(M \\leq t) = \\prod_{i=1}^{100} P(T_i \\leq t) = t^{100}$$\n\nThe density is $f_M(t) = 100 t^{99}$, and the expected value is:\n\n$$E[M] = \\int_0^1 t \\cdot 100 t^{99} \\, dt = 100 \\int_0^1 t^{100} \\, dt = \\frac{100}{101}$$\n\nAlternatively, using the survival function:\n\n$$E[M] = \\int_0^1 (1 - t^{100}) \\, dt = 1 - \\frac{1}{101} = \\frac{100}{101}$$\n\n**Answer:** The expected time until all bugs have fallen off is $\\dfrac{100}{101}$ minutes, which is approximately $0.990$ minutes (about 59.4 seconds). More generally, for $n$ bugs the answer is $\\dfrac{n}{n+1}$ minutes.",
+  "hints": [
+    "What happens if two bugs pass through each other instead of bouncing? Can you tell the difference?",
+    "If each bug walks independently to an edge, its fall-off time turns out to be $\\text{Uniform}(0,1)$. The clearing time is then the maximum of 100 such variables.",
+    "The CDF of $\\max(T_1, \\ldots, T_n)$ for i.i.d. $U(0,1)$ variables is $t^n$. Integrate $1 - t^n$ from 0 to 1 to get $E[M] = n/(n+1)$."
+  ],
+  "question_format": "Calculation",
+  "intuition": "The entire problem collapses once you see the pass-through trick. Two identical particles bouncing off each other at equal speeds produce the exact same set of trajectories as two particles phasing through each other -- you just swap the labels. This trick appears everywhere in combinatorics and physics (it is sometimes called the \"ants on a pole\" lemma). Once collisions are irrelevant, each bug is an independent random walker, and the problem reduces to the expected maximum of i.i.d. uniforms -- a standard order-statistics calculation.\n\nThe broader lesson is about recognizing when complexity is illusory. The collision dynamics look like they create complicated dependencies between all 100 bugs, but the symmetry of identical particles wipes that out completely. In quant work, this pattern shows up whenever you can find an invariant or relabeling that simplifies a seemingly coupled system into independent components -- for example, decomposing a correlated portfolio into independent principal components, or recognizing that a complex exotic option has the same payoff as a simpler combination of vanillas.",
+  "askedIn": [
+    "citadel",
+    "wincent-capital-management"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "author": null,
+  "upvotes": null,
+  "source_id": 934,
+  "url": "https://quantvault.org/problems.html?id=934"
+}

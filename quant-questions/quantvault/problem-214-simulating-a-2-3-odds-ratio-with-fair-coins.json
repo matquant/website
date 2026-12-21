@@ -10,6 +10,18 @@
   "question_format": "Flashcard",
   "author": null,
   "upvotes": null,
-  "askedIn": null,
-  "url": "https://quantvault.org/problem-214-simulating-a-2-3-odds-ratio-with-fair-coins.html"
+  "askedIn": [
+    "akuna-capital"
+  ],
+  "url": "https://quantvault.org/problem-214-simulating-a-2-3-odds-ratio-with-fair-coins.html",
+  "tags": [
+    "combinatorics",
+    "discrete-probability",
+    "independence"
+  ],
+  "roles": [
+    "QT"
+  ],
+  "intuition": "The deeper principle here is that fair coins are a source of uniform randomness over powers of 2, and any probability you want to simulate must eventually be expressed as a ratio of integers over some $2^n$. When the target probability has a denominator that is not a power of 2 (like 5), you cannot do it in a fixed number of flips -- you need rejection sampling, which introduces randomness in the number of flips but preserves exactness in the output distribution. This is the same idea behind von Neumann's trick for simulating a fair coin from a biased one.\n\nIn a quant context, this kind of thinking comes up whenever you need to sample from a non-standard distribution using only a primitive source of randomness. Monte Carlo engines face this constantly: you start with a uniform $[0,1]$ draw (from a PRNG) and transform it into the distribution you need. Rejection sampling is one of the workhorses for doing this when inverse-CDF methods are unavailable or expensive. The efficiency question -- how many flips on average -- is exactly the acceptance rate, and minimizing expected flips is a design problem in its own right.",
+  "source_id": 2681
 }

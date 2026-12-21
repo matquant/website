@@ -11,5 +11,13 @@
   "author": null,
   "upvotes": null,
   "askedIn": null,
-  "url": "https://quantvault.org/problem-795-mle-for-a-bernoulli-parameter.html"
+  "url": "https://quantvault.org/problem-795-mle-for-a-bernoulli-parameter.html",
+  "tags": [
+    "maximum-likelihood"
+  ],
+  "roles": [
+    "QR"
+  ],
+  "intuition": "The Bernoulli MLE being the sample mean is almost obvious, but the derivation pattern -- write likelihood, take log, differentiate, solve -- is the backbone of statistical estimation. It generalizes: for any exponential family distribution, the MLE equates the sufficient statistic to its expectation under the model, which is exactly what happens here ($\\hat{\\theta} = \\bar{x}$ is the moment condition $E[X] = \\theta$).\n\nIn practice, knowing the MLE is the empirical frequency matters in market making. If you observe $H$ up-ticks and $n - H$ down-ticks, your best point estimate of the drift probability is $H/n$ -- no prior, no shrinkage, just the data. The Bayesian version (with a Beta prior) adds regularization toward your prior mean, which is useful when $n$ is small. But when $n$ is large, MLE and Bayes converge.",
+  "source_id": 2445
 }
