@@ -27,5 +27,10 @@
   "author": null,
   "upvotes": null,
   "source_id": 4233,
-  "url": "https://quantvault.org/problems.html?id=4233"
+  "url": "https://quantvault.org/problems.html?id=4233",
+  "tags": [
+    "data structures",
+    "dynamic programming",
+    "graph algorithms"
+  ]
 }

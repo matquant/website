@@ -29,5 +29,13 @@
   "author": null,
   "upvotes": null,
   "source_id": 2252,
-  "url": "https://quantvault.org/problems.html?id=2252"
+  "url": "https://quantvault.org/problems.html?id=2252",
+  "tags": [
+    "conditional probability",
+    "discrete probability",
+    "expected value",
+    "first passage time",
+    "independence",
+    "indicator variables"
+  ]
 }

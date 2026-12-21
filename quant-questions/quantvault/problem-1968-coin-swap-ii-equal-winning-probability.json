@@ -29,5 +29,12 @@
   "author": null,
   "upvotes": null,
   "source_id": 1968,
-  "url": "https://quantvault.org/problems.html?id=1968"
+  "url": "https://quantvault.org/problems.html?id=1968",
+  "tags": [
+    "conditional probability",
+    "discrete probability",
+    "first passage time",
+    "geometric distribution",
+    "independence"
+  ]
 }

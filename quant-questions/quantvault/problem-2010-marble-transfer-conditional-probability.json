@@ -25,5 +25,9 @@
   "author": null,
   "upvotes": null,
   "source_id": 2010,
-  "url": "https://quantvault.org/problems.html?id=2010"
+  "url": "https://quantvault.org/problems.html?id=2010",
+  "tags": [
+    "conditional probability",
+    "discrete probability"
+  ]
 }

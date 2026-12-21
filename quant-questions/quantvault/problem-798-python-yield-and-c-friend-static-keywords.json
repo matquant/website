@@ -25,5 +25,9 @@
   "author": null,
   "upvotes": null,
   "source_id": 798,
-  "url": "https://quantvault.org/problems.html?id=798"
+  "url": "https://quantvault.org/problems.html?id=798",
+  "tags": [
+    "data structures",
+    "python"
+  ]
 }

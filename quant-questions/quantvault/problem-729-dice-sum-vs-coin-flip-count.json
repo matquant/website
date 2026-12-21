@@ -31,5 +31,13 @@
   "author": null,
   "upvotes": null,
   "source_id": 729,
-  "url": "https://quantvault.org/problems.html?id=729"
+  "url": "https://quantvault.org/problems.html?id=729",
+  "tags": [
+    "binomial distribution",
+    "expected value",
+    "normal distribution",
+    "transformation of variables",
+    "uniform distribution",
+    "variance"
+  ]
 }

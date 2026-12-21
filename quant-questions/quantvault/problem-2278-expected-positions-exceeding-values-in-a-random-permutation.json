@@ -25,5 +25,11 @@
   "author": null,
   "upvotes": null,
   "source_id": 2278,
-  "url": "https://quantvault.org/problems.html?id=2278"
+  "url": "https://quantvault.org/problems.html?id=2278",
+  "tags": [
+    "combinatorics",
+    "expected value",
+    "indicator variables",
+    "symmetry"
+  ]
 }

@@ -28,5 +28,12 @@
   "author": null,
   "upvotes": null,
   "source_id": 4148,
-  "url": "https://quantvault.org/problems.html?id=4148"
+  "url": "https://quantvault.org/problems.html?id=4148",
+  "tags": [
+    "expected value",
+    "normal distribution",
+    "numerical methods",
+    "transformation of variables",
+    "variance"
+  ]
 }

@@ -27,5 +27,11 @@
   "author": null,
   "upvotes": null,
   "source_id": 2505,
-  "url": "https://quantvault.org/problems.html?id=2505"
+  "url": "https://quantvault.org/problems.html?id=2505",
+  "tags": [
+    "conditional probability",
+    "convex optimization",
+    "discrete probability",
+    "symmetry"
+  ]
 }

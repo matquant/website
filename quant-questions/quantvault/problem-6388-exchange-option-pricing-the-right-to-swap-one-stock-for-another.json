@@ -26,5 +26,11 @@
   "author": null,
   "upvotes": null,
   "source_id": 6388,
-  "url": "https://quantvault.org/problems.html?id=6388"
+  "url": "https://quantvault.org/problems.html?id=6388",
+  "tags": [
+    "black scholes",
+    "stochastic calculus",
+    "correlation",
+    "martingale"
+  ]
 }

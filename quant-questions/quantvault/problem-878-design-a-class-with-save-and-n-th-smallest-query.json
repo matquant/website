@@ -27,5 +27,11 @@
   "author": null,
   "upvotes": null,
   "source_id": 878,
-  "url": "https://quantvault.org/problems.html?id=878"
+  "url": "https://quantvault.org/problems.html?id=878",
+  "tags": [
+    "complexity analysis",
+    "data structures",
+    "order statistics",
+    "sorting searching"
+  ]
 }

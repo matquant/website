@@ -26,5 +26,10 @@
   "author": null,
   "upvotes": null,
   "source_id": 6318,
-  "url": "https://quantvault.org/problems.html?id=6318"
+  "url": "https://quantvault.org/problems.html?id=6318",
+  "tags": [
+    "information theory",
+    "design",
+    "counting"
+  ]
 }

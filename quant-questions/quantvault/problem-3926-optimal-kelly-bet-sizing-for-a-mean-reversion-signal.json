@@ -27,5 +27,11 @@
   "author": null,
   "upvotes": null,
   "source_id": 3926,
-  "url": "https://quantvault.org/problems.html?id=3926"
+  "url": "https://quantvault.org/problems.html?id=3926",
+  "tags": [
+    "convex optimization",
+    "expected value",
+    "portfolio theory",
+    "kelly criterion"
+  ]
 }

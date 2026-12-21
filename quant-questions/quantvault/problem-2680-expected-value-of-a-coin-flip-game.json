@@ -28,5 +28,10 @@
   "author": null,
   "upvotes": null,
   "source_id": 2680,
-  "url": "https://quantvault.org/problems.html?id=2680"
+  "url": "https://quantvault.org/problems.html?id=2680",
+  "tags": [
+    "binomial distribution",
+    "discrete probability",
+    "expected value"
+  ]
 }

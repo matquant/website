@@ -28,5 +28,11 @@
   "author": null,
   "upvotes": null,
   "source_id": 2562,
-  "url": "https://quantvault.org/problems.html?id=2562"
+  "url": "https://quantvault.org/problems.html?id=2562",
+  "tags": [
+    "binomial distribution",
+    "discrete probability",
+    "generating functions",
+    "independence"
+  ]
 }

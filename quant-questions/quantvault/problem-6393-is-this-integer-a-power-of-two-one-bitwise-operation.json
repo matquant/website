@@ -24,5 +24,9 @@
   "author": null,
   "upvotes": null,
   "source_id": 6393,
-  "url": "https://quantvault.org/problems.html?id=6393"
+  "url": "https://quantvault.org/problems.html?id=6393",
+  "tags": [
+    "bit manipulation",
+    "number theory"
+  ]
 }

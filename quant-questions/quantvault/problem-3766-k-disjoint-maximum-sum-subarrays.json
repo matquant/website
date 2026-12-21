@@ -25,5 +25,8 @@
   "author": null,
   "upvotes": null,
   "source_id": 3766,
-  "url": "https://quantvault.org/problems.html?id=3766"
+  "url": "https://quantvault.org/problems.html?id=3766",
+  "tags": [
+    "dynamic programming"
+  ]
 }

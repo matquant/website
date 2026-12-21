@@ -24,5 +24,8 @@
   "author": null,
   "upvotes": null,
   "source_id": 1043,
-  "url": "https://quantvault.org/problems.html?id=1043"
+  "url": "https://quantvault.org/problems.html?id=1043",
+  "tags": [
+    "two pointers sliding"
+  ]
 }

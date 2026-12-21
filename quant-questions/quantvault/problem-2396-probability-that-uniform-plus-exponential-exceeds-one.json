@@ -24,5 +24,10 @@
   "author": null,
   "upvotes": null,
   "source_id": 2396,
-  "url": "https://quantvault.org/problems.html?id=2396"
+  "url": "https://quantvault.org/problems.html?id=2396",
+  "tags": [
+    "independence",
+    "joint distribution",
+    "uniform distribution"
+  ]
 }

@@ -26,5 +26,12 @@
   "author": null,
   "upvotes": null,
   "source_id": 2215,
-  "url": "https://quantvault.org/problems.html?id=2215"
+  "url": "https://quantvault.org/problems.html?id=2215",
+  "tags": [
+    "combinatorics",
+    "conditional probability",
+    "discrete probability",
+    "symmetry",
+    "uniform distribution"
+  ]
 }

@@ -29,5 +29,12 @@
   "author": null,
   "upvotes": null,
   "source_id": 2241,
-  "url": "https://quantvault.org/problems.html?id=2241"
+  "url": "https://quantvault.org/problems.html?id=2241",
+  "tags": [
+    "binomial distribution",
+    "conditional probability",
+    "first passage time",
+    "random walk",
+    "symmetry"
+  ]
 }

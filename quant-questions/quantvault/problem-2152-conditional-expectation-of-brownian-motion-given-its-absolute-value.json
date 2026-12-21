@@ -28,5 +28,12 @@
   "author": null,
   "upvotes": null,
   "source_id": 2152,
-  "url": "https://quantvault.org/problems.html?id=2152"
+  "url": "https://quantvault.org/problems.html?id=2152",
+  "tags": [
+    "bayes theorem",
+    "conditional probability",
+    "random walk",
+    "stochastic calculus",
+    "symmetry"
+  ]
 }

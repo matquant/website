@@ -28,5 +28,12 @@
   "author": null,
   "upvotes": null,
   "source_id": 4567,
-  "url": "https://quantvault.org/problems.html?id=4567"
+  "url": "https://quantvault.org/problems.html?id=4567",
+  "tags": [
+    "bayes theorem",
+    "conditional probability",
+    "expected value",
+    "portfolio theory",
+    "kelly criterion"
+  ]
 }

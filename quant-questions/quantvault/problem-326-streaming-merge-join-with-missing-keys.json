@@ -26,5 +26,10 @@
   "author": null,
   "upvotes": null,
   "source_id": 326,
-  "url": "https://quantvault.org/problems.html?id=326"
+  "url": "https://quantvault.org/problems.html?id=326",
+  "tags": [
+    "complexity analysis",
+    "data structures",
+    "two pointers sliding"
+  ]
 }

@@ -29,5 +29,11 @@
   "author": null,
   "upvotes": null,
   "source_id": 474,
-  "url": "https://quantvault.org/problems.html?id=474"
+  "url": "https://quantvault.org/problems.html?id=474",
+  "tags": [
+    "complexity analysis",
+    "divide and conquer",
+    "dynamic programming",
+    "matrix operations"
+  ]
 }

@@ -26,5 +26,9 @@
   "author": null,
   "upvotes": null,
   "source_id": 5605,
-  "url": "https://quantvault.org/problems.html?id=5605"
+  "url": "https://quantvault.org/problems.html?id=5605",
+  "tags": [
+    "poisson process",
+    "expected value"
+  ]
 }

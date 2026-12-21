@@ -28,5 +28,11 @@
   "author": null,
   "upvotes": null,
   "source_id": 2025,
-  "url": "https://quantvault.org/problems.html?id=2025"
+  "url": "https://quantvault.org/problems.html?id=2025",
+  "tags": [
+    "correlation",
+    "joint distribution",
+    "normal distribution",
+    "variance"
+  ]
 }

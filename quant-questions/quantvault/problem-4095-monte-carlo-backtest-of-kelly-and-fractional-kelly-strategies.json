@@ -28,5 +28,12 @@
   "author": null,
   "upvotes": null,
   "source_id": 4095,
-  "url": "https://quantvault.org/problems.html?id=4095"
+  "url": "https://quantvault.org/problems.html?id=4095",
+  "tags": [
+    "expected value",
+    "monte carlo",
+    "portfolio theory",
+    "variance",
+    "kelly criterion"
+  ]
 }

@@ -32,5 +32,11 @@
   "author": null,
   "upvotes": null,
   "source_id": 6360,
-  "url": "https://quantvault.org/problems.html?id=6360"
+  "url": "https://quantvault.org/problems.html?id=6360",
+  "tags": [
+    "dice",
+    "symmetry",
+    "combinatorics",
+    "discrete probability"
+  ]
 }

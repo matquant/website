@@ -28,5 +28,12 @@
   "author": null,
   "upvotes": null,
   "source_id": 72,
-  "url": "https://quantvault.org/problems.html?id=72"
+  "url": "https://quantvault.org/problems.html?id=72",
+  "tags": [
+    "expected value",
+    "first passage time",
+    "geometric probability",
+    "random walk",
+    "symmetry"
+  ]
 }

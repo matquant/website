@@ -28,5 +28,11 @@
   "author": null,
   "upvotes": null,
   "source_id": 6046,
-  "url": "https://quantvault.org/problems.html?id=6046"
+  "url": "https://quantvault.org/problems.html?id=6046",
+  "tags": [
+    "joint distribution",
+    "inclusion exclusion",
+    "correlation",
+    "indicator variables"
+  ]
 }

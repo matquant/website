@@ -28,5 +28,12 @@
   "author": null,
   "upvotes": null,
   "source_id": 91,
-  "url": "https://quantvault.org/problems.html?id=91"
+  "url": "https://quantvault.org/problems.html?id=91",
+  "tags": [
+    "maximum likelihood",
+    "regression",
+    "regularization",
+    "variance",
+    "factor models"
+  ]
 }

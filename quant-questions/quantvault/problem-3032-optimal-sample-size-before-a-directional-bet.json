@@ -27,5 +27,11 @@
   "author": null,
   "upvotes": null,
   "source_id": 3032,
-  "url": "https://quantvault.org/problems.html?id=3032"
+  "url": "https://quantvault.org/problems.html?id=3032",
+  "tags": [
+    "bayes theorem",
+    "conditional probability",
+    "expected value",
+    "normal distribution"
+  ]
 }

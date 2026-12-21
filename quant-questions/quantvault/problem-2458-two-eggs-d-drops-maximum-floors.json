@@ -28,5 +28,10 @@
   "author": null,
   "upvotes": null,
   "source_id": 2458,
-  "url": "https://quantvault.org/problems.html?id=2458"
+  "url": "https://quantvault.org/problems.html?id=2458",
+  "tags": [
+    "combinatorics",
+    "dynamic programming",
+    "game theory"
+  ]
 }

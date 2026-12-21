@@ -28,5 +28,10 @@
   "author": null,
   "upvotes": null,
   "source_id": 3138,
-  "url": "https://quantvault.org/problems.html?id=3138"
+  "url": "https://quantvault.org/problems.html?id=3138",
+  "tags": [
+    "data structures",
+    "greedy",
+    "sorting searching"
+  ]
 }

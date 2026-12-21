@@ -26,5 +26,11 @@
   "author": null,
   "upvotes": null,
   "source_id": 6350,
-  "url": "https://quantvault.org/problems.html?id=6350"
+  "url": "https://quantvault.org/problems.html?id=6350",
+  "tags": [
+    "regression",
+    "linear systems",
+    "numerical methods",
+    "matrix operations"
+  ]
 }

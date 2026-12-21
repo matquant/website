@@ -28,5 +28,10 @@
   "author": null,
   "upvotes": null,
   "source_id": 5075,
-  "url": "https://quantvault.org/problems.html?id=5075"
+  "url": "https://quantvault.org/problems.html?id=5075",
+  "tags": [
+    "hash map",
+    "arrays",
+    "simulation"
+  ]
 }

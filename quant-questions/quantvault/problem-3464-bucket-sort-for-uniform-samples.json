@@ -28,5 +28,10 @@
   "author": null,
   "upvotes": null,
   "source_id": 3464,
-  "url": "https://quantvault.org/problems.html?id=3464"
+  "url": "https://quantvault.org/problems.html?id=3464",
+  "tags": [
+    "complexity analysis",
+    "expected value",
+    "sorting searching"
+  ]
 }

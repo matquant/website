@@ -26,5 +26,11 @@
   "author": null,
   "upvotes": null,
   "source_id": 6380,
-  "url": "https://quantvault.org/problems.html?id=6380"
+  "url": "https://quantvault.org/problems.html?id=6380",
+  "tags": [
+    "greeks",
+    "black scholes",
+    "normal distribution",
+    "estimation"
+  ]
 }

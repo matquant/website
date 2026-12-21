@@ -25,5 +25,11 @@
   "author": null,
   "upvotes": null,
   "source_id": 2442,
-  "url": "https://quantvault.org/problems.html?id=2442"
+  "url": "https://quantvault.org/problems.html?id=2442",
+  "tags": [
+    "eigenvalues",
+    "matrix operations",
+    "regression",
+    "variance"
+  ]
 }

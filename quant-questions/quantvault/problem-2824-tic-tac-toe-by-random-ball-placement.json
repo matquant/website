@@ -28,5 +28,12 @@
   "author": null,
   "upvotes": null,
   "source_id": 2824,
-  "url": "https://quantvault.org/problems.html?id=2824"
+  "url": "https://quantvault.org/problems.html?id=2824",
+  "tags": [
+    "combinatorics",
+    "conditional probability",
+    "discrete probability",
+    "inclusion exclusion",
+    "symmetry"
+  ]
 }

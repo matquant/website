@@ -13,6 +13,12 @@
       "topic": "Brain Teaser",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "conditional-probability",
+        "discrete-probability",
+        "game-theory",
+        "independence"
+      ],
       "askedIn": [
         "worldquant"
       ],
@@ -24,6 +30,14 @@
       "topic": "Probability",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "conditional-probability",
+        "first-passage-time",
+        "independence",
+        "markov-chains",
+        "random-walk",
+        "linear-systems"
+      ],
       "askedIn": [
         "citi",
         "sig",
@@ -40,6 +54,10 @@
       "topic": "Coding",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "classification",
+        "numerical-methods"
+      ],
       "askedIn": [
         "citadel"
       ],
@@ -51,6 +69,10 @@
       "topic": "Game Theory",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "dynamic-programming",
+        "expected-value"
+      ],
       "askedIn": [
         "citadel",
         "virtu"
@@ -63,6 +85,9 @@
       "topic": "Combinatorics",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "combinatorics"
+      ],
       "askedIn": [
         "jane-street"
       ],
@@ -74,6 +99,11 @@
       "topic": "Coding",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "complexity-analysis",
+        "divide-and-conquer",
+        "sorting-searching"
+      ],
       "askedIn": [
         "citadel",
         "jane-street"
@@ -88,6 +118,11 @@
         "Stochastic Process"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "first-passage-time",
+        "markov-chains",
+        "random-walk"
+      ],
       "askedIn": [
         "citi",
         "old-mission",
@@ -103,6 +138,9 @@
         "two pointers sliding"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "two pointers sliding"
+      ],
       "askedIn": [
         "squarepoint"
       ],
@@ -114,6 +152,10 @@
       "topic": "Combinatorics",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "combinatorics",
+        "symmetry"
+      ],
       "askedIn": [
         "sig",
         "five-rings",
@@ -127,6 +169,10 @@
       "topic": "Coding",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "sorting-searching",
+        "two-pointers-sliding"
+      ],
       "askedIn": [
         "tower-research",
         "hft"
@@ -139,6 +185,9 @@
       "topic": "Combinatorics",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "combinatorics"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problem-1059-three-state-subset-count-with-bold-elements.html"
     },
@@ -151,6 +200,10 @@
         "symmetry"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "normal distribution",
+        "symmetry"
+      ],
       "askedIn": [
         "squarepoint"
       ],
@@ -162,6 +215,9 @@
       "topic": "Coding",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "numerical-methods"
+      ],
       "askedIn": [
         "jpmorgan"
       ],
@@ -173,6 +229,9 @@
       "topic": "Statistics",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "estimation"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problem-1102-correct-interpretation-of-a-frequentist-confidence-interval.html"
     },
@@ -182,6 +241,10 @@
       "topic": "Combinatorics",
       "subtopics": [],
       "difficulty": "Hard",
+      "tags": [
+        "combinatorics",
+        "number-theory"
+      ],
       "askedIn": [
         "jane-street",
         "belvedere-trading"
@@ -194,6 +257,9 @@
       "topic": "Combinatorics",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "combinatorics"
+      ],
       "askedIn": [
         "jane-street",
         "imc"
@@ -206,6 +272,12 @@
       "topic": "Probability",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "bayes-theorem",
+        "conditional-probability",
+        "discrete-probability",
+        "symmetry"
+      ],
       "askedIn": [
         "sig"
       ],
@@ -221,6 +293,11 @@
         "matrix operations"
       ],
       "difficulty": "Hard",
+      "tags": [
+        "combinatorics",
+        "eigenvalues",
+        "matrix operations"
+      ],
       "askedIn": [
         "two-sigma"
       ],
@@ -232,6 +309,11 @@
       "topic": "Combinatorics",
       "subtopics": [],
       "difficulty": "Hard",
+      "tags": [
+        "dynamic-programming",
+        "greedy",
+        "number-theory"
+      ],
       "askedIn": [
         "hft",
         "hrt",
@@ -246,6 +328,10 @@
       "topic": "Combinatorics",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "combinatorics",
+        "generating-functions"
+      ],
       "askedIn": [
         "two-sigma",
         "squarepoint"
@@ -258,6 +344,11 @@
       "topic": "Time Series",
       "subtopics": [],
       "difficulty": "Hard",
+      "tags": [
+        "data-structures",
+        "two-pointers-sliding",
+        "streaming-algorithms"
+      ],
       "askedIn": [
         "citadel"
       ],
@@ -269,6 +360,9 @@
       "topic": "Brain Teaser",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "combinatorics"
+      ],
       "askedIn": [
         "jane-street"
       ],
@@ -280,6 +374,10 @@
       "topic": "Expectation",
       "subtopics": [],
       "difficulty": "Hard",
+      "tags": [
+        "dynamic-programming",
+        "uniform-distribution"
+      ],
       "askedIn": [
         "worldquant",
         "headlands"
@@ -292,6 +390,10 @@
       "topic": "Game Theory",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "expected-value",
+        "game-theory"
+      ],
       "askedIn": [
         "jane-street"
       ],
@@ -303,6 +405,9 @@
       "topic": "Combinatorics",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "combinatorics"
+      ],
       "askedIn": [
         "wincent-capital-management"
       ],
@@ -314,6 +419,11 @@
       "topic": "Coding",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "complexity-analysis",
+        "sorting-searching",
+        "two-pointers-sliding"
+      ],
       "askedIn": [
         "citadel"
       ],
@@ -325,6 +435,13 @@
       "topic": "Expectation",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "discrete-probability",
+        "expected-value",
+        "order-statistics",
+        "transformation-of-variables",
+        "uniform-distribution"
+      ],
       "askedIn": [
         "two-sigma"
       ],
@@ -336,6 +453,12 @@
       "topic": "Linear Algebra",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "eigenvalues",
+        "matrix-operations",
+        "pca-svd",
+        "variance"
+      ],
       "askedIn": [
         "two-sigma"
       ],
@@ -347,6 +470,13 @@
       "topic": "Probability",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "conditional-probability",
+        "first-passage-time",
+        "markov-chains",
+        "symmetry",
+        "linear-systems"
+      ],
       "askedIn": [
         "jump-trading",
         "sig",
@@ -362,6 +492,11 @@
       "topic": "Game Theory",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "game-theory",
+        "market-microstructure",
+        "adverse-selection"
+      ],
       "askedIn": [
         "drw"
       ],
@@ -373,6 +508,9 @@
       "topic": "Game Theory",
       "subtopics": [],
       "difficulty": "Hard",
+      "tags": [
+        "game-theory"
+      ],
       "askedIn": [
         "citadel",
         "jane-street"
@@ -385,6 +523,9 @@
       "topic": "Optimization",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "numerical-methods"
+      ],
       "askedIn": [
         "citadel",
         "voleon",
@@ -398,6 +539,12 @@
       "topic": "Probability",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "bayes-theorem",
+        "conditional-probability",
+        "discrete-probability",
+        "symmetry"
+      ],
       "askedIn": [
         "jane-street"
       ],
@@ -409,6 +556,11 @@
       "topic": "Probability",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "combinatorics",
+        "conditional-probability",
+        "inclusion-exclusion"
+      ],
       "askedIn": [
         "goldman-sachs",
         "citadel",
@@ -422,6 +574,10 @@
       "topic": "Probability",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "combinatorics",
+        "discrete-probability"
+      ],
       "askedIn": [
         "sig"
       ],
@@ -433,6 +589,9 @@
       "topic": "Combinatorics",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "combinatorics"
+      ],
       "askedIn": [
         "imc",
         "citadel"
@@ -450,6 +609,12 @@
         "volatility"
       ],
       "difficulty": "Hard",
+      "tags": [
+        "black scholes",
+        "greeks",
+        "numerical methods",
+        "volatility"
+      ],
       "askedIn": [
         "two-sigma",
         "bank-of-america",
@@ -463,6 +628,14 @@
       "topic": "Probability",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "combinatorics",
+        "discrete-probability",
+        "geometric-probability",
+        "inclusion-exclusion",
+        "symmetry",
+        "uniform-distribution"
+      ],
       "askedIn": [
         "two-sigma"
       ],
@@ -474,6 +647,9 @@
       "topic": "Options Pricing",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "dynamic-programming"
+      ],
       "askedIn": [
         "jpmorgan"
       ],
@@ -485,6 +661,11 @@
       "topic": "Options Pricing",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "black-scholes",
+        "greeks",
+        "put-call-parity"
+      ],
       "askedIn": [
         "jpmorgan"
       ],
@@ -496,6 +677,12 @@
       "topic": "Game Theory",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "conditional-probability",
+        "discrete-probability",
+        "expected-value",
+        "game-theory"
+      ],
       "askedIn": [
         "akuna-capital",
         "jump-trading",
@@ -510,6 +697,12 @@
       "topic": "Probability",
       "subtopics": [],
       "difficulty": "Hard",
+      "tags": [
+        "conditional-probability",
+        "discrete-probability",
+        "independence",
+        "poisson-process"
+      ],
       "askedIn": [
         "optiver"
       ],
@@ -521,6 +714,11 @@
       "topic": "Expectation",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "conditional-probability",
+        "dynamic-programming",
+        "expected-value"
+      ],
       "askedIn": [
         "citadel",
         "optiver",
@@ -539,6 +737,12 @@
       "topic": "Statistics",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "discrete-probability",
+        "hypothesis-testing",
+        "independence",
+        "normal-distribution"
+      ],
       "askedIn": [
         "worldquant"
       ],
@@ -550,6 +754,9 @@
       "topic": "Machine Learning",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "optimization"
+      ],
       "askedIn": [
         "citadel",
         "voleon",
@@ -563,6 +770,11 @@
       "topic": "Optimization",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "convex-optimization",
+        "expected-value",
+        "variance"
+      ],
       "askedIn": [
         "citadel"
       ],
@@ -574,6 +786,14 @@
       "topic": "Options Pricing",
       "subtopics": [],
       "difficulty": "Hard",
+      "tags": [
+        "black-scholes",
+        "greeks",
+        "monte-carlo",
+        "stochastic-calculus",
+        "variance",
+        "volatility"
+      ],
       "askedIn": [
         "jpmorgan"
       ],
@@ -585,6 +805,11 @@
       "topic": "Regression",
       "subtopics": [],
       "difficulty": "Hard",
+      "tags": [
+        "correlation",
+        "regression",
+        "variance"
+      ],
       "askedIn": [
         "citadel"
       ],
@@ -596,6 +821,11 @@
       "topic": "Combinatorics",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "combinatorics",
+        "indicator-variables",
+        "symmetry"
+      ],
       "askedIn": [
         "citadel"
       ],
@@ -607,6 +837,10 @@
       "topic": "Machine Learning",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "cross-validation",
+        "variance"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problem-1465-out-of-distribution-prediction-dog-weight-regression.html"
     },
@@ -616,6 +850,10 @@
       "topic": "Regression",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "correlation",
+        "regression"
+      ],
       "askedIn": [
         "tower-research"
       ],
@@ -627,6 +865,11 @@
       "topic": "Regression",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "correlation",
+        "regression",
+        "variance"
+      ],
       "askedIn": [
         "squarepoint"
       ],
@@ -642,6 +885,11 @@
         "symmetry"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "binomial distribution",
+        "discrete probability",
+        "symmetry"
+      ],
       "askedIn": [
         "hrt",
         "citadel",
@@ -655,6 +903,11 @@
       "topic": "Options Pricing",
       "subtopics": [],
       "difficulty": "Hard",
+      "tags": [
+        "black-scholes",
+        "greeks",
+        "volatility"
+      ],
       "askedIn": [
         "optiver",
         "sig",
@@ -668,6 +921,10 @@
       "topic": "Linear Algebra",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "linear-systems",
+        "matrix-operations"
+      ],
       "askedIn": [
         "citadel"
       ],
@@ -679,6 +936,11 @@
       "topic": "Regression",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "cross-validation",
+        "regression",
+        "variance"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problem-1513-why-use-adjusted-r-squared.html"
     },
@@ -688,6 +950,15 @@
       "topic": "Statistics",
       "subtopics": [],
       "difficulty": "Hard",
+      "tags": [
+        "discrete-probability",
+        "expected-value",
+        "normal-distribution",
+        "portfolio-theory",
+        "regression",
+        "transformation-of-variables",
+        "variance"
+      ],
       "askedIn": [
         "tower-research"
       ],
@@ -699,6 +970,10 @@
       "topic": "Random Variables",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "expected-value",
+        "variance"
+      ],
       "askedIn": [
         "two-sigma",
         "five-rings"
@@ -711,6 +986,13 @@
       "topic": "Statistics",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "bayes-theorem",
+        "conditional-probability",
+        "market-microstructure",
+        "normal-distribution",
+        "adverse-selection"
+      ],
       "askedIn": [
         "barclays"
       ],
@@ -727,6 +1009,12 @@
         "poisson process"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "conditional probability",
+        "discrete probability",
+        "market microstructure",
+        "poisson process"
+      ],
       "askedIn": [
         "drw"
       ],
@@ -738,6 +1026,13 @@
       "topic": "Expectation",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "bayes-theorem",
+        "conditional-probability",
+        "expected-value",
+        "order-statistics",
+        "uniform-distribution"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problem-153-wallet-bid-conditional-expected-total.html"
     },
@@ -747,6 +1042,11 @@
       "topic": "Probability",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "conditional-probability",
+        "correlation",
+        "joint-distribution"
+      ],
       "askedIn": [
         "jane-street"
       ],
@@ -758,6 +1058,11 @@
       "topic": "Linear Algebra",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "matrix-operations",
+        "numerical-methods",
+        "regression"
+      ],
       "askedIn": [
         "citadel",
         "voleon"
@@ -770,6 +1075,11 @@
       "topic": "Linear Algebra",
       "subtopics": [],
       "difficulty": "Hard",
+      "tags": [
+        "correlation",
+        "eigenvalues",
+        "matrix-operations"
+      ],
       "askedIn": [
         "citadel"
       ],
@@ -781,6 +1091,13 @@
       "topic": "Random Variables",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "correlation",
+        "expected-value",
+        "independence",
+        "joint-distribution",
+        "variance"
+      ],
       "askedIn": [
         "citadel"
       ],
@@ -794,6 +1111,12 @@
         "Stochastic Process"
       ],
       "difficulty": "Hard",
+      "tags": [
+        "first-passage-time",
+        "markov-chains",
+        "random-walk",
+        "symmetry"
+      ],
       "askedIn": [
         "citadel"
       ],
@@ -805,6 +1128,12 @@
       "topic": "Regression",
       "subtopics": [],
       "difficulty": "Hard",
+      "tags": [
+        "correlation",
+        "linear-systems",
+        "regression",
+        "eigenvalues"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problem-1559-detecting-multicollinearity-in-ols.html"
     },
@@ -814,6 +1143,10 @@
       "topic": "Statistics",
       "subtopics": [],
       "difficulty": "Hard",
+      "tags": [
+        "independence",
+        "maximum-likelihood"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problem-1580-fisher-information-for-exponential-samples.html"
     },
@@ -823,6 +1156,10 @@
       "topic": "Coding",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "data-structures",
+        "greedy"
+      ],
       "askedIn": [
         "citi"
       ],
@@ -834,6 +1171,12 @@
       "topic": "Regression",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "correlation",
+        "estimation",
+        "regression",
+        "variance"
+      ],
       "askedIn": [
         "sixie-capital-management"
       ],
@@ -845,6 +1188,12 @@
       "topic": "Statistics",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "complexity-analysis",
+        "numerical-methods",
+        "variance",
+        "streaming-algorithms"
+      ],
       "askedIn": [
         "citi"
       ],
@@ -856,6 +1205,11 @@
       "topic": "Finance",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "correlation",
+        "portfolio-theory",
+        "variance"
+      ],
       "askedIn": [
         "two-sigma"
       ],
@@ -870,6 +1224,10 @@
         "discrete probability"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "combinatorics",
+        "discrete probability"
+      ],
       "askedIn": [
         "drw"
       ],
@@ -884,6 +1242,10 @@
         "geometric distribution"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "expected value",
+        "geometric distribution"
+      ],
       "askedIn": [
         "gts"
       ],
@@ -895,6 +1257,11 @@
       "topic": "Statistics",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "expected-value",
+        "independence",
+        "variance"
+      ],
       "askedIn": [
         "citadel",
         "two-sigma",
@@ -913,6 +1280,11 @@
         "discrete probability"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "binomial distribution",
+        "combinatorics",
+        "discrete probability"
+      ],
       "askedIn": [
         "radix-trading"
       ],
@@ -924,6 +1296,10 @@
       "topic": "Linear Algebra",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "eigenvalues",
+        "matrix-operations"
+      ],
       "askedIn": [
         "citadel",
         "squarepoint"
@@ -940,6 +1316,11 @@
         "independence"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "conditional probability",
+        "discrete probability",
+        "independence"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=1738"
     },
@@ -949,6 +1330,10 @@
       "topic": "Machine Learning",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "classification",
+        "variance"
+      ],
       "askedIn": [
         "citadel"
       ],
@@ -965,6 +1350,12 @@
         "independence"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "combinatorics",
+        "conditional probability",
+        "discrete probability",
+        "independence"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=1745"
     },
@@ -974,6 +1365,11 @@
       "topic": "Machine Learning",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "cross-validation",
+        "variance",
+        "model-selection"
+      ],
       "askedIn": [
         "kepos-capital"
       ],
@@ -990,6 +1386,12 @@
         "random walk"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "discrete probability",
+        "first passage time",
+        "markov chains",
+        "random walk"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=1748"
     },
@@ -999,6 +1401,7 @@
       "topic": "Brain Teaser",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [],
       "askedIn": [
         "barclays"
       ],
@@ -1015,6 +1418,12 @@
         "uniform distribution"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "geometric probability",
+        "joint distribution",
+        "transformation of variables",
+        "uniform distribution"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=1759"
     },
@@ -1027,6 +1436,10 @@
         "symmetry"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "combinatorics",
+        "symmetry"
+      ],
       "askedIn": [
         "flow-traders"
       ],
@@ -1038,6 +1451,12 @@
       "topic": "Optimization",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "convex-optimization",
+        "expected-value",
+        "game-theory",
+        "normal-distribution"
+      ],
       "askedIn": [
         "bank-of-america",
         "walleye-capital"
@@ -1050,6 +1469,11 @@
       "topic": "Optimization",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "convex-optimization",
+        "expected-value",
+        "market-microstructure"
+      ],
       "askedIn": [
         "citadel"
       ],
@@ -1061,6 +1485,11 @@
       "topic": "Options Pricing",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "discrete-probability",
+        "expected-value",
+        "independence"
+      ],
       "askedIn": [
         "citadel"
       ],
@@ -1075,6 +1504,10 @@
         "indicator variables"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "expected value",
+        "indicator variables"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=1785"
     },
@@ -1084,6 +1517,7 @@
       "topic": "Brain Teaser",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=1786"
     },
@@ -1097,6 +1531,11 @@
         "discrete probability"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "bayes theorem",
+        "conditional probability",
+        "discrete probability"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=1787"
     },
@@ -1111,6 +1550,12 @@
         "symmetry"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "combinatorics",
+        "conditional probability",
+        "discrete probability",
+        "symmetry"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=1790"
     },
@@ -1120,6 +1565,10 @@
       "topic": "Regression",
       "subtopics": [],
       "difficulty": "Hard",
+      "tags": [
+        "convex-optimization",
+        "numerical-methods"
+      ],
       "askedIn": [
         "barclays"
       ],
@@ -1131,6 +1580,13 @@
       "topic": "Expectation",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "conditional-probability",
+        "discrete-probability",
+        "expected-value",
+        "geometric-distribution",
+        "symmetry"
+      ],
       "askedIn": [
         "hft"
       ],
@@ -1142,6 +1598,13 @@
       "topic": "Linear Algebra",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "eigenvalues",
+        "matrix-operations",
+        "normal-distribution",
+        "transformation-of-variables",
+        "variance"
+      ],
       "askedIn": [
         "two-sigma"
       ],
@@ -1159,6 +1622,13 @@
         "uniform distribution"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "combinatorics",
+        "discrete probability",
+        "independence",
+        "symmetry",
+        "uniform distribution"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=1806"
     },
@@ -1173,6 +1643,12 @@
         "indicator variables"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "discrete probability",
+        "expected value",
+        "independence",
+        "indicator variables"
+      ],
       "askedIn": [
         "jane-street",
         "akuna-capital",
@@ -1186,6 +1662,14 @@
       "topic": "Game Theory",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "conditional-probability",
+        "convex-optimization",
+        "expected-value",
+        "game-theory",
+        "market-microstructure",
+        "adverse-selection"
+      ],
       "askedIn": [
         "jane-street"
       ],
@@ -1199,6 +1683,9 @@
         "sorting searching"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "sorting searching"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=1818"
     },
@@ -1208,6 +1695,7 @@
       "topic": "Brain Teaser",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [],
       "askedIn": [
         "belvedere-trading",
         "gts"
@@ -1220,6 +1708,10 @@
       "topic": "Finance",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "expected-value",
+        "portfolio-theory"
+      ],
       "askedIn": [
         "old-mission"
       ],
@@ -1233,6 +1725,9 @@
         "hash map"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "hash map"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=1829"
     },
@@ -1242,6 +1737,10 @@
       "topic": "Options Pricing",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "black-scholes",
+        "greeks"
+      ],
       "askedIn": [
         "optiver",
         "jump-trading"
@@ -1254,6 +1753,9 @@
       "topic": "Finance",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "game-theory"
+      ],
       "askedIn": [
         "old-mission",
         "drw"
@@ -1271,6 +1773,12 @@
         "joint distribution"
       ],
       "difficulty": "Hard",
+      "tags": [
+        "discrete probability",
+        "generating functions",
+        "independence",
+        "joint distribution"
+      ],
       "askedIn": [
         "squarepoint",
         "optiver"
@@ -1283,6 +1791,11 @@
       "topic": "Optimization",
       "subtopics": [],
       "difficulty": "Hard",
+      "tags": [
+        "bayes-theorem",
+        "conditional-probability",
+        "dynamic-programming"
+      ],
       "askedIn": [
         "citadel",
         "jane-street"
@@ -1297,6 +1810,9 @@
         "numerical methods"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "numerical methods"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=1859"
     },
@@ -1306,6 +1822,11 @@
       "topic": "Regression",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "hypothesis-testing",
+        "regression",
+        "variance"
+      ],
       "askedIn": [
         "squarepoint",
         "two-sigma",
@@ -1321,6 +1842,14 @@
       "topic": "Regression",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "hypothesis-testing",
+        "matrix-operations",
+        "maximum-likelihood",
+        "normal-distribution",
+        "regression",
+        "variance"
+      ],
       "askedIn": [
         "citadel"
       ],
@@ -1338,6 +1867,13 @@
         "geometric distribution"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "conditional probability",
+        "expected value",
+        "first passage time",
+        "markov chains",
+        "geometric distribution"
+      ],
       "askedIn": [
         "akuna-capital",
         "de-shaw",
@@ -1358,6 +1894,12 @@
         "uniform distribution"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "expected value",
+        "geometric probability",
+        "transformation of variables",
+        "uniform distribution"
+      ],
       "askedIn": [
         "citadel",
         "five-rings",
@@ -1375,6 +1917,11 @@
         "uniform distribution"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "discrete probability",
+        "independence",
+        "uniform distribution"
+      ],
       "askedIn": [
         "optiver",
         "sig",
@@ -1388,6 +1935,9 @@
       "topic": "Finance",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "portfolio-theory"
+      ],
       "askedIn": [
         "ubs"
       ],
@@ -1399,6 +1949,11 @@
       "topic": "Time Series",
       "subtopics": [],
       "difficulty": "Hard",
+      "tags": [
+        "estimation",
+        "regression",
+        "time-series"
+      ],
       "askedIn": [
         "citadel"
       ],
@@ -1414,6 +1969,11 @@
         "joint distribution"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "discrete probability",
+        "independence",
+        "joint distribution"
+      ],
       "askedIn": [
         "sig"
       ],
@@ -1429,6 +1989,11 @@
         "symmetry"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "combinatorics",
+        "discrete probability",
+        "symmetry"
+      ],
       "askedIn": [
         "headlands",
         "belvedere-trading",
@@ -1448,6 +2013,13 @@
         "symmetry"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "binomial distribution",
+        "combinatorics",
+        "conditional probability",
+        "discrete probability",
+        "symmetry"
+      ],
       "askedIn": [
         "worldquant",
         "akuna-capital",
@@ -1461,6 +2033,10 @@
       "topic": "Expectation",
       "subtopics": [],
       "difficulty": "Hard",
+      "tags": [
+        "expected-value",
+        "indicator-variables"
+      ],
       "askedIn": [
         "two-sigma",
         "drw"
@@ -1478,6 +2054,12 @@
         "symmetry"
       ],
       "difficulty": "Hard",
+      "tags": [
+        "combinatorics",
+        "conditional probability",
+        "discrete probability",
+        "symmetry"
+      ],
       "askedIn": [
         "optiver",
         "sig"
@@ -1490,6 +2072,9 @@
       "topic": "Finance",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "fixed-income"
+      ],
       "askedIn": [
         "citi",
         "jpmorgan",
@@ -1504,6 +2089,11 @@
       "topic": "Statistics",
       "subtopics": [],
       "difficulty": "Hard",
+      "tags": [
+        "hypothesis-testing",
+        "maximum-likelihood",
+        "regression"
+      ],
       "askedIn": [
         "two-sigma",
         "pdt-partners"
@@ -1516,6 +2106,11 @@
       "topic": "Probability",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "combinatorics",
+        "discrete-probability",
+        "order-statistics"
+      ],
       "askedIn": [
         "akuna-capital"
       ],
@@ -1527,6 +2122,12 @@
       "topic": "Regression",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "eigenvalues",
+        "hypothesis-testing",
+        "regression",
+        "factor-models"
+      ],
       "askedIn": [
         "bank-of-america",
         "walleye-capital"
@@ -1539,6 +2140,11 @@
       "topic": "Time Series",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "random-walk",
+        "regression",
+        "time-series"
+      ],
       "askedIn": [
         "tower-research"
       ],
@@ -1550,6 +2156,11 @@
       "topic": "Probability",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "combinatorics",
+        "conditional-probability",
+        "discrete-probability"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problem-195-non-transitive-dice.html"
     },
@@ -1559,6 +2170,11 @@
       "topic": "Time Series",
       "subtopics": [],
       "difficulty": "Hard",
+      "tags": [
+        "monte-carlo",
+        "time-series",
+        "mean-reversion"
+      ],
       "askedIn": [
         "jane-street",
         "worldquant",
@@ -1572,6 +2188,14 @@
       "topic": "Statistics",
       "subtopics": [],
       "difficulty": "Hard",
+      "tags": [
+        "correlation",
+        "eigenvalues",
+        "hypothesis-testing",
+        "matrix-operations",
+        "maximum-likelihood",
+        "variance"
+      ],
       "askedIn": [
         "two-sigma"
       ],
@@ -1583,6 +2207,12 @@
       "topic": "Game Theory",
       "subtopics": [],
       "difficulty": "Hard",
+      "tags": [
+        "conditional-probability",
+        "dynamic-programming",
+        "expected-value",
+        "portfolio-theory"
+      ],
       "askedIn": [
         "sig",
         "de-shaw",
@@ -1601,6 +2231,11 @@
         "poisson process"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "expected value",
+        "indicator variables",
+        "poisson process"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=1964"
     },
@@ -1610,6 +2245,9 @@
       "topic": "Finance",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "portfolio-theory"
+      ],
       "askedIn": [
         "citadel"
       ],
@@ -1627,6 +2265,13 @@
         "independence"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "conditional probability",
+        "discrete probability",
+        "first passage time",
+        "geometric distribution",
+        "independence"
+      ],
       "askedIn": [
         "sig",
         "balyasny"
@@ -1645,6 +2290,13 @@
         "independence"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "binomial distribution",
+        "conditional probability",
+        "discrete probability",
+        "first passage time",
+        "independence"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=1973"
     },
@@ -1654,6 +2306,11 @@
       "topic": "Statistics",
       "subtopics": [],
       "difficulty": "Hard",
+      "tags": [
+        "hypothesis-testing",
+        "time-series",
+        "variance"
+      ],
       "askedIn": [
         "citadel",
         "two-sigma",
@@ -1669,6 +2326,10 @@
       "topic": "Brain Teaser",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "combinatorics",
+        "sorting-searching"
+      ],
       "askedIn": [
         "worldquant",
         "point72"
@@ -1686,6 +2347,12 @@
         "symmetry"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "combinatorics",
+        "conditional probability",
+        "discrete probability",
+        "symmetry"
+      ],
       "askedIn": [
         "imc",
         "akuna-capital"
@@ -1698,6 +2365,10 @@
       "topic": "Machine Learning",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "variance",
+        "model-selection"
+      ],
       "askedIn": [
         "worldquant"
       ],
@@ -1714,6 +2385,12 @@
         "symmetry"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "combinatorics",
+        "conditional probability",
+        "discrete probability",
+        "symmetry"
+      ],
       "askedIn": [
         "sig",
         "citadel"
@@ -1726,6 +2403,11 @@
       "topic": "Optimization",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "convex-optimization",
+        "eigenvalues",
+        "matrix-operations"
+      ],
       "askedIn": [
         "citadel"
       ],
@@ -1737,6 +2419,12 @@
       "topic": "Game Theory",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "discrete-probability",
+        "game-theory",
+        "number-theory",
+        "symmetry"
+      ],
       "askedIn": [
         "two-sigma"
       ],
@@ -1751,6 +2439,10 @@
         "discrete probability"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "conditional probability",
+        "discrete probability"
+      ],
       "askedIn": [
         "sig"
       ],
@@ -1765,6 +2457,10 @@
         "discrete probability"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "combinatorics",
+        "discrete probability"
+      ],
       "askedIn": [
         "akuna-capital",
         "goldman-sachs",
@@ -1779,6 +2475,9 @@
       "topic": "Optimization",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "optimization"
+      ],
       "askedIn": [
         "citadel"
       ],
@@ -1794,6 +2493,11 @@
         "poisson process"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "expected value",
+        "generating functions",
+        "poisson process"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=2016"
     },
@@ -1803,6 +2507,14 @@
       "topic": "Machine Learning",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "cross-validation",
+        "feature-engineering",
+        "regression",
+        "variance",
+        "model-selection",
+        "pandas"
+      ],
       "askedIn": [
         "two-sigma",
         "squarepoint"
@@ -1815,6 +2527,10 @@
       "topic": "Probability",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "binomial-distribution",
+        "poisson-process"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problem-202-poisson-limit-of-lottery-winners.html"
     },
@@ -1828,6 +2544,11 @@
         "uniform distribution"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "conditional probability",
+        "expected value",
+        "uniform distribution"
+      ],
       "askedIn": [
         "sig",
         "citadel",
@@ -1846,6 +2567,12 @@
         "variance"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "correlation",
+        "joint distribution",
+        "normal distribution",
+        "variance"
+      ],
       "askedIn": [
         "two-sigma",
         "aquatic-capital"
@@ -1862,6 +2589,11 @@
         "variance"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "expected value",
+        "independence",
+        "variance"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=2026"
     },
@@ -1871,6 +2603,13 @@
       "topic": "Finance",
       "subtopics": [],
       "difficulty": "Hard",
+      "tags": [
+        "cross-validation",
+        "monte-carlo",
+        "portfolio-theory",
+        "variance",
+        "model-selection"
+      ],
       "askedIn": [
         "jane-street"
       ],
@@ -1882,6 +2621,10 @@
       "topic": "Optimization",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "convex-optimization",
+        "numerical-methods"
+      ],
       "askedIn": [
         "citadel",
         "goldman-sachs"
@@ -1894,6 +2637,9 @@
       "topic": "Market Microstructure",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "market-microstructure"
+      ],
       "askedIn": [
         "tower-research",
         "bridgewater"
@@ -1906,6 +2652,11 @@
       "topic": "Optimization",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "convex-optimization",
+        "regularization",
+        "variance"
+      ],
       "askedIn": [
         "citadel"
       ],
@@ -1920,6 +2671,10 @@
         "expected value"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "discrete probability",
+        "expected value"
+      ],
       "askedIn": [
         "sig"
       ],
@@ -1931,6 +2686,12 @@
       "topic": "Regression",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "convex-optimization",
+        "regression",
+        "regularization",
+        "variance"
+      ],
       "askedIn": [
         "citadel",
         "aqr",
@@ -1951,6 +2712,11 @@
         "expected value"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "conditional probability",
+        "discrete probability",
+        "expected value"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=2068"
     },
@@ -1960,6 +2726,13 @@
       "topic": "Regression",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "cross-validation",
+        "eigenvalues",
+        "matrix-operations",
+        "regularization",
+        "variance"
+      ],
       "askedIn": [
         "jane-street"
       ],
@@ -1974,6 +2747,10 @@
         "normal distribution"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "expected value",
+        "normal distribution"
+      ],
       "askedIn": [
         "bank-of-america",
         "drw"
@@ -1990,6 +2767,11 @@
         "symmetry"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "discrete probability",
+        "number theory",
+        "symmetry"
+      ],
       "askedIn": [
         "jane-street"
       ],
@@ -2001,6 +2783,10 @@
       "topic": "Options Pricing",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "black-scholes",
+        "greeks"
+      ],
       "askedIn": [
         "apt-research"
       ],
@@ -2016,6 +2802,11 @@
         "independence"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "conditional probability",
+        "discrete probability",
+        "independence"
+      ],
       "askedIn": [
         "worldquant",
         "belvedere-trading"
@@ -2028,6 +2819,11 @@
       "topic": "Market Microstructure",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "conditional-probability",
+        "market-microstructure",
+        "random-walk"
+      ],
       "askedIn": [
         "bank-of-america",
         "jpmorgan",
@@ -2041,6 +2837,11 @@
       "topic": "Probability",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "geometric-probability",
+        "symmetry",
+        "uniform-distribution"
+      ],
       "askedIn": [
         "sig",
         "citadel"
@@ -2058,6 +2859,12 @@
         "variance"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "expected value",
+        "generating functions",
+        "transformation of variables",
+        "variance"
+      ],
       "askedIn": [
         "citadel",
         "aquatic-capital"
@@ -2070,6 +2877,11 @@
       "topic": "Probability",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "combinatorics",
+        "conditional-probability",
+        "inclusion-exclusion"
+      ],
       "askedIn": [
         "balyasny"
       ],
@@ -2087,6 +2899,13 @@
         "sorting searching"
       ],
       "difficulty": "Hard",
+      "tags": [
+        "combinatorics",
+        "complexity analysis",
+        "divide and conquer",
+        "order statistics",
+        "sorting searching"
+      ],
       "askedIn": [
         "two-sigma",
         "hrt",
@@ -2108,6 +2927,13 @@
         "symmetry"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "combinatorics",
+        "discrete probability",
+        "generating functions",
+        "inclusion exclusion",
+        "symmetry"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=2115"
     },
@@ -2117,6 +2943,11 @@
       "topic": "Options Pricing",
       "subtopics": [],
       "difficulty": "Hard",
+      "tags": [
+        "conditional-probability",
+        "expected-value",
+        "stochastic-calculus"
+      ],
       "askedIn": [
         "citi"
       ],
@@ -2128,6 +2959,13 @@
       "topic": "Machine Learning",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "cross-validation",
+        "hypothesis-testing",
+        "portfolio-theory",
+        "time-series",
+        "model-selection"
+      ],
       "askedIn": [
         "optiver",
         "pdt-partners"
@@ -2142,6 +2980,9 @@
         "combinatorics"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "combinatorics"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=2127"
     },
@@ -2156,6 +2997,12 @@
         "indicator variables"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "combinatorics",
+        "conditional probability",
+        "discrete probability",
+        "indicator variables"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=2131"
     },
@@ -2169,6 +3016,11 @@
         "uniform distribution"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "conditional probability",
+        "discrete probability",
+        "uniform distribution"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=2137"
     },
@@ -2178,6 +3030,11 @@
       "topic": "Probability",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "combinatorics",
+        "discrete-probability",
+        "independence"
+      ],
       "askedIn": [
         "akuna-capital"
       ],
@@ -2192,6 +3049,10 @@
         "discrete probability"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "combinatorics",
+        "discrete probability"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=2140"
     },
@@ -2206,6 +3067,12 @@
         "random walk"
       ],
       "difficulty": "Hard",
+      "tags": [
+        "discrete probability",
+        "first passage time",
+        "independence",
+        "random walk"
+      ],
       "askedIn": [
         "jane-street"
       ],
@@ -2217,6 +3084,11 @@
       "topic": "Optimization",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "dynamic-programming",
+        "markov-chains",
+        "stochastic-calculus"
+      ],
       "askedIn": [
         "two-sigma"
       ],
@@ -2234,6 +3106,13 @@
         "symmetry"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "bayes theorem",
+        "conditional probability",
+        "random walk",
+        "stochastic calculus",
+        "symmetry"
+      ],
       "askedIn": [
         "flow-traders"
       ],
@@ -2245,6 +3124,12 @@
       "topic": "Market Microstructure",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "convex-optimization",
+        "expected-value",
+        "market-microstructure",
+        "adverse-selection"
+      ],
       "askedIn": [
         "optiver"
       ],
@@ -2256,6 +3141,11 @@
       "topic": "Optimization",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "convex-optimization",
+        "expected-value",
+        "poisson-process"
+      ],
       "askedIn": [
         "two-sigma"
       ],
@@ -2273,6 +3163,13 @@
         "symmetry"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "combinatorics",
+        "discrete probability",
+        "independence",
+        "joint distribution",
+        "symmetry"
+      ],
       "askedIn": [
         "five-rings"
       ],
@@ -2289,6 +3186,12 @@
         "markov chains"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "conditional probability",
+        "discrete probability",
+        "first passage time",
+        "markov chains"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=2187"
     },
@@ -2298,6 +3201,11 @@
       "topic": "Finance",
       "subtopics": [],
       "difficulty": "Hard",
+      "tags": [
+        "convex-optimization",
+        "expected-value",
+        "market-microstructure"
+      ],
       "askedIn": [
         "old-mission",
         "flow-traders"
@@ -2310,6 +3218,11 @@
       "topic": "Statistics",
       "subtopics": [],
       "difficulty": "Hard",
+      "tags": [
+        "maximum-likelihood",
+        "numerical-methods",
+        "portfolio-theory"
+      ],
       "askedIn": [
         "bank-of-america"
       ],
@@ -2321,6 +3234,13 @@
       "topic": "Expectation",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "conditional-probability",
+        "discrete-probability",
+        "expected-value",
+        "indicator-variables",
+        "symmetry"
+      ],
       "askedIn": [
         "worldquant",
         "schonfeld",
@@ -2334,6 +3254,11 @@
       "topic": "Options Pricing",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "black-scholes",
+        "put-call-parity",
+        "volatility"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problem-2204-european-call-option-with-infinite-maturity.html"
     },
@@ -2343,6 +3268,9 @@
       "topic": "Optimization",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "numerical-methods"
+      ],
       "askedIn": [
         "jpmorgan"
       ],
@@ -2354,6 +3282,11 @@
       "topic": "Machine Learning",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "cross-validation",
+        "feature-engineering",
+        "model-selection"
+      ],
       "askedIn": [
         "two-sigma"
       ],
@@ -2365,6 +3298,11 @@
       "topic": "Options Pricing",
       "subtopics": [],
       "difficulty": "Hard",
+      "tags": [
+        "black-scholes",
+        "greeks",
+        "put-call-parity"
+      ],
       "askedIn": [
         "two-sigma"
       ],
@@ -2382,6 +3320,13 @@
         "uniform distribution"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "combinatorics",
+        "conditional probability",
+        "discrete probability",
+        "symmetry",
+        "uniform distribution"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=2215"
     },
@@ -2396,6 +3341,12 @@
         "indicator variables"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "combinatorics",
+        "discrete probability",
+        "expected value",
+        "indicator variables"
+      ],
       "askedIn": [
         "sig"
       ],
@@ -2410,6 +3361,10 @@
         "symmetry"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "combinatorics",
+        "symmetry"
+      ],
       "askedIn": [
         "belvedere-trading"
       ],
@@ -2421,6 +3376,12 @@
       "topic": "Options Pricing",
       "subtopics": [],
       "difficulty": "Hard",
+      "tags": [
+        "black-scholes",
+        "monte-carlo",
+        "stochastic-calculus",
+        "variance"
+      ],
       "askedIn": [
         "optiver"
       ],
@@ -2437,6 +3398,12 @@
         "order statistics"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "combinatorics",
+        "conditional probability",
+        "discrete probability",
+        "order statistics"
+      ],
       "askedIn": [
         "old-mission"
       ],
@@ -2448,6 +3415,15 @@
       "topic": "Market Microstructure",
       "subtopics": [],
       "difficulty": "Hard",
+      "tags": [
+        "conditional-probability",
+        "convex-optimization",
+        "correlation",
+        "market-microstructure",
+        "matrix-operations",
+        "portfolio-theory",
+        "adverse-selection"
+      ],
       "askedIn": [
         "two-sigma"
       ],
@@ -2463,6 +3439,11 @@
         "geometric probability"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "combinatorics",
+        "discrete probability",
+        "geometric probability"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=2238"
     },
@@ -2478,6 +3459,13 @@
         "symmetry"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "binomial distribution",
+        "conditional probability",
+        "first passage time",
+        "random walk",
+        "symmetry"
+      ],
       "askedIn": [
         "schonfeld",
         "sig"
@@ -2494,6 +3482,11 @@
         "discrete probability"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "combinatorics",
+        "conditional probability",
+        "discrete probability"
+      ],
       "askedIn": [
         "jane-street",
         "imc",
@@ -2512,6 +3505,12 @@
         "markov chains"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "conditional probability",
+        "expected value",
+        "first passage time",
+        "markov chains"
+      ],
       "askedIn": [
         "old-mission",
         "sig"
@@ -2526,6 +3525,12 @@
         "Stochastic Process"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "conditional-probability",
+        "independence",
+        "martingale",
+        "stochastic-calculus"
+      ],
       "askedIn": [
         "de-shaw",
         "two-sigma"
@@ -2545,6 +3550,14 @@
         "indicator variables"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "conditional probability",
+        "discrete probability",
+        "expected value",
+        "first passage time",
+        "independence",
+        "indicator variables"
+      ],
       "askedIn": [
         "qube-research-technologies"
       ],
@@ -2562,6 +3575,13 @@
         "uniform distribution"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "discrete probability",
+        "geometric probability",
+        "independence",
+        "joint distribution",
+        "uniform distribution"
+      ],
       "askedIn": [
         "flow-traders",
         "gts",
@@ -2575,6 +3595,12 @@
       "topic": "Probability",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "conditional-probability",
+        "first-passage-time",
+        "independence",
+        "markov-chains"
+      ],
       "askedIn": [
         "wincent-capital-management"
       ],
@@ -2588,6 +3614,10 @@
         "Stochastic Process"
       ],
       "difficulty": "Hard",
+      "tags": [
+        "numerical-methods",
+        "estimation"
+      ],
       "askedIn": [
         "squarepoint"
       ],
@@ -2604,6 +3634,12 @@
         "symmetry"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "combinatorics",
+        "expected value",
+        "indicator variables",
+        "symmetry"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=2278"
     },
@@ -2613,6 +3649,9 @@
       "topic": "Brain Teaser",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "number-theory"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problem-228-age-whose-square-is-the-year.html"
     },
@@ -2627,6 +3666,12 @@
         "discrete probability"
       ],
       "difficulty": "Hard",
+      "tags": [
+        "bayes theorem",
+        "combinatorics",
+        "conditional probability",
+        "discrete probability"
+      ],
       "askedIn": [
         "optiver"
       ],
@@ -2642,6 +3687,11 @@
         "uniform distribution"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "discrete probability",
+        "geometric probability",
+        "uniform distribution"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=2286"
     },
@@ -2651,6 +3701,15 @@
       "topic": "Probability",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "conditional-probability",
+        "discrete-probability",
+        "first-passage-time",
+        "geometric-distribution",
+        "independence",
+        "combinatorics",
+        "order-statistics"
+      ],
       "askedIn": [
         "imc",
         "flow-traders"
@@ -2665,6 +3724,9 @@
         "number theory"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "number theory"
+      ],
       "askedIn": [
         "optiver"
       ],
@@ -2679,6 +3741,10 @@
         "relative motion"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "expected value",
+        "relative motion"
+      ],
       "askedIn": [
         "goldman-sachs"
       ],
@@ -2690,6 +3756,7 @@
       "topic": "Combinatorics",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=2326"
     },
@@ -2701,6 +3768,9 @@
         "number theory"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "number theory"
+      ],
       "askedIn": [
         "optiver"
       ],
@@ -2712,6 +3782,7 @@
       "topic": "Combinatorics",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=2343"
     },
@@ -2721,6 +3792,11 @@
       "topic": "Probability",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "bayes-theorem",
+        "binomial-distribution",
+        "conditional-probability"
+      ],
       "askedIn": [
         "tower-research",
         "drw"
@@ -2738,6 +3814,12 @@
         "symmetry"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "discrete probability",
+        "expected value",
+        "first passage time",
+        "symmetry"
+      ],
       "askedIn": [
         "optiver",
         "jane-street",
@@ -2753,6 +3835,9 @@
         "linear systems"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "linear systems"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=2365"
     },
@@ -2764,6 +3849,9 @@
         "linear systems"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "linear systems"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=2370"
     },
@@ -2775,6 +3863,9 @@
         "game theory"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "game theory"
+      ],
       "askedIn": [
         "citadel",
         "drw"
@@ -2787,6 +3878,13 @@
       "topic": "Probability",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "conditional-probability",
+        "discrete-probability",
+        "first-passage-time",
+        "markov-chains",
+        "random-walk"
+      ],
       "askedIn": [
         "virtu",
         "five-rings"
@@ -2801,6 +3899,9 @@
         "numerical methods"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "numerical methods"
+      ],
       "askedIn": [
         "five-rings"
       ],
@@ -2816,6 +3917,11 @@
         "uniform distribution"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "independence",
+        "joint distribution",
+        "uniform distribution"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=2396"
     },
@@ -2825,6 +3931,11 @@
       "topic": "Probability",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "bayes-theorem",
+        "conditional-probability",
+        "discrete-probability"
+      ],
       "askedIn": [
         "barclays"
       ],
@@ -2840,6 +3951,11 @@
         "geometric distribution"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "discrete probability",
+        "expected value",
+        "geometric distribution"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=2409"
     },
@@ -2851,6 +3967,12 @@
         "Stochastic Process"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "first-passage-time",
+        "markov-chains",
+        "random-walk",
+        "symmetry"
+      ],
       "askedIn": [
         "citadel"
       ],
@@ -2868,6 +3990,13 @@
         "uniform distribution"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "expected value",
+        "geometric probability",
+        "joint distribution",
+        "transformation of variables",
+        "uniform distribution"
+      ],
       "askedIn": [
         "two-sigma",
         "hft",
@@ -2881,6 +4010,9 @@
       "topic": "Brain Teaser",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "number-theory"
+      ],
       "askedIn": [
         "jump-trading"
       ],
@@ -2897,6 +4029,12 @@
         "variance"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "eigenvalues",
+        "matrix operations",
+        "regression",
+        "variance"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=2442"
     },
@@ -2906,6 +4044,11 @@
       "topic": "Coding",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "divide-and-conquer",
+        "dynamic-programming",
+        "string-algorithms"
+      ],
       "askedIn": [
         "citadel"
       ],
@@ -2921,6 +4064,11 @@
         "game theory"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "combinatorics",
+        "dynamic programming",
+        "game theory"
+      ],
       "askedIn": [
         "two-sigma",
         "virtu",
@@ -2939,6 +4087,12 @@
         "joint distribution"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "conditional probability",
+        "discrete probability",
+        "independence",
+        "joint distribution"
+      ],
       "askedIn": [
         "jane-street"
       ],
@@ -2955,6 +4109,12 @@
         "symmetry"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "combinatorics",
+        "discrete probability",
+        "inclusion exclusion",
+        "symmetry"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=2465"
     },
@@ -2968,6 +4128,11 @@
         "inclusion exclusion"
       ],
       "difficulty": "Hard",
+      "tags": [
+        "combinatorics",
+        "discrete probability",
+        "inclusion exclusion"
+      ],
       "askedIn": [
         "balyasny"
       ],
@@ -2984,6 +4149,12 @@
         "poisson process"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "conditional probability",
+        "expected value",
+        "independence",
+        "poisson process"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=2485"
     },
@@ -2997,6 +4168,11 @@
         "geometric distribution"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "conditional probability",
+        "expected value",
+        "geometric distribution"
+      ],
       "askedIn": [
         "imc",
         "optiver"
@@ -3013,6 +4189,11 @@
         "uniform distribution"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "geometric probability",
+        "symmetry",
+        "uniform distribution"
+      ],
       "askedIn": [
         "jane-street",
         "walleye-capital",
@@ -3031,6 +4212,12 @@
         "symmetry"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "conditional probability",
+        "convex optimization",
+        "discrete probability",
+        "symmetry"
+      ],
       "askedIn": [
         "jane-street"
       ],
@@ -3044,6 +4231,9 @@
         "number theory"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "number theory"
+      ],
       "askedIn": [
         "tgs-management-company"
       ],
@@ -3060,6 +4250,12 @@
         "number theory"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "combinatorics",
+        "discrete probability",
+        "independence",
+        "number theory"
+      ],
       "askedIn": [
         "old-mission"
       ],
@@ -3076,6 +4272,12 @@
         "symmetry"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "combinatorics",
+        "discrete probability",
+        "number theory",
+        "symmetry"
+      ],
       "askedIn": [
         "imc"
       ],
@@ -3091,6 +4293,11 @@
         "discrete probability"
       ],
       "difficulty": "Hard",
+      "tags": [
+        "dynamic programming",
+        "expected value",
+        "discrete probability"
+      ],
       "askedIn": [
         "two-sigma",
         "jane-street"
@@ -3110,6 +4317,14 @@
         "joint distribution"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "conditional probability",
+        "discrete probability",
+        "expected value",
+        "independence",
+        "indicator variables",
+        "joint distribution"
+      ],
       "askedIn": [
         "optiver"
       ],
@@ -3124,6 +4339,10 @@
         "divide and conquer"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "complexity analysis",
+        "divide and conquer"
+      ],
       "askedIn": [
         "goldman-sachs",
         "aqr"
@@ -3139,6 +4358,10 @@
         "discrete probability"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "conditional probability",
+        "discrete probability"
+      ],
       "askedIn": [
         "drw",
         "belvedere-trading"
@@ -3154,6 +4377,10 @@
         "expected value"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "discrete probability",
+        "expected value"
+      ],
       "askedIn": [
         "sig",
         "de-shaw",
@@ -3172,6 +4399,12 @@
         "independence"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "binomial distribution",
+        "discrete probability",
+        "generating functions",
+        "independence"
+      ],
       "askedIn": [
         "jane-street",
         "five-rings"
@@ -3189,6 +4422,12 @@
         "symmetry"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "combinatorics",
+        "discrete probability",
+        "number theory",
+        "symmetry"
+      ],
       "askedIn": [
         "kokomo-capital",
         "jane-street"
@@ -3201,6 +4440,12 @@
       "topic": "Expectation",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "discrete-probability",
+        "expected-value",
+        "first-passage-time",
+        "random-walk"
+      ],
       "askedIn": [
         "optiver"
       ],
@@ -3216,6 +4461,11 @@
         "discrete probability"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "bayes theorem",
+        "conditional probability",
+        "discrete probability"
+      ],
       "askedIn": [
         "jane-street"
       ],
@@ -3234,6 +4484,14 @@
         "variance"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "expected value",
+        "independence",
+        "symmetry",
+        "transformation of variables",
+        "uniform distribution",
+        "variance"
+      ],
       "askedIn": [
         "goldman-sachs",
         "drw"
@@ -3251,6 +4509,12 @@
         "sorting searching"
       ],
       "difficulty": "Hard",
+      "tags": [
+        "complexity analysis",
+        "data structures",
+        "market microstructure",
+        "sorting searching"
+      ],
       "askedIn": [
         "teza-technologies",
         "optiver",
@@ -3269,6 +4533,11 @@
         "expected value"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "binomial distribution",
+        "discrete probability",
+        "expected value"
+      ],
       "askedIn": [
         "akuna-capital",
         "imc",
@@ -3282,6 +4551,13 @@
       "topic": "Expectation",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "binomial-distribution",
+        "discrete-probability",
+        "expected-value",
+        "independence",
+        "symmetry"
+      ],
       "askedIn": [
         "old-mission",
         "optiver",
@@ -3301,6 +4577,13 @@
         "markov chains"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "conditional probability",
+        "expected value",
+        "first passage time",
+        "independence",
+        "markov chains"
+      ],
       "askedIn": [
         "akuna-capital"
       ],
@@ -3315,6 +4598,10 @@
         "greedy"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "dynamic programming",
+        "greedy"
+      ],
       "askedIn": [
         "da-vinci-derivatives",
         "virtu",
@@ -3333,6 +4620,12 @@
         "independence"
       ],
       "difficulty": "Hard",
+      "tags": [
+        "combinatorics",
+        "discrete probability",
+        "inclusion exclusion",
+        "independence"
+      ],
       "askedIn": [
         "bnp-paribas"
       ],
@@ -3351,6 +4644,14 @@
         "variance"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "conditional probability",
+        "correlation",
+        "independence",
+        "joint distribution",
+        "normal distribution",
+        "variance"
+      ],
       "askedIn": [
         "two-sigma"
       ],
@@ -3366,6 +4667,11 @@
         "matrix operations"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "correlation",
+        "eigenvalues",
+        "matrix operations"
+      ],
       "askedIn": [
         "two-sigma",
         "citadel",
@@ -3385,6 +4691,13 @@
         "symmetry"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "combinatorics",
+        "conditional probability",
+        "discrete probability",
+        "inclusion exclusion",
+        "symmetry"
+      ],
       "askedIn": [
         "sig"
       ],
@@ -3400,6 +4713,11 @@
         "discrete probability"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "bayes theorem",
+        "conditional probability",
+        "discrete probability"
+      ],
       "askedIn": [
         "ubs"
       ],
@@ -3415,6 +4733,11 @@
         "number theory"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "combinatorics",
+        "inclusion exclusion",
+        "number theory"
+      ],
       "askedIn": [
         "akuna-capital",
         "five-rings"
@@ -3430,6 +4753,10 @@
         "expected value"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "dynamic programming",
+        "expected value"
+      ],
       "askedIn": [
         "barclays"
       ],
@@ -3446,6 +4773,12 @@
         "two pointers sliding"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "complexity analysis",
+        "data structures",
+        "sorting searching",
+        "two pointers sliding"
+      ],
       "askedIn": [
         "two-sigma",
         "virtu"
@@ -3461,6 +4794,10 @@
         "string algorithms"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "complexity analysis",
+        "string algorithms"
+      ],
       "askedIn": [
         "two-sigma"
       ],
@@ -3472,6 +4809,12 @@
       "topic": "Expectation",
       "subtopics": [],
       "difficulty": "Hard",
+      "tags": [
+        "conditional-probability",
+        "dynamic-programming",
+        "expected-value",
+        "martingale"
+      ],
       "askedIn": [
         "squarepoint",
         "schonfeld"
@@ -3489,6 +4832,12 @@
         "symmetry"
       ],
       "difficulty": "Hard",
+      "tags": [
+        "discrete probability",
+        "expected value",
+        "independence",
+        "symmetry"
+      ],
       "askedIn": [
         "two-sigma",
         "tower-research",
@@ -3506,6 +4855,11 @@
         "expected value"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "conditional probability",
+        "dynamic programming",
+        "expected value"
+      ],
       "askedIn": [
         "jane-street"
       ],
@@ -3517,6 +4871,13 @@
       "topic": "Expectation",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "expected-value",
+        "first-passage-time",
+        "geometric-distribution",
+        "indicator-variables",
+        "coupon-collector"
+      ],
       "askedIn": [
         "hrt"
       ],
@@ -3533,6 +4894,12 @@
         "greedy"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "backtracking",
+        "combinatorics",
+        "dynamic programming",
+        "greedy"
+      ],
       "askedIn": [
         "jane-street",
         "virtu"
@@ -3550,6 +4917,12 @@
         "normal distribution"
       ],
       "difficulty": "Hard",
+      "tags": [
+        "bayes theorem",
+        "conditional probability",
+        "expected value",
+        "normal distribution"
+      ],
       "askedIn": [
         "jane-street"
       ],
@@ -3565,6 +4938,11 @@
         "streaming algorithms"
       ],
       "difficulty": "Hard",
+      "tags": [
+        "complexity analysis",
+        "data structures",
+        "streaming algorithms"
+      ],
       "askedIn": [
         "jane-street",
         "hrt"
@@ -3581,6 +4959,11 @@
         "sorting searching"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "data structures",
+        "greedy",
+        "sorting searching"
+      ],
       "askedIn": [
         "jane-street",
         "voleon",
@@ -3600,6 +4983,13 @@
         "uniform distribution"
       ],
       "difficulty": "Hard",
+      "tags": [
+        "expected value",
+        "first passage time",
+        "independence",
+        "markov chains",
+        "uniform distribution"
+      ],
       "askedIn": [
         "two-sigma"
       ],
@@ -3615,6 +5005,11 @@
         "graph algorithms"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "complexity analysis",
+        "data structures",
+        "graph algorithms"
+      ],
       "askedIn": [
         "two-sigma",
         "aqr"
@@ -3627,6 +5022,11 @@
       "topic": "Probability",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "conditional-probability",
+        "discrete-probability",
+        "symmetry"
+      ],
       "askedIn": [
         "citi"
       ],
@@ -3642,6 +5042,11 @@
         "sorting searching"
       ],
       "difficulty": "Hard",
+      "tags": [
+        "complexity analysis",
+        "dynamic programming",
+        "sorting searching"
+      ],
       "askedIn": [
         "two-sigma",
         "bank-of-america",
@@ -3659,6 +5064,11 @@
         "two pointers sliding"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "complexity analysis",
+        "data structures",
+        "two pointers sliding"
+      ],
       "askedIn": [
         "two-sigma"
       ],
@@ -3673,6 +5083,10 @@
         "two pointers sliding"
       ],
       "difficulty": "Hard",
+      "tags": [
+        "data structures",
+        "two pointers sliding"
+      ],
       "askedIn": [
         "two-sigma",
         "sig"
@@ -3689,6 +5103,11 @@
         "model selection"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "cross validation",
+        "variance",
+        "model selection"
+      ],
       "askedIn": [
         "two-sigma"
       ],
@@ -3703,6 +5122,10 @@
         "two pointers sliding"
       ],
       "difficulty": "Hard",
+      "tags": [
+        "data structures",
+        "two pointers sliding"
+      ],
       "askedIn": [
         "bank-of-america"
       ],
@@ -3714,6 +5137,11 @@
       "topic": "Probability",
       "subtopics": [],
       "difficulty": "Hard",
+      "tags": [
+        "combinatorics",
+        "geometric-probability",
+        "symmetry"
+      ],
       "askedIn": [
         "two-sigma"
       ],
@@ -3731,6 +5159,13 @@
         "uniform distribution"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "conditional probability",
+        "expected value",
+        "first passage time",
+        "independence",
+        "uniform distribution"
+      ],
       "askedIn": [
         "two-sigma"
       ],
@@ -3745,6 +5180,10 @@
         "data structures"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "complexity analysis",
+        "data structures"
+      ],
       "askedIn": [
         "bank-of-america",
         "voleon",
@@ -3762,6 +5201,11 @@
         "sorting searching"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "complexity analysis",
+        "expected value",
+        "sorting searching"
+      ],
       "askedIn": [
         "barclays",
         "aqr",
@@ -3775,6 +5219,9 @@
       "topic": "Brain Teaser",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "combinatorics"
+      ],
       "askedIn": [
         "bank-of-america"
       ],
@@ -3786,6 +5233,10 @@
       "topic": "Combinatorics",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "combinatorics",
+        "generating-functions"
+      ],
       "askedIn": [
         "citadel",
         "five-rings",
@@ -3799,6 +5250,9 @@
       "topic": "Brain Teaser",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "combinatorics"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problem-36-hilbert-s-hotel-accommodating-infinite-guests.html"
     },
@@ -3811,6 +5265,10 @@
         "variance"
       ],
       "difficulty": "Hard",
+      "tags": [
+        "convex optimization",
+        "variance"
+      ],
       "askedIn": [
         "citi",
         "citadel"
@@ -3823,6 +5281,13 @@
       "topic": "Expectation",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "expected-value",
+        "indicator-variables",
+        "linearity-of-expectation",
+        "cards",
+        "symmetry"
+      ],
       "askedIn": [
         "hrt",
         "five-rings",
@@ -3842,6 +5307,12 @@
         "independence"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "bayes theorem",
+        "conditional probability",
+        "discrete probability",
+        "independence"
+      ],
       "askedIn": [
         "citi"
       ],
@@ -3853,6 +5324,11 @@
       "topic": "Expectation",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "expected-value",
+        "indicator-variables",
+        "symmetry"
+      ],
       "askedIn": [
         "squarepoint"
       ],
@@ -3869,6 +5345,12 @@
         "expected value"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "bayes theorem",
+        "conditional probability",
+        "discrete probability",
+        "expected value"
+      ],
       "askedIn": [
         "two-sigma",
         "drw"
@@ -3886,6 +5368,12 @@
         "graph algorithms"
       ],
       "difficulty": "Hard",
+      "tags": [
+        "complexity analysis",
+        "data structures",
+        "dynamic programming",
+        "graph algorithms"
+      ],
       "askedIn": [
         "citi"
       ],
@@ -3897,6 +5385,13 @@
       "topic": "Expectation",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "conditional-probability",
+        "expected-value",
+        "first-passage-time",
+        "independence",
+        "uniform-distribution"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problem-373-expected-distance-to-escape-a-room.html"
     },
@@ -3906,6 +5401,14 @@
       "topic": "Expectation",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "conditional-probability",
+        "expected-value",
+        "first-passage-time",
+        "geometric-distribution",
+        "independence",
+        "markov-chains"
+      ],
       "askedIn": [
         "old-mission",
         "sig",
@@ -3922,6 +5425,9 @@
         "dynamic programming"
       ],
       "difficulty": "Hard",
+      "tags": [
+        "dynamic programming"
+      ],
       "askedIn": [
         "hrt",
         "squarepoint"
@@ -3938,6 +5444,11 @@
         "normal distribution"
       ],
       "difficulty": "Hard",
+      "tags": [
+        "conditional probability",
+        "joint distribution",
+        "normal distribution"
+      ],
       "askedIn": [
         "hrt"
       ],
@@ -3949,6 +5460,13 @@
       "topic": "Expectation",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "conditional-probability",
+        "expected-value",
+        "first-passage-time",
+        "geometric-distribution",
+        "independence"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problem-382-expected-insertions-to-pay-a-parking-meter.html"
     },
@@ -3963,6 +5481,12 @@
         "random walk"
       ],
       "difficulty": "Hard",
+      "tags": [
+        "expected value",
+        "first passage time",
+        "markov chains",
+        "random walk"
+      ],
       "askedIn": [
         "hrt"
       ],
@@ -3978,6 +5502,11 @@
         "discrete probability"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "bayes theorem",
+        "conditional probability",
+        "discrete probability"
+      ],
       "askedIn": [
         "old-mission",
         "belvedere-trading"
@@ -3995,6 +5524,12 @@
         "independence"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "bayes theorem",
+        "conditional probability",
+        "discrete probability",
+        "independence"
+      ],
       "askedIn": [
         "old-mission"
       ],
@@ -4008,6 +5543,9 @@
         "markov chains"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "markov chains"
+      ],
       "askedIn": [
         "old-mission",
         "drw"
@@ -4024,6 +5562,11 @@
         "transformation of variables"
       ],
       "difficulty": "Hard",
+      "tags": [
+        "normal distribution",
+        "portfolio theory",
+        "transformation of variables"
+      ],
       "askedIn": [
         "old-mission"
       ],
@@ -4041,6 +5584,13 @@
         "transformation of variables"
       ],
       "difficulty": "Hard",
+      "tags": [
+        "conditional probability",
+        "correlation",
+        "joint distribution",
+        "normal distribution",
+        "transformation of variables"
+      ],
       "askedIn": [
         "old-mission"
       ],
@@ -4056,6 +5606,11 @@
         "estimation"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "bayes theorem",
+        "binomial distribution",
+        "estimation"
+      ],
       "askedIn": [
         "old-mission"
       ],
@@ -4071,6 +5626,11 @@
         "expected value"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "bayes theorem",
+        "conditional probability",
+        "expected value"
+      ],
       "askedIn": [
         "old-mission"
       ],
@@ -4087,6 +5647,12 @@
         "independence"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "bayes theorem",
+        "conditional probability",
+        "discrete probability",
+        "independence"
+      ],
       "askedIn": [
         "old-mission"
       ],
@@ -4103,6 +5669,12 @@
         "kelly criterion"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "convex optimization",
+        "expected value",
+        "portfolio theory",
+        "kelly criterion"
+      ],
       "askedIn": [
         "old-mission"
       ],
@@ -4114,6 +5686,14 @@
       "topic": "Expectation",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "conditional-probability",
+        "expected-value",
+        "first-passage-time",
+        "geometric-distribution",
+        "independence",
+        "markov-chains"
+      ],
       "askedIn": [
         "jane-street",
         "sig",
@@ -4128,6 +5708,7 @@
       "topic": "Stochastic Process",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [],
       "askedIn": [
         "optiver"
       ],
@@ -4143,6 +5724,11 @@
         "normal distribution"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "expected value",
+        "generating functions",
+        "normal distribution"
+      ],
       "askedIn": [
         "optiver",
         "flow-traders",
@@ -4160,6 +5746,11 @@
         "symmetry"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "combinatorics",
+        "game theory",
+        "symmetry"
+      ],
       "askedIn": [
         "optiver"
       ],
@@ -4177,6 +5768,13 @@
         "symmetry"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "discrete probability",
+        "expected value",
+        "geometric distribution",
+        "independence",
+        "symmetry"
+      ],
       "askedIn": [
         "tower-research",
         "barclays",
@@ -4196,6 +5794,12 @@
         "streaming algorithms"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "complexity analysis",
+        "data structures",
+        "two pointers sliding",
+        "streaming algorithms"
+      ],
       "askedIn": [
         "optiver"
       ],
@@ -4213,6 +5817,13 @@
         "kelly criterion"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "expected value",
+        "monte carlo",
+        "portfolio theory",
+        "variance",
+        "kelly criterion"
+      ],
       "askedIn": [
         "optiver"
       ],
@@ -4229,6 +5840,12 @@
         "uniform distribution"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "independence",
+        "joint distribution",
+        "transformation of variables",
+        "uniform distribution"
+      ],
       "askedIn": [
         "tower-research"
       ],
@@ -4246,6 +5863,13 @@
         "variance"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "expected value",
+        "normal distribution",
+        "numerical methods",
+        "transformation of variables",
+        "variance"
+      ],
       "askedIn": [
         "tower-research"
       ],
@@ -4259,6 +5883,12 @@
         "Stochastic Process"
       ],
       "difficulty": "Hard",
+      "tags": [
+        "first-passage-time",
+        "martingale",
+        "random-walk",
+        "stochastic-calculus"
+      ],
       "askedIn": [
         "barclays"
       ],
@@ -4277,6 +5907,14 @@
         "variance"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "expected value",
+        "independence",
+        "indicator variables",
+        "normal distribution",
+        "poisson process",
+        "variance"
+      ],
       "askedIn": [
         "tower-research"
       ],
@@ -4288,6 +5926,12 @@
       "topic": "Probability",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "conditional-probability",
+        "discrete-probability",
+        "game-theory",
+        "uniform-distribution"
+      ],
       "askedIn": [
         "sig"
       ],
@@ -4303,6 +5947,11 @@
         "graph algorithms"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "data structures",
+        "dynamic programming",
+        "graph algorithms"
+      ],
       "askedIn": [
         "tower-research",
         "bridgewater"
@@ -4315,6 +5964,11 @@
       "topic": "Probability",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "discrete-probability",
+        "monte-carlo",
+        "uniform-distribution"
+      ],
       "askedIn": [
         "citadel",
         "pdt-partners"
@@ -4327,6 +5981,14 @@
       "topic": "Market Microstructure",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "bayes-theorem",
+        "conditional-probability",
+        "expected-value",
+        "game-theory",
+        "market-microstructure",
+        "adverse-selection"
+      ],
       "askedIn": [
         "citadel",
         "barclays",
@@ -4346,6 +6008,11 @@
         "regression"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "correlation",
+        "hypothesis testing",
+        "regression"
+      ],
       "askedIn": [
         "two-sigma"
       ],
@@ -4357,6 +6024,11 @@
       "topic": "Brain Teaser",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "combinatorics",
+        "number-theory",
+        "symmetry"
+      ],
       "askedIn": [
         "quadeye"
       ],
@@ -4371,6 +6043,10 @@
         "information theory"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "combinatorics",
+        "information theory"
+      ],
       "askedIn": [
         "worldquant",
         "optiver"
@@ -4389,6 +6065,13 @@
         "variance"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "convex optimization",
+        "cross validation",
+        "regression",
+        "regularization",
+        "variance"
+      ],
       "askedIn": [
         "jpmorgan",
         "virtu",
@@ -4406,6 +6089,11 @@
         "variance"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "bayes theorem",
+        "regularization",
+        "variance"
+      ],
       "askedIn": [
         "two-sigma"
       ],
@@ -4422,6 +6110,12 @@
         "stochastic calculus"
       ],
       "difficulty": "Hard",
+      "tags": [
+        "first passage time",
+        "martingale",
+        "random walk",
+        "stochastic calculus"
+      ],
       "askedIn": [
         "jpmorgan"
       ],
@@ -4433,6 +6127,9 @@
       "topic": "Game Theory",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "game-theory"
+      ],
       "askedIn": [
         "jane-street",
         "citadel"
@@ -4449,6 +6146,11 @@
         "inclusion exclusion"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "combinatorics",
+        "discrete probability",
+        "inclusion exclusion"
+      ],
       "askedIn": [
         "two-sigma"
       ],
@@ -4466,6 +6168,13 @@
         "kelly criterion"
       ],
       "difficulty": "Hard",
+      "tags": [
+        "bayes theorem",
+        "conditional probability",
+        "expected value",
+        "portfolio theory",
+        "kelly criterion"
+      ],
       "askedIn": [
         "two-sigma"
       ],
@@ -4477,6 +6186,12 @@
       "topic": "Finance",
       "subtopics": [],
       "difficulty": "Hard",
+      "tags": [
+        "convex-optimization",
+        "expected-value",
+        "joint-distribution",
+        "market-microstructure"
+      ],
       "askedIn": [
         "jane-street"
       ],
@@ -4488,6 +6203,12 @@
       "topic": "Combinatorics",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "combinatorics",
+        "divide-and-conquer",
+        "information-theory",
+        "sorting-searching"
+      ],
       "askedIn": [
         "jpmorgan"
       ],
@@ -4503,6 +6224,11 @@
         "discrete probability"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "bayes theorem",
+        "conditional probability",
+        "discrete probability"
+      ],
       "askedIn": [
         "two-sigma",
         "drw"
@@ -4519,6 +6245,11 @@
         "portfolio theory"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "expected value",
+        "game theory",
+        "portfolio theory"
+      ],
       "askedIn": [
         "akuna-capital"
       ],
@@ -4533,6 +6264,10 @@
         "uniform distribution"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "geometric probability",
+        "uniform distribution"
+      ],
       "askedIn": [
         "jump-trading"
       ],
@@ -4550,6 +6285,13 @@
         "coupon collector"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "expected value",
+        "game theory",
+        "geometric distribution",
+        "indicator variables",
+        "coupon collector"
+      ],
       "askedIn": [
         "citadel"
       ],
@@ -4566,6 +6308,12 @@
         "matrix operations"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "complexity analysis",
+        "divide and conquer",
+        "dynamic programming",
+        "matrix operations"
+      ],
       "askedIn": [
         "citadel",
         "virtu",
@@ -4581,6 +6329,9 @@
         "data structures"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "data structures"
+      ],
       "askedIn": [
         "citadel",
         "jane-street"
@@ -4593,6 +6344,11 @@
       "topic": "Expectation",
       "subtopics": [],
       "difficulty": "Hard",
+      "tags": [
+        "expected-value",
+        "first-passage-time",
+        "markov-chains"
+      ],
       "askedIn": [
         "two-sigma",
         "virtu"
@@ -4605,6 +6361,9 @@
       "topic": "Game Theory",
       "subtopics": [],
       "difficulty": "Hard",
+      "tags": [
+        "game-theory"
+      ],
       "askedIn": [
         "tibra"
       ],
@@ -4616,6 +6375,11 @@
       "topic": "Probability",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "bayes-theorem",
+        "conditional-probability",
+        "normal-distribution"
+      ],
       "askedIn": [
         "old-mission",
         "two-sigma",
@@ -4631,6 +6395,13 @@
       "topic": "Probability",
       "subtopics": [],
       "difficulty": "Hard",
+      "tags": [
+        "conditional-probability",
+        "discrete-probability",
+        "first-passage-time",
+        "independence",
+        "random-walk"
+      ],
       "askedIn": [
         "optiver"
       ],
@@ -4642,6 +6413,12 @@
       "topic": "Probability",
       "subtopics": [],
       "difficulty": "Hard",
+      "tags": [
+        "conditional-probability",
+        "discrete-probability",
+        "first-passage-time",
+        "independence"
+      ],
       "askedIn": [
         "jane-street",
         "virtu"
@@ -4659,6 +6436,12 @@
         "martingale"
       ],
       "difficulty": "Hard",
+      "tags": [
+        "markov chains",
+        "expected value",
+        "first passage time",
+        "martingale"
+      ],
       "askedIn": [
         "jump-trading"
       ],
@@ -4670,6 +6453,11 @@
       "topic": "Probability",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "bayes-theorem",
+        "conditional-probability",
+        "discrete-probability"
+      ],
       "askedIn": [
         "drw"
       ],
@@ -4681,6 +6469,12 @@
       "topic": "Expectation",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "expected-value",
+        "first-passage-time",
+        "markov-chains",
+        "random-walk"
+      ],
       "askedIn": [
         "imc"
       ],
@@ -4696,6 +6490,11 @@
         "simulation"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "hash map",
+        "arrays",
+        "simulation"
+      ],
       "askedIn": [
         "aqr"
       ],
@@ -4710,6 +6509,10 @@
         "sorting searching"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "greedy",
+        "sorting searching"
+      ],
       "askedIn": [
         "virtu"
       ],
@@ -4724,6 +6527,10 @@
         "arrays"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "simulation",
+        "arrays"
+      ],
       "askedIn": [
         "virtu"
       ],
@@ -4739,6 +6546,11 @@
         "independence"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "discrete probability",
+        "expected value",
+        "independence"
+      ],
       "askedIn": [
         "citadel",
         "jane-street"
@@ -4751,6 +6563,11 @@
       "topic": "Probability",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "bayes-theorem",
+        "conditional-probability",
+        "discrete-probability"
+      ],
       "askedIn": [
         "hrt"
       ],
@@ -4762,6 +6579,10 @@
       "topic": "Brain Teaser",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "combinatorics",
+        "information-theory"
+      ],
       "askedIn": [
         "worldquant"
       ],
@@ -4775,6 +6596,9 @@
         "data structures"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "data structures"
+      ],
       "askedIn": [
         "citadel"
       ],
@@ -4789,6 +6613,10 @@
         "two pointers sliding"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "sorting searching",
+        "two pointers sliding"
+      ],
       "askedIn": [
         "citadel"
       ],
@@ -4800,6 +6628,11 @@
       "topic": "Game Theory",
       "subtopics": [],
       "difficulty": "Hard",
+      "tags": [
+        "conditional-probability",
+        "expected-value",
+        "game-theory"
+      ],
       "askedIn": [
         "headlands",
         "jane-street"
@@ -4812,6 +6645,11 @@
       "topic": "Coding",
       "subtopics": [],
       "difficulty": "Hard",
+      "tags": [
+        "complexity-analysis",
+        "data-structures",
+        "two-pointers-sliding"
+      ],
       "askedIn": [
         "citadel"
       ],
@@ -4823,6 +6661,12 @@
       "topic": "Expectation",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "expected-value",
+        "geometric-distribution",
+        "indicator-variables",
+        "coupon-collector"
+      ],
       "askedIn": [
         "tower-research",
         "drw",
@@ -4839,6 +6683,10 @@
         "geometric probability"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "uniform distribution",
+        "geometric probability"
+      ],
       "askedIn": [
         "point72"
       ],
@@ -4850,6 +6698,11 @@
       "topic": "Random Variables",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "joint-distribution",
+        "transformation-of-variables",
+        "uniform-distribution"
+      ],
       "askedIn": [
         "tower-research"
       ],
@@ -4867,6 +6720,13 @@
         "independence"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "conditional probability",
+        "first passage time",
+        "markov chains",
+        "symmetry",
+        "independence"
+      ],
       "askedIn": [
         "citadel"
       ],
@@ -4878,6 +6738,12 @@
       "topic": "Expectation",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "combinatorics",
+        "expected-value",
+        "indicator-variables",
+        "variance"
+      ],
       "askedIn": [
         "jane-street",
         "five-rings"
@@ -4894,6 +6760,11 @@
         "data structures"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "stack",
+        "string algorithms",
+        "data structures"
+      ],
       "askedIn": [
         "jump-trading"
       ],
@@ -4908,6 +6779,10 @@
         "arrays"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "string algorithms",
+        "arrays"
+      ],
       "askedIn": [
         "sig"
       ],
@@ -4922,6 +6797,10 @@
         "dynamic programming"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "optimal stopping",
+        "dynamic programming"
+      ],
       "askedIn": [
         "akuna-capital"
       ],
@@ -4937,6 +6816,11 @@
         "two pointers sliding"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "dynamic programming",
+        "number theory",
+        "two pointers sliding"
+      ],
       "askedIn": [
         "citadel"
       ],
@@ -4948,6 +6832,12 @@
       "topic": "Probability",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "conditional-probability",
+        "first-passage-time",
+        "markov-chains",
+        "random-walk"
+      ],
       "askedIn": [
         "jump-trading",
         "sig",
@@ -4966,6 +6856,10 @@
         "expected value"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "poisson process",
+        "expected value"
+      ],
       "askedIn": [
         "blackrock"
       ],
@@ -4977,6 +6871,13 @@
       "topic": "Expectation",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "expected-value",
+        "geometric-distribution",
+        "independence",
+        "discrete-probability",
+        "first-passage-time"
+      ],
       "askedIn": [
         "imc",
         "optiver"
@@ -4989,6 +6890,14 @@
       "topic": "Expectation",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "conditional-probability",
+        "discrete-probability",
+        "expected-value",
+        "first-passage-time",
+        "geometric-distribution",
+        "independence"
+      ],
       "askedIn": [
         "hrt",
         "optiver"
@@ -5007,6 +6916,13 @@
         "symmetry"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "combinatorics",
+        "discrete probability",
+        "expected value",
+        "indicator variables",
+        "symmetry"
+      ],
       "askedIn": [
         "hrt",
         "flow-traders"
@@ -5019,6 +6935,12 @@
       "topic": "Probability",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "bayes-theorem",
+        "conditional-probability",
+        "discrete-probability",
+        "independence"
+      ],
       "askedIn": [
         "akuna-capital",
         "morgan-stanley"
@@ -5036,6 +6958,12 @@
         "indicator variables"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "joint distribution",
+        "inclusion exclusion",
+        "correlation",
+        "indicator variables"
+      ],
       "askedIn": [
         "virtu"
       ],
@@ -5047,6 +6975,13 @@
       "topic": "Expectation",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "conditional-probability",
+        "discrete-probability",
+        "expected-value",
+        "normal-distribution",
+        "variance"
+      ],
       "askedIn": [
         "two-sigma",
         "flow-traders"
@@ -5061,6 +6996,9 @@
         "data structures"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "data structures"
+      ],
       "askedIn": [
         "citadel",
         "jump-trading"
@@ -5073,6 +7011,11 @@
       "topic": "Probability",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "monte-carlo",
+        "normal-distribution",
+        "uniform-distribution"
+      ],
       "askedIn": [
         "citadel",
         "goldman-sachs"
@@ -5085,6 +7028,9 @@
       "topic": "Brain Teaser",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "relative-motion"
+      ],
       "askedIn": [
         "belvedere-trading",
         "jane-street"
@@ -5102,6 +7048,12 @@
         "uniform distribution"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "expected value",
+        "independence",
+        "order statistics",
+        "uniform distribution"
+      ],
       "askedIn": [
         "citadel"
       ],
@@ -5115,6 +7067,9 @@
         "sorting searching"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "sorting searching"
+      ],
       "askedIn": [
         "jane-street",
         "virtu",
@@ -5133,6 +7088,11 @@
         "combinatorics"
       ],
       "difficulty": "Hard",
+      "tags": [
+        "parity",
+        "invariants",
+        "combinatorics"
+      ],
       "askedIn": [
         "wincent-capital-management"
       ],
@@ -5149,6 +7109,12 @@
         "pigeonhole"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "counting",
+        "combinatorics",
+        "design",
+        "pigeonhole"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6313"
     },
@@ -5162,6 +7128,11 @@
         "symmetry"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "design",
+        "information theory",
+        "symmetry"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6315"
     },
@@ -5174,6 +7145,10 @@
         "symmetry"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "counting",
+        "symmetry"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6317"
     },
@@ -5187,6 +7162,11 @@
         "counting"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "information theory",
+        "design",
+        "counting"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6318"
     },
@@ -5201,6 +7181,12 @@
         "counting"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "pigeonhole",
+        "combinatorics",
+        "graph algorithms",
+        "counting"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6320"
     },
@@ -5214,6 +7200,11 @@
         "graph algorithms"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "pigeonhole",
+        "combinatorics",
+        "graph algorithms"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6321"
     },
@@ -5228,6 +7219,12 @@
         "counting"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "pigeonhole",
+        "combinatorics",
+        "geometric probability",
+        "counting"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6322"
     },
@@ -5242,6 +7239,12 @@
         "pigeonhole"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "information theory",
+        "number theory",
+        "design",
+        "pigeonhole"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6323"
     },
@@ -5253,6 +7256,9 @@
         "number theory"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "number theory"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6324"
     },
@@ -5266,6 +7272,11 @@
         "parity"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "invariants",
+        "number theory",
+        "parity"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6325"
     },
@@ -5280,6 +7291,12 @@
         "recursion"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "invariants",
+        "combinatorics",
+        "counting",
+        "recursion"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6326"
     },
@@ -5294,6 +7311,12 @@
         "prefix sum"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "recursion",
+        "invariants",
+        "greedy",
+        "prefix sum"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6327"
     },
@@ -5306,6 +7329,10 @@
         "parity"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "number theory",
+        "parity"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6328"
     },
@@ -5320,6 +7347,12 @@
         "design"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "number theory",
+        "game theory",
+        "combinatorics",
+        "design"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6329"
     },
@@ -5329,6 +7362,7 @@
       "topic": "Optimization",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6330"
     },
@@ -5338,6 +7372,7 @@
       "topic": "Optimization",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6332"
     },
@@ -5347,6 +7382,7 @@
       "topic": "Optimization",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6333"
     },
@@ -5356,6 +7392,7 @@
       "topic": "Optimization",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6334"
     },
@@ -5367,6 +7404,9 @@
         "symmetry"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "symmetry"
+      ],
       "askedIn": [
         "worldquant",
         "citadel"
@@ -5382,6 +7422,10 @@
         "numerical methods"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "relative motion",
+        "numerical methods"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6336"
     },
@@ -5395,6 +7439,11 @@
         "conditional probability"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "expected value",
+        "normal distribution",
+        "conditional probability"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6337"
     },
@@ -5404,6 +7453,7 @@
       "topic": "Brain Teaser",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6339"
     },
@@ -5413,6 +7463,7 @@
       "topic": "Optimization",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6340"
     },
@@ -5424,6 +7475,9 @@
         "numerical methods"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "numerical methods"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6342"
     },
@@ -5437,6 +7491,11 @@
         "linear systems"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "convex optimization",
+        "optimization",
+        "linear systems"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6343"
     },
@@ -5446,6 +7505,7 @@
       "topic": "Optimization",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6344"
     },
@@ -5455,6 +7515,7 @@
       "topic": "Optimization",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6345"
     },
@@ -5464,6 +7525,7 @@
       "topic": "Optimization",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6346"
     },
@@ -5473,6 +7535,7 @@
       "topic": "Optimization",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6347"
     },
@@ -5482,6 +7545,7 @@
       "topic": "Optimization",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6348"
     },
@@ -5496,6 +7560,12 @@
         "matrix operations"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "regression",
+        "linear systems",
+        "numerical methods",
+        "matrix operations"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6350"
     },
@@ -5508,6 +7578,10 @@
         "matrix operations"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "eigenvalues",
+        "matrix operations"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6351"
     },
@@ -5523,6 +7597,13 @@
         "matrix operations"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "normal distribution",
+        "correlation",
+        "simulation",
+        "monte carlo",
+        "matrix operations"
+      ],
       "askedIn": [
         "barclays"
       ],
@@ -5538,6 +7619,11 @@
         "cards"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "symmetry",
+        "discrete probability",
+        "cards"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6354"
     },
@@ -5552,6 +7638,12 @@
         "counting"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "combinatorics",
+        "recursion",
+        "dynamic programming",
+        "counting"
+      ],
       "askedIn": [
         "drw"
       ],
@@ -5566,6 +7658,10 @@
         "symmetry"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "number theory",
+        "symmetry"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6357"
     },
@@ -5578,6 +7674,10 @@
         "discrete probability"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "number theory",
+        "discrete probability"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6358"
     },
@@ -5592,6 +7692,12 @@
         "independence"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "conditional probability",
+        "symmetry",
+        "order statistics",
+        "independence"
+      ],
       "askedIn": [
         "wincent-capital-management"
       ],
@@ -5608,6 +7714,12 @@
         "independence"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "conditional probability",
+        "expected value",
+        "first passage time",
+        "independence"
+      ],
       "askedIn": [
         "citadel",
         "sig",
@@ -5626,6 +7738,12 @@
         "discrete probability"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "dice",
+        "symmetry",
+        "combinatorics",
+        "discrete probability"
+      ],
       "askedIn": [
         "transmarket-group",
         "sig",
@@ -5646,6 +7764,12 @@
         "recursion"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "conditional probability",
+        "markov chains",
+        "generating functions",
+        "recursion"
+      ],
       "askedIn": [
         "optiver",
         "squarepoint",
@@ -5663,6 +7787,11 @@
         "discrete probability"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "combinatorics",
+        "cards",
+        "discrete probability"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6362"
     },
@@ -5676,6 +7805,11 @@
         "discrete probability"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "poisson process",
+        "independence",
+        "discrete probability"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6364"
     },
@@ -5685,6 +7819,11 @@
       "topic": "Probability",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "bayes-theorem",
+        "conditional-probability",
+        "discrete-probability"
+      ],
       "askedIn": [
         "sig",
         "virtu"
@@ -5702,6 +7841,12 @@
         "recursion"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "markov chains",
+        "dice",
+        "conditional probability",
+        "recursion"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6370"
     },
@@ -5716,6 +7861,12 @@
         "dice"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "dynamic programming",
+        "optimal stopping",
+        "expected value",
+        "dice"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6373"
     },
@@ -5730,6 +7881,12 @@
         "random walk"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "stochastic calculus",
+        "martingale",
+        "first passage time",
+        "random walk"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6376"
     },
@@ -5744,6 +7901,12 @@
         "random walk"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "stochastic calculus",
+        "martingale",
+        "first passage time",
+        "random walk"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6377"
     },
@@ -5757,6 +7920,11 @@
         "put call parity"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "greeks",
+        "black scholes",
+        "put call parity"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6378"
     },
@@ -5771,6 +7939,12 @@
         "estimation"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "greeks",
+        "black scholes",
+        "normal distribution",
+        "estimation"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6380"
     },
@@ -5784,6 +7958,11 @@
         "risk management"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "greeks",
+        "black scholes",
+        "risk management"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6381"
     },
@@ -5798,6 +7977,12 @@
         "normal distribution"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "black scholes",
+        "estimation",
+        "volatility",
+        "normal distribution"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6382"
     },
@@ -5811,6 +7996,11 @@
         "put call parity"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "greeks",
+        "black scholes",
+        "put call parity"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6383"
     },
@@ -5825,6 +8015,12 @@
         "risk management"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "greeks",
+        "black scholes",
+        "volatility",
+        "risk management"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6384"
     },
@@ -5837,6 +8033,10 @@
         "black scholes"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "volatility",
+        "black scholes"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6385"
     },
@@ -5851,6 +8051,12 @@
         "convexity"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "volatility",
+        "black scholes",
+        "greeks",
+        "convexity"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6386"
     },
@@ -5865,6 +8071,12 @@
         "martingale"
       ],
       "difficulty": "Hard",
+      "tags": [
+        "black scholes",
+        "stochastic calculus",
+        "correlation",
+        "martingale"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6388"
     },
@@ -5877,6 +8089,10 @@
         "cpp"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "bit manipulation",
+        "cpp"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6389"
     },
@@ -5891,6 +8107,12 @@
         "linearity of expectation"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "sorting searching",
+        "complexity analysis",
+        "divide and conquer",
+        "linearity of expectation"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6390"
     },
@@ -5904,6 +8126,11 @@
         "sorting searching"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "simulation",
+        "combinatorics",
+        "sorting searching"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6391"
     },
@@ -5917,6 +8144,11 @@
         "conditional probability"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "streaming algorithms",
+        "simulation",
+        "conditional probability"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6392"
     },
@@ -5929,6 +8161,10 @@
         "number theory"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "bit manipulation",
+        "number theory"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6393"
     },
@@ -5941,6 +8177,10 @@
         "number theory"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "bit manipulation",
+        "number theory"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6394"
     },
@@ -5953,6 +8193,10 @@
         "black scholes"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "numerical methods",
+        "black scholes"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6395"
     },
@@ -5965,6 +8209,10 @@
         "black scholes"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "numerical methods",
+        "black scholes"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problems.html?id=6396"
     },
@@ -5976,6 +8224,9 @@
         "data structures"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "data structures"
+      ],
       "askedIn": [
         "citadel"
       ],
@@ -5989,6 +8240,9 @@
         "data structures"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "data structures"
+      ],
       "askedIn": [
         "tower-research",
         "de-shaw"
@@ -6001,6 +8255,9 @@
       "topic": "Brain Teaser",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "optimization"
+      ],
       "askedIn": [
         "tibra"
       ],
@@ -6012,6 +8269,11 @@
       "topic": "Coding",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "backtracking",
+        "combinatorics",
+        "divide-and-conquer"
+      ],
       "askedIn": [
         "citadel",
         "bank-of-america",
@@ -6027,6 +8289,11 @@
       "topic": "Probability",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "discrete-probability",
+        "independence",
+        "symmetry"
+      ],
       "askedIn": [
         "sig",
         "tower-research",
@@ -6040,6 +8307,11 @@
       "topic": "Brain Teaser",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "combinatorics",
+        "number-theory",
+        "symmetry"
+      ],
       "askedIn": [
         "citadel",
         "drw"
@@ -6052,6 +8324,12 @@
       "topic": "Probability",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "geometric-probability",
+        "order-statistics",
+        "uniform-distribution",
+        "stick-breaking"
+      ],
       "askedIn": [
         "two-sigma",
         "citadel",
@@ -6065,6 +8343,10 @@
       "topic": "Random Variables",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "correlation",
+        "variance"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problem-701-correlation-under-linear-transformations.html"
     },
@@ -6078,6 +8360,11 @@
         "variance"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "expected value",
+        "uniform distribution",
+        "variance"
+      ],
       "askedIn": [
         "jump-trading"
       ],
@@ -6091,6 +8378,12 @@
         "Stochastic Process"
       ],
       "difficulty": "Hard",
+      "tags": [
+        "first-passage-time",
+        "martingale",
+        "random-walk",
+        "stochastic-calculus"
+      ],
       "askedIn": [
         "blackrock"
       ],
@@ -6105,6 +8398,10 @@
         "two pointers sliding"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "data structures",
+        "two pointers sliding"
+      ],
       "askedIn": [
         "jump-trading",
         "pdt-partners"
@@ -6117,6 +8414,10 @@
       "topic": "Linear Algebra",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "eigenvalues",
+        "matrix-operations"
+      ],
       "askedIn": [
         "two-sigma",
         "hrt"
@@ -6135,6 +8436,13 @@
         "symmetry"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "expected value",
+        "first passage time",
+        "geometric probability",
+        "random walk",
+        "symmetry"
+      ],
       "askedIn": [
         "hrt"
       ],
@@ -6153,6 +8461,14 @@
         "variance"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "binomial distribution",
+        "expected value",
+        "normal distribution",
+        "transformation of variables",
+        "uniform distribution",
+        "variance"
+      ],
       "askedIn": [
         "hrt",
         "de-shaw",
@@ -6171,6 +8487,12 @@
         "uniform distribution"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "expected value",
+        "geometric probability",
+        "transformation of variables",
+        "uniform distribution"
+      ],
       "askedIn": [
         "sig"
       ],
@@ -6187,6 +8509,12 @@
         "symmetry"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "binomial distribution",
+        "generating functions",
+        "independence",
+        "symmetry"
+      ],
       "askedIn": [
         "hft",
         "radix-trading"
@@ -6199,6 +8527,13 @@
       "topic": "Probability",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "binomial-distribution",
+        "generating-functions",
+        "independence",
+        "number-theory",
+        "symmetry"
+      ],
       "askedIn": [
         "hrt",
         "jane-street"
@@ -6211,6 +8546,9 @@
       "topic": "Statistics",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "maximum-likelihood"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problem-795-mle-for-a-bernoulli-parameter.html"
     },
@@ -6223,6 +8561,10 @@
         "python"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "data structures",
+        "python"
+      ],
       "askedIn": [
         "hft"
       ],
@@ -6234,6 +8576,10 @@
       "topic": "Expectation",
       "subtopics": [],
       "difficulty": "Hard",
+      "tags": [
+        "expected-value",
+        "symmetry"
+      ],
       "askedIn": [
         "squarepoint"
       ],
@@ -6247,6 +8593,10 @@
         "Stochastic Process"
       ],
       "difficulty": "Hard",
+      "tags": [
+        "conditional-probability",
+        "uniform-distribution"
+      ],
       "askedIn": [
         "optiver"
       ],
@@ -6263,6 +8613,12 @@
         "sorting searching"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "complexity analysis",
+        "data structures",
+        "order statistics",
+        "sorting searching"
+      ],
       "askedIn": [
         "citadel"
       ],
@@ -6277,6 +8633,10 @@
         "discrete probability"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "combinatorics",
+        "discrete probability"
+      ],
       "askedIn": [
         "citadel",
         "balyasny"
@@ -6289,6 +8649,12 @@
       "topic": "Expectation",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "discrete-probability",
+        "expected-value",
+        "indicator-variables",
+        "symmetry"
+      ],
       "askedIn": [
         "citadel"
       ],
@@ -6303,6 +8669,10 @@
         "graph algorithms"
       ],
       "difficulty": "Easy",
+      "tags": [
+        "data structures",
+        "graph algorithms"
+      ],
       "askedIn": [
         "citadel",
         "aqr",
@@ -6317,6 +8687,11 @@
       "topic": "Expectation",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "expected-value",
+        "indicator-variables",
+        "symmetry"
+      ],
       "askedIn": [
         "citadel",
         "de-shaw",
@@ -6338,6 +8713,13 @@
         "factor models"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "maximum likelihood",
+        "regression",
+        "regularization",
+        "variance",
+        "factor models"
+      ],
       "askedIn": [
         "drw"
       ],
@@ -6349,6 +8731,10 @@
       "topic": "Combinatorics",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "combinatorics",
+        "number-theory"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problem-912-count-even-product-triplets.html"
     },
@@ -6358,6 +8744,13 @@
       "topic": "Expectation",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "discrete-probability",
+        "expected-value",
+        "first-passage-time",
+        "uniform-distribution",
+        "independence"
+      ],
       "askedIn": [
         "hrt",
         "five-rings",
@@ -6374,6 +8767,9 @@
       "topic": "Combinatorics",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "combinatorics"
+      ],
       "askedIn": null,
       "url": "https://quantvault.org/problem-925-distinct-orders-to-break-stacked-targets.html"
     },
@@ -6387,6 +8783,11 @@
         "symmetry"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "discrete probability",
+        "expected value",
+        "symmetry"
+      ],
       "askedIn": [
         "citadel",
         "wincent-capital-management"
@@ -6399,6 +8800,11 @@
       "topic": "Combinatorics",
       "subtopics": [],
       "difficulty": "Medium",
+      "tags": [
+        "combinatorics",
+        "information-theory",
+        "number-theory"
+      ],
       "askedIn": [
         "radix-trading"
       ],
@@ -6415,6 +8821,12 @@
         "variance"
       ],
       "difficulty": "Medium",
+      "tags": [
+        "expected value",
+        "monte carlo",
+        "normal distribution",
+        "variance"
+      ],
       "askedIn": [
         "citadel"
       ],
@@ -6426,6 +8838,9 @@
       "topic": "Brain Teaser",
       "subtopics": [],
       "difficulty": "Easy",
+      "tags": [
+        "numerical-methods"
+      ],
       "askedIn": [
         "citadel",
         "bridgewater",

@@ -29,5 +29,11 @@
   "author": null,
   "upvotes": null,
   "source_id": 6355,
-  "url": "https://quantvault.org/problems.html?id=6355"
+  "url": "https://quantvault.org/problems.html?id=6355",
+  "tags": [
+    "combinatorics",
+    "recursion",
+    "dynamic programming",
+    "counting"
+  ]
 }

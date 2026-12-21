@@ -26,5 +26,12 @@
   "author": null,
   "upvotes": null,
   "source_id": 2115,
-  "url": "https://quantvault.org/problems.html?id=2115"
+  "url": "https://quantvault.org/problems.html?id=2115",
+  "tags": [
+    "combinatorics",
+    "discrete probability",
+    "generating functions",
+    "inclusion exclusion",
+    "symmetry"
+  ]
 }

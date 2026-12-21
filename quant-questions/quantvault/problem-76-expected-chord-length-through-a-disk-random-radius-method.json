@@ -27,5 +27,11 @@
   "author": null,
   "upvotes": null,
   "source_id": 76,
-  "url": "https://quantvault.org/problems.html?id=76"
+  "url": "https://quantvault.org/problems.html?id=76",
+  "tags": [
+    "expected value",
+    "geometric probability",
+    "transformation of variables",
+    "uniform distribution"
+  ]
 }

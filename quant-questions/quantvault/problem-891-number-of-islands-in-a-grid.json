@@ -28,5 +28,9 @@
   "author": null,
   "upvotes": null,
   "source_id": 891,
-  "url": "https://quantvault.org/problems.html?id=891"
+  "url": "https://quantvault.org/problems.html?id=891",
+  "tags": [
+    "data structures",
+    "graph algorithms"
+  ]
 }

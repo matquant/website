@@ -30,5 +30,12 @@
   "author": null,
   "upvotes": null,
   "source_id": 6353,
-  "url": "https://quantvault.org/problems.html?id=6353"
+  "url": "https://quantvault.org/problems.html?id=6353",
+  "tags": [
+    "normal distribution",
+    "correlation",
+    "simulation",
+    "monte carlo",
+    "matrix operations"
+  ]
 }

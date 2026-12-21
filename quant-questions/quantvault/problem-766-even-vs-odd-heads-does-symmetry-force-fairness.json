@@ -28,5 +28,11 @@
   "author": null,
   "upvotes": null,
   "source_id": 766,
-  "url": "https://quantvault.org/problems.html?id=766"
+  "url": "https://quantvault.org/problems.html?id=766",
+  "tags": [
+    "binomial distribution",
+    "generating functions",
+    "independence",
+    "symmetry"
+  ]
 }

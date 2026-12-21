@@ -28,5 +28,11 @@
   "author": null,
   "upvotes": null,
   "source_id": 2101,
-  "url": "https://quantvault.org/problems.html?id=2101"
+  "url": "https://quantvault.org/problems.html?id=2101",
+  "tags": [
+    "expected value",
+    "generating functions",
+    "transformation of variables",
+    "variance"
+  ]
 }

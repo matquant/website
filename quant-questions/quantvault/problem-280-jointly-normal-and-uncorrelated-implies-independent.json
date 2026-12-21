@@ -29,5 +29,13 @@
   "author": null,
   "upvotes": null,
   "source_id": 280,
-  "url": "https://quantvault.org/problems.html?id=280"
+  "url": "https://quantvault.org/problems.html?id=280",
+  "tags": [
+    "conditional probability",
+    "correlation",
+    "independence",
+    "joint distribution",
+    "normal distribution",
+    "variance"
+  ]
 }

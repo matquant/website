@@ -27,5 +27,10 @@
   "author": null,
   "upvotes": null,
   "source_id": 2837,
-  "url": "https://quantvault.org/problems.html?id=2837"
+  "url": "https://quantvault.org/problems.html?id=2837",
+  "tags": [
+    "combinatorics",
+    "inclusion exclusion",
+    "number theory"
+  ]
 }

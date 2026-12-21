@@ -25,5 +25,11 @@
   "author": null,
   "upvotes": null,
   "source_id": 1748,
-  "url": "https://quantvault.org/problems.html?id=1748"
+  "url": "https://quantvault.org/problems.html?id=1748",
+  "tags": [
+    "discrete probability",
+    "first passage time",
+    "markov chains",
+    "random walk"
+  ]
 }

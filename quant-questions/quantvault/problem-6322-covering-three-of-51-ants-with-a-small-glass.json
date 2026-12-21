@@ -26,5 +26,11 @@
   "author": null,
   "upvotes": null,
   "source_id": 6322,
-  "url": "https://quantvault.org/problems.html?id=6322"
+  "url": "https://quantvault.org/problems.html?id=6322",
+  "tags": [
+    "pigeonhole",
+    "combinatorics",
+    "geometric probability",
+    "counting"
+  ]
 }

@@ -29,5 +29,11 @@
   "author": null,
   "upvotes": null,
   "source_id": 294,
-  "url": "https://quantvault.org/problems.html?id=294"
+  "url": "https://quantvault.org/problems.html?id=294",
+  "tags": [
+    "discrete probability",
+    "expected value",
+    "independence",
+    "symmetry"
+  ]
 }

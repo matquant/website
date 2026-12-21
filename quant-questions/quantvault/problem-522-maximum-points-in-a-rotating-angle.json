@@ -25,5 +25,9 @@
   "author": null,
   "upvotes": null,
   "source_id": 522,
-  "url": "https://quantvault.org/problems.html?id=522"
+  "url": "https://quantvault.org/problems.html?id=522",
+  "tags": [
+    "sorting searching",
+    "two pointers sliding"
+  ]
 }

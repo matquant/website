@@ -28,5 +28,10 @@
   "author": null,
   "upvotes": null,
   "source_id": 2023,
-  "url": "https://quantvault.org/problems.html?id=2023"
+  "url": "https://quantvault.org/problems.html?id=2023",
+  "tags": [
+    "conditional probability",
+    "expected value",
+    "uniform distribution"
+  ]
 }

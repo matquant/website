@@ -27,5 +27,10 @@
   "author": null,
   "upvotes": null,
   "source_id": 2092,
-  "url": "https://quantvault.org/problems.html?id=2092"
+  "url": "https://quantvault.org/problems.html?id=2092",
+  "tags": [
+    "conditional probability",
+    "discrete probability",
+    "independence"
+  ]
 }

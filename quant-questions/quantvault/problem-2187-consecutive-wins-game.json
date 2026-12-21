@@ -25,5 +25,11 @@
   "author": null,
   "upvotes": null,
   "source_id": 2187,
-  "url": "https://quantvault.org/problems.html?id=2187"
+  "url": "https://quantvault.org/problems.html?id=2187",
+  "tags": [
+    "conditional probability",
+    "discrete probability",
+    "first passage time",
+    "markov chains"
+  ]
 }

@@ -29,5 +29,11 @@
   "author": null,
   "upvotes": null,
   "source_id": 1856,
-  "url": "https://quantvault.org/problems.html?id=1856"
+  "url": "https://quantvault.org/problems.html?id=1856",
+  "tags": [
+    "discrete probability",
+    "generating functions",
+    "independence",
+    "joint distribution"
+  ]
 }

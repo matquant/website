@@ -29,5 +29,13 @@
   "author": null,
   "upvotes": null,
   "source_id": 4185,
-  "url": "https://quantvault.org/problems.html?id=4185"
+  "url": "https://quantvault.org/problems.html?id=4185",
+  "tags": [
+    "expected value",
+    "independence",
+    "indicator variables",
+    "normal distribution",
+    "poisson process",
+    "variance"
+  ]
 }

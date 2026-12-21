@@ -24,5 +24,9 @@
   "author": null,
   "upvotes": null,
   "source_id": 6396,
-  "url": "https://quantvault.org/problems.html?id=6396"
+  "url": "https://quantvault.org/problems.html?id=6396",
+  "tags": [
+    "numerical methods",
+    "black scholes"
+  ]
 }

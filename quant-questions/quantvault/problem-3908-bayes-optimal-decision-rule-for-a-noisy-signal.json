@@ -26,5 +26,10 @@
   "author": null,
   "upvotes": null,
   "source_id": 3908,
-  "url": "https://quantvault.org/problems.html?id=3908"
+  "url": "https://quantvault.org/problems.html?id=3908",
+  "tags": [
+    "bayes theorem",
+    "conditional probability",
+    "expected value"
+  ]
 }

@@ -27,5 +27,11 @@
   "author": null,
   "upvotes": null,
   "source_id": 6313,
-  "url": "https://quantvault.org/problems.html?id=6313"
+  "url": "https://quantvault.org/problems.html?id=6313",
+  "tags": [
+    "counting",
+    "combinatorics",
+    "design",
+    "pigeonhole"
+  ]
 }

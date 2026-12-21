@@ -27,5 +27,10 @@
   "author": null,
   "upvotes": null,
   "source_id": 3196,
-  "url": "https://quantvault.org/problems.html?id=3196"
+  "url": "https://quantvault.org/problems.html?id=3196",
+  "tags": [
+    "complexity analysis",
+    "data structures",
+    "graph algorithms"
+  ]
 }

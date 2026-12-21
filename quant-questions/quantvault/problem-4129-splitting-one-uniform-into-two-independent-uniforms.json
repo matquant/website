@@ -27,5 +27,11 @@
   "author": null,
   "upvotes": null,
   "source_id": 4129,
-  "url": "https://quantvault.org/problems.html?id=4129"
+  "url": "https://quantvault.org/problems.html?id=4129",
+  "tags": [
+    "independence",
+    "joint distribution",
+    "transformation of variables",
+    "uniform distribution"
+  ]
 }

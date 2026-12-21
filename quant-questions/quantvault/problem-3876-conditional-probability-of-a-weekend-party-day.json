@@ -27,5 +27,11 @@
   "author": null,
   "upvotes": null,
   "source_id": 3876,
-  "url": "https://quantvault.org/problems.html?id=3876"
+  "url": "https://quantvault.org/problems.html?id=3876",
+  "tags": [
+    "bayes theorem",
+    "conditional probability",
+    "discrete probability",
+    "independence"
+  ]
 }

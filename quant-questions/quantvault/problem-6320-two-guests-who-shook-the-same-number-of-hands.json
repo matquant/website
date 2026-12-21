@@ -27,5 +27,11 @@
   "author": null,
   "upvotes": null,
   "source_id": 6320,
-  "url": "https://quantvault.org/problems.html?id=6320"
+  "url": "https://quantvault.org/problems.html?id=6320",
+  "tags": [
+    "pigeonhole",
+    "combinatorics",
+    "graph algorithms",
+    "counting"
+  ]
 }

@@ -28,5 +28,10 @@
   "author": null,
   "upvotes": null,
   "source_id": 15,
-  "url": "https://quantvault.org/problems.html?id=15"
+  "url": "https://quantvault.org/problems.html?id=15",
+  "tags": [
+    "binomial distribution",
+    "discrete probability",
+    "symmetry"
+  ]
 }

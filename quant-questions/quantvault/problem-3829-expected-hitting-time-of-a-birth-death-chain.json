@@ -27,5 +27,11 @@
   "author": null,
   "upvotes": null,
   "source_id": 3829,
-  "url": "https://quantvault.org/problems.html?id=3829"
+  "url": "https://quantvault.org/problems.html?id=3829",
+  "tags": [
+    "expected value",
+    "first passage time",
+    "markov chains",
+    "random walk"
+  ]
 }

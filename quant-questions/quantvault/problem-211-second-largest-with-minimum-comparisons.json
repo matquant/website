@@ -32,5 +32,12 @@
   "author": null,
   "upvotes": null,
   "source_id": 211,
-  "url": "https://quantvault.org/problems.html?id=211"
+  "url": "https://quantvault.org/problems.html?id=211",
+  "tags": [
+    "combinatorics",
+    "complexity analysis",
+    "divide and conquer",
+    "order statistics",
+    "sorting searching"
+  ]
 }

@@ -24,5 +24,9 @@
   "author": null,
   "upvotes": null,
   "source_id": 5416,
-  "url": "https://quantvault.org/problems.html?id=5416"
+  "url": "https://quantvault.org/problems.html?id=5416",
+  "tags": [
+    "string algorithms",
+    "arrays"
+  ]
 }

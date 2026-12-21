@@ -27,5 +27,9 @@
   "author": null,
   "upvotes": null,
   "source_id": 2744,
-  "url": "https://quantvault.org/problems.html?id=2744"
+  "url": "https://quantvault.org/problems.html?id=2744",
+  "tags": [
+    "dynamic programming",
+    "greedy"
+  ]
 }

@@ -28,5 +28,12 @@
   "author": null,
   "upvotes": null,
   "source_id": 2180,
-  "url": "https://quantvault.org/problems.html?id=2180"
+  "url": "https://quantvault.org/problems.html?id=2180",
+  "tags": [
+    "combinatorics",
+    "discrete probability",
+    "independence",
+    "joint distribution",
+    "symmetry"
+  ]
 }

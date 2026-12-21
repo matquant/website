@@ -29,5 +29,11 @@
   "author": null,
   "upvotes": null,
   "source_id": 636,
-  "url": "https://quantvault.org/problems.html?id=636"
+  "url": "https://quantvault.org/problems.html?id=636",
+  "tags": [
+    "conditional probability",
+    "expected value",
+    "first passage time",
+    "independence"
+  ]
 }

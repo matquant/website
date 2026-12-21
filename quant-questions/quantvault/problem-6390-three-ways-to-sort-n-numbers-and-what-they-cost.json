@@ -26,5 +26,11 @@
   "author": null,
   "upvotes": null,
   "source_id": 6390,
-  "url": "https://quantvault.org/problems.html?id=6390"
+  "url": "https://quantvault.org/problems.html?id=6390",
+  "tags": [
+    "sorting searching",
+    "complexity analysis",
+    "divide and conquer",
+    "linearity of expectation"
+  ]
 }

@@ -27,5 +27,11 @@
   "author": null,
   "upvotes": null,
   "source_id": 2280,
-  "url": "https://quantvault.org/problems.html?id=2280"
+  "url": "https://quantvault.org/problems.html?id=2280",
+  "tags": [
+    "bayes theorem",
+    "combinatorics",
+    "conditional probability",
+    "discrete probability"
+  ]
 }

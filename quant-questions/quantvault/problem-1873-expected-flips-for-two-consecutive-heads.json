@@ -32,5 +32,12 @@
   "author": null,
   "upvotes": null,
   "source_id": 1873,
-  "url": "https://quantvault.org/problems.html?id=1873"
+  "url": "https://quantvault.org/problems.html?id=1873",
+  "tags": [
+    "conditional probability",
+    "expected value",
+    "first passage time",
+    "markov chains",
+    "geometric distribution"
+  ]
 }

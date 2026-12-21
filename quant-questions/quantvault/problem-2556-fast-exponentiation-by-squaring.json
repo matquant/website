@@ -26,5 +26,9 @@
   "author": null,
   "upvotes": null,
   "source_id": 2556,
-  "url": "https://quantvault.org/problems.html?id=2556"
+  "url": "https://quantvault.org/problems.html?id=2556",
+  "tags": [
+    "complexity analysis",
+    "divide and conquer"
+  ]
 }

@@ -28,5 +28,11 @@
   "author": null,
   "upvotes": null,
   "source_id": 371,
-  "url": "https://quantvault.org/problems.html?id=371"
+  "url": "https://quantvault.org/problems.html?id=371",
+  "tags": [
+    "bayes theorem",
+    "conditional probability",
+    "discrete probability",
+    "expected value"
+  ]
 }

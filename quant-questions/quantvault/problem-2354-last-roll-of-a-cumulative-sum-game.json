@@ -29,5 +29,11 @@
   "author": null,
   "upvotes": null,
   "source_id": 2354,
-  "url": "https://quantvault.org/problems.html?id=2354"
+  "url": "https://quantvault.org/problems.html?id=2354",
+  "tags": [
+    "discrete probability",
+    "expected value",
+    "first passage time",
+    "symmetry"
+  ]
 }

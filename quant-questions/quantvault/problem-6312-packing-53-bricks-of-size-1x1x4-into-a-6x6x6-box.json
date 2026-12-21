@@ -27,5 +27,10 @@
   "author": null,
   "upvotes": null,
   "source_id": 6312,
-  "url": "https://quantvault.org/problems.html?id=6312"
+  "url": "https://quantvault.org/problems.html?id=6312",
+  "tags": [
+    "parity",
+    "invariants",
+    "combinatorics"
+  ]
 }

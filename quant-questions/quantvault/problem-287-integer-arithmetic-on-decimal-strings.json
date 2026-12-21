@@ -25,5 +25,9 @@
   "author": null,
   "upvotes": null,
   "source_id": 287,
-  "url": "https://quantvault.org/problems.html?id=287"
+  "url": "https://quantvault.org/problems.html?id=287",
+  "tags": [
+    "complexity analysis",
+    "string algorithms"
+  ]
 }

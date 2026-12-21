@@ -28,5 +28,9 @@
   "author": null,
   "upvotes": null,
   "source_id": 2014,
-  "url": "https://quantvault.org/problems.html?id=2014"
+  "url": "https://quantvault.org/problems.html?id=2014",
+  "tags": [
+    "combinatorics",
+    "discrete probability"
+  ]
 }

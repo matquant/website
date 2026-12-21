@@ -28,5 +28,11 @@
   "author": null,
   "upvotes": null,
   "source_id": 3024,
-  "url": "https://quantvault.org/problems.html?id=3024"
+  "url": "https://quantvault.org/problems.html?id=3024",
+  "tags": [
+    "backtracking",
+    "combinatorics",
+    "dynamic programming",
+    "greedy"
+  ]
 }

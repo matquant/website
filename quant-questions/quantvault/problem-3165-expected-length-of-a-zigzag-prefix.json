@@ -28,5 +28,12 @@
   "author": null,
   "upvotes": null,
   "source_id": 3165,
-  "url": "https://quantvault.org/problems.html?id=3165"
+  "url": "https://quantvault.org/problems.html?id=3165",
+  "tags": [
+    "expected value",
+    "first passage time",
+    "independence",
+    "markov chains",
+    "uniform distribution"
+  ]
 }

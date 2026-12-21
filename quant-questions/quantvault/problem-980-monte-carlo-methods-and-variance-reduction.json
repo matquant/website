@@ -27,5 +27,11 @@
   "author": null,
   "upvotes": null,
   "source_id": 980,
-  "url": "https://quantvault.org/problems.html?id=980"
+  "url": "https://quantvault.org/problems.html?id=980",
+  "tags": [
+    "expected value",
+    "monte carlo",
+    "normal distribution",
+    "variance"
+  ]
 }

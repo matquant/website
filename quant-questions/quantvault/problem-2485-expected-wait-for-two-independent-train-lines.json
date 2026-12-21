@@ -25,5 +25,11 @@
   "author": null,
   "upvotes": null,
   "source_id": 2485,
-  "url": "https://quantvault.org/problems.html?id=2485"
+  "url": "https://quantvault.org/problems.html?id=2485",
+  "tags": [
+    "conditional probability",
+    "expected value",
+    "independence",
+    "poisson process"
+  ]
 }

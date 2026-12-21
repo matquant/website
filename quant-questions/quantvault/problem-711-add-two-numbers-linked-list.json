@@ -26,5 +26,9 @@
   "author": null,
   "upvotes": null,
   "source_id": 711,
-  "url": "https://quantvault.org/problems.html?id=711"
+  "url": "https://quantvault.org/problems.html?id=711",
+  "tags": [
+    "data structures",
+    "two pointers sliding"
+  ]
 }

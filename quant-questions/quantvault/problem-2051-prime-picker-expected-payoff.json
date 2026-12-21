@@ -25,5 +25,9 @@
   "author": null,
   "upvotes": null,
   "source_id": 2051,
-  "url": "https://quantvault.org/problems.html?id=2051"
+  "url": "https://quantvault.org/problems.html?id=2051",
+  "tags": [
+    "discrete probability",
+    "expected value"
+  ]
 }

@@ -31,5 +31,12 @@
   "author": null,
   "upvotes": null,
   "source_id": 4,
-  "url": "https://quantvault.org/problems.html?id=4"
+  "url": "https://quantvault.org/problems.html?id=4",
+  "tags": [
+    "discrete probability",
+    "expected value",
+    "geometric distribution",
+    "independence",
+    "symmetry"
+  ]
 }

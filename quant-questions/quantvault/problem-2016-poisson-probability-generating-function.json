@@ -24,5 +24,10 @@
   "author": null,
   "upvotes": null,
   "source_id": 2016,
-  "url": "https://quantvault.org/problems.html?id=2016"
+  "url": "https://quantvault.org/problems.html?id=2016",
+  "tags": [
+    "expected value",
+    "generating functions",
+    "poisson process"
+  ]
 }

@@ -28,5 +28,12 @@
   "author": null,
   "upvotes": null,
   "source_id": 473,
-  "url": "https://quantvault.org/problems.html?id=473"
+  "url": "https://quantvault.org/problems.html?id=473",
+  "tags": [
+    "expected value",
+    "game theory",
+    "geometric distribution",
+    "indicator variables",
+    "coupon collector"
+  ]
 }

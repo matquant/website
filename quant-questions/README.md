@@ -17,11 +17,11 @@ Scraped interview-question datasets for MAT Dojo practice content.
 - QuantProf content © QuantProf; OpenQuant content © OpenQuant. For personal study / internal practice use, not for republication.
 
 ### `quantvault/` — QuantVault (quantvault.org)
-- **204 problems**, scraped 2026-12-19 (static site; the remaining ~3,000 in their bank are only reachable via a client-side viewer and were not scraped).
+- **478 problems** (the site's entire free tier), scraped 2026-12-19. The remaining ~3,000 are Pro-tier and stubbed server-side (empty statements/solutions in the public data) — not scraped.
 - One `<slug>.json` per problem + `index.json`.
-- Each file: slug, name, topic (17 topics: Probability, Expectation, Combinatorics, Statistics, Game Theory, Optimization, Market Microstructure, Options Pricing, etc.), difficulty (QuantVault's own Easy/Medium/Hard labels — kept as-is, not converted), full question, full worked solution with LaTeX, hint, question format, source URL.
-- `author`, `upvotes`, `askedIn` are `null` — QuantVault does not publish them.
-- No duplicate titles or questions within the set; no title overlaps with the OpenQuant or QuantProf sets.
+- Each file: slug, name, topic (17 topics: Probability, Expectation, Combinatorics, Statistics, Game Theory, Optimization, Market Microstructure, Options Pricing, etc.), difficulty (QuantVault's own Easy/Medium/Hard labels — kept as-is, not converted), full question, full worked solution with LaTeX, hint(s), tags, `askedIn` (companies, where tagged), roles, intuition, source URL.
+- `author` and `upvotes` are `null` — QuantVault does not publish them. 367 of 478 have company tags.
+- No duplicate titles, questions or slugs within the set; no title overlaps with the OpenQuant or QuantProf sets.
 - QuantVault content © QuantVault. For personal study / internal practice use, not for republication.
 
 ### `variants/` — derived practice variants (generated, not scraped)

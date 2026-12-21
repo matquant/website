@@ -26,5 +26,10 @@
   "author": null,
   "upvotes": null,
   "source_id": 455,
-  "url": "https://quantvault.org/problems.html?id=455"
+  "url": "https://quantvault.org/problems.html?id=455",
+  "tags": [
+    "combinatorics",
+    "discrete probability",
+    "inclusion exclusion"
+  ]
 }

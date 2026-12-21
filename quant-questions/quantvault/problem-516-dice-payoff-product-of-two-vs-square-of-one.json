@@ -27,5 +27,10 @@
   "author": null,
   "upvotes": null,
   "source_id": 516,
-  "url": "https://quantvault.org/problems.html?id=516"
+  "url": "https://quantvault.org/problems.html?id=516",
+  "tags": [
+    "discrete probability",
+    "expected value",
+    "independence"
+  ]
 }

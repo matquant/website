@@ -26,5 +26,10 @@
   "author": null,
   "upvotes": null,
   "source_id": 444,
-  "url": "https://quantvault.org/problems.html?id=444"
+  "url": "https://quantvault.org/problems.html?id=444",
+  "tags": [
+    "bayes theorem",
+    "regularization",
+    "variance"
+  ]
 }

@@ -26,5 +26,9 @@
   "author": null,
   "upvotes": null,
   "source_id": 2077,
-  "url": "https://quantvault.org/problems.html?id=2077"
+  "url": "https://quantvault.org/problems.html?id=2077",
+  "tags": [
+    "expected value",
+    "normal distribution"
+  ]
 }

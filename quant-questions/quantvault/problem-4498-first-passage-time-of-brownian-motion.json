@@ -27,5 +27,11 @@
   "author": null,
   "upvotes": null,
   "source_id": 4498,
-  "url": "https://quantvault.org/problems.html?id=4498"
+  "url": "https://quantvault.org/problems.html?id=4498",
+  "tags": [
+    "first passage time",
+    "martingale",
+    "random walk",
+    "stochastic calculus"
+  ]
 }

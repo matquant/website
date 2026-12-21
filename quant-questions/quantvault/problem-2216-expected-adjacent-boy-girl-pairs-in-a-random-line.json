@@ -27,5 +27,11 @@
   "author": null,
   "upvotes": null,
   "source_id": 2216,
-  "url": "https://quantvault.org/problems.html?id=2216"
+  "url": "https://quantvault.org/problems.html?id=2216",
+  "tags": [
+    "combinatorics",
+    "discrete probability",
+    "expected value",
+    "indicator variables"
+  ]
 }
