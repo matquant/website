@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quant Question Bank — Michigan Algorithmic Traders</title>
+<meta name="description" content="1,274 scraped and derived quant interview questions with worked solutions — browsable by source, topic, difficulty and firm.">
+<link rel="icon" type="image/png" href="/Favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<style>
+  :root {
+    --bg: #0a0a0c;
+    --surface: #111114;
+    --surface-hi: #1a1a1e;
+    --maize: #FFCB05;
+    --maize-dim: #E6B705;
+    --navy: #00274C;
+    --accent: #003B72;
+    --text: #f2f2f2;
+    --muted: #a7abb4;
+    --line: #ffffff10;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'Instrument Sans', system-ui, sans-serif;
+    --display: 'Fraunces', Georgia, serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font: 15.5px/1.55 var(--sans); }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--maize); outline-offset: 2px; }
+
+  .topbar {
+    display: flex; align-items: center; gap: 14px; height: 62px; padding: 0 clamp(16px, 4vw, 48px);
+    border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 30;
+  }
+  .brandmark {
+    width: 30px; height: 30px; border-radius: 8px; background: var(--navy); color: var(--maize);
+    font: 700 16px var(--display); display: grid; place-items: center; flex-shrink: 0;
+  }
+  .topbar b { font: 600 15px var(--sans); letter-spacing: .2px; }
+  .topbar small { color: var(--muted); font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: 1.6px; }
+  .topbar .spacer { flex: 1; }
+  .homelink {
+    font: 500 13px var(--sans); color: var(--muted); padding: 7px 12px; border-radius: 8px;
+    border: 1px solid var(--line); transition: color .15s, border-color .15s;
+  }
+  .homelink:hover { color: var(--maize); border-color: #FFCB0533; }
+
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
+
+  /* ---------- intro ---------- */
+  .intro { padding: 52px 0 30px; border-bottom: 1px solid var(--line); }
+  .kicker { font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: 2.2px; color: var(--maize); margin-bottom: 14px; }
+  h1 { font: 500 clamp(30px, 4.6vw, 46px)/1.08 var(--display); letter-spacing: -.5px; }
+  .intro p.lede { color: var(--muted); max-width: 640px; margin-top: 14px; font-size: 16px; }
+  .statrow { display: flex; flex-wrap: wrap; gap: 10px 38px; margin-top: 26px; }
+  .stat { display: flex; flex-direction: column; gap: 2px; }
+  .stat b { font: 500 26px var(--display); color: var(--maize); }
+  .stat span { font: 500 10.5px var(--mono); text-transform: uppercase; letter-spacing: 1.8px; color: var(--muted); }
+
+  /* ---------- sources ---------- */
+  .sources { padding: 34px 0 8px; }
+  .sources h2 { font: 500 21px var(--display); margin-bottom: 16px; }
+  .srcgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 10px; }
+  .srccard {
+    text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 15px 16px 13px; transition: border-color .15s, background .15s, transform .15s;
+  }
+  .srccard:hover { background: var(--surface-hi); border-color: #FFCB0530; transform: translateY(-1px); }
+  .srccard .n { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .srccard b { font: 600 15px var(--sans); }
+  .srccard .cnt { font: 500 15px var(--display); color: var(--maize); }
+  .srccard p { color: var(--muted); font-size: 12.5px; margin-top: 5px; line-height: 1.45; }
+  .srccard .firms { margin-top: 9px; font: 500 10.5px var(--mono); letter-spacing: .4px; color: #FFCB0599; text-transform: uppercase; }
+
+  /* ---------- browser ---------- */
+  .browser { padding: 36px 0 60px; }
+  .browser h2 { font: 500 21px var(--display); margin-bottom: 16px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .controls input[type=search] {
+    flex: 1 1 240px; min-width: 200px; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 10px; padding: 10px 14px; color: var(--text); font-size: 14px; outline: none;
+    -webkit-appearance: none; appearance: none;
+  }
+  .controls input[type=search]:focus { border-color: #FFCB0555; }
+  select {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px; color: var(--text);
+    padding: 10px 12px; font-size: 13.5px; outline: none; max-width: 100%;
+  }
+  .meta-line { display: flex; align-items: center; gap: 10px; color: var(--muted); font: 500 12px var(--mono); margin: 4px 2px 14px; }
+  .meta-line .clear { color: var(--maize); font: inherit; padding: 2px 6px; border-radius: 6px; }
+  .meta-line .clear:hover { background: #FFCB0514; }
+
+  .qlist { display: flex; flex-direction: column; gap: 8px; min-height: 220px; }
+  .qcard {
+    text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 18px; transition: border-color .15s, background .15s; width: 100%;
+  }
+  .qcard:hover { background: var(--surface-hi); border-color: #FFCB0530; }
+  .qcard .top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+  .qcard h3 { font: 600 15.5px var(--sans); flex: 1 1 auto; min-width: 200px; }
+  .chip {
+    font: 500 10px var(--mono); text-transform: uppercase; letter-spacing: 1.2px;
+    padding: 3px 8px; border-radius: 20px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap;
+  }
+  .chip.source { color: var(--maize); border-color: #FFCB0540; }
+  .chip.firm { color: #9fd6b8; border-color: #9fd6b833; text-transform: none; letter-spacing: .3px; }
+  .qcard .snip { color: var(--muted); font-size: 13.5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .empty { color: var(--muted); padding: 46px 0; text-align: center; font-size: 14.5px; border: 1px dashed var(--line); border-radius: 12px; }
+
+  .pager { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 18px; }
+  .pager button {
+    min-width: 38px; height: 38px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--line);
+    background: var(--surface); font: 500 13.5px var(--mono); color: var(--muted);
+  }
+  .pager button[aria-current] { background: var(--maize); color: #173a31; border-color: var(--maize); font-weight: 600; }
+  .pager button:hover:not([aria-current]) { color: var(--text); border-color: #FFCB0533; }
+  .pager button:disabled { opacity: .35; }
+
+  /* ---------- detail drawer ---------- */
+  .overlay { position: fixed; inset: 0; background: #000a0ccc; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 40; }
+  .overlay.open { opacity: 1; pointer-events: auto; }
+  .drawer {
+    position: fixed; top: 0; right: 0; height: 100dvh; width: min(720px, 100vw); z-index: 41;
+    background: var(--surface); border-left: 1px solid var(--line); overflow-y: auto;
+    transform: translateX(24px); opacity: 0; pointer-events: none; transition: transform .22s, opacity .22s;
+    padding: 30px clamp(18px, 4vw, 40px) 60px;
+  }
+  .drawer.open { transform: none; opacity: 1; pointer-events: auto; }
+  .drawer .closebar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .drawer .closebar .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .dclose { width: 38px; height: 38px; border-radius: 9px; border: 1px solid var(--line); color: var(--muted); font-size: 16px; }
+  .dclose:hover { color: var(--text); border-color: #FFCB0533; }
+  .drawer h2 { font: 500 clamp(22px, 3vw, 30px)/1.15 var(--display); margin-bottom: 14px; }
+  .dlabel { font: 500 10.5px var(--mono); text-transform: uppercase; letter-spacing: 2px; color: var(--maize); margin: 26px 0 8px; }
+  .dq { font-size: 16px; line-height: 1.65; white-space: pre-wrap; }
+  .dsol { font-size: 15px; line-height: 1.68; white-space: pre-wrap; color: #d9dbe1; }
+  .dhint { color: var(--muted); font-size: 14px; line-height: 1.6; margin: 6px 0; }
+  .dnull { color: #6d7078; font-style: italic; }
+  .dtags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .dlink { display: inline-block; margin-top: 10px; color: var(--maize); font: 500 13px var(--sans); border-bottom: 1px solid #FFCB0540; }
+  .loading { color: var(--muted); font: 500 12px var(--mono); }
+
+  footer { border-top: 1px solid var(--line); padding: 26px clamp(16px, 4vw, 48px) 40px; color: var(--muted); font-size: 12.5px; }
+  footer .wrap { display: flex; flex-direction: column; gap: 8px; }
+  footer a { color: var(--maize); }
+  .katex { font-size: 1.02em; }
+
+  @media (max-width: 730px) {
+    .intro { padding-top: 36px; }
+    .statrow { gap: 8px 26px; }
+    .stat b { font-size: 21px; }
+    .topbar small { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+    .drawer, .overlay { transition: none; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brandmark">M</div>
+  <b>Question Bank</b>
+  <small>Michigan Algorithmic Traders</small>
+  <div class="spacer"></div>
+  <a class="homelink" href="/">← matquant.io</a>
+</header>
+
+<div class="wrap">
+  <section class="intro">
+    <div class="kicker">Interview Preparation · Open Data</div>
+    <h1>The Question Bank</h1>
+    <p class="lede">Every quant interview question we could legally scrape, plus verified variants we wrote ourselves —
+    one searchable place. Solutions included where the source publishes them.</p>
+    <div class="statrow" id="stats"></div>
+  </section>
+
+  <section class="sources">
+    <h2>Sources</h2>
+    <div class="srcgrid" id="srcgrid"></div>
+  </section>
+
+  <section class="browser">
+    <h2>Browse &amp; search</h2>
+    <div class="controls">
+      <input type="search" id="q" placeholder="Search questions, topics, firms…" aria-label="Search questions">
+      <select id="fSource" aria-label="Filter by source"></select>
+      <select id="fTopic" aria-label="Filter by topic"></select>
+      <select id="fDiff" aria-label="Filter by difficulty"></select>
+      <select id="fFirm" aria-label="Filter by firm"></select>
+    </div>
+    <div class="meta-line"><span id="count"></span><button class="clear" id="clear" hidden>Reset filters</button></div>
+    <div class="qlist" id="qlist"></div>
+    <div class="pager" id="pager"></div>
+  </section>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="closebar">
+    <div class="chips" id="dchips"></div>
+    <button class="dclose" id="dclose" aria-label="Close">✕</button>
+  </div>
+  <div id="dbody"></div>
+</aside>
+
+<footer>
+  <div class="wrap">
+    <div>Question content © OpenQuant, QuantProf, QuantVault, Brainstellar and the authors of the Green Book — collected for internal study use, not for republication. Variants are derived and answers machine-verified by Monte Carlo simulation.</div>
+    <div>Data pipeline: <a href="https://github.com/matquant/website/tree/main/quant-questions">quant-questions/ on GitHub</a> · rebuilt via scripts/build_qq_data.py</div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script>
+const SRC_META = {
+  'openquant':        { label: 'OpenQuant', desc: '190 public interview questions with full solutions.', blurb: 'probability · stats · brainteasers' },
+  'quantprof':        { label: 'QuantProf', desc: '60 free problems with answers and firm tags — the rest of their 3,036-problem bank is Pro.', blurb: 'citadel · jane street · optiver' },
+  'quantvault':       { label: 'QuantVault', desc: 'The complete free tier — 478 problems, worked solutions, hints, firm tags.', blurb: '58 firms · 17 topics' },
+  'brainstellar':     { label: 'Brainstellar', desc: '101 classic quant puzzles with worked answers.', blurb: 'puzzles · general tricks' },
+  'greenbook':        { label: 'Green Book', desc: '147 problems from Zhou’s A Practical Guide to Quantitative Finance Interviews.', blurb: 'the canonical book' },
+  'odds-and-ends':    { label: 'Odds & Ends', desc: '51 proof-flavored deck problems — our hardest tier.', blurb: 'competition tier' },
+  'variants-openquant':  { label: 'Variants · OpenQuant', desc: '189 derived variants with machine-verified answers (Monte Carlo).', blurb: 'sim-checked' },
+  'variants-quantprof':  { label: 'Variants · QuantProf', desc: '58 derived variants with machine-verified answers.', blurb: 'sim-checked' },
+};
+
+let INDEX = null, SOL = {};
+let state = { q: '', source: '', topic: '', diff: '', firm: '', page: 1 };
+const PAGE = 24;
+const $ = id => document.getElementById(id);
+
+function esc(s) {
+  return (s || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+function mdLite(s) {
+  // escape, then light markdown: fenced code blocks, inline code, bold, italics
+  let t = esc(s);
+  t = t.replace(/```(\w*)\n([\s\S]*?)```/g, (_, lang, code) =>
+    `<pre style="background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font:12.5px var(--mono);margin:10px 0">${code.replace(/\n$/, '')}</pre>`);
+  t = t.replace(/```(\w*)\n?([\s\S]*)$/, (_, lang, code) =>
+    `<pre style="background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font:12.5px var(--mono);margin:10px 0">${code.replace(/\n$/, '')}</pre>`);
+  t = t.replace(/`([^`\n]+)`/g, '<code style="background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font:12.5px var(--mono)">$1</code>');
+  t = t.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+  t = t.replace(/~~([^~]+)~~/g, '<span style="opacity:.55">$1</span>');
+  return t;
+}
+function renderMath(el) {
+  if (!window.renderMathInElement) return;
+  renderMathInElement(el, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '\\[', right: '\\]', display: true},
+      {left: '\\(', right: '\\)', display: false},
+    ],
+    throwOnError: false,
+    ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+  });
+  // single-$ inline math, currency-safe: try each span, skip pure numbers, fall back to literal
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const spans = [];
+  while (walker.nextNode()) spans.push(walker.currentNode);
+  for (const node of spans) {
+    const txt = node.nodeValue;
+    if (!txt.includes('$') || (txt.match(/\$/g) || []).length < 2) continue;
+    const parts = txt.split('$');
+    const frag = document.createDocumentFragment();
+    let solo = true;
+    for (let i = 0; i < parts.length; i++) {
+      if (i % 2 === 1) {
+        const inner = parts[i].trim();
+        if (inner && !/^[\s\d.,%$]+$/.test(inner)) {
+          try {
+            katex.render(inner, frag, {throwOnError: false, displayMode: false});
+            solo = false; continue;
+          } catch (e) { /* fall through as text */ }
+        }
+        frag.appendChild(document.createTextNode('$' + parts[i] + '$'));
+      } else {
+        frag.appendChild(document.createTextNode(parts[i]));
+      }
+    }
+    if (!solo) node.replaceWith(frag);
+  }
+}
+
+function chip(text, cls) { return `<span class="chip ${cls || ''}">${esc(text)}</span>`; }
+
+async function loadIndex() {
+  const r = await fetch('qq/index.json');
+  INDEX = (await r.json());
+  // stats
+  const m = INDEX.meta;
+  $('stats').innerHTML = [
+    [m.total, 'problems'], [Object.keys(m.sources).length, 'sources'],
+    [m.firms.length, 'firms tagged'], [m.topics.length, 'topics'],
+  ].map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+  // source cards
+  const order = Object.keys(SRC_META);
+  $('srcgrid').innerHTML = order.map(k => {
+    const sm = SRC_META[k];
+    const cnt = m.sources[sm.label] || 0;
+    return `<button class="srccard" data-src="${k}"><span class="n"><b>${esc(sm.label)}</b><span class="cnt">${cnt}</span></span><p>${esc(sm.desc)}</p><span class="firms">${esc(sm.blurb)}</span></button>`;
+  }).join('');
+  $('srcgrid').querySelectorAll('button').forEach(b =>
+    b.addEventListener('click', () => { state.source = b.dataset.src; state.page = 1; syncControls(); render(); window.scrollTo({top: $('browser').offsetTop - 70, behavior: 'smooth'}); }));
+  // selects
+  const topics = [...m.topics].sort();
+  const diffs = [...new Set(INDEX.questions.map(x => x.difficulty).filter(Boolean))].sort();
+  $('fTopic').innerHTML = '<option value="">All topics</option>' + topics.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('');
+  $('fDiff').innerHTML = '<option value="">All difficulty</option>' + diffs.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('');
+  $('fFirm').innerHTML = '<option value="">All firms</option>' + m.firms.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('');
+  render();
+}
+
+function filtered() {
+  const q = state.q.trim().toLowerCase();
+  return INDEX.questions.filter(x =>
+    (!state.source || x.srcKey === state.source) &&
+    (!state.topic || x.topic === state.topic) &&
+    (!state.diff || x.difficulty === state.diff) &&
+    (!state.firm || (x.firms || []).includes(state.firm)) &&
+    (!q || (x.name + ' ' + x.question + ' ' + (x.topic || '') + ' ' + (x.tags || []).join(' ') + ' ' + (x.firms || []).join(' ')).toLowerCase().includes(q))
+  );
+}
+
+function render() {
+  const list = filtered();
+  const pages = Math.max(1, Math.ceil(list.length / PAGE));
+  state.page = Math.min(state.page, pages);
+  const slice = list.slice((state.page - 1) * PAGE, state.page * PAGE);
+  $('count').textContent = `${list.length} question${list.length === 1 ? '' : 's'}${state.source ? ' · ' + (SRC_META[state.source] || {}).label : ''}`;
+  $('clear').hidden = !(state.source || state.topic || state.diff || state.firm || state.q);
+  if (!slice.length) { $('qlist').innerHTML = `<div class="empty">Nothing matches. Loosen the filters or clear the search.</div>`; $('pager').innerHTML = ''; return; }
+  $('qlist').innerHTML = slice.map(x => {
+    const snip = (x.question || '').replace(/\s+/g, ' ');
+    const short = snip.length > 180 ? snip.slice(0, 177).replace(/[,\s]+$/, '') + '…' : snip;
+    const diff = x.difficulty && /^\d+$/.test(x.difficulty) ? x.difficulty + '/10' : x.difficulty;
+    return `
+    <button class="qcard" data-id="${esc(x.id)}">
+      <span class="top">
+        <h3>${esc(x.name)}</h3>
+        ${state.source ? '' : chip(x.source, 'source')}
+        ${x.topic ? chip(x.topic) : ''}
+        ${diff ? chip(diff) : ''}
+        ${(x.firms || []).slice(0, 2).map(f => chip(f, 'firm')).join('')}
+        ${(x.firms || []).length > 2 ? chip('+' + (x.firms.length - 2), 'firm') : ''}
+      </span>
+      <span class="snip">${esc(short)}</span>
+    </button>`;
+  }).join('');
+  $('qlist').querySelectorAll('.qcard').forEach(b =>
+    b.addEventListener('click', () => openDetail(b.dataset.id)));
+  // pager
+  let ph = '';
+  const add = (label, page, dis, cur) => ph += `<button data-p="${page}" ${dis ? 'disabled' : ''} ${cur ? 'aria-current="page"' : ''}>${label}</button>`;
+  add('‹', state.page - 1, state.page === 1, false);
+  const win = [];
+  for (let p = 1; p <= pages; p++) if (p === 1 || p === pages || Math.abs(p - state.page) <= 2) win.push(p);
+  let prev = 0;
+  for (const p of win) { if (p - prev > 1) ph += `<button disabled>…</button>`; add(p, p, false, p === state.page); prev = p; }
+  add('›', state.page + 1, state.page === pages, false);
+  $('pager').innerHTML = ph;
+  $('pager').querySelectorAll('button[data-p]').forEach(b =>
+    b.addEventListener('click', () => { state.page = +b.dataset.p; render(); }));
+}
+
+async function openDetail(id) {
+  const [srcKey, ...rest] = id.split(':');
+  const slug = rest.join(':');
+  const x = INDEX.questions.find(q => q.id === id);
+  if (!x) return;
+  $('dchips').innerHTML = [chip(x.source, 'source'), x.topic ? chip(x.topic) : '', chip(x.difficulty && /^\d+$/.test(x.difficulty) ? x.difficulty + '/10' : x.difficulty || 'none')].join('');
+  $('dbody').innerHTML = `<h2>${esc(x.name)}</h2><div class="dlabel">Question</div><div class="dq">${mdLite(x.question)}</div><div class="loading" id="dload">Loading solution…</div>`;
+  $('overlay').classList.add('open');
+  $('drawer').classList.add('open');
+  $('drawer').setAttribute('aria-hidden', 'false');
+  renderMath($('dbody'));
+  if (!SOL[srcKey]) {
+    try {
+      const r = await fetch(`qq/${srcKey}.json`);
+      SOL[srcKey] = await r.json();
+    } catch (e) { SOL[srcKey] = {solutions: []}; }
+  }
+  const s = (SOL[srcKey].solutions || []).find(z => z.id === id);
+  const dload = document.getElementById('dload');
+  if (dload) dload.remove();
+  let html = '';
+  if (x.url) html += `<a class="dlink" href="${esc(x.url)}" target="_blank" rel="noopener">View on source site ↗</a>`;
+  const hints = (s && s.hints) || [];
+  if (hints.length) html += `<div class="dlabel">Hints</div>` + hints.map(h => `<div class="dhint">— ${esc(h)}</div>`).join('');
+  if (s && s.intuition) html += `<div class="dlabel">Intuition</div><div class="dhint">${esc(s.intuition)}</div>`;
+  if (s && s.keyIdea) html += `<div class="dlabel">Key idea</div><div class="dhint">${esc(s.keyIdea)}</div>`;
+  if (s && s.answer && s.answer !== s.solution) html += `<div class="dlabel">Answer</div><div class="dq">${esc(s.answer)}</div>`;
+  html += `<div class="dlabel">Solution</div>`;
+  html += s && s.solution ? `<div class="dsol">${mdLite(s.solution)}</div>` : `<div class="dnull">No published solution for this one.</div>`;
+  if ((x.tags || []).length) html += `<div class="dlabel">Tags</div><div class="dtags">${x.tags.map(t => chip(t)).join('')}</div>`;
+  if ((x.firms || []).length) html += `<div class="dlabel">Asked in interviews at</div><div class="dtags">${x.firms.map(f => chip(f, 'firm')).join('')}</div>`;
+  const dbody = $('dbody');
+  const anchor = document.createElement('div');
+  anchor.innerHTML = html;
+  dbody.appendChild(anchor);
+  renderMath(anchor);
+}
+
+function closeDrawer() {
+  $('overlay').classList.remove('open');
+  $('drawer').classList.remove('open');
+  $('drawer').setAttribute('aria-hidden', 'true');
+}
+
+function syncControls() {
+  $('fSource').value = state.source;
+  $('fTopic').value = state.topic;
+  $('fDiff').value = state.diff;
+  $('fFirm').value = state.firm;
+  $('q').value = state.q;
+}
+
+let deb;
+$('q').addEventListener('input', e => {
+  clearTimeout(deb);
+  deb = setTimeout(() => { state.q = e.target.value; state.page = 1; render(); }, 180);
+});
+for (const [id, key] of [['fSource', 'source'], ['fTopic', 'topic'], ['fDiff', 'diff'], ['fFirm', 'firm']]) {
+  $(id).addEventListener('change', e => { state[key] = e.target.value; state.page = 1; render(); });
+}
+$('clear').addEventListener('click', () => { state = {...state, q: '', source: '', topic: '', diff: '', firm: '', page: 1}; syncControls(); render(); });
+$('dclose').addEventListener('click', closeDrawer);
+$('overlay').addEventListener('click', closeDrawer);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+
+loadIndex();
+</script>
+</body>
+</html>
