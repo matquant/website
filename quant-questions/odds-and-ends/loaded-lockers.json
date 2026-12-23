@@ -1,0 +1,18 @@
+{
+  "slug": "loaded-lockers",
+  "name": "Loaded lockers",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "Twenty students independently pick one of ten lockers uniformly. Pick a random student and inspect their locker. Find its expected occupancy, including them. How does this compare with picking a random locker?",
+  "hints": [
+    "The sampling unit changes the weighting.",
+    "Condition on the chosen student’s choice."
+  ],
+  "solution": "2.9 versus 2. Each other student joins the chosen student with probability 1/10, giving 1 + 19/10. A uniformly chosen locker gets 20/10 students on average. Picking a person favors crowded lockers.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [],
+  "url": null
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "triple-overlap",
+  "name": "Triple overlap",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "Two independent uniform points X,Y lie on [0,1]. What is the probability the larger is at most three times the smaller, given that X+Y ≤ 1?",
+  "hints": [
+    "The conditioning region is a right triangle. Remove two smaller triangles.",
+    "Intersect y=3x with the line x+y=1."
+  ],
+  "solution": "1/2. The allowed sample space has area 1/2. The excluded triangle above y=3x has vertical base 1 and width 1/4. Its mirror has the same area. Divide the remaining 1/4 by 1/2.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [],
+  "url": null
+}

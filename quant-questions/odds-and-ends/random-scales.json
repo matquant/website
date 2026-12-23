@@ -1,0 +1,18 @@
+{
+  "slug": "random-scales",
+  "name": "Random scales",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "X,Y,Z are independent uniforms on [0,1]. For 0 \\u003c t \\u003c 1 derive the distribution P(XYZ ≤ t) in closed form.",
+  "hints": [
+    "Products turn into sums under negative logarithms.",
+    "Each transformed variable has density exp(−u) for u ≥ 0. Convolve twice."
+  ],
+  "solution": "t[1 + L + L²/2], where L=−ln t. The first two transformed variables sum to density u exp(−u). Adding the third gives u² exp(−u)/2 by integrating the first factor from 0 to u. Integrate this density from L to infinity by parts twice.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [],
+  "url": null
+}

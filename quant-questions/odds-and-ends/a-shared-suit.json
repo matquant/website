@@ -1,0 +1,18 @@
+{
+  "slug": "a-shared-suit",
+  "name": "A shared suit",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "Three cards are drawn from a shuffled standard deck. Given exactly two share a suit and the third has another suit, what is the chance some two cards share a rank?",
+  "hints": [
+    "Identify the card with the singleton suit.",
+    "The two cards in the repeated suit must have different ranks."
+  ],
+  "solution": "2/13. Conditioning on the suit pattern leaves the singleton’s rank uniform and independent of the two other ranks. Either of those two ranks makes a match.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [],
+  "url": null
+}

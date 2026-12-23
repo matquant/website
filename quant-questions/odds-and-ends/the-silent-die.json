@@ -1,0 +1,18 @@
+{
+  "slug": "the-silent-die",
+  "name": "The silent die",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "Choose a fair 4-, 6- or 8-sided die uniformly, labeled from 1. Roll it independently until its first 1. Given every roll before that 1 was even, which die is most likely? Find its posterior probability.",
+  "hints": [
+    "An immediate 1 qualifies. Ignore even results until an odd one arrives.",
+    "For a d-sided die, how likely is the first odd result to be 1?"
+  ],
+  "solution": "The four-sided die, with probability 6/13. The first odd result is uniform over d/2 choices. Likelihoods 1/2, 1/3 and 1/4 normalize to weights 6,4,3.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [],
+  "url": null
+}

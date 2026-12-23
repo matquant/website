@@ -1,0 +1,18 @@
+{
+  "slug": "the-missing-ranks",
+  "name": "The missing ranks",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "Draw 8 cards from a shuffled standard deck. How many ranks appear on average? How many appear exactly twice on average?",
+  "hints": [
+    "Count ranks instead of cards.",
+    "For a given rank, count hands that miss all four copies."
+  ],
+  "solution": "13[1 − C(48,8)/C(52,8)]. Each rank contributes one unless all eight cards come from the other 48. Add the thirteen indicator means. Correlation between ranks does not affect the sum. For exactly two, use 13·C(4,2)·C(48,6)/C(52,8) by choosing both matching cards and the six outsiders.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [],
+  "url": null
+}

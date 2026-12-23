@@ -1,0 +1,18 @@
+{
+  "slug": "ribbon-bridge",
+  "name": "Ribbon bridge",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "Shuffle n red and n blue cards. After each reveal record the absolute lead of either color. Prove the expected sum of these 2n leads equals n·4ⁿ/[2 C(2n,n)].",
+  "hints": [
+    "Sum the absolute heights over all balanced paths, across every length at once.",
+    "Let z mark a single step. The generating function of walks ending at h ≥ 0 is Fₕ = F₀ rʰ with r = z(1+r²). Split a bridge at the marked time."
+  ],
+  "solution": "Write D=√(1−4z²). Then F₀=1/D by the central binomial series. For h ≥ 1 the last step gives Fₕ=z(Fₕ₋₁+Fₕ₊₁), solved by Fₕ=rʰ/D with r=(1−D)/(2z).~~This is unique coefficient by coefficient from the empty walk. A marked visit to ±h splits a bridge into two walks counted by Fₕ, reversing the second. Hence total area has series 2Σ h Fₕ² = 2r²/[D²(1−r²)²] = 2z²/(1−4z²)². The coefficient of z²ⁿ is 2n·4ⁿ⁻¹. Divide by C(2n,n).",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [],
+  "url": null
+}

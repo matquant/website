@@ -1,0 +1,20 @@
+{
+  "slug": "the-ballot-desk",
+  "name": "The ballot desk",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "Two players independently toss fair coins for n rounds. Given they finish with a and b heads, a greater than b, prove the probability that the first strictly leads after every round is (a−b)/n.",
+  "hints": [
+    "The first round must be HT. Count the remaining path pairs that meet.",
+    "Paths now start at heights 1 and 0. Swap their tails at the first meeting to exchange their endpoints."
+  ],
+  "solution": "The valid count is C(n−1,a−1)C(n−1,b) − C(n−1,b−1)C(n−1,a). Every path pair with exchanged endpoints must meet because the lead changes by at most one.~~Swapping again at the first meeting inverts the map. Divide by C(n,a)C(n,b) to obtain [a(n−b)−b(n−a)]/n². Use zero for impossible binomial coefficients.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [
+    "greenbook/ch5-ticket-line"
+  ],
+  "url": null
+}

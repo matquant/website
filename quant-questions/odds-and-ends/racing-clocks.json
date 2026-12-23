@@ -1,0 +1,18 @@
+{
+  "slug": "racing-clocks",
+  "name": "Racing clocks",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "X,Y,Z are independent uniform numbers on [0,1]. Given that X is the largest, find the probability that X exceeds Y+Z but is less than twice their sum.",
+  "hints": [
+    "Fix X=x. The other two then fill a square of side x.",
+    "Normalize both remaining coordinates by x."
+  ],
+  "solution": "3/8. In the normalized square, the sum must be between 1/2 and 1. The difference of triangular areas is 1/2−1/8, independent of x. Averaging under the conditional law of X leaves it unchanged.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [],
+  "url": null
+}

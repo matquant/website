@@ -1,0 +1,18 @@
+{
+  "slug": "crossed-wires",
+  "name": "Crossed wires",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "A uniformly random permutation of 1 through n has I inversions, pairs with the larger entry first. Derive Var(I) in closed form without assuming the pair indicators are independent.",
+  "hints": [
+    "Build the permutation by inserting the largest remaining label.",
+    "At stage k, the number of old entries to its right is uniform on 0,…,k−1."
+  ],
+  "solution": "n(n−1)(2n+5)/72. Choose each insertion slot independently and uniformly. Every final permutation has one history, recovered by deleting maxima. New inversions at step k have variance (k²−1)/12. Add from 1 through n and simplify.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [],
+  "url": null
+}

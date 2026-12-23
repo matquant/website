@@ -1,0 +1,18 @@
+{
+  "slug": "two-gates",
+  "name": "Two gates",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "For independent uniform X,Y on [0,1], find the exact probability X+Y > 1 and XY \\u003c 3/16.",
+  "hints": [
+    "Draw the hyperbola against the diagonal. Unlike a tangency, there are two distinct crossings.",
+    "They meet at x=1/4 and 3/4. The two lobes are symmetric under swapping coordinates."
+  ],
+  "solution": "2[(3/16)ln(4/3) − 1/32]. Integrate the right lobe from x=3/4 to 1 with height 3/(16x)−(1−x), then double. This also accounts for the left strip where the hyperbola is above the square.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [],
+  "url": null
+}

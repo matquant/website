@@ -1,0 +1,18 @@
+{
+  "slug": "northern-sky",
+  "name": "Northern sky",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "Sample n ≥ 3 independent uniform points on the unit sphere in three dimensions. Find the probability that some open hemisphere contains all of them. Prove your formula.",
+  "hints": [
+    "Randomize the sign of each sampled vector after fixing its unoriented line. How many sign patterns can a hemisphere realize?",
+    "In the sphere of possible pole directions, draw the great circle perpendicular to each sample. Count regions by inserting circles."
+  ],
+  "solution": "[n(n−1)+2]/2ⁿ. Conditional on the unoriented lines, the 2ⁿ choices of signs are equally likely by symmetry. Each region of pole directions gives one successful sign pattern.~~A nonempty sign region is connected because normalized straight interpolation preserves every strict sign, so none are counted twice. The first great circle creates two regions. Circle k crosses the others at 2(k−1) distinct points almost surely, adding that many arcs and regions. Sum from k=2 to n and divide by 2ⁿ.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [],
+  "url": null
+}

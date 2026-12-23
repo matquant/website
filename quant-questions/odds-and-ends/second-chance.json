@@ -1,0 +1,18 @@
+{
+  "slug": "second-chance",
+  "name": "Second chance",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "A fair independent ±1 walk starts at 0. Given it ends at 0 after 8 steps, what is the probability its first return to 0 was on step 4?",
+  "hints": [
+    "Treat the first four and last four steps separately.",
+    "How many balanced four-step paths avoid 0 at time two?"
+  ],
+  "solution": "6/35. Only ++−− and −−++ work in the first block. The second block can be any of C(4,2) walks. Divide 2·6 by the C(8,4)=70 possible bridges.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [],
+  "url": null
+}

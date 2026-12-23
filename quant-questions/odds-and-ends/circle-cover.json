@@ -1,0 +1,18 @@
+{
+  "slug": "circle-cover",
+  "name": "Circle cover",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "Choose n ≥ 2 independent uniform points on a circle of circumference 1. For 0 \\u003c t \\u003c 1 find the probability some arc of length t contains every point. Allow overlap between candidate arcs.",
+  "hints": [
+    "The complement of a covering arc is an empty gap. Anchor one sampled point at zero.",
+    "For k specified circular gaps, require each to be at least 1−t. How much of the spacing simplex survives?"
+  ],
+  "solution": "Sum (−1)ᵏ⁺¹ C(n,k) max(1−k(1−t),0)ⁿ⁻¹ over k=1,…,n. Rotate the first labeled point to zero. Sorting the others gives uniform spacings on the simplex of n gaps summing to 1.~~Subtracting 1−t from each specified gap scales its dimension n−1 volume by the stated factor. Apply inclusion–exclusion.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [],
+  "url": null
+}

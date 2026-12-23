@@ -1,0 +1,20 @@
+{
+  "slug": "acute-angles",
+  "name": "Acute angles",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "Three independent uniform lengths on [0,1] are given. Conditional on being able to form a triangle, what is the probability the triangle is acute?",
+  "hints": [
+    "Condition on the maximum length and rescale the other two.",
+    "In the normalized unit square compare the region above x+y=1 to the region outside a quarter disk."
+  ],
+  "solution": "2 − π/2. After rescaling, the other two sides are independent uniforms. The triangle condition has area 1/2. Acute means the sum of their squares exceeds 1, sufficient for the triangle condition. Divide 1−π/4 by 1/2.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [
+    "quantvault/problem-21-acute-triangle-from-random-points-on-a-circle"
+  ],
+  "url": null
+}

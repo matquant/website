@@ -1,0 +1,18 @@
+{
+  "slug": "pivot-fees",
+  "name": "Pivot fees",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "Sort n distinct values by choosing a uniform random pivot in each subarray of size at least two, comparing it with every other element there and recurring on both sides. Find the exact expected comparison count.",
+  "hints": [
+    "Index the keys by final rank. Look at a pair i,j.",
+    "A pair meets precisely when the first pivot in its rank interval is an endpoint."
+  ],
+  "solution": "2(n+1)Hₙ − 4n, where Hₙ = Σₖ₌₁ⁿ 1/k. For distance d the comparison probability is 2/(d+1), since any internal pivot separates the pair forever. There are n−d pairs at that distance. Sum 2(n−d)/(d+1) from 1 to n−1.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [],
+  "url": null
+}

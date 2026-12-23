@@ -1,0 +1,18 @@
+{
+  "slug": "the-green-exit",
+  "name": "The green exit",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "A fair walk starts at integer i between 0 and N and stops on hitting either endpoint. Given it exits at N, derive the expected number of steps. Assume 0 \\u003c i \\u003c N.",
+  "hints": [
+    "Let g(i) be the mean of duration times the indicator of exiting at N.",
+    "The first step contributes the winning probability i/N. Solve a second-difference equation with zero endpoints."
+  ],
+  "solution": "(N²−i²)/3. The fair upper-exit chance h(i)=i/N is linear. With zero boundary values, g(i)=h(i)+[g(i−1)+g(i+1)]/2. The cubic i(N²−i²)/(3N) satisfies this recurrence, and uniqueness follows since the difference would be linear with zero endpoints.~~Divide by h(i). Finite means follow from the positive chance of exiting in each block of N steps.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [],
+  "url": null
+}

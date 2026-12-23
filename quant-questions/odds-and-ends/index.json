@@ -1,0 +1,339 @@
+{
+  "meta": {
+    "source": "Odds & Ends probability deck (HTML export of a study-deck app, provided directly)",
+    "added": "2026-12-20",
+    "count": 51,
+    "difficulty_scale": null,
+    "note": "topic/difficulty/company metadata are null: the deck does not publish them (none, not omitted). Cards are proof-flavored instances; 11 of them are family-related to existing scraped problems (see 'related'). Original authorship unknown — for personal study use."
+  },
+  "questions": [
+    {
+      "slug": "a-folded-strip",
+      "name": "A folded strip",
+      "related": [
+        "quantvault/problem-7-breaking-a-stick-into-a-triangle"
+      ],
+      "url": null
+    },
+    {
+      "slug": "a-narrow-window",
+      "name": "A narrow window",
+      "related": [
+        "quantvault/problem-6362-one-ace-each-dealing-52-cards-to-four-players"
+      ],
+      "url": null
+    },
+    {
+      "slug": "a-selective-report",
+      "name": "A selective report",
+      "related": [],
+      "url": null
+    },
+    {
+      "slug": "a-shared-suit",
+      "name": "A shared suit",
+      "related": [],
+      "url": null
+    },
+    {
+      "slug": "acute-angles",
+      "name": "Acute angles",
+      "related": [
+        "quantvault/problem-21-acute-triangle-from-random-points-on-a-circle"
+      ],
+      "url": null
+    },
+    {
+      "slug": "between-friends",
+      "name": "Between friends",
+      "related": [
+        "openquant/expected-couples"
+      ],
+      "url": null
+    },
+    {
+      "slug": "blind-signals",
+      "name": "Blind signals",
+      "related": [
+        "brainstellar/121"
+      ],
+      "url": null
+    },
+    {
+      "slug": "circle-cover",
+      "name": "Circle cover",
+      "related": [],
+      "url": null
+    },
+    {
+      "slug": "circle-of-friends",
+      "name": "Circle of friends",
+      "related": [
+        "quantvault/problem-132-probability-two-friends-sit-adjacent-in-a-row"
+      ],
+      "url": null
+    },
+    {
+      "slug": "crossed-wires",
+      "name": "Crossed wires",
+      "related": [],
+      "url": null
+    },
+    {
+      "slug": "echo-chamber",
+      "name": "Echo chamber",
+      "related": [
+        "greenbook/ch5-coin-triplets"
+      ],
+      "url": null
+    },
+    {
+      "slug": "four-witnesses",
+      "name": "Four witnesses",
+      "related": [],
+      "url": null
+    },
+    {
+      "slug": "high-tide",
+      "name": "High tide",
+      "related": [],
+      "url": null
+    },
+    {
+      "slug": "last-color",
+      "name": "Last color",
+      "related": [],
+      "url": null
+    },
+    {
+      "slug": "late-arrivals",
+      "name": "Late arrivals",
+      "related": [
+        "openquant/expected-couples"
+      ],
+      "url": null
+    },
+    {
+      "slug": "loaded-lockers",
+      "name": "Loaded lockers",
+      "related": [],
+      "url": null
+    },
+    {
+      "slug": "long-way-home",
+      "name": "Long way home",
+      "related": [
+        "greenbook/ch5-coin-triplets"
+      ],
+      "url": null
+    },
+    {
+      "slug": "lower-skyline",
+      "name": "Lower skyline",
+      "related": [],
+      "url": null
+    },
+    {
+      "slug": "northern-sky",
+      "name": "Northern sky",
+      "related": [],
+      "url": null
+    },
+    {
+      "slug": "one-last-draw",
+      "name": "One last draw",
+      "related": [],
+      "url": null
+    },
+    {
+      "slug": "overshoot",
+      "name": "Overshoot",
+      "related": [],
+      "url": null
+    },
+    {
+      "slug": "parallel-staircases",
+      "name": "Parallel staircases",
+      "related": [],
+      "url": null
+    },
+    {
+      "slug": "pivot-fees",
+      "name": "Pivot fees",
+      "related": [],
+      "url": null
+    },
+    {
+      "slug": "price-ladder",
+      "name": "Price ladder",
+      "related": [],
+      "url": null
+    },
+    {
+      "slug": "racing-clocks",
+      "name": "Racing clocks",
+      "related": [],
+      "url": null
+    },
+    {
+      "slug": "random-scales",
+      "name": "Random scales",
+      "related": [],
+      "url": null
+    },
+    {
+      "slug": "ribbon-bridge",
+      "name": "Ribbon bridge",
+      "related": [],
+      "url": null
+    },
+    {
+      "slug": "second-bell",
+      "name": "Second bell",
+      "related": [],
+      "url": null
+    },
+    {
+      "slug": "second-chance",
+      "name": "Second chance",
+      "related": [],
+      "url": null
+    },
+    {
+      "slug": "split-the-pot",
+      "name": "Split the pot",
+      "related": [],
+      "url": null
+    },
+    {
+      "slug": "switchback",
+      "name": "Switchback",
+      "related": [],
+      "url": null
+    },
+    {
+      "slug": "the-arched-roof",
+      "name": "The arched roof",
+      "related": [],
+      "url": null
+    },
+    {
+      "slug": "the-ballot-desk",
+      "name": "The ballot desk",
+      "related": [
+        "greenbook/ch5-ticket-line"
+      ],
+      "url": null
+    },
+    {
+      "slug": "the-final-zero",
+      "name": "The final zero",
+      "related": [],
+      "url": null
+    },
+    {
+      "slug": "the-green-exit",
+      "name": "The green exit",
+      "related": [],
+      "url": null
+    },
+    {
+      "slug": "the-highest-bid",
+      "name": "The highest bid",
+      "related": [],
+      "url": null
+    },
+    {
+      "slug": "the-last-island",
+      "name": "The last island",
+      "related": [],
+      "url": null
+    },
+    {
+      "slug": "the-missing-ranks",
+      "name": "The missing ranks",
+      "related": [],
+      "url": null
+    },
+    {
+      "slug": "the-narrow-pass",
+      "name": "The narrow pass",
+      "related": [],
+      "url": null
+    },
+    {
+      "slug": "the-odd-pair",
+      "name": "The odd pair",
+      "related": [],
+      "url": null
+    },
+    {
+      "slug": "the-roundabout",
+      "name": "The roundabout",
+      "related": [],
+      "url": null
+    },
+    {
+      "slug": "the-silent-die",
+      "name": "The silent die",
+      "related": [],
+      "url": null
+    },
+    {
+      "slug": "the-silver-disk",
+      "name": "The silver disk",
+      "related": [],
+      "url": null
+    },
+    {
+      "slug": "three-patrols",
+      "name": "Three patrols",
+      "related": [],
+      "url": null
+    },
+    {
+      "slug": "three-rays",
+      "name": "Three rays",
+      "related": [],
+      "url": null
+    },
+    {
+      "slug": "three-whistles",
+      "name": "Three whistles",
+      "related": [],
+      "url": null
+    },
+    {
+      "slug": "triple-overlap",
+      "name": "Triple overlap",
+      "related": [],
+      "url": null
+    },
+    {
+      "slug": "two-blue-lights",
+      "name": "Two blue lights",
+      "related": [],
+      "url": null
+    },
+    {
+      "slug": "two-gates",
+      "name": "Two gates",
+      "related": [],
+      "url": null
+    },
+    {
+      "slug": "two-thresholds",
+      "name": "Two thresholds",
+      "related": [],
+      "url": null
+    },
+    {
+      "slug": "word-market",
+      "name": "Word market",
+      "related": [
+        "greenbook/ch5-coin-triplets"
+      ],
+      "url": null
+    }
+  ]
+}

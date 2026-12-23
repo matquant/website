@@ -1,0 +1,18 @@
+{
+  "slug": "the-arched-roof",
+  "name": "The arched roof",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "X,Y,Z are independent uniforms on [0,1]. Given X+Y > 1, what is the probability X²+Y² \\u003c Z?",
+  "hints": [
+    "Integrate the vertical height 1−x²−y² over the part of the quarter disk above the diagonal.",
+    "Compute the whole quarter disk integral in polar coordinates, then subtract the lower triangle."
+  ],
+  "solution": "π/4 − 2/3. The full integral is (π/2)∫₀¹ r(1−r²)dr = π/8. The lower triangle lies inside the disk and contributes 1/2−2·∫₀¹ x²(1−x)dx = 1/3. Divide the difference by 1/2.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [],
+  "url": null
+}

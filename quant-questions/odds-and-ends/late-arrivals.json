@@ -1,0 +1,20 @@
+{
+  "slug": "late-arrivals",
+  "name": "Late arrivals",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "A random permutation of 2n people is split into an early half and a late half. They form n fixed couples. Given one specified couple is split, find the probability exactly k couples are split in total.",
+  "hints": [
+    "Remove the specified couple. Each half now has n−1 open seats.",
+    "Choose the other split couples, orient them, then fill the early half with whole couples."
+  ],
+  "solution": "C(n−1,k−1)·2ᵏ⁻¹·C(n−k,(n−k)/2) / C(2n−2,n−1). The early half identifies all remaining assignments. The answer is zero if k is outside 1,…,n or n−k is odd.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [
+    "openquant/expected-couples"
+  ],
+  "url": null
+}

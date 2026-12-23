@@ -1,0 +1,20 @@
+{
+  "slug": "long-way-home",
+  "name": "Long way home",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "On independent fair flips, what is the probability HTH appears before THH? Explain why the first flip matters even if the overall race looks symmetric.",
+  "hints": [
+    "Track prefixes H, HT, T and TH. Extra tails may keep the state T.",
+    "At TH, either the opponent wins next or the suffix becomes HT."
+  ],
+  "solution": "1/2. Write h,a,t,b for the success probabilities from H, HT, T, TH. Conditioning gives h=(h+a)/2, a=(1+t)/2, t=(t+b)/2, b=a/2. Thus a=h=2/3 and b=t=1/3. From a blank start average h and t to obtain 1/2. The first H gives a 2/3 chance and the first T gives just 1/3.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [
+    "greenbook/ch5-coin-triplets"
+  ],
+  "url": null
+}

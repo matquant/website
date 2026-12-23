@@ -1,0 +1,18 @@
+{
+  "slug": "the-highest-bid",
+  "name": "The highest bid",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "Read n distinct prices in random order. A price is a record if it exceeds all earlier prices. The first counts. Find the variance of the number of records.",
+  "hints": [
+    "Do two record indicators have nonzero covariance?",
+    "For i before j, condition on the maximum among the first j being last."
+  ],
+  "solution": "Σₖ₌₁ⁿ (1/k − 1/k²). Position k is a record with probability 1/k. Given a record at j, the earlier j−1 prices remain in uniform relative order, so the chance of a record at i is still 1/i. All pair covariances vanish. Sum the Bernoulli variances.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [],
+  "url": null
+}

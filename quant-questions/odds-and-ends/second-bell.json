@@ -1,0 +1,18 @@
+{
+  "slug": "second-bell",
+  "name": "Second bell",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "Uniformly shuffle 7 gold, 5 silver and 12 plain tokens. Draw through the second gold. You earn $3 per silver and lose $1 per plain token drawn. Find the expected net payout.",
+  "hints": [
+    "Track a single nongold token relative to the gold tokens.",
+    "Among that token and the seven golds, which positions make it count?"
+  ],
+  "solution": "$3/4. Each nongold token is among the first two of its eight-token suborder with probability 2/8. Thus the mean is (3·5 − 12)·2/8. The second gold itself pays nothing.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [],
+  "url": null
+}

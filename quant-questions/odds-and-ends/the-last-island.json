@@ -1,0 +1,18 @@
+{
+  "slug": "the-last-island",
+  "name": "The last island",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "Each of n labeled islands independently points to a uniform island, possibly itself. An island is cyclic if following arrows eventually returns to it. If C is the number of cyclic islands, prove E[C(C+1)] = 2n.",
+  "hints": [
+    "Count directed cycles weighted by their lengths. When squaring, two cycles are identical or disjoint.",
+    "Write aₖ = n(n−1)⋯(n−k+1)/nᵏ. Group ordered pairs of disjoint cycles by total size k."
+  ],
+  "solution": "A length-k cycle has expected count aₖ/k by dividing ordered lists by k rotations. Its diagonal contribution to E[C²] is k aₖ. For lengths i and k−i the expected count of ordered disjoint cycles is aₖ/[i(k−i)], so their weighted contribution over k−1 splits is (k−1)aₖ.~~Thus E[C²]=Σ(2k−1)aₖ. Since k aₖ=n(aₖ−aₖ₊₁), adding E[C]=Σaₖ leaves 2Σk aₖ = 2n(a₁−aₙ₊₁)=2n. ",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [],
+  "url": null
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "the-roundabout",
+  "name": "The roundabout",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "Each of n drivers independently chooses a uniform favorite spot among n numbered spaces in a one-way row. In order, each parks in the first free spot at or after their choice. Find the chance everyone parks.",
+  "hints": [
+    "Add an extra spot and close the street into a circle.",
+    "Allow choices among all n+1 positions. What does it mean for the extra spot to be the last empty one?"
+  ],
+  "solution": "There are (n+1)ⁿ circular choice lists. Rotation symmetry makes each spot equally likely to stay empty.~~If the extra spot stays empty nobody chose or crossed it, so the list works in the original row. Conversely every successful row list leaves it empty. Divide (n+1)ⁿ⁻¹ successful lists by nⁿ.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [],
+  "url": null
+}

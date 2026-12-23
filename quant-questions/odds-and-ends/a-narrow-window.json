@@ -1,0 +1,20 @@
+{
+  "slug": "a-narrow-window",
+  "name": "A narrow window",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "Split a standard shuffled deck into four labeled hands of 13. Given that the first hand has exactly one ace, what is the probability each hand has an ace?",
+  "hints": [
+    "Forget the ranks of all other cards.",
+    "The three remaining ace positions form a uniform subset of 39 slots."
+  ],
+  "solution": "13³/C(39,3). Choose one slot independently in each remaining hand for the favorable sets. There is no extra 3! because the denominator already treats ace positions as unordered.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [
+    "quantvault/problem-6362-one-ace-each-dealing-52-cards-to-four-players"
+  ],
+  "url": null
+}

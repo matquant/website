@@ -1,0 +1,18 @@
+{
+  "slug": "two-blue-lights",
+  "name": "Two blue lights",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "A box is selected uniformly from three boxes with blue fractions 1/4, 1/2 and 3/4. Sample with replacement. Given that the second blue appears on draw four, what is the chance draw five is also blue?",
+  "hints": [
+    "Weight each box by the probability of the observed stopping time.",
+    "The likelihood has a factor of three common to all boxes."
+  ],
+  "solution": "1/2. The likelihood is 3p²(1−p)². Complementary values of p receive equal posterior weight, so their posterior mean is 1/2. The middle box also has blue fraction 1/2.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [],
+  "url": null
+}

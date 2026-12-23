@@ -1,0 +1,18 @@
+{
+  "slug": "four-witnesses",
+  "name": "Four witnesses",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "Pick four independent uniform points in a unit square. Find the probability all four are vertices of their convex hull.",
+  "hints": [
+    "A point inside the triangle of the other three has conditional probability equal to its area.",
+    "Sort three points by x. Let w be the extreme horizontal spread and t the middle point’s fractional position. The area is w/2 times a vertical distance."
+  ],
+  "solution": "25/36. For three points the spread w has mean 1/2 from uniform spacings. Given the extremes, t is uniform and independent of w. The chord height h=(1−t)Y₁+tY₃ has mean 1/2 and variance E[(1−t)²+t²]/12=1/18.~~Given h, the mean distance to Y₂ is h²−h+1/2, averaging 11/36. The mean triangle area is therefore 11/144. At most one of four points is interior almost surely. Subtract 4·11/144 from 1.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [],
+  "url": null
+}

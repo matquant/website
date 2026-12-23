@@ -1,0 +1,18 @@
+{
+  "slug": "price-ladder",
+  "name": "Price ladder",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "A price starts at 0 and independently ticks up one with probability 1/3 and down one otherwise. Given it hits +2 before −2, what is the probability it did so in exactly four ticks?",
+  "hints": [
+    "Group ticks into pairs. At each surviving pair boundary the price is back at zero.",
+    "A pair either decides the game or resets it. The chance of a reset is 4/9."
+  ],
+  "solution": "20/81. The chance of eventual upper exit is (1/9)/(1−4/9)=1/5. Exit at +2 on tick four requires a reset then two ups, with probability 4/81. Divide by 1/5.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [],
+  "url": null
+}

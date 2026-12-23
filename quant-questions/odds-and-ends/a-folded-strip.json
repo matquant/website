@@ -1,0 +1,20 @@
+{
+  "slug": "a-folded-strip",
+  "name": "A folded strip",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "Cut a unit strip at two independent uniform positions. What is the probability the three lengths form a triangle whose longest side exceeds 2/5?",
+  "hints": [
+    "All three lengths must be below 1/2. Subtract the event all are at most 2/5.",
+    "The chance k specified lengths exceed t is max(1−kt,0)² by scaling the triangular region of cut positions."
+  ],
+  "solution": "1/4 − 4/25 = 9/100. The triangle condition has probability 1−3(1/2)². At threshold 2/5 use inclusion–exclusion to get 1−3(3/5)²+3(1/5)²=4/25. Equality events have area zero.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [
+    "quantvault/problem-7-breaking-a-stick-into-a-triangle"
+  ],
+  "url": null
+}

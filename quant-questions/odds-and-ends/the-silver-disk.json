@@ -1,0 +1,18 @@
+{
+  "slug": "the-silver-disk",
+  "name": "The silver disk",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "Pick two points independently and uniformly in a unit disk. Find the exact probability their distance is at most 1.",
+  "hints": [
+    "Use the displacement vector. Its density is proportional to the overlap of two unit disks.",
+    "At separation r the lens area is 2 arccos(r/2) − r√(4−r²)/2. Integrate over displacement angles."
+  ],
+  "solution": "1 − 3√3/(4π). The two circular sectors minus their triangles give the stated lens area A(r). The displacement density is A(r)/π², so integrate 2r A(r)/π over 0 ≤ r ≤ 1.~~Since A′(r)=−√(4−r²), integration by parts gives [A(1)+∫₀¹ r²√(4−r²) dr]/π. Substitute r=2 sin u. The integral is π/3−√3/4 and A(1)=2π/3−√3/2.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [],
+  "url": null
+}

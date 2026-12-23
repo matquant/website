@@ -1,0 +1,20 @@
+{
+  "slug": "echo-chamber",
+  "name": "Echo chamber",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "A fair coin is tossed independently until HTHH first appears. How many tosses do you expect? Explain exactly what remains after an unsuccessful fourth toss.",
+  "hints": [
+    "Track the longest suffix matching a prefix of HTHH.",
+    "After HTHT, the last two letters still read HT."
+  ],
+  "solution": "18. Let a,b,c,d be the remaining means after no match, H, HT, HTH. Then a=2+b, b=2+c, c=1+(a+d)/2 and d=1+c/2. In particular T from HTH returns to HT. Substitution gives c=14 and a=18.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [
+    "greenbook/ch5-coin-triplets"
+  ],
+  "url": null
+}

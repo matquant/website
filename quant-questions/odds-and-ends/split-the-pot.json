@@ -1,0 +1,18 @@
+{
+  "slug": "split-the-pot",
+  "name": "Split the pot",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "Roll three independent fair six-sided dice. You may keep either the largest die or the sum of the other two, whichever is larger. What is the fair price of this payout?",
+  "hints": [
+    "Start by always taking the two smaller dice.",
+    "The extra payoff is positive only when one die exceeds the sum of the other two. Sum over that die’s value."
+  ],
+  "solution": "217/36. The expected maximum is 6 − (0³+⋯+5³)/216 = 119/24. The other two sum to an average of 21/2 − 119/24.~~For a specified largest die m the sum of positive excesses over ordered pairs is C(m,3), by counting triples of positive integers with sum at most m. Add 3·C(7,4)/216 for the three choices.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [],
+  "url": null
+}

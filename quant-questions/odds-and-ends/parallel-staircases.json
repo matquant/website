@@ -1,0 +1,18 @@
+{
+  "slug": "parallel-staircases",
+  "name": "Parallel staircases",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "A random word contains n copies of each of d letters, d ≥ 2. Find the probability every prefix has weakly decreasing counts in alphabet order. Prove a product formula.",
+  "hints": [
+    "Start the counts at d−1,d−2,…,0 to turn weak order into strict order. Consider all permutations of these initial heights.",
+    "Fix the ordered endpoints. Cancel colliding paths by swapping histories up to the first tie. Evaluate the resulting determinant using falling factorials."
+  ],
+  "solution": "Answer: (n!)ᵈ times the product of j!/(n+j)! for j=0,…,d−1.~~Fix endpoints n+d−i, i=1,…,d. Sum path counts over permutations of the starting heights with permutation signs. A first tie involves exactly two coordinates since one changes at each step. Swap their histories through that tie. The signed terms cancel in pairs. Only the ordered start can reach the ordered end without ties.~~Thus the valid count is (nd)! times det[1/(n+j−i)!], taking impossible entries as zero. Multiply column j by (n+j−1)!. Row i now evaluates a monic falling factorial of degree i−1 at xⱼ=n+j−1. Subtracting lower rows reduces it to powers. The Vandermonde determinant is the product of xⱼ−xᵢ over i below j, equal to 0!·1!⋯(d−1)!. Undo the column factors and divide by (nd)!/(n!)ᵈ.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [],
+  "url": null
+}

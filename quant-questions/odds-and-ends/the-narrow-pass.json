@@ -1,0 +1,18 @@
+{
+  "slug": "the-narrow-pass",
+  "name": "The narrow pass",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "A fair ±1 walk starts at zero. Find a closed form for the probability it is back at zero at time 2n and never leaves [−2,2], for n ≥ 1.",
+  "hints": [
+    "Look at odd times. The only possible positions are ±1.",
+    "Count safe two-step continuations from +1 or −1. Handle the final step separately."
+  ],
+  "solution": "2·3ⁿ⁻¹/4ⁿ. Either first step is safe. From either permissible odd position, three of four two-step sequences survive and return to an odd position. There are n−1 such pairs. The single last step back to zero is forced.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [],
+  "url": null
+}

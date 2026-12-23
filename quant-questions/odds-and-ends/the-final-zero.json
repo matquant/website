@@ -1,0 +1,18 @@
+{
+  "slug": "the-final-zero",
+  "name": "The final zero",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "For a fair ±1 walk of 2n steps starting at 0, let L be the last time it visits zero, possibly time 0. Derive the exact law of L and prove that P(L ≤ n/2) tends to 1/3.",
+  "hints": [
+    "Split at step 2k. Count walks avoiding zero afterward by reflecting or removing the first step.",
+    "Use C(2m,m)/4ᵐ ∼ 1/√(πm). Bound the contribution of k near zero before passing to an integral."
+  ],
+  "solution": "P(L=2k)=uₖuₙ₋ₖ with uⱼ=C(2j,j)/4ʲ. A zero-free tail of 2m steps has 2C(2m−1,m−1)=C(2m,m) possibilities for m positive. Fix its first sign, remove that step, then count nonnegative walks by reflecting at −1 and telescoping over endpoints. The empty tail also works. Independence gives the product. ~~Stirling gives uⱼ ≤ C/√(j+1) for a constant C, so k ≤ εn contributes O(√ε)+O(1/√n). On εn to n/4 use the uniform asymptotic and a Riemann sum. Let ε decrease to zero. The limit is ∫ from 0 to 1/4 of dx/[π√(x(1−x))] = 2 arcsin(1/2)/π = 1/3.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [],
+  "url": null
+}

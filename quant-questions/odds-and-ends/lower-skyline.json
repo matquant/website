@@ -1,0 +1,18 @@
+{
+  "slug": "lower-skyline",
+  "name": "Lower skyline",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "Randomly order n real increments such that distinct nonempty subsets have distinct averages. Plot the partial sums, starting at (0,0). Prove the expected number of edges on the lower convex hull is Hₙ = 1 + 1/2 + ⋯ + 1/n.",
+  "hints": [
+    "Treat each hull edge as a block of increments whose internal path stays above its chord.",
+    "Center each block by its mean. Exactly one cyclic rotation starts at the lowest partial sum. Compare the blocks with cycles of a permutation."
+  ],
+  "solution": "Take any permutation of the labeled increments in cycle notation. In each cycle subtract its mean temporarily. The centered partial sums before the final step are distinct by the subset condition. Starting just after the unique minimum gives the sole rotation strictly above its chord internally. Restore the means and concatenate the rotated cycles in increasing mean order. ~~Their chords form a convex chain below the path and touch it at every join, so they are exactly the lower edges. Conversely, reading the blocks on the lower hull recovers the cycles. This bijection makes the edge count distributed as the cycle count of a uniform permutation. ~~There are C(n,k)(k−1)! possible k-cycles, each present with probability (n−k)!/n!, so each length contributes 1/k in expectation.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [],
+  "url": null
+}

@@ -36,6 +36,11 @@ Scraped interview-question datasets for MAT Dojo practice content.
 - `askedIn`/`author`/`upvotes` are `null` — the book does not tag firms.
 - Problems © Xinfeng Zhou; solutions © the trainer's authors. For personal study / internal practice use, not for republication.
 
+### `odds-and-ends/` — "Odds & Ends" probability deck (user-provided HTML export)
+- **51 proof-flavored problems** added 2026-12-20: each card = title, question, 2 hints, full worked answer.
+- Harder, textbook/competition-tier instances (record variance, quicksort analysis, functional-graph fixed points, convex-hull identities, Penney's-game variants, ballot/reflection arguments). No exact duplicates of any other set; 11 cards carry a `related` cross-reference to a family sibling in `openquant/`, `quantvault/`, `quantprof/`, `brainstellar/` or `greenbook/`.
+- `topic`, `difficulty`, `askedIn` are `null` — the deck does not publish them (none, not omitted). Original authorship unknown; for personal study use.
+
 ### `variants/` — derived practice variants (generated, not scraped)
 - `variants/openquant/` and `variants/quantprof/`: one `<slug>.json` per variant — changed numbers, a fresh worked solution, exact answer, and the Monte Carlo simulation result that was executed to check it (`verified: true` = analytic answer matched an independent simulation).
 - `verification`: `sim` = answer confirmed by simulation; `manual` = non-numeric (logic/strategy) answer, solution reviewed but not sim-checkable; anything failing checks was escalated to a stronger model or flagged `needs_review`.

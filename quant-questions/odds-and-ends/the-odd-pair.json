@@ -1,0 +1,18 @@
+{
+  "slug": "the-odd-pair",
+  "name": "The odd pair",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "Choose two different integers uniformly without replacement from 1 through 20. Given that their sum is even, what is the probability their product is divisible by 4?",
+  "hints": [
+    "An even sum has two possible parity patterns.",
+    "Do you need to distinguish multiples of 4 among the even numbers?"
+  ],
+  "solution": "1/2. Two evens always suffice and two odds never do. The numbers of even pairs and odd pairs both equal C(10,2).",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [],
+  "url": null
+}

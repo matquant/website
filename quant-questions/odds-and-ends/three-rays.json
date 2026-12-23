@@ -1,0 +1,18 @@
+{
+  "slug": "three-rays",
+  "name": "Three rays",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "Choose three independent uniform points on a unit circle. Given their triangle contains the center, find its expected area.",
+  "hints": [
+    "Rotate the first point to angle zero and sort the other two. Work with the three successive angular gaps.",
+    "Each gap must be at most π. The three deficits from π are therefore uniform on a simplex of total π."
+  ],
+  "solution": "3/π. The ordered angles have constant density, hence the gaps are uniform on the simplex of total 2π. Containing the center requires every gap to be at most π.~~Subtract each gap from π. The resulting deficits are uniform on a simplex of total π, so one deficit has density 2(π−x)/π² by slicing. The area is half the sum of the three gap sines. Each sine equals the sine of its deficit, with mean ∫₀^π 2(π−x)sin(x)/π² dx = 2/π. Multiply by 3/2.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [],
+  "url": null
+}

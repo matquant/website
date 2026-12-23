@@ -1,0 +1,18 @@
+{
+  "slug": "switchback",
+  "name": "Switchback",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "A walker starts at 1 and stops at 0 or 4. At each step a fair coin chooses ±1, except at 2 where the walker stays still with probability 1/2 and moves each way with probability 1/4. Find the expected duration.",
+  "hints": [
+    "Use the symmetry between 1 and 3. A stationary tick costs time too.",
+    "The middle equation contains E₂ on both sides."
+  ],
+  "solution": "4 ticks. E₁=E₃=1+E₂/2. Also E₂=1+E₂/2+E₁/2, so E₂=2+E₁. Substitute to get E₁=4.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [],
+  "url": null
+}

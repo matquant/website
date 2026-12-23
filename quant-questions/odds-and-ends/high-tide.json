@@ -1,0 +1,18 @@
+{
+  "slug": "high-tide",
+  "name": "High tide",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "A fair ±1 walk starts at 0. Given it ends at +2 on step 12, find the probability its maximum over the entire walk is exactly 4.",
+  "hints": [
+    "Subtract the probabilities of reaching 4 and reaching 5.",
+    "Reflect after first reaching each level. A path ending at 2 then ends at twice the level minus 2."
+  ],
+  "solution": "[C(12,9)−C(12,10)]/C(12,7) = 7/36. Reflected endpoints 6 and 8 require 9 and 10 upward steps. Each reflected path must hit its corresponding level, giving a bijection in each count.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [],
+  "url": null
+}

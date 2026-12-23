@@ -1,0 +1,20 @@
+{
+  "slug": "circle-of-friends",
+  "name": "Circle of friends",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "Seat n couples uniformly at a round table, n ≥ 2. Let Pₙ be the probability no partners sit together. Find Pₙ exactly and evaluate the limit of n(Pₙ − 1/e).",
+  "hints": [
+    "First glue together k specified couples and count the two orientations of each block.",
+    "After extracting 1/k!, expand the remaining product to first order in 1/n. Use a summable bound for the scaled difference."
+  ],
+  "solution": "The limit is −3/(4e). Glue each of k specified couples into an oriented block. Inclusion–exclusion gives Pₙ as the sum of (−1)ᵏ C(n,k) 2ᵏ(2n−k−1)!/(2n−1)! from k=0 to n.~~Write the unsigned term as Rₙₖ/k!, where Rₙₖ is the product over j=0,…,k−1 of 1+(1−j)/(2n−1−j). For each fixed k, n(Rₙₖ−1) tends to the sum of (1−j)/2, namely k(3−k)/4.~~To justify summing, set Rₙₖ=0 when k exceeds n. Otherwise every partial product is at most 2 since only the first factor exceeds 1. Telescoping the product gives n times the absolute deviation bounded by 2 times the sum of the absolute values of 1−j, hence by 2(k+1)². This bound works for k above n too. Divide by k! for a summable majorant. Finally sum (−1)ᵏ[2k−k(k−1)]/(4k!) using the exponential series.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [
+    "quantvault/problem-132-probability-two-friends-sit-adjacent-in-a-row"
+  ],
+  "url": null
+}

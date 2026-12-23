@@ -1,0 +1,18 @@
+{
+  "slug": "one-last-draw",
+  "name": "One last draw",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "Your first uniform draw on [0,1] is free. After any draw you may keep only that value or pay c to replace it with a fresh independent draw. For 0 \\u003c c \\u003c 1/2 find the optimal threshold and expected net reward.",
+  "hints": [
+    "A fresh draw has a constant continuation value V before its outcome is known.",
+    "For a threshold t, the expected improvement from a fresh draw above t is (1−t)²/2. Justify that no history helps."
+  ],
+  "solution": "t=1−√(2c) and V=t+c. The equation E[max(X,t)]=t+c holds by integration. For any rule taking T draws, the final value is at most t plus the sum of all positive excesses over t.~~Draw k is reached before seeing its outcome, so the expected sum is cE[T]. Subtract c(E[T]−1) to bound net reward by t+c. Accepting the first draw at least t attains equality. Infinite mean cost cannot improve a bounded payout.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [],
+  "url": null
+}

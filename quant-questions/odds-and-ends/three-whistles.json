@@ -1,0 +1,18 @@
+{
+  "slug": "three-whistles",
+  "name": "Three whistles",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "Three friends arrive independently and uniformly over one hour. Each stays 20 minutes. What is the probability all three are present together at some point?",
+  "hints": [
+    "Choose the first arrival. Remember arrivals near the end of the hour.",
+    "Measure time in thirds of an hour. The other two must lie within one unit of the earliest time."
+  ],
+  "solution": "7/27. In hours, integrate 3·min(1/3,1−x)² over the first time x from 0 to 1. The part through 2/3 gives 2/9 and the last third contributes 1/27.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [],
+  "url": null
+}

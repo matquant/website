@@ -1,0 +1,18 @@
+{
+  "slug": "overshoot",
+  "name": "Overshoot",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "A walk starts at 0. Each independent step is +2 with probability 1/3 and −1 otherwise. It stops on reaching −1 or a value at least 5. Find the exact probability of upper exit.",
+  "hints": [
+    "The possible upper endpoints are 5 and 6. A mean-zero argument alone cannot distinguish them.",
+    "Solve 3h(i)=h(i+2)+2h(i−1) with h(−1)=0 and h(5)=h(6)=1. Try an exponential as well as a line."
+  ],
+  "solution": "The characteristic polynomial is (r−1)²(r+2), so use h(i)=A+Bi+C(−2)ⁱ. The two upper conditions give B=−96C. The lower gives A=B+C/2. Thus 1=6B−63C/2, giving C=−2/1215. Evaluate h(0)=A+C=7/45. Exit is almost sure since six successive downward steps suffice.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [],
+  "url": null
+}

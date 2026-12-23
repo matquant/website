@@ -1,0 +1,18 @@
+{
+  "slug": "a-selective-report",
+  "name": "A selective report",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "Two fair dice are rolled independently. A witness picks one die uniformly and reports its value. Given that the report is 6, how likely is a total of 10 or more? What if you only learn at least one die is 6?",
+  "hints": [
+    "The two reporting rules weight double six differently.",
+    "Count the equally likely outcomes in the second experiment."
+  ],
+  "solution": "1/2 and 5/11. In the first experiment the unreported die stays uniform and must be 4, 5 or 6. In the second there are 11 ordered pairs containing a six. Five qualify, counting (6,6) once.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [],
+  "url": null
+}

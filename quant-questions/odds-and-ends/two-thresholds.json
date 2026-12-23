@@ -1,0 +1,18 @@
+{
+  "slug": "two-thresholds",
+  "name": "Two thresholds",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "A simple symmetric ±1 walk starts at 0 and ends when it reaches −2 or +3. What is the chance it visits +2 and later exits at −2?",
+  "hints": [
+    "Stop when you first hit +2 or −2.",
+    "Restart at +2 with the original exit boundaries."
+  ],
+  "solution": "1/10. Symmetry gives 1/2 to reach +2 before −2. From +2 the chance of hitting −2 before +3 is 1/5. The fair hitting probability varies linearly because it equals the mean of its neighbors. Multiply by the restart rule.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [],
+  "url": null
+}

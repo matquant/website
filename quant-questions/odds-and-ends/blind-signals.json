@@ -1,0 +1,20 @@
+{
+  "slug": "blind-signals",
+  "name": "Blind signals",
+  "topic": null,
+  "subtopics": [],
+  "difficulty": null,
+  "question": "Seven people wear independent fair red or blue hats. Each sees the other six. Simultaneously guess your own color or pass. Win if someone guesses and nobody errs. Prove the optimal win probability.",
+  "hints": [
+    "A guessing player is equally likely to be right or wrong. Count total right and wrong guesses across all configurations.",
+    "Label players by the seven nonzero three-bit vectors. Combine the labels of red hats by bitwise XOR. Aim to lose only on zero XOR."
+  ],
+  "solution": "7/8. Each winning configuration contributes at least one correct guess. Total correct and wrong guesses agree by toggling the guesser’s hat. Each losing configuration gives at most seven wrong guesses, so wins ≤ 7 losses.~~Each player guesses only if one possible own color makes the total XOR zero, then chooses the opposite color. For nonzero total v, only player v guesses, correctly. Zero gives all wrong. The total is uniform on eight vectors because the three basis labels alone produce all eight outcomes equally.",
+  "author": null,
+  "upvotes": null,
+  "askedIn": null,
+  "related": [
+    "brainstellar/121"
+  ],
+  "url": null
+}
