@@ -18,7 +18,7 @@
   "question_format": "Calculation",
   "intuition": "This is a textbook application of inclusion-exclusion on a circular arrangement. The main technique -- treating a group of adjacent people as a single block -- is the standard trick for circular permutation problems with adjacency constraints. The inclusion-exclusion corrections (subtract pairs, add the triple) are needed because the events are not disjoint: it is possible for two or even all three groups to sit together simultaneously.\n\nThe probability is small even for modest $n$ because requiring $n$ specific people to occupy $n$ consecutive seats out of $3n$ is a strong constraint. The denominator grows as $(3n)!$ while the numerator grows much more slowly. For large $n$, the dominant term is $3P(G_1) \\approx 3(2n)! \\cdot n! / (3n-1)!$, which by Stirling's approximation decays exponentially in $n$. This kind of combinatorial probability calculation -- circular permutations, blocks, inclusion-exclusion -- appears frequently in competition math and in quantitative finance interviews that test combinatorial fluency.",
   "askedIn": [
-    "balyasny"
+    "Balyasny"
   ],
   "roles": [
     "QR"

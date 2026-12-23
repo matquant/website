@@ -17,7 +17,7 @@
   "question_format": "Coding",
   "intuition": "This is a fractional-feeling problem that is actually pure greedy because all you maximize is count. The subtle bug that trips candidates is the input format: the first element is pre-existing weight that must be subtracted, and a naive solution that treats every element as an apple gets the wrong answer. Whenever you maximize a count under a single linear budget, sort by cost and take cheapest-first -- the same logic powers activity-selection and many resource-packing heuristics in real systems.",
   "askedIn": [
-    "virtu"
+    "Virtu Financial"
   ],
   "roles": [
     "QR",

@@ -18,7 +18,7 @@
   "question_format": "Proof",
   "intuition": "This problem tests whether you can see through a trivial setup to the real optimization question. Without cost, the problem is boring — reflip until all heads. With cost, you need to compare the expected gain from a reflip against its price.\n\nEach reflip of a pair resets two coins to fresh fair flips. The expected number of heads in a fresh pair is exactly 1, and the cost is exactly \\$1. This means reflipping a pair with 0 heads gains you 1 expected head for \\$1 (break-even), reflipping a pair with 1 head gains 0 expected heads for \\$1 (losing), and reflipping a pair with 2 heads loses 1 expected head and costs \\$1 (terrible). The optimal strategy is simply: never reflip, and your expected payoff is the initial expected head count of 2.",
   "askedIn": [
-    "jane-street"
+    "Jane Street"
   ],
   "roles": [
     "QT"

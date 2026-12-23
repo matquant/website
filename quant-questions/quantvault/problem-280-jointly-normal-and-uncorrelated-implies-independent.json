@@ -21,7 +21,7 @@
   "question_format": "Proof",
   "intuition": "This result highlights a very special property of the Gaussian distribution: it is completely determined by its first two moments (mean and covariance). For any other distribution family, the covariance matrix captures only linear relationships and misses everything else. But for jointly normal variables, there is nothing else -- the entire dependence structure lives in the covariance matrix. Setting the covariance to zero kills all dependence, not just linear dependence.\n\nThe counterexample in Part 2 is essential to internalize. In practice, when someone says \"$X$ and $Y$ are uncorrelated,\" you should not assume independence unless you have a strong reason to believe the joint distribution is Gaussian. In finance, asset returns are famously non-Gaussian (heavy tails, asymmetric dependence in crashes), so zero correlation emphatically does not mean independence. This is one of the most commonly tested conceptual points in quant interviews.",
   "askedIn": [
-    "two-sigma"
+    "Two Sigma"
   ],
   "roles": [
     "QR"

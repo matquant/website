@@ -16,7 +16,7 @@
   "question_format": "Coding",
   "intuition": "This problem tests two things that come up constantly in production C++: coordinate geometry and making custom types play nicely with the STL. The coordinate conversion is just trig, but the container compatibility reveals whether you understand the contracts that STL containers impose on their element types. A `std::set` is a red-black tree that needs a strict weak ordering; a `std::unordered_set` is a hash table that needs a hash function consistent with equality. The floating-point angle is what makes this non-trivial -- naive exact comparison for equality combined with a standard double hash will work, but if you want tolerance-based equality (which is usually what you want in practice with geometric data), your hash function must respect that tolerance by discretizing to a coarser grid.\n\nIn real quant systems, this exact pattern shows up when you build caches or deduplication sets over floating-point keys -- prices, coordinates, Greeks. The lesson is always the same: define your equality semantics first, then make your hash consistent with them. Getting this wrong leads to duplicate entries, missing lookups, and bugs that are extremely hard to reproduce because they depend on floating-point rounding.",
   "askedIn": [
-    "citadel"
+    "Citadel"
   ],
   "roles": [
     "SWE"

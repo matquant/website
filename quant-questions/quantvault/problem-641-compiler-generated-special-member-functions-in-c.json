@@ -16,7 +16,7 @@
   "question_format": "Conceptual",
   "intuition": "The compiler-generated functions exist so that simple structs and value types \"just work\" without boilerplate. For `int x = 5; int y = x;`, copy semantics are obvious. The compiler extends this to user-defined types by doing member-wise copies. This is correct as long as your members are themselves value types or RAII wrappers.\n\nThe Rule of Five is where things get interesting. If your class holds a raw pointer to heap memory, the compiler-generated copy constructor will copy the pointer -- both objects now own the same memory, and you'll get a double free when they both destruct. That's a bug the compiler can't detect. The rule reminds you: as soon as you write a destructor that does anything non-trivial, you're taking ownership of a resource, and you must handle all five resource-management operations explicitly. In modern C++, the preferred solution is often to use `std::unique_ptr` or `std::shared_ptr` and let the zero-overhead wrappers handle it -- then the compiler-generated defaults are correct again.",
   "askedIn": [
-    "citadel"
+    "Citadel"
   ],
   "roles": [
     "SWE"

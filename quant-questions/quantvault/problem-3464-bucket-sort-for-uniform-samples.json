@@ -18,9 +18,9 @@
   "question_format": "Proof",
   "intuition": "Bucket sort is the canonical example of how distributional assumptions can break the $O(n \\log n)$ comparison-sort barrier. The trick is that if you know the input distribution, you can hash each element to its approximate rank in $O(1)$ time -- no comparisons needed. The remaining work is just cleaning up the small collisions within each bucket. This is the same principle behind radix sort and counting sort: bypass comparisons by exploiting structure.\n\nIn practice, this matters whenever you are sorting data with a known or estimable distribution -- timestamps within a trading day, normalized scores, Monte Carlo samples. The fragility is real, though: if the distribution assumption is wrong, bucket sort can be worse than a plain $O(n \\log n)$ sort. The practical lesson is to always sanity-check your distributional assumption or use an adaptive bucketing scheme (quantile-based boundaries) that is robust to misspecification.",
   "askedIn": [
-    "barclays",
-    "aqr",
-    "headlands"
+    "Barclays",
+    "AQR",
+    "Headlands Technologies"
   ],
   "roles": [
     "SWE"

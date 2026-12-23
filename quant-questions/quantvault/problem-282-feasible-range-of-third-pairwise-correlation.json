@@ -19,9 +19,9 @@
   "question_format": "Proof",
   "intuition": "The key principle here is that correlation matrices must be positive semidefinite -- you cannot just pick any three pairwise correlations and call it a day. The PSD constraint links them together. Geometrically, each variable is a unit vector in some inner product space, and the correlations are cosines of angles between them. If $X$ and $Y$ are at angle $\\theta$ and $Y$ and $Z$ are also at angle $\\theta$, then $X$ and $Z$ can be at most $2\\theta$ apart (the triangle inequality on angles). The lower bound $2\\rho^2 - 1$ is exactly $\\cos(2\\theta)$ where $\\rho = \\cos(\\theta)$ -- this is the double-angle formula showing up in linear algebra.\n\nThis comes up constantly in practice. When building a correlation matrix for a portfolio of assets -- say you know pairwise correlations from different data sources -- you need to check (and sometimes repair) the matrix so it is PSD. A common mistake is to specify correlations entry by entry without checking feasibility, then wonder why the optimizer blows up. The bound $2\\rho^2 - 1 = \\rho^2 - (1 - \\rho^2)$ also has a regression reading: $\\rho^2$ is the correlation that $X$ and $Z$ inherit through $Y$, and $1 - \\rho^2$ is the residual variance of each, which at worst is perfectly negatively correlated. With unequal links $\\alpha$ and $\\beta$ the same picture gives $\\alpha\\beta \\pm \\sqrt{(1-\\alpha^2)(1-\\beta^2)}$. Understanding this constraint is essential for anyone building covariance models.",
   "askedIn": [
-    "two-sigma",
-    "citadel",
-    "drw"
+    "Two Sigma",
+    "Citadel",
+    "DRW"
   ],
   "roles": [
     "QR"

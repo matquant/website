@@ -18,7 +18,7 @@
   "question_format": "Calculation",
   "intuition": "The core pattern here is decomposing a complex random object into a sum of independent pieces at different scales. Each nesting step contributes a tiny independent uniform jitter, and because the contributions are independent the variances just add up. The geometric decay ($4^{-k}$ for variance, since length scales as $2^{-k}$ and variance goes as the square of the scale) means most of the randomness comes from the first few steps -- later steps are negligible. This is the same structure you see in random binary expansions, Polya urn limits, and many fractal constructions.\n\nIn practice, this kind of hierarchical decomposition shows up whenever you model a quantity that is built from many layers of independent randomness at shrinking scales -- think volatility clustering in markets, or multi-scale noise in signal processing. The lesson: when a process has a natural scale hierarchy, decompose at each scale, compute variance per scale, and sum. The answer is usually dominated by the coarsest scale.",
   "askedIn": [
-    "jump-trading"
+    "Jump Trading"
   ],
   "roles": [
     "QR"

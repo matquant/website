@@ -20,7 +20,7 @@
   "question_format": "Proof",
   "intuition": "This problem ties together three fundamental ideas in quant interviews: Bayesian updating, predictive distributions, and Kelly sizing. The posterior predictive is what distinguishes a Bayesian from a frequentist approach -- instead of plugging in a point estimate of $p$ and using a Binomial, you integrate over your uncertainty, producing a Beta-Binomial that is over-dispersed (fatter tails) relative to the Binomial. This matters for pricing: if you are uncertain about $p$, extreme outcomes are more likely than a plug-in estimate suggests.\n\nThe Kelly result is elegant: your optimal growth rate is $\\ln 2 - \\mathcal{H}(q)$, the information-theoretic gap between maximum entropy and your actual belief. If you have no edge ($q = 1/2$), entropy is maximized and growth is zero -- do not bet. If you are certain ($q = 0$ or $q = 1$), entropy is zero and growth is $\\ln 2$ -- you double your money every bet. In practice, the Kelly fraction is often halved (\"half-Kelly\") because the real world has model uncertainty that the formula does not account for.",
   "askedIn": [
-    "two-sigma"
+    "Two Sigma"
   ],
   "roles": [
     "QR"

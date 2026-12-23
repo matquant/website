@@ -18,7 +18,7 @@
   "question_format": "Proof",
   "intuition": "Volume says there is room, but an invariant says there is not: any straight run of 4 unit cubes crosses two adjacent $2 \\times 2 \\times 2$ blocks and therefore uses 2 cells of each checkerboard colour, while the box itself has an unequal split of colours (104 vs 112). The scarce colour caps the count at 52. Colouring and parity invariants are the standard way to prove impossibility in tiling and packing problems, and the same mindset (find a conserved quantity that the desired outcome would violate) is what you use to show that a proposed trade or state cannot be reached from where you are.",
   "askedIn": [
-    "wincent-capital-management"
+    "Wincent Capital Management"
   ],
   "roles": [
     "QR",

@@ -18,7 +18,7 @@
   "question_format": "Open-ended",
   "intuition": "This problem captures the fundamental tension in any real-time data join: you cannot wait forever for the missing side of a join, but emitting too early means incomplete data. In quant finance, this exact pattern appears when merging market data feeds (trade prices from one source, quotes from another, both keyed by symbol and timestamp). The watermark is the mechanism that converts an unbounded waiting problem into a bounded one -- it is the system's promise that \"I will tolerate up to X seconds of lateness, and after that I move on.\" The grace period is a business decision, not a technical one: low latency (small grace) means more incomplete joins; high completeness (large grace) means more memory and higher latency.\n\nThe subtlety most people miss is the fill strategy for genuinely missing data. LVCF (carrying the last known value forward) is the standard choice in time-series joins because sensor readings are typically persistent -- if the temperature was 72 degrees at 10:00 and you have no reading at 10:01, 72 is a reasonable fill. But this assumption breaks down for event-driven data (like trades), where absence of an event is meaningful. Choosing the right fill strategy requires understanding the semantics of the data, not just the mechanics of the join.",
   "askedIn": [
-    "two-sigma"
+    "Two Sigma"
   ],
   "roles": [
     "SWE"

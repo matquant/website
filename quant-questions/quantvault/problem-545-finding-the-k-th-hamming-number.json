@@ -18,7 +18,7 @@
   "question_format": "Coding",
   "intuition": "This is a classic example of a merge-of-sorted-streams problem in disguise. Conceptually, you have three infinite sorted streams: $\\{2, 4, 6, 8, \\ldots\\}$, $\\{3, 6, 9, 12, \\ldots\\}$, and $\\{5, 10, 15, 20, \\ldots\\}$ -- but each stream is itself defined recursively in terms of the Hamming sequence. The three-pointer approach efficiently merges these streams on the fly without materializing them, giving you the globally sorted sequence one element at a time.\n\nThe subtle bug that trips people up is using `elif` instead of `if`. With `elif`, when the minimum is a number that appears in two streams (like 6, which equals both $h[i_2] \\times 2$ and $h[i_3] \\times 3$), only one pointer advances and the number gets emitted twice. In quant work more broadly, this kind of off-by-one or deduplication error is exactly what breaks a distributed merge or a priority-queue-based event scheduler -- the logic looks right at first glance, and only fails on tie cases that are easy to miss in testing.",
   "askedIn": [
-    "citadel"
+    "Citadel"
   ],
   "roles": [
     "SWE"

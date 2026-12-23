@@ -19,7 +19,7 @@
   "question_format": "Calculation",
   "intuition": "The key insight is that \"first sunny day\" creates an asymmetry between the two days even though the weather is independent. Saturday gets priority -- if it's sunny, the party is automatically Saturday, no matter what Sunday looks like. Sunday only gets the party if Saturday fails. This means Saturday's share of the posterior is simply its unconditional sunny probability ($0.30$), while Sunday's share is discounted by the probability that Saturday was rainy ($0.70 \\times 0.40 = 0.28$). The result is that Saturday has a slight edge ($15/29 \\approx 52\\%$) despite being the rainier day.\n\nThis pattern shows up constantly in sequential decision problems and market microstructure. Whenever outcomes are resolved in a fixed order -- first limit order at a price gets filled, first signal triggers a trade -- the earlier position has a structural advantage even if its individual probability of \"activating\" is lower. In Bayesian terms, conditioning on \"something happened\" shifts weight toward whichever event had the cleanest path to occurring, which is usually the one that came first in the sequence.",
   "askedIn": [
-    "old-mission"
+    "Old Mission Capital"
   ],
   "roles": [
     "QT"

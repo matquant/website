@@ -18,8 +18,8 @@
   "question_format": "Calculation",
   "intuition": "This is a classic mental math / careful enumeration problem that tests your ability to organize cases and avoid double-counting. The complement approach (total minus bad) is almost always cleaner than direct enumeration for \"sum of numbers satisfying a digit constraint\" problems. The key pitfall is double-counting: numbers like 77, 78, 87, 88 have both a bad tens digit and a bad ones digit, so if you enumerate by digit position, you must use inclusion-exclusion or be careful to list each number exactly once. In interviews, the most common error is rushing through the enumeration and getting the count or sum wrong -- slow down and group systematically.",
   "askedIn": [
-    "akuna-capital",
-    "five-rings"
+    "Akuna Capital",
+    "Five Rings"
   ],
   "roles": [
     "QT"

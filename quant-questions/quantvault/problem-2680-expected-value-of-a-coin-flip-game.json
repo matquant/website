@@ -18,9 +18,9 @@
   "question_format": "Calculation",
   "intuition": "This problem is testing whether you can quickly compute expected value for a simple game. The key insight is that the payoff was deliberately chosen to be $2^5 = 32$, which exactly cancels the $1/32$ probability of winning. Whenever you see a payoff that looks like a power of 2, check whether it matches the number of coin flips -- the interviewer is often setting up a clean EV = $1 answer.\n\nIn practice, this kind of reasoning is the foundation of pricing binary options and digital contracts. The fair price is always $P(\\text{event}) \\times \\text{payoff}$, and the first thing a trader does is sanity-check whether the payoff structure lines up with the odds. Risk aversion would push the price below $\\$1$, but in an interview context, the risk-neutral answer is what they want.",
   "askedIn": [
-    "akuna-capital",
-    "imc",
-    "optiver"
+    "Akuna Capital",
+    "IMC Trading",
+    "Optiver"
   ],
   "roles": [
     "QT"

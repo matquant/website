@@ -18,7 +18,7 @@
   "question_format": "Conceptual",
   "intuition": "The key lesson here is that significance is not a property of a variable in isolation -- it is a property of a variable *given what else is in the model*. A predictor can be swimming in noise when measured alone, but become a sharp signal once you hold the noise source constant. This is why adding controls to a regression can increase (not just decrease) the precision of other coefficients.\n\nThis pattern shows up constantly in applied quant work. In factor models, a raw momentum signal might be noisy because it loads on volatility. Once you orthogonalize against a volatility factor, the clean momentum effect snaps into focus. In econometrics, omitting a variable correlated with your regressor does not just bias the coefficient -- it can completely mask whether the effect exists. The practical takeaway: if a t-statistic jumps when you add a control, that control was suppressing noise, not just soaking up explained variance. Understanding *why* requires looking at the correlation structure between your predictors.",
   "askedIn": [
-    "two-sigma"
+    "Two Sigma"
   ],
   "roles": [
     "QR"

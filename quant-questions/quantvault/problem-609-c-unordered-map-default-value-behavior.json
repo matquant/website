@@ -16,8 +16,8 @@
   "question_format": "Conceptual",
   "intuition": "The silent-insert behavior of `operator[]` is one of those C++ design choices that is useful until it isn't. It makes frequency counting (`map[word]++`) and accumulation (`map[key] += val`) completely natural. But it also means you can accidentally grow a map by just checking whether a key exists with `if (map[key] == 0)` -- that check inserts the key. Senior engineers typically default to `find()` for pure lookups and reserve `[]` for cases where default-insertion is intentional.\n\nThe compile-time enforcement of hash and equality requirements is a feature, not a bug. It means you get a clear error message rather than silent undefined behavior. The rule of thumb: if you want to use a custom type as a hash map key, you need to provide three things -- a hash function, an equality operator, and a clear definition of what 'equal' means for your type. Getting the hash function right (minimizing collisions, distributing well) is a small algorithmic problem in itself.",
   "askedIn": [
-    "citadel",
-    "jump-trading"
+    "Citadel",
+    "Jump Trading"
   ],
   "roles": [
     "SWE"

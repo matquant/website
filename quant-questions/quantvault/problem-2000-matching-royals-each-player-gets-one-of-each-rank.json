@@ -19,8 +19,8 @@
   "question_format": "Calculation",
   "intuition": "This is a counting problem with a clean combinatorial structure. The key insight is to decompose by rank: within each rank, the 4 cards (one per suit) must be distributed one to each player. That is simply a permutation -- $4!$ ways per rank -- and the ranks are independent once you frame it this way. The total is a multinomial coefficient because you are partitioning 16 distinct objects into 4 groups.\n\nThe probability works out to about half a percent, which makes intuitive sense: there are many ways to deal 16 cards, and requiring each hand to be a perfect rainbow is quite restrictive. Problems like this -- counting favorable configurations in a random partition -- are common in combinatorial probability. The technique of decomposing by \"type\" (here, rank) and multiplying independent permutations is broadly applicable to card-dealing, ball-in-urn, and assignment problems.",
   "askedIn": [
-    "imc",
-    "akuna-capital"
+    "IMC Trading",
+    "Akuna Capital"
   ],
   "roles": [
     "QT"

@@ -14,7 +14,7 @@
   "question_format": "Calculation",
   "intuition": "Exponential growth problems are solved by thinking in log space. Linear shifts in log space (adding 3 days) correspond to multiplicative shifts in linear space (multiplying by $2^3 = 8$). This is why doubling time is such a powerful heuristic -- once you know the doubling period, you can mentally shift any scenario forward or backward in time by counting doublings.\n\nThis same reasoning applies in finance: if an asset compounds at a fixed rate and you want to know how a larger starting capital changes the time to reach a target, you simply compute the log ratio of starting values divided by the log of the growth factor. The rule of 72 is another example -- it is just a quick approximation to this same log calculation.",
   "askedIn": [
-    "barclays"
+    "Barclays"
   ],
   "roles": [
     "QR"

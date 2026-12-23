@@ -17,8 +17,8 @@
   "question_format": "Proof",
   "intuition": "This problem is really about the duality between moment constraints and tail bounds. Every moment inequality (Markov, Chebyshev, Cantelli) works the same way: you find a function that dominates the indicator of the event you care about, then take expectations. The more moments you have, the richer the class of dominating functions, and the tighter the bound. Cantelli is what you get when you optimize over quadratics that are nonneg on the support -- it is the best you can do with just a mean and a variance for one-sided tails.\n\nThe extremal distribution is always illuminating. Here it is a two-point mass: most of the weight sits at $1/2$ (keeping the mean low and the second moment in check), and a thin spike at exactly $5$ carries all the tail probability. This is the adversarial distribution that makes the tail as heavy as possible while respecting the moment constraints. In practice, when you use moment bounds for risk management or pricing, you should think of these extremal distributions as the worst-case scenario your bound is protecting you against. If that worst case is unrealistic, your bound may be too conservative -- and that is useful information too.",
   "askedIn": [
-    "citi",
-    "citadel"
+    "Citi",
+    "Citadel"
   ],
   "roles": [
     "QR"

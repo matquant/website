@@ -20,7 +20,7 @@
   "question_format": "Calculation",
   "intuition": "Clipping (or truncating) a distribution has two competing effects on variance. First, it removes the extreme values from the tails, which reduces dispersion. Second, it piles probability mass at the boundary points ($\\pm 2$ here), which increases the chance of being far from the mean. For a standard normal clipped at $\\pm 2$, the net effect is a variance of about 0.92. The first effect wins: the draws beyond $\\pm 2$ carried about a quarter of the variance, and pinning them at $\\pm 2$ keeps only part of it, even though only about 4.6% of the normal's mass is outside $[-2, 2]$.\n\nThis type of calculation comes up frequently in risk management and signal processing. Winsorization (clipping outliers to a percentile threshold) is a common data cleaning technique, and understanding how it changes moments is essential for model validation. The key formula to remember is $\\text{Var}(X) = E[X^2] - (E[X])^2$, and decomposing $E[X^2]$ by region is the systematic way to handle any piecewise-linear transformation of a known distribution.",
   "askedIn": [
-    "tower-research"
+    "Tower Research Capital"
   ],
   "roles": [
     "QR"

@@ -18,7 +18,7 @@
   "question_format": "Calculation",
   "intuition": "The key move in any Bayesian die/urn problem is to compare likelihoods before doing any computation. If the 4-sided die is three times as likely to produce a given outcome as the 6-sided die, and you start with equal priors, the 4-sided die should be three times as probable in the posterior -- full stop. The formal calculation just makes this precise.\n\nThis setup is the simplest version of a model selection problem: given data, which hypothesis generated it? In practice, quants do this constantly -- inferring which regime the market is in, whether a strategy's edge has decayed, or whether a data feed has a systematic bias. The mechanics (likelihood ratio times prior odds equals posterior odds) are identical regardless of context. Internalizing the ratio shortcut -- posterior odds = likelihood ratio times prior odds -- is much faster than grinding through Bayes' formula, and it is exactly how you should think at a whiteboard.",
   "askedIn": [
-    "jane-street"
+    "Jane Street"
   ],
   "roles": [
     "QT"

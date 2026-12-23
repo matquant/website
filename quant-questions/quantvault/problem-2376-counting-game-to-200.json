@@ -16,8 +16,8 @@
   "question_format": "Proof",
   "intuition": "This is the classic \"Nim-like\" counting game, and the underlying principle is modular arithmetic as a strategy tool. The reason the number $9$ controls everything is that each player picks from $1$ to $8$, so the sum of any two consecutive moves (yours and your opponent's) can always be forced to equal $9$ by the player who moves second in that pair. Once you land on a number congruent to $200 \\bmod 9$, you have a \"mirror strategy\" -- whatever your opponent does, you complement it to $9$, marching toward $200$ in lockstep.\n\nThis pattern generalizes immediately: in any \"race to $N$\" game where each turn you can add $1$ to $k$, the first player wins if and only if $N \\bmod (k+1) \\neq 0$, and the winning first move is $N \\bmod (k+1)$. If $N \\bmod (k+1) = 0$, the second player has the winning strategy. In quant interviews, this type of problem tests whether you can identify the recursive structure, reduce it to a simple invariant, and state the full strategy cleanly -- skills that directly transfer to thinking about dynamic hedging, optimal execution, and any sequential decision problem.",
   "askedIn": [
-    "citadel",
-    "drw"
+    "Citadel",
+    "DRW"
   ],
   "roles": [
     "QT"

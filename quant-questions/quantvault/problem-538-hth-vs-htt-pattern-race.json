@@ -20,7 +20,7 @@
   "question_format": "Calculation",
   "intuition": "This problem is a special case of Penney's game, where two players compete to see whose chosen three-letter pattern appears first in a sequence of fair coin flips. The surprising general result is that for most pairs of patterns, the race is NOT fair -- one pattern tends to appear first more often. But HTH vs HTT is the exception. Because both patterns funnel through the same bottleneck state $\\text{HT}$, and the final deciding flip is a single fair coin, neither side has an edge. The Markov chain collapses the entire race down to that one decisive moment.\n\nContrast this with, say, HHH vs THH. There, THH wins with probability $7/8$ because after a $T$ (which sends HHH back to the start), the sequence is already one step toward THH. The lesson: in pattern races, what matters is not just the length of the pattern but how the patterns overlap with each other and with the sequence's recent history. When two patterns share the same prefix and diverge only at the last letter, the race comes down to a single coin flip and is always fair.",
   "askedIn": [
-    "citadel"
+    "Citadel"
   ],
   "roles": [
     "QT"

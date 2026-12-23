@@ -17,7 +17,7 @@
   "question_format": "Calculation",
   "intuition": "This problem is a finite version of the St. Petersburg paradox. In the original paradox, the payoff is $2^n$ with no cap, so every outcome contributes exactly 1 dollar to the expectation and the sum diverges to infinity -- a \"fair\" game that no rational person would pay a large amount to play. The cap at 64 truncates the paradox: you get 6 dollars from the uncapped terms (one per flip) plus 1 dollar from the entire capped tail. The reason every uncapped term contributes exactly 1 is the perfect cancellation between the exponentially growing payoff and the exponentially shrinking probability -- a hallmark of geometric-payoff games.\n\nIn practice, this structure shows up whenever you price a capped payout on a multiplicative process. The uncapped portion gives you a clean closed form (often just counting terms), while the tail is just the cap times the survival probability. Recognizing this split immediately -- rather than grinding through the full infinite sum -- is the kind of shortcut that saves time in an interview.",
   "askedIn": [
-    "gts"
+    "GTS"
   ],
   "roles": [
     "QT"

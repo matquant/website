@@ -18,9 +18,9 @@
   "question_format": "Calculation",
   "intuition": "The elegance here is that you do not need to figure out the actual face values on the mystery die -- just its average. The uniform constraint on the sum is a constraint on the distribution of $D_1 + D_2$, and extracting an expected value from that distribution is much easier than recovering the full joint structure. Linearity of expectation does the heavy lifting.\n\nThis is a general principle: expected values are additive regardless of the dependence structure (or in this case, regardless of the mystery die's layout). You can solve many underdetermined problems by working with expectations rather than trying to pin down the full distribution. In market making and risk, you often similarly extract moments from observable quantities without needing to know the full distribution of the underlying.",
   "askedIn": [
-    "optiver",
-    "sig",
-    "voleon"
+    "Optiver",
+    "Susquehanna International Group",
+    "Voleon Group"
   ],
   "roles": [
     "QT"

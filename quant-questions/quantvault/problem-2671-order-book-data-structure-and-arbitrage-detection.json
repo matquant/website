@@ -19,10 +19,10 @@
   "question_format": "Coding",
   "intuition": "The order book problem is really about combining two incompatible access patterns into one structure. Sorted containers are great for price-priority matching but terrible for cancel-by-ID. Hash maps are great for cancel-by-ID but have no ordering. The classic solution -- a tree of queues plus a hash map -- is the textbook answer, but the real insight for production systems is that financial prices are discrete. When prices live on a tick grid, you can replace the $O(\\log P)$ tree with an $O(1)$ array lookup, which is a massive win at the latency scales that matter in HFT.\n\nThe multi-venue arbitrage extension illustrates a general principle in systems design: reduce a seemingly $O(N^2)$ problem to $O(1)$ by maintaining sufficient statistics (the global best bid and ask). This same pattern shows up everywhere in trading -- you rarely need to compare all pairs of anything if you track the right extremes. In practice, the hard part is not the data structure design but the engineering: lock-free concurrency, cache-line alignment, kernel bypass networking, and managing the gap between when you detect an arbitrage and when you can actually execute it.",
   "askedIn": [
-    "teza-technologies",
-    "optiver",
-    "jump-trading",
-    "sig"
+    "Teza Technologies",
+    "Optiver",
+    "Jump Trading",
+    "Susquehanna International Group"
   ],
   "roles": [
     "SWE"

@@ -17,7 +17,7 @@
   "question_format": "Calculation",
   "intuition": "Poker hand probability problems are a staple interview question because they test structured counting, not formula memorization. The key skill is setting up the right combinatorial framework: identify the structure of the target hand, count each component independently, multiply, then divide by the total. The two-way count (fix the quad rank vs. fix the kicker) is a good self-check -- if both routes give 624, you have not double-counted.\n\nThe deeper lesson is about choosing the right anchor for your count. In the quad-rank-first approach, the five cards are naturally partitioned into a group of four and a singleton, which maps cleanly to the hand structure. In more complex hands (full house, flush), finding the right partition is the crux of the problem. Getting comfortable with structured counting under combinatorial constraints is directly applicable to quant work: from counting valid order book states, to enumerating scenarios in a Monte Carlo, to calculating the number of ways a portfolio can satisfy multiple constraints simultaneously.",
   "askedIn": [
-    "drw"
+    "DRW"
   ],
   "roles": [
     "QT"

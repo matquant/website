@@ -19,7 +19,7 @@
   "question_format": "Calculation",
   "intuition": "Independence of the throws does not make the answer $1/2$, because conditioning on \"throw 2 was worse\" tells you throw 1 was probably a good throw, and good throws are hard to beat. The clean way to see it is through ranks: \"all later throws worse than the first\" just means \"the first throw is the best so far,\" and the best of $n$ exchangeable draws stays the best after one more draw with probability $n/(n+1)$. This is the record-value calculation that underlies inspection of running maxima, \"how often does a new high occur\" questions, and Bayesian intuition about why a signal that has kept winning is likely to keep winning.",
   "askedIn": [
-    "wincent-capital-management"
+    "Wincent Capital Management"
   ],
   "roles": [
     "QR",

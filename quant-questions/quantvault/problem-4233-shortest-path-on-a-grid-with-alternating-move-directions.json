@@ -18,8 +18,8 @@
   "question_format": "Proof",
   "intuition": "The core technique here is state-space augmentation: when the rules of movement depend on some extra variable (here, the parity of the time step), you fold that variable into the state. Instead of searching on the raw grid, you search on a graph that has multiple \"copies\" of each cell -- one per value of the extra variable. This is the same idea behind modeling problems with day/night cycles, alternating turn games, or any system where the transition rules are periodic. The state space grows by a factor equal to the period (here, 2), which is cheap.\n\nThis pattern shows up constantly in quant and CS interviews. Shortest-path problems on grids with constraints (fuel, keys, time-dependent edges) almost always reduce to BFS or Dijkstra on an augmented state space. The key insight to communicate in an interview is: identify the minimal extra state needed to make transitions memoryless (Markovian), augment the graph, and then apply the standard shortest-path algorithm. If all edge weights are 1, BFS suffices. If weights vary, use Dijkstra. The augmented graph is always small as long as the extra variable has a small domain.",
   "askedIn": [
-    "tower-research",
-    "bridgewater"
+    "Tower Research Capital",
+    "Bridgewater"
   ],
   "roles": [
     "SWE"

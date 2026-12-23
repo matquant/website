@@ -20,7 +20,7 @@
   "question_format": "Proof",
   "intuition": "The core idea here is the bias-variance tradeoff made concrete. OLS is unbiased but can have enormous variance when $p/n$ is not small. Ridge introduces bias (shrinking coefficients toward zero) to dramatically reduce variance -- and the Bayesian interpretation makes this precise: you are encoding a prior belief that coefficients are small. The tradeoff is controlled by $\\lambda$, which is just the strength of your prior.\n\nThe OLS-to-Ridge-to-Lasso progression is one of the most important concepts in quantitative finance. In practice, most factor models are sparse -- out of hundreds of candidate signals, only a few carry real predictive power. Ridge keeps all of them alive with tiny weights, which sounds harmless but means you are estimating (and trading on) 200 noisy coefficients instead of 20 meaningful ones. Lasso enforces the discipline of variable selection, which is why it (and its cousin Elastic Net) dominates in production factor models. The deeper lesson: regularization is not a statistical trick -- it is a statement of belief about the structure of the problem, and choosing the right penalty is choosing the right prior.",
   "askedIn": [
-    "drw"
+    "DRW"
   ],
   "roles": [
     "QR"

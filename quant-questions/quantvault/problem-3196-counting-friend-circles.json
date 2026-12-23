@@ -18,8 +18,8 @@
   "question_format": "Coding",
   "intuition": "This problem is a thin wrapper around one of the most fundamental graph concepts: counting connected components. The friendship matrix is just an adjacency matrix, and a \"friend circle\" is a connected component. Recognizing this translation instantly is the key skill -- many interview problems disguise standard graph questions behind domain-specific language (social networks, network connectivity, equivalence classes). Once you see through the disguise, you reach for one of two standard tools: DFS/BFS traversal or Union-Find.\n\nIn practice, the choice between DFS and Union-Find depends on context. If you have the full adjacency matrix upfront, DFS is dead simple and hard to mess up. But if friendships arrive as a stream of edges (\"person A just befriended person B -- how many circles now?\"), Union-Find is far superior because you can process each new edge in nearly constant time without re-traversing the graph. This streaming scenario comes up constantly in real systems -- monitoring cluster connectivity, tracking regime changes in correlation networks, or maintaining equivalence classes as new data arrives.",
   "askedIn": [
-    "two-sigma",
-    "aqr"
+    "Two Sigma",
+    "AQR"
   ],
   "roles": [
     "SWE"

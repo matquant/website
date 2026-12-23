@@ -19,7 +19,7 @@
   "question_format": "Calculation",
   "intuition": "The core idea is that a random walk with ever-larger positive steps has vanishing probability of hitting any fixed target. As the die grows, the step size distribution shifts its mass toward larger and larger values, making it nearly impossible to land on a specific small number. The only way to reach $k$ is through a sequence of rolls each at most $k$, and each of those rolls has probability at most $k/n$ -- so even the simplest path (rolling $k$ in one shot) has probability $1/n$.\n\nThis illustrates a general principle in random walks: when the step size grows relative to the lattice spacing, the walk becomes increasingly \"coarse\" and skips over most lattice points. In practice, this shows up when modeling discrete events with increasingly granular outcomes -- the probability of hitting any specific threshold exactly goes to zero, and you should think in terms of overshooting distributions instead. This is closely related to renewal theory, where the probability of hitting a fixed point depends on the step size distribution, and for heavy-tailed or large-mean steps, exact hits become negligible.",
   "askedIn": [
-    "jane-street"
+    "Jane Street"
   ],
   "roles": [
     "QT"

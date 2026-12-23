@@ -19,8 +19,8 @@
   "question_format": "Proof",
   "intuition": "This is a classic parity invariant problem. The whole trick is that the rules are rigged so white marbles can only disappear in pairs. That means the white count flips between odd values -- it can never cross the even/odd boundary. Once you see that, the answer is forced: you started with an odd number of whites, and zero is even, so you can never run out of white marbles. The last marble must be white regardless of how many blacks you started with or the order in which marbles are drawn.\n\nParity invariants show up constantly in combinatorics puzzles and in quant interviews. The meta-lesson: when a process has complicated branching, don't try to track everything. Find a single quantity whose behavior is simple (here, parity is locked) and use it to constrain the outcome. This is the same style of reasoning you use when you notice that a portfolio's delta is always positive, or that a martingale can never cross certain boundaries -- reduce the problem to one clean invariant and let it do the work.",
   "askedIn": [
-    "kokomo-capital",
-    "jane-street"
+    "Kokomo Capital",
+    "Jane Street"
   ],
   "roles": [
     "QT"

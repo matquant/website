@@ -19,8 +19,8 @@
   "question_format": "Coding",
   "intuition": "This problem demonstrates a general technique: if data has a hierarchical key structure, solve it hierarchically. Merging by (city, timestamp) is easier than merging by a single flat key because the problem decomposes: each city is an independent merge instance. The hash-map bucketing step pays $O(n+m)$ to do this decomposition, and then each sub-problem is solved independently with a linear scan.\n\nThe pattern is ubiquitous in finance data engineering. Trading data is typically keyed by (symbol, timestamp) or (exchange, timestamp). When merging feeds from two data providers -- both sorted by (symbol, timestamp) -- the hash-bucket-then-two-pointer approach is exactly what you want. It is also embarrassingly parallelizable: once bucketed by city/symbol, each city's merge can run on a separate CPU core with no coordination needed. That is a much harder property to exploit if you treat it as a flat sort-merge problem.",
   "askedIn": [
-    "two-sigma",
-    "virtu"
+    "Two Sigma",
+    "Virtu Financial"
   ],
   "roles": [
     "SWE"

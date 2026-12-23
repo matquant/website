@@ -19,7 +19,7 @@
   "question_format": "Proof",
   "intuition": "The surprising answer is yes -- a single uniform random variable contains enough randomness to generate two (or even countably many) independent uniforms. The trick is that the binary expansion of a uniform gives you an infinite sequence of i.i.d. fair coin flips, and you can partition an infinite i.i.d. sequence into multiple infinite i.i.d. subsequences without losing anything. This is a measure-theoretic phenomenon: the unit interval with Lebesgue measure is isomorphic as a measure space to the unit square with 2D Lebesgue measure. The bit-interleaving map is an explicit witness to this isomorphism.\n\nThe common mistake is the \"dimension-counting\" heuristic: one dimension of randomness cannot produce two. This confuses topological dimension with measure-theoretic richness. Topologically, $[0,1]$ and $[0,1]^2$ are very different (no continuous bijection preserves measure). But measure-theoretically, they are the same -- both are standard Borel spaces with a non-atomic probability measure. In quant work, this distinction matters when thinking about simulation and random number generation: a single high-quality RNG stream can be split into multiple independent streams by digit-interleaving, which is a practical technique used in Monte Carlo engines.",
   "askedIn": [
-    "tower-research"
+    "Tower Research Capital"
   ],
   "roles": [
     "QR"

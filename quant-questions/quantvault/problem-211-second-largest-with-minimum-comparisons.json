@@ -20,11 +20,11 @@
   "question_format": "Proof",
   "intuition": "This problem reveals a beautiful connection between information theory and algorithm design. Finding the max is cheap ($n - 1$ comparisons), but certifying the runner-up requires additional work because you need to know exactly which elements lost to the champion. The tournament structure minimizes this overhead by ensuring the champion fights as few opponents as possible -- exactly $\\lceil \\log_2 n \\rceil$ in a balanced bracket.\n\nThe lower bound argument is the real gem: it shows that any algorithm, no matter how cleverly designed, forces the eventual champion to win at least $\\lceil \\log_2 n \\rceil$ direct fights. This is because transitivity only gets you so far -- if A beats B and B beats C, you know A > C, but C never lost directly to A. The second largest could only have lost to A directly. This kind of adversary argument (\"what must any algorithm do, regardless of strategy?\") is a core technique in complexity theory and shows up in trading contexts when you ask: what is the minimum information needed to make a decision?",
   "askedIn": [
-    "two-sigma",
-    "hrt",
-    "de-shaw",
-    "radix-trading",
-    "sig"
+    "Two Sigma",
+    "Hudson River Trading",
+    "D. E. Shaw",
+    "Radix Trading",
+    "Susquehanna International Group"
   ],
   "roles": [
     "SWE"

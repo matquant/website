@@ -18,7 +18,7 @@
   "question_format": "Proof",
   "intuition": "This problem breaks a reflex that serves you well almost everywhere else: \"bet small, survive, and let the edge play out.\" That logic is correct when you have a positive edge -- survival lets compounding work for you. Here the edge is negative and the turnover is mandatory, so the logic inverts: every dollar of churn costs you money in expectation, and busting early is the only exit from the obligation. The optional-stopping identity $E[\\text{profit}] = \\text{bonus} - \\text{edge} \\times E[\\text{wagered}]$ makes this crisp: you cannot change the 10-cent toll per dollar, but you can change how many dollars you expect to wager. Aggressive betting minimizes expected churn and maximizes expected profit; grinding minimum bets maximizes churn and locks in roughly zero. This is the same reason bold play is optimal in subfair casino games (the Dubins-Savage result): when the edge is against you, variance is your friend.\n\nThe broader lesson for trading and risk management is that expected value and survival are different objectives, and position sizing is the dial between them. The min-bet grinder converts the promotion into a near-riskless wash; the all-in player buys about $\\$540$ of expected value at the cost of an $\\approx 80\\%$ chance of losing the deposit. Wagering requirements are calibrated with exactly this trade-off in mind: most players sit in the worst spot in between -- betting big enough to carry real ruin risk, yet small enough that they still pay most of the 10% toll on the full turnover.",
   "askedIn": [
-    "akuna-capital"
+    "Akuna Capital"
   ],
   "roles": [
     "QT"

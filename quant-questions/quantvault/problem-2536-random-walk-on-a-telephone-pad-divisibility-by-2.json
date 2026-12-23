@@ -19,7 +19,7 @@
   "question_format": "Calculation",
   "intuition": "The beautiful insight here is that the 3x3 telephone grid is a bipartite graph when you look at parity. Think of it like a checkerboard: color odd positions white and even positions black, and every orthogonal move flips the color. This means that after an even number of steps, you return to the same parity as your start, and after an odd number of steps, you flip. Since we take 2 steps (from $d_1$ to $d_3$), the parity of $d_3$ matches $d_1$.\n\nThis bipartite structure shows up in many grid-walk problems and Markov chain questions. Recognizing graph bipartiteness can instantly collapse a complicated enumeration into a simple counting argument. In interviews, checking the structure of the state space before diving into computation is almost always the right move.",
   "askedIn": [
-    "imc"
+    "IMC Trading"
   ],
   "roles": [
     "QT"

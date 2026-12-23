@@ -19,8 +19,8 @@
   "question_format": "Proof",
   "intuition": "The deep insight here is about hidden costs. When two people cross together, the slower person's time is \"free\" -- it is absorbed into the crossing that was going to happen anyway. The entire puzzle reduces to: which slow crossings can you hide inside other slow crossings, and what is the cheapest way to shuttle the lantern back to enable that pairing? The shuttle strategy minimizes return trip costs (always send the fastest back) but pays full price for every slow person individually. The pairing strategy pays more for returns (the second-fastest person returns instead of the fastest) but saves a huge amount by bundling the two slowest together.\n\nThis trade-off -- cheap overhead vs. expensive individual costs -- shows up constantly in operations research and scheduling. In trading, the analogue is transaction cost optimization: sometimes it is cheaper to batch two large orders together (paying a slightly higher market impact once) than to execute them separately (paying moderate impact twice). The general solution's greedy pair-by-pair comparison is a clean example of how local optimality gives global optimality when the subproblems are independent.",
   "askedIn": [
-    "jane-street",
-    "virtu"
+    "Jane Street",
+    "Virtu Financial"
   ],
   "roles": [
     "QR"

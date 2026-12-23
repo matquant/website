@@ -20,11 +20,11 @@
   "question_format": "Calculation",
   "intuition": "This is one of the cleanest examples of first-passage times on a Markov chain, and it shows up constantly in quant interviews because it tests whether you can set up states and condition properly. The core technique -- define states based on progress, write one equation per state by conditioning on the next step, solve the system -- generalizes to any pattern-matching problem (consecutive runs, specific sequences, etc.). It is the same machinery behind gambler's ruin, coupon collector variants, and many market microstructure models.\n\nThe deeper lesson is the comparison between $HH$ and $HT$. Patterns that can \"reuse\" partial progress when they fail (like $HT$ -- if you see $HH$ while hunting for $HT$, you still have your $H$) arrive faster than patterns where failure means a full restart (like $HH$ -- a single tails wipes out everything). This asymmetry is the basis for Penney's game and has analogs in trading: a strategy that can partially recycle losing positions into the next setup has a shorter expected time-to-profit than one where every loss is a clean reset.",
   "askedIn": [
-    "akuna-capital",
-    "de-shaw",
-    "five-rings",
-    "point72",
-    "gsa-capital"
+    "Akuna Capital",
+    "D. E. Shaw",
+    "Five Rings",
+    "Point72",
+    "GSA Capital"
   ],
   "roles": [
     "QT"

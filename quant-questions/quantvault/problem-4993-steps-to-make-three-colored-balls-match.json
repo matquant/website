@@ -21,7 +21,7 @@
   "question_format": "Calculation",
   "intuition": "The key modelling move is state-space reduction: the full configuration of three coloured balls is complicated, but the stopping rule depends only on a single summary statistic -- the count of distinct colours. Collapsing to that statistic turns a messy process into a two-state absorbing Markov chain whose hitting time you can solve by hand. This 'find the sufficient statistic, then write a first-step equation' pattern is the bread and butter of expected-value interview problems. For $n$ balls the right statistic is the count of one colour: it is a martingale, every colour wins with probability $1/n$, and conditioning on the winner gives a birth-death chain with expected absorption time $(n-1)^2$, the same as the Moran model's fixation time in population genetics.\n\nThe mistake that separates $4$ from $5/2$ is subtler than the usual one. Everybody remembers that drawing the already-matched pair wastes a step. Far fewer notice that drawing a *mixed* pair can also waste a step: repainting is directional, and repainting the majority ball rather than the lone one just relabels which colour is in the majority. Whenever a transition has a hidden direction, check both orientations before declaring the state has moved. In quant settings, the same first-step-analysis technique prices expected times-to-event: time for an order book to clear a level, expected number of trades until inventory flattens, or steps in a coupon-collector-style accumulation.",
   "askedIn": [
-    "jump-trading"
+    "Jump Trading"
   ],
   "roles": [
     "QR",

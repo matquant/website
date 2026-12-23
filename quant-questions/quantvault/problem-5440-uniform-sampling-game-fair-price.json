@@ -17,7 +17,7 @@
   "question_format": "Coding",
   "intuition": "The threshold $T = n - \\sqrt{2 n d}$ is exactly the point where the marginal benefit of one more draw equals its cost $d$. Above $T$ you keep; below it you pay to redraw. Once you fix that policy the game is a geometric process: each draw independently stops with probability $p = (n - T)/n$, giving $E[\\text{resamples}] = (1-p)/p = T/(n - T)$, and the kept value is uniform on $[T, n]$ with mean $(n + T)/2$. The fair price is just expected payout minus expected total fees. Equivalently, the fair price is the fixed point $V$ of the Bellman optimality equation $V = E[\\max(v, V - d)]$ for $v \\sim U[0, n]$: the value of playing optimally is the same number a risk-neutral player should pay to enter.",
   "askedIn": [
-    "akuna-capital"
+    "Akuna Capital"
   ],
   "roles": [
     "QT"

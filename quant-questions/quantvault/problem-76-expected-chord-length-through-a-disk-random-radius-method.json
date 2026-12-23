@@ -19,7 +19,7 @@
   "question_format": "Calculation",
   "intuition": "The key lesson here is the difference between the distribution of a random variable and the distribution of a function of that variable. The uniform distribution on the disk does NOT correspond to a uniform distribution on the radius $d$ -- the density of $d$ is $2d$, not $1$, because larger radii correspond to larger rings (more area). This is the Jacobian factor from converting Cartesian to polar coordinates, and forgetting it is the most common error on geometric probability problems.\n\nThe broader context -- Bertrand's paradox -- is genuinely important for anyone doing probabilistic modeling. The phrase 'choose a random X' is meaningless without specifying the sampling mechanism. In finance, the same ambiguity appears in 'random time horizon,' 'random price path,' and 'random portfolio weights.' The resolution is always the same: pin down your probability measure precisely before computing anything. Bertrand's paradox is a clean, beautiful illustration of why this matters.",
   "askedIn": [
-    "sig"
+    "Susquehanna International Group"
   ],
   "roles": [
     "QT"

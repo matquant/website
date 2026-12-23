@@ -17,7 +17,7 @@
   "question_format": "Conceptual",
   "intuition": "The `yield` keyword is one of Python's most useful features for production code. In quant work, you often process data streams that are too large to hold in memory -- market tick data, simulation paths, feature pipelines. Generators let you express these as clean, readable functions without materializing the full result. The mental model is: a generator is a resumable function. Every `yield` is a checkpoint.\n\nThe C++ `static` keyword is a classic interview gotcha because it is genuinely overloaded -- the same word means four different things in four different contexts. The common thread is persistence or restriction: static things either outlive their normal scope (local static), are shared rather than per-instance (member static), or are restricted to their file (file-scope static). Candidates who conflate these contexts or give only one meaning signal shallow C++ knowledge.",
   "askedIn": [
-    "hft"
+    "HFT"
   ],
   "roles": [
     "SWE"

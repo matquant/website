@@ -20,7 +20,7 @@
   "question_format": "Calculation",
   "intuition": "High correlation acts as a strong leash between two variables. When $\\rho = 0.85$, conditioning on $R_2 < 0$ yanks the conditional mean of $R_1$ well below zero, so asking $R_1$ to simultaneously exceed one standard deviation in the opposite direction is fighting the correlation. Once you know the exact value of $R_2$, the remaining standard deviation of $R_1$ is only $\\sqrt{1 - \\rho^2} \\approx 0.53$ of the original, so $R_1$ has much less room to wander away from its conditional mean. The combination of a shifted mean and reduced spread crushes the joint probability from the 8% that independence would give ($16\\% \\times 1/2$) down to about 0.26%.\n\nThis pattern shows up constantly in portfolio risk. If you hold two highly correlated assets, the scenario where one crashes while the other rallies is extremely unlikely -- and that is precisely the hedge you are counting on. Conversely, if you are pricing a digital option on the spread $R_1 - R_2$, the probability of large dislocations depends sensitively on the conditional variance $1 - \\rho^2$. This is why traders obsess over correlation: it controls how much diversification you actually get, and tiny changes in $\\rho$ near 1 have outsized effects on tail probabilities.",
   "askedIn": [
-    "old-mission"
+    "Old Mission Capital"
   ],
   "roles": [
     "QR"

@@ -20,7 +20,7 @@
   "question_format": "Proof",
   "intuition": "The magic behind $E[T] = e$ is that the standard simplex -- the set of nonneg points summing to at most 1 -- has volume exactly $1/n!$, which is also the reciprocal of $n$ factorial appearing in the Taylor series for $e$. So the tail-sum formula for expectation directly produces the exponential series. This is one of those beautiful coincidences where a geometric fact (simplex volume) meets an analytic identity (the series for $e$).\n\nIn practice, this result shows up as a fun interview question because it tests whether a candidate can connect a concrete probabilistic setup to a clean geometric argument. The generalization to arbitrary $c$ brings in inclusion-exclusion (the Irwin-Hall distribution), which is a workhorse in order statistics and quantitative finance whenever you need the distribution of sums of uniforms -- for instance, when modeling aggregated random arrival times or cumulative uniform shocks.",
   "askedIn": [
-    "two-sigma"
+    "Two Sigma"
   ],
   "roles": [
     "QT"

@@ -19,7 +19,7 @@
   "question_format": "Calculation",
   "intuition": "The exponential delay model captures the core economics of latency arbitrage in a clean, tractable way. The memoryless property means the hazard rate is constant -- at every microsecond, there is the same $2\\%$ chance the stale window closes. Your expected profit decays exponentially with your own latency, so the first few microseconds you shave off are worth the most (the marginal value of speed is highest when you are already fast). This is why the speed arms race has diminishing returns in absolute terms but the relative advantage of being fastest is enormous.\n\nIn practice, the delay distribution is not perfectly exponential -- there are network effects, batching, and queue dynamics that create fatter tails and occasional spikes. But the exponential model gives you the right intuition: the value of information decays with time, and the rate of decay is set by how quickly the rest of the market catches up. This same structure appears in any setting where you have an informational lead that erodes -- from news trading to earnings announcements to cross-venue arbitrage.",
   "askedIn": [
-    "drw"
+    "DRW"
   ],
   "roles": [
     "QR"

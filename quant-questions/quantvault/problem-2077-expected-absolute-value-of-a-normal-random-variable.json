@@ -17,8 +17,8 @@
   "question_format": "Calculation",
   "intuition": "The result $E[|X|] = \\sigma \\sqrt{2/\\pi} \\approx 0.798 \\sigma$ is a number worth memorizing. It tells you the mean absolute deviation of a normal is about $80\\%$ of the standard deviation. This is useful for quick sanity checks: if someone reports a daily P&L standard deviation of $\\$1\\text{M}$, the average absolute daily move is around $\\$800\\text{K}$.\n\nThe calculation itself illustrates two techniques that come up constantly: (1) the scaling trick -- writing $X = \\sigma Z$ to reduce to the standard case -- is used everywhere in derivatives (standardizing payoffs, scaling vol) and in statistics (pivoting test statistics); and (2) exploiting symmetry to fold integrals, which appears in computing option prices, moments of symmetric distributions, and Fourier transforms. The $u = x^2/2$ substitution is also the key step in computing the Gaussian normalization constant, so this integral is closely related to the reason $\\int e^{-x^2/2} dx = \\sqrt{2\\pi}$.",
   "askedIn": [
-    "bank-of-america",
-    "drw"
+    "Bank of America",
+    "DRW"
   ],
   "roles": [
     "QR"

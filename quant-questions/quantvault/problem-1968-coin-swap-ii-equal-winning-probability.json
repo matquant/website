@@ -20,8 +20,8 @@
   "question_format": "Calculation",
   "intuition": "The recursion trick here -- conditioning on one full cycle and noting the game \"resets\" -- is one of the most powerful patterns in probability. It converts an infinite geometric series into a one-line equation. You see the same structure in gambler's ruin, the secretary problem, and virtually every optimal stopping problem.\n\nThe answer $p \\approx 0.382$ is $1/\\phi^2 = 1 - 1/\\phi$, where $\\phi = (1+\\sqrt{5})/2$ is the golden ratio, since $\\phi^2 = (3+\\sqrt{5})/2$ and $\\frac{2}{3+\\sqrt{5}} = \\frac{3-\\sqrt{5}}{2}$. This is a beautiful coincidence that shows up in several combinatorial probability problems. The practical takeaway: Alice's advantage from going first is exactly canceled by Bob's advantage of getting two flips per turn when $p \\approx 38.2\\%$. At lower $p$, Bob's two-flip advantage dominates (more cycling, more chances for Bob); at higher $p$, Alice's first-mover advantage dominates.",
   "askedIn": [
-    "sig",
-    "balyasny"
+    "Susquehanna International Group",
+    "Balyasny"
   ],
   "roles": [
     "QT"

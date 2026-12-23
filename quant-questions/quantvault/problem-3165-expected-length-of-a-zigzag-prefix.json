@@ -20,7 +20,7 @@
   "question_format": "Calculation",
   "intuition": "This problem connects two beautiful areas of combinatorics and analysis. On one side, the probability that a random prefix of length $n$ forms a zigzag equals $T_n / n!$, where $T_n$ are the classical zigzag (Euler) numbers counting alternating permutations. These numbers grow rapidly but not as fast as $n!$, so the tail probabilities decay and the sum converges. On the other side, the continuous Markov chain formulation leads to an ODE whose solution involves sine and cosine -- the same trig functions whose Taylor coefficients encode alternating permutations through the identity $\\sec x + \\tan x = \\sum T_n x^n / n!$. The fact that both approaches yield $\\sec 1 + \\tan 1 - 1$ is not a coincidence but a reflection of this deep link between combinatorial enumeration and differential equations.\n\nThe practical lesson is about problem-solving strategy: when you see an i.i.d. sequence with a pattern-breaking stopping rule, the continuous-state Markov chain approach (define expected value as a function of the current state, write an integral equation, convert to an ODE) is a powerful general technique. It works for zigzag patterns, record-breaking sequences, and many other stopping problems on uniform random variables.",
   "askedIn": [
-    "two-sigma"
+    "Two Sigma"
   ],
   "roles": [
     "QR"

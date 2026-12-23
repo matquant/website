@@ -17,7 +17,7 @@
   "question_format": "Calculation",
   "intuition": "This is the classic \"von Neumann fly\" problem. The elegant solution is a lesson in choosing the right level of abstraction: instead of tracking every bounce of the fly, you step back and ask what total time the fly spends in the air. Since the fly never stops moving, its total distance is just speed times total time. The hard-looking infinite series collapses to a trivial calculation once you pick the right framing. In interviews, this pattern comes up constantly -- the brute-force approach (summing individual trips) works but is slow and error-prone, while the clever reframing gives the answer in one line.\n\nThe deeper lesson for quant work: before grinding through a complicated calculation, always ask whether there is a conservation law or an invariant that makes the answer obvious. Here the \"invariant\" is that the fly is airborne for exactly the same duration as the cars are moving. Many pricing and expected-value problems have similar shortcuts -- the hard part is recognizing when to use them.",
   "askedIn": [
-    "goldman-sachs"
+    "Goldman Sachs"
   ],
   "roles": [
     "QT"

@@ -19,9 +19,9 @@
   "question_format": "Proof",
   "intuition": "The fundamental idea is that even a horribly biased coin still produces some randomness on every flip -- exactly $H(p)$ bits of it. When $p$ is near 1, that number is tiny (about 0.08 bits for $p = 0.99$), which means you need many flips to accumulate enough randomness for a single fair bit. Von Neumann's method is a beautiful trick that works for any $p$, but it only harvests randomness from the rare disagreements between consecutive flips, ignoring the information in agreements. For extreme bias, this is catastrophically wasteful.\n\nThe deeper lesson for quant work: there is always an information-theoretic floor on how much data you need to achieve a given precision, whether you are extracting fair bits, estimating a parameter, or pricing under uncertainty. Knowing that floor tells you whether your current method is close to optimal or leaving most of the signal on the table. The block-based method also illustrates a common engineering trade-off -- you sacrifice some statistical efficiency (you waste a fraction of outcomes that do not map cleanly to powers of 2) in exchange for a hard guarantee on resource usage, which in practice is often the more important constraint.",
   "askedIn": [
-    "two-sigma",
-    "tower-research",
-    "squarepoint"
+    "Two Sigma",
+    "Tower Research Capital",
+    "Squarepoint Capital"
   ],
   "roles": [
     "QT"

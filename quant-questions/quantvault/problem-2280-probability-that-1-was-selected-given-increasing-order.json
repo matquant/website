@@ -19,7 +19,7 @@
   "question_format": "Calculation",
   "intuition": "The elegant surprise here is that conditioning on \"increasing order\" strips away all the ordering complexity and leaves you with a pure subset-selection problem. Once you recognize that each $r$-element subset has exactly one increasing arrangement, the conditional distribution over subsets is uniform -- and the probability that any fixed element is in a uniformly random size-$r$ subset is simply $r/n$. The conditioning did not actually give you new information about which specific elements were chosen; it just collapsed ordered draws into unordered ones.\n\nThis pattern -- where a symmetry argument reduces a complex conditional probability to a simple counting ratio -- shows up constantly in quant interviews. The instinct to reach for Bayes' theorem is right, but the real skill is recognizing when the counting is trivial once you frame the sample space correctly. In this case, the answer $r/n$ also has a direct interpretation: it is exactly the marginal probability that $1$ appears in a size-$r$ sample without replacement, confirming that the conditioning event carries no information about whether $1$ is present.",
   "askedIn": [
-    "optiver"
+    "Optiver"
   ],
   "roles": [
     "QT"

@@ -20,7 +20,7 @@
   "question_format": "Calculation",
   "intuition": "The pirate game illustrates the power of backward induction in game theory. The counterintuitive result -- that the most powerful pirate keeps almost everything -- comes from the fact that in each sub-game, some pirates are completely expendable and can be bought for just 1 coin. The proposer exploits this ruthlessly. In market design and auction theory, similar backward-induction reasoning determines equilibrium strategies.\n\nThe coupon collector's problem is a masterclass in linearity of expectation. Instead of analyzing the complicated random process directly, you decompose it into independent geometric phases. The harmonic series $H_n \\approx \\ln n$ means the last few coupons are disproportionately expensive to collect -- the last coupon alone takes $n$ expected purchases. This \"long tail\" phenomenon appears everywhere: in data deduplication, in testing coverage, and in the difficulty of reaching 100% of any target when progress is random.",
   "askedIn": [
-    "citadel"
+    "Citadel"
   ],
   "roles": [
     "QR"

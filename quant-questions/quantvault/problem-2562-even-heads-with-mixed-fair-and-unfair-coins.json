@@ -19,8 +19,8 @@
   "question_format": "Calculation",
   "intuition": "The key principle here is that a single fair coin kills all dependence on everything else in the parity calculation. Once you have even one fair coin in your collection, the total count of heads is equally likely to be even or odd -- no matter how many other coins you add and no matter what their biases are. The fair coin acts like a parity randomizer: it independently flips the total parity with probability $\\frac{1}{2}$, overwhelming any structure the other coins might impose.\n\nThis is a useful pattern to internalize. In generating-function or characteristic-function arguments, a factor of $(1 - 2p_i) = 0$ at a fair coin collapses the entire product to zero, which means the even/odd probabilities are exactly balanced. You see analogous logic in XOR-based randomness: XOR-ing any bitstring with a uniformly random bit produces a uniformly random result, regardless of the original bitstring's distribution. In interview settings, problems with mixed symmetric and asymmetric components often have cleaner answers than they first appear -- the symmetric component dominates. The real skill is recognizing that and going straight to the key factor, rather than grinding through casework on $q$.",
   "askedIn": [
-    "jane-street",
-    "five-rings"
+    "Jane Street",
+    "Five Rings"
   ],
   "roles": [
     "QT"

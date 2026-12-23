@@ -20,7 +20,7 @@
   "question_format": "Proof",
   "intuition": "The Kelly Criterion is a beautiful theoretical result, but the gap between theory and practice is the real lesson here. In theory, full Kelly maximizes long-run growth, and that is true -- over infinite horizons. But no trader has an infinite horizon. Over 1000 bets, half Kelly gives up about a quarter of the log growth, which compounds into a real gap in median wealth, but it halves the volatility of log wealth and makes deep drawdowns far rarer. A fund manager who loses 70% of capital is fired long before the law of large numbers kicks in.\n\nThe Monte Carlo simulation is the tool that makes this tradeoff concrete. It lets you see the full distribution of outcomes, not just the expected value. This is a general principle in quantitative finance: any time you have a strategy that is optimal \"on average\" or \"in the limit,\" simulate it over realistic horizons to check whether the tails are survivable. The Kelly-to-fractional-Kelly story is the cleanest example of why mean-optimal is not the same as practically optimal.",
   "askedIn": [
-    "optiver"
+    "Optiver"
   ],
   "roles": [
     "QR"

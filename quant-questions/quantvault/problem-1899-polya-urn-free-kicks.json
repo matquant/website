@@ -20,9 +20,9 @@
   "question_format": "Calculation",
   "intuition": "This is a Polya urn process, one of the most elegant models in probability. The key property is exchangeability: the probability of any particular sequence of goals and misses depends only on the total counts, not on the order. Combined with the count of sequences, this makes the number of goals $k$ after $n$ kicks is uniformly distributed over $\\{1, 2, \\ldots, n-1\\}$, regardless of what $k$ is. The answer $1/(n-1)$ is completely independent of $k$ -- whether you ask for 2 goals or 98 goals out of 100, the probability is the same.\n\nPolya urns show up in Bayesian nonparametrics (the Chinese restaurant process), in models of preferential attachment (rich-get-richer dynamics), and in adaptive clinical trial design. The deep reason the uniform distribution appears is that the Polya urn with 1 success and 1 failure ball is equivalent to drawing a random bias $p \\sim \\text{Uniform}(0,1)$ and then flipping a coin with that bias. The Beta(1,1) prior is uniform, and the resulting marginal distribution over counts is uniform. This is a beautiful instance of de Finetti's theorem in action.",
   "askedIn": [
-    "worldquant",
-    "akuna-capital",
-    "belvedere-trading"
+    "WorldQuant",
+    "Akuna Capital",
+    "Belvedere Trading"
   ],
   "roles": [
     "QT"

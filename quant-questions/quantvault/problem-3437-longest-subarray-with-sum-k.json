@@ -17,9 +17,9 @@
   "question_format": "Proof",
   "intuition": "This problem is a direct application of the prefix sum technique, which converts subarray queries into point queries. The key insight is that any contiguous subarray sum $A_{s+1} + \\cdots + A_t$ equals $P_t - P_s$, so finding subarrays with sum $K$ reduces to finding pairs of prefix sums that differ by exactly $K$. This is essentially a variant of the two-sum problem on the prefix sum array.\n\nThe subtlety is that we want the longest such subarray, not just any. That is why we store only the first occurrence of each prefix sum in our map. If the same prefix sum appears at indices 3, 7, and 12, we only care about index 3 because pairing with it gives the longest subarray. This \"earliest occurrence\" trick appears constantly in subarray problems -- for example, finding the longest subarray with equal numbers of 0s and 1s is the same pattern with $K = 0$ after replacing 0s with $-1$s.",
   "askedIn": [
-    "bank-of-america",
-    "voleon",
-    "radix-trading"
+    "Bank of America",
+    "Voleon Group",
+    "Radix Trading"
   ],
   "roles": [
     "SWE"

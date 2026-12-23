@@ -19,9 +19,9 @@
   "question_format": "Calculation",
   "intuition": "The indicator variable trick -- decomposing a complex count into a sum of 0/1 variables -- is one of the most powerful tools in probability. It works because linearity of expectation holds regardless of dependence between the indicators. Here the $X_i$ are clearly not independent (seeing lots of card 1 reduces the slots for other cards), but we do not need independence to sum their expectations.\n\nThis problem is a finite-sample version of the coupon collector problem. The full coupon collector asks: how many packs until you have all 10 cards? That answer is $10 \\times H_{10} \\approx 29.3$ packs (where $H_{10}$ is the 10th harmonic number). Here we flip the question: given 6 packs, how many distinct types do you expect? The same indicator decomposition applies to both. In trading, analogous calculations appear when estimating how many distinct counterparties or instruments you will encounter in a fixed number of trades sampled from a large universe.",
   "askedIn": [
-    "jane-street",
-    "akuna-capital",
-    "drw"
+    "Jane Street",
+    "Akuna Capital",
+    "DRW"
   ],
   "roles": [
     "QT"

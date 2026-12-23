@@ -16,8 +16,8 @@
   "question_format": "Calculation",
   "intuition": "For a two-state Markov chain, the stationary distribution is determined entirely by the two off-diagonal transition rates. The formula is immediate from flow balance: $\\pi_J / \\pi_C = P(J|C) / P(C|J)$. In words, the steady-state ratio of J to C is equal to the ratio of the rates at which you leave C for J versus leave J for C. Here, $4/5 \\div 2/3 = 6/5$, so there are 6 parts J for every 5 parts C, giving $\\pi_J = 6/11$.\n\nThis flow balance principle extends to reversible Markov chains of any size via the detailed balance equations $\\pi_i P_{ij} = \\pi_j P_{ji}$. For non-reversible chains you need the full system $\\pi P = \\pi$, but for two states detailed balance always holds (any two-state chain is reversible). In finance, Markov chains with stationary distributions model regime-switching processes -- for instance, a market that alternates between a bull state and a bear state. The fraction of time in each regime is determined by exactly this calculation, and it governs long-run average returns, volatility, and risk metrics.",
   "askedIn": [
-    "old-mission",
-    "drw"
+    "Old Mission Capital",
+    "DRW"
   ],
   "roles": [
     "QR"

@@ -19,7 +19,7 @@
   "question_format": "Proof",
   "intuition": "The Kelly criterion tells you to bet a fraction proportional to your edge divided by the variance of the bet's return. When returns per trade are tiny (here just 1%), the variance per dollar deployed is minuscule, so the optimal Kelly fraction is enormous -- you would lever up 8x if you could. Capped at 100% deployment, you simply go all in every day. The expected log-growth is only about 7.5 basis points per day, but that compounds to roughly 19% annually, which is the power of a small persistent edge applied consistently.\n\nThis is exactly the situation many systematic trading desks face: each individual trade has a tiny edge and tiny risk, so you want to put on as much size as your constraints allow. The danger comes when the edge estimate is wrong -- if the true win rate is 50% instead of 54%, the Kelly math says bet nothing. In practice, firms size well below the Kelly optimum (\"half-Kelly\" is common) to guard against edge estimation error, which is why this problem is a starting point, not the final word, on real position sizing.",
   "askedIn": [
-    "old-mission"
+    "Old Mission Capital"
   ],
   "roles": [
     "QT"

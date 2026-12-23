@@ -17,7 +17,7 @@
   "question_format": "Calculation",
   "intuition": "The conductor's operation is a cyclic rotation -- it generates a group of exactly 3 distinct permutations (for 3 cars). Because the group has size 3 and the total number of permutations is 6, the 6 arrangements split into exactly two equal orbits of size 3. You either start in the right orbit or you do not, and there is nothing the conductor can do to escape the orbit they start in. So the answer is exactly 1/2, with no approximation needed.\n\nThis is a clean illustration of how group theory structures counting problems. In general, if a group $G$ of size $|G|$ acts on a set $S$ of size $|S|$, the orbits partition $S$ into equal pieces (when the action is free), and the fraction reachable from any target is $|G|/|S|$. For 3 cars, $|G| = 3$ and $|S| = 6$, giving $1/2$. The same logic applies in more complex settings -- for example, figuring out which configurations of a Rubik's cube are reachable from the solved state, or understanding why certain sorting networks can only produce even permutations.",
   "askedIn": [
-    "flow-traders"
+    "Flow Traders"
   ],
   "roles": [
     "QT"

@@ -19,7 +19,7 @@
   "question_format": "Calculation",
   "intuition": "The key insight is that primality is an extremely restrictive condition on a product. Since primes cannot be factored nontrivially, two of the three dice are forced to show 1 -- the least likely value on a die. This makes the probability very small. Note that 4 and 6 on a die are composite and can never contribute to a prime product, and even showing two primes (like $2 \\times 3 \\times 1 = 6$) gives a composite number.\n\nThis type of problem tests whether you can quickly translate a number-theoretic condition (primality) into a combinatorial constraint (exactly one non-one factor). The same reasoning extends: for the product of $k$ dice to be prime, exactly one die shows a prime and the remaining $k-1$ show 1, giving probability $(3k)/6^k$.",
   "askedIn": [
-    "old-mission"
+    "Old Mission Capital"
   ],
   "roles": [
     "QT"

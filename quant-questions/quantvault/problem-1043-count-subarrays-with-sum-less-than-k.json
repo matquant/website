@@ -16,7 +16,7 @@
   "question_format": "Calculation",
   "intuition": "This problem is a textbook application of the sliding window technique, and the reason it works boils down to one thing: monotonicity. Because every element is positive, extending a subarray always increases its sum and shrinking it always decreases it. That means for each right endpoint there is a clean cutoff -- a single leftmost starting index where the subarray sum first drops below $k$ -- and every starting index to the right of that cutoff also works. Without the positivity constraint (if elements could be negative), this monotonicity breaks and the two-pointer approach fails; you would need a more sophisticated method like a balanced BST on prefix sums.\n\nThe counting trick -- adding $\\text{right} - \\text{left} + 1$ per step instead of iterating through valid starting points -- is a pattern that shows up constantly in subarray counting problems. Any time you can express \"number of valid subarrays ending at index $i$\" as a simple formula of your window boundaries, you collapse an $O(n^2)$ enumeration into $O(n)$ total work. Recognizing this pattern immediately signals to an interviewer that you understand amortized analysis and can work with invariants rather than brute force.",
   "askedIn": [
-    "squarepoint"
+    "Squarepoint Capital"
   ],
   "roles": [
     "SWE"

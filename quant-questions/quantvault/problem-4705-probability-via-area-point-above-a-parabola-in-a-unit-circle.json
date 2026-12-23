@@ -17,7 +17,7 @@
   "question_format": "Calculation",
   "intuition": "This is a clean calculus-meets-probability problem. The golden ratio $(\\sqrt{5}-1)/2$ appearing as $x_0^2$ is a pleasant surprise -- it shows up because the parabola and circle intersection condition is a quadratic in $x^2$. The final probability (~34%) is reasonably close to the rough estimate from ignoring curvature, which is a good sign your integral is correct.\n\nThe broader lesson is that for uniform distributions over geometric regions, every probability question is just a ratio of areas (or volumes in higher dimensions). In quant interviews, this type of problem tests whether you can set up the integral correctly, handle the intersection calculation, and use the standard circular segment formula. The messy-looking closed form is actually quite natural once you see it as a circular segment area minus the area under the parabola.",
   "askedIn": [
-    "jump-trading"
+    "Jump Trading"
   ],
   "roles": [
     "QT"

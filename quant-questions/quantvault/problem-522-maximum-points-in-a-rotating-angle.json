@@ -17,7 +17,7 @@
   "question_format": "Calculation",
   "intuition": "The reduction from geometry to circular interval scheduling is the key move. Once you see that \"rotating the wedge\" is equivalent to \"sliding a window of size $\\alpha$ over a circle of angles,\" the algorithmic pattern is immediate: sort, then two pointers. This is a recurring reduction in computational geometry -- optimal placement problems often reduce to sorting by angle and doing a linear scan.\n\nThe duplication trick (appending $\\theta_i + 2\\pi$) is a standard way to handle circular data structures without messy modular arithmetic in inner loops. It appears in problems like \"maximum arc covered by $k$ points on a circle\" and \"largest circular subarray sum.\" In quant contexts, a similar idea shows up in calendar-effect analysis where you want to find the contiguous window of days/months with maximum cumulative signal, and the calendar wraps around.",
   "askedIn": [
-    "citadel"
+    "Citadel"
   ],
   "roles": [
     "SWE"

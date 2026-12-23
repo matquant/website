@@ -16,7 +16,7 @@
   "question_format": "Calculation",
   "intuition": "The general recipe for 'smallest multiple of $k$ that is at least $N$' is always $\\lceil N/k \\rceil \\times k$. Mentally, you are rounding $N/k$ up to the next integer. The ceiling function is the right tool here, and it shows up regularly in quant work: computing the number of hedging lots needed to cover a position, rounding up to the next contract size, or determining the minimum number of time steps in a simulation.\n\nThe arithmetic shortcut -- recognizing $66 = 6 \\times 11$ and simplifying $600{,}000 / 66 = 100{,}000 / 11$ -- is a useful habit. Reducing fractions before doing division keeps the numbers smaller and reduces error. In mental math under pressure, every simplification helps.",
   "askedIn": [
-    "optiver"
+    "Optiver"
   ],
   "roles": [
     "QT"

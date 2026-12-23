@@ -18,8 +18,8 @@
   "question_format": "Calculation",
   "intuition": "This problem illustrates how Bayesian updating works as a likelihood-ratio machine. Each observation multiplies the prior odds by the likelihood ratio. For the double-headed coin vs. a fair coin, seeing heads has a likelihood ratio of $1 / (1/2) = 2$. So each heads doubles the odds in favor of the double-headed coin. Starting from prior odds $1:98$, after $k$ heads the odds become $2^k : 98$. You need about 7 heads ($2^7 = 128 > 98$) before the double-headed hypothesis becomes more likely than fair.\n\nIn trading, this same framework applies when you are trying to determine whether a signal is informative or just noise. Each correct prediction is like a \"heads\" -- it shifts your posterior toward \"this signal is real.\" The question is always: how many confirming observations do you need before you act? The answer depends on your prior (how skeptical you are) and the likelihood ratio (how much more likely each observation is under the \"real signal\" hypothesis).",
   "askedIn": [
-    "two-sigma",
-    "drw"
+    "Two Sigma",
+    "DRW"
   ],
   "roles": [
     "QR"

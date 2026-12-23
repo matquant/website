@@ -19,8 +19,8 @@
   "question_format": "Calculation",
   "intuition": "The core idea is that sampling without replacement from a huge population converges to sampling with replacement. This is the same principle behind why polling 1,000 people gives nearly the same margin of error whether the country has 10 million or 300 million residents -- once the sample is a tiny fraction of the population, the dependence between draws vanishes. In quant work, this shows up whenever you approximate hypergeometric draws with binomial ones, which is valid as long as your sample is small relative to the pool.\n\nThe counting itself is a clean exercise in multiplicative counting: fix the rank pattern (12 choices for the base), account for the order the cards appear (3! permutations), and independently assign suits ($4^3$). A common mistake is to forget that the three cards can be drawn in any order, or to accidentally exclude A-2-3 or Q-K-A by miscounting the number of valid starting ranks.",
   "askedIn": [
-    "sig",
-    "citadel"
+    "Susquehanna International Group",
+    "Citadel"
   ],
   "roles": [
     "QT"

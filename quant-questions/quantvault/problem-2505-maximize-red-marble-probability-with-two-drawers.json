@@ -19,7 +19,7 @@
   "question_format": "Calculation",
   "intuition": "The key insight is that the two-stage random process (pick a drawer, then pick a marble) gives equal weight to each drawer regardless of size. This decouples the \"influence\" of a drawer from how many marbles it holds. A drawer with a single marble has just as much sway over the outcome as a drawer with 99 marbles. Once you see this, the strategy is clear: create one drawer that is a guaranteed win (100% red) at the minimum possible cost (just 1 red marble), then let the other drawer be as red-heavy as possible with the remaining stock.\n\nThis type of problem appears frequently in quant interviews because it tests whether you can identify and exploit structural asymmetries. The same principle shows up in portfolio construction, market making, and mechanism design: when you have a resource allocation problem where the \"weight\" of each bucket is fixed (here, each drawer gets probability $1/2$), you should concentrate your best assets in the smallest bucket and spread the rest. It is a discrete version of the idea behind convexity -- splitting resources unevenly beats splitting them evenly whenever the objective is concave in the fraction.",
   "askedIn": [
-    "jane-street"
+    "Jane Street"
   ],
   "roles": [
     "QT"

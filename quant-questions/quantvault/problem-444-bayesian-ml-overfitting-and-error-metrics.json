@@ -18,7 +18,7 @@
   "question_format": "Conceptual",
   "intuition": "These three topics form the backbone of applied ML thinking, and interviewers ask them together because they want to see if you understand the connections. Bayesian inference is not just a fancy way to fit models -- it's the theoretical foundation for why regularization works. When you add an L2 penalty, you are asserting a Gaussian prior on your parameters. When you use L1, you're asserting a Laplace prior that favors sparsity. Understanding this connection lets you design regularization schemes tailored to your domain knowledge, rather than just picking a lambda from a grid search.\n\nThe error metric question is deeper than it looks. In quant finance, the choice of loss function is a business decision, not a statistical one. A trading desk cares about PnL, not RMSE. A risk team cares about tail events, not average performance. If you optimize MSE when your actual costs are asymmetric, you'll build a model that's \"accurate\" by the wrong definition. The best quants pick their metric first -- based on how the model's output will actually be used -- and then build everything (training, validation, model selection) around that metric.",
   "askedIn": [
-    "two-sigma"
+    "Two Sigma"
   ],
   "roles": [
     "QR"

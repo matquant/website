@@ -19,7 +19,7 @@
   "question_format": "Calculation",
   "intuition": "This is the basic engine behind any signal-based regime model in trading. You never observe the regime directly -- you observe noisy proxies (carry signals, volatility levels, flow indicators) and use Bayes' rule to form a posterior belief. The posterior then feeds into your return forecast. Here, both signals being silent is informative precisely because silence is more likely in regime 0 than regime 1. The more asymmetric $p$ and $q$ are, the stronger the evidence from silence.\n\nThe structure generalizes cleanly: with $n$ conditionally independent indicators, observing $k$ of them fire gives likelihoods $p^k(1-p)^{n-k}$ vs. $q^k(1-q)^{n-k}$, and the log-likelihood ratio is $k \\log(p/q) + (n-k)\\log((1-p)/(1-q))$. Each indicator contributes additively to the log-odds, which is why regime models with multiple weak signals aggregate evidence so naturally. The common mistake is to condition on the indicators without going through the regime -- that throws away the conditional independence structure and makes the problem much harder than it needs to be.",
   "askedIn": [
-    "citi"
+    "Citi"
   ],
   "roles": [
     "QR"

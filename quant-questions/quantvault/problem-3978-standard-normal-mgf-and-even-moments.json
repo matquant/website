@@ -18,9 +18,9 @@
   "question_format": "Proof",
   "intuition": "The double factorial formula $E[X^{2n}] = (2n-1)!!$ is one of those results worth memorizing. It tells you that the tails of the normal distribution are fully characterized by a simple recursive pattern. The recursion $E[X^{2n}] = (2n-1) \\cdot E[X^{2n-2}]$ has a combinatorial interpretation: it counts the number of ways to pair up $2n$ objects (the \"perfect matchings\" of a complete graph), which connects to Isserlis' theorem (Wick's theorem in physics) for computing expectations of products of jointly normal random variables.\n\nThe practical application in part (c) is genuinely useful. When you build a Monte Carlo engine or use a third-party RNG, checking that $\\hat{m}_4 \\approx 3$ and $\\hat{m}_6 \\approx 15$ is a fast sanity check that catches common bugs (off-by-one errors in Box-Muller, bad seeds, truncation issues). The Jarque-Bera test packages the skewness and kurtosis checks into a single test statistic, making it the go-to quick normality diagnostic in quant research.",
   "askedIn": [
-    "optiver",
-    "flow-traders",
-    "goldman-sachs"
+    "Optiver",
+    "Flow Traders",
+    "Goldman Sachs"
   ],
   "roles": [
     "QR"

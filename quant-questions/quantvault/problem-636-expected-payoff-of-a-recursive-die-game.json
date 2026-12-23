@@ -19,9 +19,9 @@
   "question_format": "Calculation",
   "intuition": "This problem is a clean example of the \"recursive game\" pattern that appears constantly in interview questions. The key structural observation is that after a high roll, you are in exactly the same position as when you started -- the game \"resets.\" This self-similarity is what makes the recursion $E = \\frac{1}{2}(5 + E) + \\frac{1}{2}(2)$ valid.\n\nA subtle point worth noting: the payment per roll and the stopping decision are correlated (high rolls pay more and continue), yet the expected total payoff equals $E[\\text{payment per roll}] \\times E[\\text{number of rolls}] = 3.5 \\times 2 = 7$. This works because each roll contributes its unconditional expected value of 3.5 regardless of whether it turns out to be the stopping roll. This is a nice example where the \"product of expectations\" gives the right answer despite dependence, because of the memoryless structure of the game.",
   "askedIn": [
-    "citadel",
-    "sig",
-    "drw"
+    "Citadel",
+    "Susquehanna International Group",
+    "DRW"
   ],
   "roles": [
     "QT"

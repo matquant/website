@@ -16,8 +16,8 @@
   "question_format": "Coding",
   "intuition": "The core idea is a classic space-time tradeoff: instead of scanning $O(n)$ cells after every move, we maintain just enough bookkeeping to answer the win query instantly. The $+1/-1$ encoding is elegant because it collapses two players into a single counter per line. A sum of $+n$ means player 1 filled the line; $-n$ means player 2 did; anything in between means neither has. This is the same \"aggregate counter\" pattern that shows up everywhere in systems design -- instead of recalculating from scratch, maintain a running summary and update it incrementally.\n\nIn interview settings, this problem tests whether you can identify that a win only depends on a one-dimensional summary (row/column/diagonal counts) rather than the full two-dimensional board state. The follow-up question is usually about generalizing to $k$-in-a-row on an $n \\times n$ board, which is genuinely harder because the number of \"lines\" to track is no longer $O(n)$. For the standard $n$-in-a-row version, the $+1/-1$ counter approach is the cleanest solution.",
   "askedIn": [
-    "citadel",
-    "jane-street"
+    "Citadel",
+    "Jane Street"
   ],
   "roles": [
     "SWE"

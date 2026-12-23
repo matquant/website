@@ -18,9 +18,9 @@
   "question_format": "Algorithm",
   "intuition": "The core insight is that the minimum number of rooms is determined by the maximum \"congestion\" -- the largest number of intervals that are all active at the same moment. This is a lower bound because if $k$ meetings overlap, you clearly need $k$ rooms. The greedy algorithm (process meetings in order of start time, reuse the earliest-available room) is optimal because it never opens a new room unless forced to -- and being forced means every existing room is busy, which means we have hit a new congestion peak.\n\nThis problem shows up constantly in scheduling and resource allocation. In quant work, the same sweep-line and greedy-assignment pattern appears when you need to count the maximum number of simultaneously open positions, allocate execution channels, or determine peak resource usage across parallel tasks. The sweep-line approach (create +1/-1 events and scan) is the fastest way to find peak overlap, while the heap approach gives you the actual assignment. Both are $O(n \\log n)$ and both are tools you should have ready to go.",
   "askedIn": [
-    "jane-street",
-    "voleon",
-    "balyasny"
+    "Jane Street",
+    "Voleon Group",
+    "Balyasny"
   ],
   "roles": [
     "SWE"

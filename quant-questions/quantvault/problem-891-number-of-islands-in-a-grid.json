@@ -17,10 +17,10 @@
   "question_format": "Coding",
   "intuition": "Counting islands is really just counting connected components in a graph, which is one of the most fundamental graph algorithms. The grid is just a convenient representation -- each cell is a node, and adjacency gives you edges. DFS flood-fill is the natural approach because it directly answers the question: starting from a land cell, how far can you reach?\n\nThis pattern -- flood-fill to find connected regions -- appears everywhere: image segmentation, cluster detection in spatial data, identifying connected trading venues in a network, or finding contiguous time periods of some market regime. The variant with 8-directional connectivity (including diagonals) reduces the island count because diagonal land cells merge into one component. The choice of 4 vs. 8 connectivity is a modeling decision that depends on your definition of adjacency.",
   "askedIn": [
-    "citadel",
-    "aqr",
-    "imc",
-    "jane-street"
+    "Citadel",
+    "AQR",
+    "IMC Trading",
+    "Jane Street"
   ],
   "roles": [
     "SWE"

@@ -18,9 +18,9 @@
   "question_format": "Calculation",
   "intuition": "This problem is really about recognizing when symmetry gives you the answer for free. The fair coin makes heads and tails interchangeable -- swapping every H with T in any sequence gives an equally likely sequence, but flips the outcome from \"more heads\" to \"more tails\" and vice versa. Since ties are impossible with an odd number of flips, these two events are complementary and equally likely, so each has probability exactly $1/2$.\n\nThe deeper lesson for interviews: always check for symmetry before computing. If you start writing out binomial sums, you are working too hard. This principle extends broadly -- many probability puzzles with fair coins, symmetric distributions, or exchangeable random variables have elegant symmetry-based solutions. The interviewer wants to see if you spot the shortcut.",
   "askedIn": [
-    "hrt",
-    "citadel",
-    "optiver"
+    "Hudson River Trading",
+    "Citadel",
+    "Optiver"
   ],
   "roles": [
     "QT"

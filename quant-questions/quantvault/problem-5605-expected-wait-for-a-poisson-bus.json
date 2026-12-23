@@ -18,7 +18,7 @@
   "question_format": "Calculation",
   "intuition": "This is the cleanest illustration of memorylessness in the exponential/Poisson world: the expected time to the next event never depends on the past. In practice this is exactly why Poisson models are the default for order arrivals, trade prints, and default events -- the hazard rate is constant, so \"time already waited\" carries no information about \"time still to wait.\" The classic trap is the bus-waiting (inspection) paradox: sample a random instant and you are more likely to land in a long gap, so the gap you observe averages twice the naive value. Part (a) defuses that trap because you start the clock at a departure. For a random arrival the wait and the time since the last bus are both 10, and the gap containing you is 20: knowing both stories, and how they reconcile, is what separates a careful answer from a lucky one.",
   "askedIn": [
-    "blackrock"
+    "BlackRock"
   ],
   "roles": [
     "SWE"

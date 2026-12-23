@@ -19,11 +19,11 @@
   "question_format": "Calculation",
   "intuition": "Any strictly increasing outcome is just a choice of three distinct faces, and by symmetry each of the $3!$ orders of three distinct faces is equally likely, so exactly one sixth of the \"all distinct\" outcomes are increasing. Counting $\\binom{6}{3} = 20$ favorable triples out of 216 says the same thing. Splitting \"distinct values\" from \"their order\" is the standard move for any pattern-in-a-sequence question, from runs in coin flips to the probability that successive trade prices are monotone.",
   "askedIn": [
-    "transmarket-group",
-    "sig",
-    "jane-street",
-    "belvedere-trading",
-    "citadel"
+    "TransMarket Group",
+    "Susquehanna International Group",
+    "Jane Street",
+    "Belvedere Trading",
+    "Citadel"
   ],
   "roles": [
     "QR",

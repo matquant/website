@@ -18,8 +18,8 @@
   "question_format": "Calculation",
   "intuition": "This problem illustrates how Bayesian updating works as a tug-of-war between prior beliefs and evidence. Your prior says the coin is probably fair (5-to-1 odds), but the data -- 5 heads in a row -- is 32 times more likely under the double-headed hypothesis. The likelihood ratio overwhelms the prior, swinging the posterior from 1/6 to 32/37. This is the essence of Bayesian reasoning: extraordinary evidence (a 32x likelihood ratio) can overcome an unfavorable prior.\n\nIn practice, this kind of reasoning shows up constantly in market making and trading. Suppose you are quoting a contract and your prior says the event is unlikely, but you observe data that is far more consistent with the event occurring. The speed at which you update -- and your ability to do it in your head via odds ratios -- is what separates a good quant trader from someone who needs to pull out a spreadsheet. The odds-form shortcut (prior odds times likelihood ratio equals posterior odds) is worth memorizing: here it gives $1/5 \\times 32 = 32/5$, which converts to $32/37$ immediately.",
   "askedIn": [
-    "old-mission",
-    "belvedere-trading"
+    "Old Mission Capital",
+    "Belvedere Trading"
   ],
   "roles": [
     "QR"

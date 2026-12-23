@@ -19,7 +19,7 @@
   "question_format": "Calculation",
   "intuition": "The count obeys the Fibonacci recurrence because the last move is the only thing that matters: routes to step $n$ split cleanly into \"came from $n-1$\" and \"came from $n-2$.\" This is the simplest possible dynamic program, and it is the template for a huge family of interview problems (tilings, coin-change counts, lattice paths with restricted steps). In quant work the same decomposition-by-last-step idea drives recursive pricing on binomial trees and path counting for discrete random walks.",
   "askedIn": [
-    "drw"
+    "DRW"
   ],
   "roles": [
     "QR",

@@ -17,9 +17,9 @@
   "question_format": "Coding",
   "intuition": "Part 1 is a classic one-pass trick: instead of checking all pairs (buy day, sell day), you notice that for a fixed sell day, the optimal buy day is the minimum of everything before it. Maintain that running minimum and you reduce the problem to a single scan.\n\nPart 2 has a beautiful mathematical structure. Any profit-maximizing sequence of trades on a price series can be rewritten as a sum of consecutive day-over-day gains, because buying at a local minimum and selling at a local maximum is the same as collecting each positive daily increment in between. This decomposition shows that the greedy strategy -- collect every up-move -- is globally optimal. It also illustrates why transaction costs change the problem fundamentally: with a cost per trade, you would need to consolidate small up-moves into fewer larger trades, requiring dynamic programming.",
   "askedIn": [
-    "da-vinci-derivatives",
-    "virtu",
-    "squarepoint"
+    "Da Vinci Derivatives",
+    "Virtu Financial",
+    "Squarepoint Capital"
   ],
   "roles": [
     "SWE"

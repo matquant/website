@@ -18,7 +18,7 @@
   "question_format": "Calculation",
   "intuition": "The Beta-Binomial conjugate pair is worth internalizing deeply -- it is the foundation for Bayesian A/B testing, market making with unknown adverse selection probability, and any situation where you are learning a success rate from data. The key structural point is that the prior and posterior have the same functional form, making sequential updating trivial: each new batch of data just adds to the running tallies of successes and failures.\n\nThe incomplete beta function appears naturally here because the Beta distribution's CDF does not have a simpler closed form. In practice, you would compute this numerically (scipy.stats.beta.sf(0.30, 8, 22) gives about 0.32), but the exam skill is recognizing the form and not attempting to integrate by hand. The deeper lesson: when an interviewer says 'express in terms of the incomplete beta function,' they are testing whether you know the CDF machinery, not asking you to compute a number.",
   "askedIn": [
-    "old-mission"
+    "Old Mission Capital"
   ],
   "roles": [
     "QR"

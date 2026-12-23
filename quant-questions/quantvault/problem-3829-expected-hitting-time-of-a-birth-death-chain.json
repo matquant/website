@@ -19,7 +19,7 @@
   "question_format": "Calculation",
   "intuition": "This problem illustrates the dramatic difference between diffusive and ballistic transport. A symmetric random walk has no drift, so reaching a target $n-1$ steps away takes $O(n^2)$ time -- the walker keeps backtracking and revisiting old ground. Add even a tiny rightward bias ($p > q$) and the hitting time drops to $O(n)$, scaling like $(n-1)/(p-q)$. This is the same principle behind why a market maker with a small edge accumulates P&L linearly over time, while a fair game (zero edge) produces P&L that grows only as $\\sqrt{T}$.\n\nThe stay probability $1 - p - q$ is a pure time-stretch. It cancels from the recurrence's structure, so it never changes which states you visit or in what order, but every actual move now takes $1/(p+q)$ steps on average, so the expected hitting time is the never-pausing answer divided by $p + q$. What decides the shape of the answer is the ratio of rightward to leftward moves; how often you pause sets the clock speed. This is like a trader whose edge per trade is fixed but who only gets to trade on some days: the P&L path is the same, it just takes longer in calendar time.",
   "askedIn": [
-    "hrt"
+    "Hudson River Trading"
   ],
   "roles": [
     "QR"

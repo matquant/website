@@ -18,9 +18,9 @@
   "question_format": "Proof",
   "intuition": "This problem is really about resource allocation under worst-case constraints. You have two resources -- eggs and drops -- and you need to divide your drop budget between \"exploration\" (jumping ahead with the first egg) and \"exploitation\" (linearly scanning with the second egg after a break). The decreasing-gap strategy is optimal because each time the first egg survives, you have used one of your drops, so you have fewer drops left for the linear scan if the first egg breaks on the next attempt. The gap must shrink to match.\n\nThe $d(d+1)/2$ formula is just the sum $1 + 2 + \\cdots + d$, which shows up constantly in interview problems involving triangular numbers. The same structure appears in problems about minimizing worst-case queries with limited \"lives\" -- it generalizes to the $k$-egg version via binomial coefficients. In practice, this style of reasoning (balancing aggressive and conservative searches under a query budget) is exactly how you think about optimal execution in trading: you have a finite time window and need to balance information gathering with action.",
   "askedIn": [
-    "two-sigma",
-    "virtu",
-    "balyasny"
+    "Two Sigma",
+    "Virtu Financial",
+    "Balyasny"
   ],
   "roles": [
     "QR"

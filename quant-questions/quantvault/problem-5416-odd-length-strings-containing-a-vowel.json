@@ -16,7 +16,7 @@
   "question_format": "Coding",
   "intuition": "A warm-up filter-and-count: the answer is just how many array elements pass two cheap boolean tests, so one linear sweep with a short-circuiting vowel check does it.",
   "askedIn": [
-    "sig"
+    "Susquehanna International Group"
   ],
   "roles": [
     "SWE"

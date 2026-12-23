@@ -19,8 +19,8 @@
   "question_format": "Proof",
   "intuition": "The core idea here is that extreme events -- the minimum and maximum sums -- are always achieved in exactly one way, so their probabilities pin down products of face probabilities at the boundary. Once you know $p_1 q_1$ and $p_6 q_6$, you know $q_1$ and $q_6$ as functions of $p_1$ and $p_6$. The sum-7 constraint then creates a tension: it says the contribution from the pairs $(1,6)$ and $(6,1)$ alone cannot exceed $\\frac{1}{11}$, but the pinned values force that contribution to violate AM-GM. This kind of \"extremes pin the boundary, middle creates contradiction\" argument appears frequently in combinatorics and discrete probability impossibility proofs.\n\nIn a trading context, this is related to why certain joint distributions are infeasible given marginals -- you cannot always achieve a target joint distribution just by adjusting marginal weights. The uniform sum constraint here is extremely rigid: it forces a very specific correlation structure between the two dice, and that structure turns out to be self-contradictory. A related practical lesson: when someone claims a financial instrument has \"perfectly flat\" payout probabilities, check whether the marginal constraints on the extreme outcomes are consistent with the interior ones. Often they are not.",
   "askedIn": [
-    "squarepoint",
-    "optiver"
+    "Squarepoint Capital",
+    "Optiver"
   ],
   "roles": [
     "QT",

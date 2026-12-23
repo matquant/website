@@ -17,8 +17,8 @@
   "question_format": "Coding",
   "intuition": "The core insight here is the \"at most\" decomposition: problems asking for a sliding window with an exact count are almost always easier to solve by taking the difference of two \"at most\" windows. This pattern appears constantly -- exactly $K$ occurrences, exactly $K$ unique characters, exactly $K$ odd numbers. Once you see it, the implementation is mechanical: two independent left pointers, two frequency maps, one right pointer sweep.\n\nIn practice, frequency maps in sliding windows are a staple of streaming data problems. On a trading desk you might track the number of distinct counterparties, securities, or venues active in a rolling time window -- the same shrink-and-expand logic applies. The amortized $O(n)$ bound comes from the fact that each element enters and leaves each window at most once, regardless of how many times the window shrinks. Recognizing that amortization argument -- and being able to state it clearly -- is what separates a clean interview answer from a hand-wavy one.",
   "askedIn": [
-    "two-sigma",
-    "sig"
+    "Two Sigma",
+    "Susquehanna International Group"
   ],
   "roles": [
     "SWE"

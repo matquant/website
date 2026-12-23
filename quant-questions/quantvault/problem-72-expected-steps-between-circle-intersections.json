@@ -20,7 +20,7 @@
   "question_format": "Calculation",
   "intuition": "The lesson is to spot when a piece of the setup is pure decoration. Two circles, a random circle choice, explicit coordinates for $A$ and $B$: none of it matters, because both circles pass through both points, so every step is the same fair coin flip between $A$ and $B$ regardless of which circle is chosen. The expected first-passage time for a fair coin is 2.\n\nA related trap is worth knowing: if the jump were to a uniformly random point anywhere on the circle, the probability of hitting the single point $B$ would be zero and the expected time would be infinite. Checking whether the target has positive probability is the first thing to do in any hitting-time problem. The broader principle: when the transition probabilities are identical whichever 'mechanism' fires, the mechanism labels are noise and you can model the walk directly.",
   "askedIn": [
-    "hrt"
+    "Hudson River Trading"
   ],
   "roles": [
     "QR"

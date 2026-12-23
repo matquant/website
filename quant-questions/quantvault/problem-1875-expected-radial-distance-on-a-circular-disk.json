@@ -19,9 +19,9 @@
   "question_format": "Calculation",
   "intuition": "The key insight is that \"uniform on the disk\" does not mean \"uniform in radius.\" Area grows as $r^2$, so there is more room at larger radii -- the annulus between $r$ and $r + dr$ has area $2\\pi r \\, dr$, which grows linearly with $r$. This is why the radial PDF is $f(r) = 2r$, not $f(r) = 1$. The result $E[R] = 2/3$ is strictly greater than $1/2$ because the density is tilted toward the boundary.\n\nThis is a classic interview problem that tests whether you understand the Jacobian of polar coordinates. The same principle applies whenever you transform to polar or spherical coordinates: the \"volume element\" is not flat in the radial direction. In higher dimensions, the effect is even more dramatic -- a uniform point in a $d$-dimensional ball has $E[R] \\to 1$ as $d \\to \\infty$, because essentially all the volume is near the surface.",
   "askedIn": [
-    "citadel",
-    "five-rings",
-    "jpmorgan"
+    "Citadel",
+    "Five Rings",
+    "JPMorgan"
   ],
   "roles": [
     "QT"

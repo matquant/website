@@ -18,7 +18,7 @@
   "question_format": "Calculation",
   "intuition": "This problem is a basic application of the law of total probability combined with independence. The key structural point is that matching can happen in multiple mutually exclusive ways (match on red or match on blue), so you compute each separately and add. Notice the answer is slightly below $1/2$ -- the jars have different compositions, so matching is a bit harder than if they were identical. If both jars had the same color proportions, the match probability would be $p_{\\text{red}}^2 + p_{\\text{blue}}^2$, which equals $1/2$ only when each color has proportion $1/2$. The more skewed the proportions, the higher the match probability (in the extreme, if one color has proportion $1$, you always match). This is related to the concept of the Herfindahl index in economics -- the probability of a random match measures concentration.",
   "askedIn": [
-    "sig"
+    "Susquehanna International Group"
   ],
   "roles": [
     "QT"

@@ -21,7 +21,7 @@
   "question_format": "Calculation",
   "intuition": "The elegant answer $(1 + 1/n)^{n-1}$ has a nice limiting interpretation. As $n \\to \\infty$, this converges to $e \\approx 2.718$, which is the expected number of uniform $[0,1]$ random variables you need to sum before exceeding 1. That continuous problem is a classic (the answer is exactly $e$), and this discrete version converges to it.\n\nThe binomial pattern in the recurrence is not a coincidence. Each backwards step introduces one more factor of $(1 + 1/n)$, because adding the new partial expectations telescopes into a geometric series that collapses via the binomial theorem. This kind of \"self-similar\" recurrence -- where the solution at one level is a clean multiplicative factor times the previous level -- shows up frequently in problems involving cumulative sums, coupon collecting, and threshold crossing.",
   "askedIn": [
-    "qube-research-technologies"
+    "Qube Research & Technologies"
   ],
   "roles": [
     "QT"

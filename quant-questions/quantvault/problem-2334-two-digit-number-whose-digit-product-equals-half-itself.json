@@ -16,7 +16,7 @@
   "question_format": "Calculation",
   "intuition": "The key technique here is representing a multi-digit number algebraically as a sum of its digits times powers of $10$. Once you have $10x + y$, number theory takes over: you need an integer solution to a linear Diophantine-style equation, which you attack with divisibility. Writing $10x = 5(2x-1) + 5$ is an instance of polynomial division -- you find the remainder to isolate the divisibility constraint. This trick generalizes: whenever you need an integer solution to $y = f(x)/g(x)$, write $f(x) = q \\cdot g(x) + r$ and check when $g(x)$ divides the constant remainder $r$.\n\nIn interviews, these problems often have a unique or very small number of solutions, and the divisibility argument is the clean path. Brute-forcing all $90$ two-digit numbers would also work here, but spotting the algebraic structure and bounding the search to two cases is what distinguishes a strong answer.",
   "askedIn": [
-    "optiver"
+    "Optiver"
   ],
   "roles": [
     "QT"

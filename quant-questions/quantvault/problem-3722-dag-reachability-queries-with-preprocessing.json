@@ -19,7 +19,7 @@
   "question_format": "Open-ended",
   "intuition": "The core principle here is the preprocessing-query tradeoff: you are trading upfront computation and memory for faster answers at query time. This tradeoff appears constantly in systems design -- database indexes, precomputed lookup tables, memoized DP. The question is always: how much offline work can you afford, given the query load?\n\nThe bitmask trick is worth internalizing. Whenever you have a set of $n$ boolean values and need to compute unions repeatedly, packing them into 64-bit integers and using bitwise OR gives you a 64x speedup over naive element-by-element merging. This is not a theoretical trick -- it shows up in practice in graph reachability, state machine simulation, and constraint propagation. The DAG structure is what makes the DP valid: because there are no cycles, processing nodes in reverse topological order guarantees that when you look at $\\text{reach}[v]$ for a neighbor $v$ of $u$, $\\text{reach}[v]$ is already fully computed.",
   "askedIn": [
-    "citi"
+    "Citi"
   ],
   "roles": [
     "SWE"

@@ -19,7 +19,7 @@
   "question_format": "Proof",
   "intuition": "Maximum drawdown is the risk metric that keeps traders up at night -- it measures the worst peak-to-trough loss your strategy has experienced. The streaming version is deceptively simple: since drawdowns only happen from past peaks to the current value, you just need a running peak and a running max of (peak - current). Two variables, two comparisons per update, done. The deeper insight is that this works because in the all-history version, the peak never decreases -- it is a monotone quantity.\n\nThe rolling window version is where things get interesting, and it illustrates a fundamental pattern in streaming algorithms: when elements can both enter and leave your window, simple running aggregates break down. You need a data structure that supports efficient insertion, deletion, and query. The segment tree merge rule -- combining left-max, right-min, and child drawdowns -- is a beautiful example of how you can maintain a non-trivial aggregate (max over all $j < k$ pairs) by decomposing it into composable summaries. This same decomposition pattern shows up constantly in real-time risk systems: rolling Sharpe ratios, streaming VaR, and any metric that depends on order within a window.",
   "askedIn": [
-    "optiver"
+    "Optiver"
   ],
   "roles": [
     "SWE"

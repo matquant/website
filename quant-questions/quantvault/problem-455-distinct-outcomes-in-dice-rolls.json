@@ -18,7 +18,7 @@
   "question_format": "Calculation",
   "intuition": "This problem is really about the occupancy distribution -- how many bins get filled when you throw balls at random. With 6 balls and 6 bins, the most probable number of occupied bins turns out to be 4 or 5, and the probability of exactly 4 is just over 50%. The technique of \"choose which bins are occupied, then count onto functions via inclusion-exclusion\" is the standard approach for any occupancy problem. Stirling numbers of the second kind $S(n,k)$ are just a compact notation for this inclusion-exclusion count divided by $k!$.\n\nIn quant work, this same combinatorial structure appears whenever you are counting distinct events in a fixed number of trials -- for example, how many distinct counterparties traded in a given session, or how many unique error codes appeared in a log window. The birthday problem is a special case (asking for all-distinct). Once you internalize the \"choose then surject\" template, these problems become mechanical.",
   "askedIn": [
-    "two-sigma"
+    "Two Sigma"
   ],
   "roles": [
     "QT"

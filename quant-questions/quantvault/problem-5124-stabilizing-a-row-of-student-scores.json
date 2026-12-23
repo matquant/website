@@ -17,7 +17,7 @@
   "question_format": "Coding",
   "intuition": "The single most common mistake here is in-place mutation, which makes student $i$'s update depend on student $i-1$'s already-updated value -- a different (and wrong) dynamic. This snapshot-vs-in-place distinction is exactly the bug that haunts cellular-automata, game-of-life, and any parallel-update simulation, including some signal/feature pipelines where everyone updates from the same prior state. Several candidates reported their code failing the platform's hidden tests for precisely this reason.",
   "askedIn": [
-    "virtu"
+    "Virtu Financial"
   ],
   "roles": [
     "QR",

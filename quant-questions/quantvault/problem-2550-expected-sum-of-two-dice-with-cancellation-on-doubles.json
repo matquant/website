@@ -21,7 +21,7 @@
   "question_format": "Calculation",
   "intuition": "This problem is really about the law of total expectation: split the world into mutually exclusive events (doubles vs. not doubles) and handle each piece separately. The slick move is computing $E[S \\cdot \\mathbf{1}_D]$ directly rather than first finding $E[S | D^c]$ and multiplying by $P(D^c)$ -- both work, but the indicator approach avoids an extra division.\n\nIn practice, this decomposition pattern shows up constantly in pricing. If a contract pays the sum of two correlated quantities but cancels under some condition (like a knock-out barrier), you compute the unconditional payoff and subtract the contribution from the knock-out region. It's the same $E[\\text{payoff}] = E[\\text{full payoff}] - E[\\text{payoff} \\cdot \\mathbf{1}_{\\text{knocked out}}]$ structure.",
   "askedIn": [
-    "optiver"
+    "Optiver"
   ],
   "roles": [
     "QT"

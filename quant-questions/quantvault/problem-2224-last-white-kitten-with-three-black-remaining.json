@@ -19,7 +19,7 @@
   "question_format": "Calculation",
   "intuition": "The key insight is to reframe the drawing process as a random permutation. Instead of thinking about a sequential process, think about all $\\binom{15}{7}$ equally likely arrangements of colors. The event \"last white kitten drawn with 3 black remaining\" translates to a specific structural constraint on the permutation: it must end $WBBB$. Once you see this, the counting is straightforward -- you just need to count how many ways to fill the unconstrained positions. This \"permutation reframing\" trick is extremely useful for problems about order statistics in sampling without replacement. Whenever a problem asks about the position of the last (or first, or $k$-th) occurrence of something in a random sequence, think about the full permutation rather than the sequential draws.",
   "askedIn": [
-    "old-mission"
+    "Old Mission Capital"
   ],
   "roles": [
     "QT"

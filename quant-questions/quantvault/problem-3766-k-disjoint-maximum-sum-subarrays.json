@@ -16,8 +16,8 @@
   "question_format": "Coding",
   "intuition": "This problem generalizes the classic maximum subarray (Kadane's algorithm) to multiple disjoint subarrays. The key modeling insight is that you need two states per subarray count: \"currently building\" and \"in a gap.\" The transition between these states captures the decision to start, extend, or close a subarray.\n\nThe $O(nK)$ complexity comes from the fact that for each of $n$ positions, you make a constant-time decision for each of $K$ subarray slots. The rolling-array trick (processing $j$ in reverse) collapses the space from $O(nK)$ to $O(K)$ for the value computation, just like in the 0-1 knapsack optimization. In practice, this pattern appears in portfolio optimization when selecting $K$ non-overlapping trading windows to maximize cumulative P&L, or in signal processing when isolating $K$ bursts of activity in a noisy time series.",
   "askedIn": [
-    "hrt",
-    "squarepoint"
+    "Hudson River Trading",
+    "Squarepoint Capital"
   ],
   "roles": [
     "SWE"

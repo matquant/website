@@ -18,7 +18,7 @@
   "question_format": "Coding",
   "intuition": "The whole problem hinges on recognizing that geometric growth self-limits: doubling can only happen a logarithmic number of times before the value escapes any bounded set, so there is no risk of an infinite loop and no need for cycle detection. This is a tiny example of a broader habit -- before writing a `while` loop, prove it terminates and bound its iterations. The hashing step is the standard membership-test optimization that turns an $O(n)$ scan per check into $O(1)$.",
   "askedIn": [
-    "aqr"
+    "AQR"
   ],
   "roles": [
     "QR",

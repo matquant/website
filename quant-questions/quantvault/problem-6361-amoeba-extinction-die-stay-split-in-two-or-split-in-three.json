@@ -19,9 +19,9 @@
   "question_format": "Calculation",
   "intuition": "This is a branching (Galton-Watson) process with mean offspring $(0 + 1 + 2 + 3)/4 = 1.5 > 1$, so the population is supercritical and survives with positive probability, yet extinction is far from negligible because the first amoeba can simply die on minute one (probability $1/4$). The extinction probability is the smallest fixed point of the offspring generating function, $p = \\sqrt{2} - 1 \\approx 0.414$; the root $p = 1$ always exists but is the wrong one whenever the mean exceeds 1. Branching-process fixed points show up in epidemic modeling, order-book cascade models, and any \"will this self-replicating thing fizzle out\" question.",
   "askedIn": [
-    "optiver",
-    "squarepoint",
-    "two-sigma"
+    "Optiver",
+    "Squarepoint Capital",
+    "Two Sigma"
   ],
   "roles": [
     "QR",

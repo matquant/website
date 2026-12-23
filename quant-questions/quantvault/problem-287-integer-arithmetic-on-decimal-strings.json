@@ -17,7 +17,7 @@
   "question_format": "Coding",
   "intuition": "This problem tests whether you can implement arithmetic from first principles -- something most people take for granted. The core lesson is that all multi-digit arithmetic reduces to single-digit operations plus carry management. Addition is a single right-to-left pass with a one-bit carry. Multiplication decomposes into $O(nm)$ single-digit multiplications arranged as partial products, exactly like the algorithm you learned in school.\n\nIn practice, this shows up in arbitrary-precision arithmetic libraries (Python's built-in big integers, Java's BigInteger, etc.). For very large numbers, faster algorithms like Karatsuba ($O(n^{1.585})$) or FFT-based multiplication ($O(n \\log n)$) exist, but the grade-school method is the baseline and often sufficient for moderate sizes.",
   "askedIn": [
-    "two-sigma"
+    "Two Sigma"
   ],
   "roles": [
     "SWE"

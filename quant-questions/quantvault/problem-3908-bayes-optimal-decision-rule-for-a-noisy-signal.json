@@ -18,7 +18,7 @@
   "question_format": "Calculation",
   "intuition": "This problem illustrates the fundamental principle behind every signal-based trading strategy: you trade when your edge exceeds your cost. Here the cost of being wrong is symmetric with the reward for being right ($\\pm 1$), so any signal accuracy above 50% gives you a positive expected value from trading. The edge is exactly $2q - 1$ where $q$ is the signal accuracy -- a formula worth memorizing. At $q = 0.65$, the edge is $0.30$ per trade, which is substantial.\n\nIn practice, this is the simplest version of a problem that gets much harder when you add position sizing, transaction costs, or asymmetric payoffs. If there were a cost $c$ to trade, the optimal rule would switch to \"do nothing\" when $2q - 1 < c$. If the payoffs were asymmetric (say $+1$ for a correct buy but $-2$ for a wrong buy), you would need the posterior to clear a higher threshold before buying. The key lesson: always compare the conditional expected payoff of acting to the payoff of doing nothing, and only act when the edge is positive.",
   "askedIn": [
-    "old-mission"
+    "Old Mission Capital"
   ],
   "roles": [
     "QT"

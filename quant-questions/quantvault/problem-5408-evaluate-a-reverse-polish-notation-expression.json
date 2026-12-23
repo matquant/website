@@ -17,7 +17,7 @@
   "question_format": "Coding",
   "intuition": "RPN removes the need for parentheses and precedence: each operator simply consumes the two operands immediately preceding it, which a stack models exactly.",
   "askedIn": [
-    "jump-trading"
+    "Jump Trading"
   ],
   "roles": [
     "SWE"

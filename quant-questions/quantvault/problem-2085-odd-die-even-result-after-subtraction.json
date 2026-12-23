@@ -18,7 +18,7 @@
   "question_format": "Calculation",
   "intuition": "The key move here is recognizing that a simple operation on the outcome (subtract 1) just relabels the outcomes -- it does not change the probability structure, only which outcomes are in the \"even\" bucket. Once you see that subtracting 1 flips parity, the problem reduces to a simple counting exercise.\n\nThe slight asymmetry ($\\frac{n+1}{2n} > \\frac{1}{2}$) comes entirely from the fact that $n$ is odd, so the set $\\{1, \\ldots, n\\}$ has one more odd element than even. If $n$ were even, the probability would be exactly $\\frac{1}{2}$. This kind of parity argument -- tracking how many elements in $\\{1, \\ldots, n\\}$ are odd versus even depending on whether $n$ is odd or even -- appears frequently in discrete probability problems.",
   "askedIn": [
-    "jane-street"
+    "Jane Street"
   ],
   "roles": [
     "QT"

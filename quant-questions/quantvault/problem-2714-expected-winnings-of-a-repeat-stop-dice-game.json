@@ -20,7 +20,7 @@
   "question_format": "Calculation",
   "intuition": "The symmetry here is doing a lot of heavy lifting. Even though the values $1$, $2$, and $3$ are different, the future continuation value $E_v = 6$ is identical for all three. That happens because the structure of the game -- stop with prob $\\frac{1}{3}$, continue to a uniformly random other value -- is the same regardless of which value you landed on. Whenever you have this kind of symmetric Markov structure, summing the equations and solving for the total is the cleanest path. It avoids having to solve a $3 \\times 3$ system directly.\n\nIn quant interviews, this problem is testing whether you recognize the Markov property and can set up conditional expectations properly. The common mistake is to try to compute the distribution of the stopping time $T$ directly, which gets complicated. The slicker move is to condition on the last roll and write recursive equations -- a technique that generalizes to much harder stopping time problems, including optimal stopping (when should you stop?) and ruin problems. The insight that continuation values can be equal despite different per-step payoffs also shows up in stochastic games and pricing models where symmetry arguments let you collapse a high-dimensional system.",
   "askedIn": [
-    "akuna-capital"
+    "Akuna Capital"
   ],
   "roles": [
     "QT"

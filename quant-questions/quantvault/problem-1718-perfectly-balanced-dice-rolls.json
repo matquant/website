@@ -18,7 +18,7 @@
   "question_format": "Calculation",
   "intuition": "This problem tests whether you understand the multinomial distribution, which is the natural generalization of the binomial to experiments with more than two outcomes. Each roll assigns a ball to one of 6 bins, and we want every bin to have exactly 6 balls. The multinomial coefficient counts the number of orderings, and the factor $(1/6)^{36}$ reflects that each ordering is equally likely.\n\nThe key takeaway is how rare perfect balance actually is. Even though 6 is the expected count for each face, the probability of hitting the mean exactly for all faces simultaneously is tiny -- about 1 in 3,863. This comes up constantly in quant work: just because an outcome is the \"most likely\" single outcome does not mean it is likely in absolute terms. The probability mass is spread across an enormous number of configurations, and the mode captures only a small fraction. This is the same intuition behind why the peak of a high-dimensional Gaussian is negligible in probability -- the mode is the most likely point, but almost all the mass lives in a thin shell away from it.",
   "askedIn": [
-    "radix-trading"
+    "Radix Trading"
   ],
   "roles": [
     "QT"

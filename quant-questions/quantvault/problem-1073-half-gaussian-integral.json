@@ -17,7 +17,7 @@
   "question_format": "Calculation",
   "intuition": "This integral appears constantly in probability and statistics because $e^{-x^2/2}$ is the kernel of the standard normal distribution. The reason $\\sqrt{2\\pi}$ shows up as the normalizing constant of the normal density is precisely that $\\int_{-\\infty}^{\\infty} e^{-x^2/2} dx = \\sqrt{2\\pi}$. Whenever you work with normal distributions, you are implicitly using this result.\n\nThe broader lesson is that many apparently hard integrals involving Gaussians can be solved by reduction to known forms via substitution and symmetry arguments. The polar coordinates trick that derives $\\int_{-\\infty}^{\\infty} e^{-x^2} dx = \\sqrt{\\pi}$ in the first place (squaring the integral and converting to polar) is one of the most elegant moves in all of calculus, and it is worth understanding -- not just memorizing the result.",
   "askedIn": [
-    "squarepoint"
+    "Squarepoint Capital"
   ],
   "roles": [
     "QR"

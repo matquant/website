@@ -19,7 +19,7 @@
   "question_format": "Calculation",
   "intuition": "The survival function method is the standard tool for computing expectations of order statistics. The identity $E[X] = \\int_0^\\infty P(X > t)\\,dt$ transforms the problem from first finding the density of the minimum (by differentiating $1 - P(A > t)P(B > t)$) and then integrating against it into integrating a simple product of survival functions. For independent variables, this product factors immediately.\n\nThis technique appears everywhere in quant work -- from pricing first-to-default baskets (the minimum of correlated default times) to computing expected first-arrival times in queuing models. The key habit: whenever you see \"expected value of a minimum (or maximum),\" reach for the survival function before attempting a joint density approach.",
   "askedIn": [
-    "citadel"
+    "Citadel"
   ],
   "roles": [
     "QR"

@@ -18,9 +18,9 @@
   "question_format": "Calculation",
   "intuition": "The key geometric fact is clean: three points on a circle enclose the center if and only if no semicircle contains all three points, or equivalently, every arc between consecutive points is less than $\\pi$. Once you know this characterization, the problem reduces to a short integration. The answer $1/4$ is surprisingly low -- three random points on a circle fail to surround the center three-quarters of the time. Intuitively, it is easy for all three points to drift onto one half of the circle, leaving the center exposed.\n\nThis result shows up more broadly in geometric probability and random polytope theory. The probability that $n$ random points on a circle contain the center is $1 - n/2^{n-1}$ -- $1/4$ for $n = 3$, $1/2$ for $n = 4$, $11/16$ for $n = 5$ -- so each extra point makes enclosure substantially more likely. In practical settings, the lesson is that \"random\" placement of supports is a terrible strategy for stability -- you want to spread legs as evenly as possible (e.g., $120^\\circ$ apart for three legs) to guarantee the center is enclosed. This is a nice example of how symmetry and a clean geometric criterion turn a vague physical question into a crisp calculation.",
   "askedIn": [
-    "jane-street",
-    "walleye-capital",
-    "schonfeld"
+    "Jane Street",
+    "Walleye Capital",
+    "Schonfeld"
   ],
   "roles": [
     "QT"

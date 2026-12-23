@@ -18,7 +18,7 @@
   "question_format": "Calculation",
   "intuition": "This is the cleanest example of turning a probability into a geometric volume. The factorial decay $1/n!$ is striking: adding more uniforms makes it exponentially unlikely the sum stays small, which is just the central-limit fact that the sum concentrates around its mean $n/2$.\n\nThe same simplex-volume idea reappears in order statistics, Dirichlet distributions, and the classic 'expected number of uniforms summing past 1 is $e$' puzzle of part (c) (the probability you need more than $n$ terms is $1/n!$, and summing gives $e$). Recognizing probability-as-volume is a reusable move for any uniform-on-a-box question.",
   "askedIn": [
-    "point72"
+    "Point72"
   ],
   "roles": [
     "QR",

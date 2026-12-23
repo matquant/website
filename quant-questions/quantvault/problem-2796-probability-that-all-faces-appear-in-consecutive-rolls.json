@@ -19,7 +19,7 @@
   "question_format": "Calculation",
   "intuition": "This is a pattern-detection problem dressed up in dice language. You are scanning a sequence for a specific local structure (a permutation window), and the overlapping nature of the windows creates strong dependencies that rule out simple multiplication. The coupon collector problem tells you that it takes about 14.7 rolls on average to see all 6 faces at least once somewhere in the sequence, but that is a different question -- here the 6 faces must appear in 6 *consecutive* rolls, which is much harder. The consecutive constraint means you cannot \"bank\" early appearances; a face seen 10 rolls ago does not help the current window.\n\nThe practical takeaway is that when events defined on overlapping windows are involved, Markov chain / DP approaches almost always beat inclusion-exclusion. The state captures exactly the information the next transition depends on (the last 5 rolls), making the recursion clean. This same technique appears constantly in quant work: scanning time series for streaks, detecting regime changes in rolling windows, or computing the probability of consecutive trading-day events. Whenever you see \"consecutive\" or \"rolling window\" in a probability problem, think Markov chain.",
   "askedIn": [
-    "bnp-paribas"
+    "BNP Paribas"
   ],
   "roles": [
     "QT"

@@ -20,8 +20,8 @@
   "question_format": "Calculation",
   "intuition": "This is a textbook example of the indicator variable technique: when you need the expectation of a count, decompose it into a sum of 0-1 random variables and use linearity of expectation. You never need to compute the full distribution of runs, and the indicators do not need to be independent -- linearity of expectation works regardless. This trick appears constantly in interview problems involving counts of matches, inversions, fixed points, and other \"how many X\" questions.\n\nThe practical lesson is about reframing. A \"global\" question (how many runs in the whole deck?) becomes a \"local\" question (does a color change happen at this one position?). The local question is easy because each adjacent pair is just a hypergeometric draw from 26 red and 26 black cards. This decomposition strategy is one of the most powerful tools in discrete probability -- whenever you see \"expected number of something,\" your first instinct should be to look for indicators.",
   "askedIn": [
-    "hrt",
-    "flow-traders"
+    "Hudson River Trading",
+    "Flow Traders"
   ],
   "roles": [
     "QT"

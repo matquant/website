@@ -18,8 +18,8 @@
   "question_format": "Calculation",
   "intuition": "The gap between $E[D^2]$ and $(E[D])^2$ is the variance of $D$ -- this is not a coincidence, it is the definition: $\\text{Var}(D) = E[D^2] - (E[D])^2$. Jensen's inequality, applied to any convex function, gives you this kind of result automatically. The squaring function is convex, so it rewards dispersion: a random variable that swings between extremes will have a higher expected square than a constant variable at the mean.\n\nThis principle has real applications. In options pricing, convexity (the gamma of a call) means that an option on a volatile asset is worth more than an option on a flat asset, even if the expected future price is the same -- because the payoff function $\\max(S_T - K, 0)$ is convex in $S_T$. The variance term that shows up here ($\\frac{1}{2}\\sigma^2 S^2 \\Gamma$) is the continuous-time analog of the dice variance gap. Whenever you see a nonlinear payoff on a random variable, the first question to ask is: what does Jensen say about direction, and how big is the convexity correction?",
   "askedIn": [
-    "citadel",
-    "jane-street"
+    "Citadel",
+    "Jane Street"
   ],
   "roles": [
     "QT"

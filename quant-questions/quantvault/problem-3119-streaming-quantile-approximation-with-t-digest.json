@@ -18,8 +18,8 @@
   "question_format": "Open-ended",
   "intuition": "The T-Digest is fundamentally about non-uniform resource allocation -- the same principle that shows up everywhere in quant work. You have a fixed budget (memory, clusters, bins) and you want to spend it where the payoff is highest. In risk management, a 1% error at the median is harmless, but a 1% error at the 99th percentile can mean misquoting your VaR by millions. The T-Digest formalizes this by tying cluster granularity to quantile position through a scale function whose derivative vanishes at the extremes. It is essentially importance sampling applied to data compression.\n\nThe deeper lesson is that streaming algorithms often have a \"resolution budget\" you can redistribute. Any time you face a one-pass constraint with limited memory, ask yourself: where do I need precision, and where can I afford to be coarse? The arcsine scale function in T-Digest is one answer, but the design pattern generalizes -- exponential histograms for recent-vs-old data, adaptive mesh refinement in PDE solvers, and variable-rate quantization in signal processing all follow the same logic.",
   "askedIn": [
-    "jane-street",
-    "hrt"
+    "Jane Street",
+    "Hudson River Trading"
   ],
   "roles": [
     "SWE"

@@ -18,9 +18,9 @@
   "question_format": "Calculation",
   "intuition": "The Law of Total Expectation is one of the most useful tools in probability -- it says you can always break a hard expectation into a conditional expectation (easy to compute for a fixed given value) and then average that over the conditioning variable. This two-step decomposition turns a problem with nested randomness into two simple calculations.\n\nIn practice, this structure shows up constantly in quantitative finance: a payoff that depends on a random parameter (think: a stochastic volatility model where you condition on the vol path, or a Bayesian market-making model where you condition on the true value). The plug-in intuition is also worth internalizing -- when conditioning is linear in the conditioning variable, plugging in the mean of the conditioning variable gives you the exact answer, not just an approximation. Here, $E[V \\mid A = a] = (a+1)/2$ is linear in $a$, so the plug-in estimate at $a = E[A] = 1/2$ is exact.",
   "askedIn": [
-    "sig",
-    "citadel",
-    "belvedere-trading"
+    "Susquehanna International Group",
+    "Citadel",
+    "Belvedere Trading"
   ],
   "roles": [
     "QR"

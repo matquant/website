@@ -18,7 +18,7 @@
   "question_format": "Calculation",
   "intuition": "Part 1 is a clean application of the fact that linear combinations of jointly normal variables are normal. Whenever you see an event like $\\{Y > kX + b\\}$ with Gaussian variables, your first move should be to form the difference $W = Y - kX$ and compute its distribution. The answer is always a single $\\Phi$ evaluation.\n\nPart 2 is trickier because conditioning on $X > x_0$ (an inequality, not an equality) means you cannot just plug in a single value of $X$. You have to integrate the conditional probability over the truncated distribution of $X$. This integral happens to reduce to a bivariate normal CDF, which is a standard result but not one most people have memorized. In practice, this type of computation arises in credit risk (probability that a correlated obligor defaults given that another has breached a threshold), in options pricing (barrier options with correlated assets), and in signal processing (detection probabilities with correlated noise).",
   "askedIn": [
-    "hrt"
+    "Hudson River Trading"
   ],
   "roles": [
     "QR"

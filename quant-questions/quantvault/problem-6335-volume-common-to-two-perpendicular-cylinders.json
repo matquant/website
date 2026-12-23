@@ -16,8 +16,8 @@
   "question_format": "Calculation",
   "intuition": "Slicing perpendicular to the plane containing both axes makes every cross-section a square, which is why no $\\pi$ appears in the answer $16r^3/3$. Comparing slice by slice with the inscribed sphere (Cavalieri's principle) is the same idea used to price path-dependent claims by matching distributions layer by layer, or to compute a volume of a high-dimensional acceptance region in Monte Carlo by comparing with a known body.",
   "askedIn": [
-    "worldquant",
-    "citadel"
+    "WorldQuant",
+    "Citadel"
   ],
   "roles": [
     "QR",

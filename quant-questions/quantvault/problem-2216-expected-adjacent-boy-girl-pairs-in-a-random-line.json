@@ -19,7 +19,7 @@
   "question_format": "Calculation",
   "intuition": "This problem is a textbook illustration of why linearity of expectation is so powerful: it lets you compute the expected value of a sum without knowing anything about the joint distribution of the summands. The indicators $I_1, \\ldots, I_{b+g-1}$ are not independent (knowing that positions 1-2 are both boys makes it more likely that positions 2-3 form a boy-girl pair), but linearity of expectation does not care. You just need the marginal probability for each indicator, and symmetry hands that to you on a plate.\n\nThe clean formula $2bg/(b+g)$ has a nice interpretation: it equals $2 \\times$ the harmonic-mean-style combination of $b$ and $g$, divided across the line. When $b = g = n$, the answer is simply $n$ -- exactly half the $2n - 1$ pairs are boy-girl transitions on average. In trading interviews, this type of indicator-variable counting shows up whenever you need to price a payoff that depends on the number of times a sequence changes state (e.g., sign changes in returns, regime switches). The technique is always the same: decompose, compute one indicator, multiply.",
   "askedIn": [
-    "sig"
+    "Susquehanna International Group"
   ],
   "roles": [
     "QT"

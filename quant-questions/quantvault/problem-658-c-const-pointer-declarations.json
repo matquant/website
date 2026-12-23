@@ -16,8 +16,8 @@
   "question_format": "Conceptual",
   "intuition": "This is a purely syntactic question, but it tests whether you understand how C++ declaration parsing works. The right-to-left rule is not arbitrary: it reflects the C declarator grammar, where types are built up by reading modifiers outward from the identifier. `const` binding to `char` versus binding to `*` has completely different runtime implications: one prevents you from writing through the pointer, the other prevents you from redirecting the pointer entirely.\n\nIn practice this matters for API design and correctness guarantees. A function that takes `const char*` promises it will not modify your string. A `char* const` member in a class means the pointer is fixed at construction but the buffer it points to can be mutated. The compiler catches direct violations, but misreading which part is `const` (for example, assuming a `char* const` parameter protects your buffer) leads to wrong assumptions about who can modify what. The habit of reading declarations right-to-left will serve you in any C or C++ codebase.",
   "askedIn": [
-    "tower-research",
-    "de-shaw"
+    "Tower Research Capital",
+    "D. E. Shaw"
   ],
   "roles": [
     "SWE"

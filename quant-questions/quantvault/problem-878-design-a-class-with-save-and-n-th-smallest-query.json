@@ -19,7 +19,7 @@
   "question_format": "Open-ended",
   "intuition": "This problem is really about understanding the time-space trade-off spectrum in data structure design. At one extreme, you do no work on insert and all work on query (unsorted list + quickselect). At the other extreme, you do all work on insert and none on query (sorted array). The balanced BST sits in the middle, splitting the work evenly with $O(\\log k)$ for both.\n\nIn real systems -- and in trading infrastructure -- this trade-off shows up constantly. A limit order book, for example, needs fast insertion of new orders and fast queries for the best bid/offer (a special case of the 1st-smallest query). The choice between a sorted structure and a heap depends on exactly what queries you need. Interviewers want to see that you think about the workload before jumping to a solution.",
   "askedIn": [
-    "citadel"
+    "Citadel"
   ],
   "roles": [
     "SWE"

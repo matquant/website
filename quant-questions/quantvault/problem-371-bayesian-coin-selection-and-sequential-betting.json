@@ -19,8 +19,8 @@
   "question_format": "Calculation",
   "intuition": "This problem tests whether you can cleanly separate Bayesian updating from decision-making. The posterior calculation is step one -- after that, every bet is just a weighted coin flip at the posterior probability. The trap in part (d) is treating today's numbers as fixed. Taking B now is a plain losing bet, since it neither hedges A nor tells you anything the flip would not. But every flip updates your belief, so A's edge shrinks if tails come, and the one-time right to take B is worth saving for that moment.\n\nThe deeper lesson is about the strength of Bayesian evidence. Three heads does not sound like much data, but when the two hypotheses predict very different frequencies (2/3 vs 1/3), the likelihood ratio is $8:1$ -- strong evidence. In market making, this is why even a few trades can dramatically shift your posterior about informed flow if the signal-to-noise ratio is high. The number of observations matters less than the likelihood ratio per observation.",
   "askedIn": [
-    "two-sigma",
-    "drw"
+    "Two Sigma",
+    "DRW"
   ],
   "roles": [
     "QR"

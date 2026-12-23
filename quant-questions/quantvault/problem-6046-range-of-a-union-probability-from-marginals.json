@@ -20,7 +20,7 @@
   "question_format": "Calculation",
   "intuition": "Marginals alone never determine a joint distribution -- they leave a whole family of dependence structures, and the Frechet bounds trace out its edges. This is the everyday tension in credit risk: two names' standalone default probabilities tell you almost nothing about portfolio loss until you commit to a correlation. The union is smallest when defaults are maximally clustered (one implies the other) and largest when they are spread out. The same squeeze caps the default correlation: here it can only run from about $-0.33$ to $0.76$, so a quoted correlation of $0.9$ or $-0.5$ between these two names is simply impossible. A sharp candidate names the bound structure explicitly rather than guessing at a single correlation, because that same gap between marginals and joint is what copula models and CDO tranche pricing spend all their effort trying to nail down.",
   "askedIn": [
-    "virtu"
+    "Virtu Financial"
   ],
   "roles": [
     "SWE"

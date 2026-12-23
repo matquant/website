@@ -19,8 +19,8 @@
   "question_format": "Calculation",
   "intuition": "The moment generating function is one of the most underused tools in probability interviews. People memorize it as an abstract transform, but its power is concrete: any time you need $E[e^{\\theta X}]$ for specific $\\theta$, you are literally just evaluating the MGF at a point. The variance of $e^X$ decomposes into $M_X(2) - (M_X(1))^2$, which turns a potentially ugly integral into plugging two numbers into a closed-form expression. This trick generalizes -- the $k$-th moment of $e^X$ is $M_X(k)$, so if you know the MGF in closed form, you have all moments of $e^X$ for free.\n\nThe domain constraint is the subtle part that separates good answers from great ones. The Gamma MGF $(1 - b\\theta)^{-a}$ blows up at $\\theta = 1/b$, so if $b \\geq 1/2$ then $M_X(2)$ does not exist and $\\text{Var}(e^X)$ is infinite. This is not a technicality -- it reflects the heavy right tail of the Gamma distribution. When the scale parameter is large enough, $e^X$ has such extreme upside that its second moment diverges. In practice, this is exactly the kind of thing that matters when modeling portfolio returns or insurance losses: the exponential of a heavy-tailed variable can have infinite variance even when the underlying variable is perfectly well-behaved.",
   "askedIn": [
-    "citadel",
-    "aquatic-capital"
+    "Citadel",
+    "Aquatic Capital"
   ],
   "roles": [
     "QR"

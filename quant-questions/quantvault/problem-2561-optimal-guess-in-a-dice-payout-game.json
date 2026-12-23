@@ -17,9 +17,9 @@
   "question_format": "Calculation",
   "intuition": "This problem illustrates the fundamental risk-reward trade-off that shows up everywhere in quant finance: increasing your payout per event comes at the cost of reducing the probability of that event occurring. The expected payoff $n(7-n)/6$ is a quadratic that peaks in the middle, which is a simple instance of the general principle that optimal strategies balance aggressiveness against likelihood of success. The symmetry around $n = 3.5$ is a nice feature -- it tells you the game treats \"conservative with high probability\" and \"aggressive with low probability\" equivalently at the optimum.\n\nIn practice, this kind of threshold optimization appears whenever you set limit orders (higher limit price means bigger profit per fill but fewer fills), choose strike prices for options, or set take-profit levels. The key lesson: always write out expected payoff as a function of your decision variable and optimize, rather than guessing based on intuition alone. And notice that the fair price ($\\$2$) is exactly double what you get from the naive extremes ($\\$1$) -- the middle ground matters.",
   "askedIn": [
-    "sig",
-    "de-shaw",
-    "jane-street"
+    "Susquehanna International Group",
+    "D. E. Shaw",
+    "Jane Street"
   ],
   "roles": [
     "QT"

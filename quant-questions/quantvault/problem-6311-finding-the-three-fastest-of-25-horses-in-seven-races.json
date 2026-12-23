@@ -16,10 +16,10 @@
   "question_format": "Brain-teaser",
   "intuition": "Each race gives you an ordering of 5 horses, and the trick is to arrange races so that every result eliminates as many horses as possible from contention. After the group races and the race of winners, transitivity (\"faster than a horse that is faster than X\") knocks out 19 of the 24 non-winners, leaving exactly one 5-horse race to sort out second and third. The same reasoning drives tournament-style selection algorithms and the design of comparison-based selection under limited comparisons: the goal is to squeeze the candidate set as fast as possible using only ordinal information, exactly like ranking signals by pairwise backtests when you can only compare a few at a time.",
   "askedIn": [
-    "jane-street",
-    "virtu",
-    "gts",
-    "optiver"
+    "Jane Street",
+    "Virtu Financial",
+    "GTS",
+    "Optiver"
   ],
   "roles": [
     "QR",

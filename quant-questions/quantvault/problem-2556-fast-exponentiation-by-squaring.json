@@ -17,8 +17,8 @@
   "question_format": "Coding",
   "intuition": "Exponentiation by squaring is one of the most fundamental algorithmic tricks. The core idea -- reducing a problem of size $n$ to size $n/2$ in constant work -- is the same pattern behind binary search, merge sort, and many divide-and-conquer algorithms. In practice, this shows up in modular exponentiation for cryptography (RSA), matrix exponentiation for solving linear recurrences (Fibonacci in $O(\\log n)$), and computing large powers in competitive programming. The iterative version is essentially reading the binary digits of the exponent and deciding at each bit whether to fold the current base power into the result.",
   "askedIn": [
-    "goldman-sachs",
-    "aqr"
+    "Goldman Sachs",
+    "AQR"
   ],
   "roles": [
     "SWE"

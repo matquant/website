@@ -19,7 +19,7 @@
   "question_format": "Calculation",
   "intuition": "The deep insight here is that the sum of dice whose faces are $\\{1, 2, \\ldots, m\\}$ has a PMF symmetric around $(m+1)/2$ per die, or $(m+1)d/2$ for $d$ dice. This follows from the \"complement\" bijection: replacing each face $a$ with $m+1-a$ preserves validity and maps sums of $k$ to sums of $d(m+1)-k$. For 3d6, symmetry is around 10.5, meaning sums of $k$ and $21-k$ are equally likely. Once you have that, the uniform d20 treats high and low values of $Y$ identically, making the comparison symmetric.\n\nThis symmetry trick appears constantly in dice problems and discrete probability. Whenever you see a sum of i.i.d. discrete uniform variables, check for this complement symmetry before grinding through case analysis -- it often collapses the problem entirely.",
   "askedIn": [
-    "jane-street"
+    "Jane Street"
   ],
   "roles": [
     "QT"

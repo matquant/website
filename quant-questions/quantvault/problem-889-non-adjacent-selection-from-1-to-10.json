@@ -17,8 +17,8 @@
   "question_format": "Calculation",
   "intuition": "The variable substitution trick here is a workhorse of combinatorics: whenever you have a constraint that elements must be spaced at least $k$ apart, you can shift later variables to eat up the required gaps and reduce to an unconstrained problem on a smaller set. Specifically, choosing $r$ elements from $\\{1, \\ldots, n\\}$ with no two adjacent is equivalent to choosing $r$ elements from $\\{1, \\ldots, n - r + 1\\}$ freely, giving $\\binom{n-r+1}{r}$ valid subsets. This formula comes up all the time in probability and combinatorics -- from occupancy problems to barrier-crossing arguments.\n\nIn a quant interview, the broader lesson is that hard-looking counting problems often collapse once you find the right bijection or encoding. The instinct to ask 'can I reparametrize the constraint away?' is the same instinct you use in derivatives (change of numeraire) and probability (change of measure). Spotting the bijection quickly, rather than grinding through inclusion-exclusion case-by-case, is what distinguishes a clean, confident answer from a messy one.",
   "askedIn": [
-    "citadel",
-    "balyasny"
+    "Citadel",
+    "Balyasny"
   ],
   "roles": [
     "QT"

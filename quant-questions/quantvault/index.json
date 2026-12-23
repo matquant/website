@@ -20,7 +20,7 @@
         "independence"
       ],
       "askedIn": [
-        "worldquant"
+        "WorldQuant"
       ],
       "url": "https://quantvault.org/problem-1-identifying-a-truth-teller-with-one-question.html"
     },
@@ -39,12 +39,12 @@
         "linear-systems"
       ],
       "askedIn": [
-        "citi",
-        "sig",
-        "drw",
-        "worldquant",
-        "five-rings",
-        "belvedere-trading"
+        "Citi",
+        "Susquehanna International Group",
+        "DRW",
+        "WorldQuant",
+        "Five Rings",
+        "Belvedere Trading"
       ],
       "url": "https://quantvault.org/problem-10-hht-before-thh-in-coin-flips.html"
     },
@@ -59,7 +59,7 @@
         "numerical-methods"
       ],
       "askedIn": [
-        "citadel"
+        "Citadel"
       ],
       "url": "https://quantvault.org/problem-1003-numerically-stable-log-sum-exp-and-softmax.html"
     },
@@ -74,8 +74,8 @@
         "expected-value"
       ],
       "askedIn": [
-        "citadel",
-        "virtu"
+        "Citadel",
+        "Virtu Financial"
       ],
       "url": "https://quantvault.org/problem-1014-optimal-strategy-for-a-three-card-game.html"
     },
@@ -89,7 +89,7 @@
         "combinatorics"
       ],
       "askedIn": [
-        "jane-street"
+        "Jane Street"
       ],
       "url": "https://quantvault.org/problem-103-guaranteed-birth-month-match-pigeonhole-principle.html"
     },
@@ -105,8 +105,8 @@
         "sorting-searching"
       ],
       "askedIn": [
-        "citadel",
-        "jane-street"
+        "Citadel",
+        "Jane Street"
       ],
       "url": "https://quantvault.org/problem-1033-quickselect-finding-the-k-th-smallest-element.html"
     },
@@ -124,9 +124,9 @@
         "random-walk"
       ],
       "askedIn": [
-        "citi",
-        "old-mission",
-        "sig"
+        "Citi",
+        "Old Mission Capital",
+        "Susquehanna International Group"
       ],
       "url": "https://quantvault.org/problem-104-hth-vs-hh-which-pattern-appears-first.html"
     },
@@ -142,7 +142,7 @@
         "two pointers sliding"
       ],
       "askedIn": [
-        "squarepoint"
+        "Squarepoint Capital"
       ],
       "url": "https://quantvault.org/problems.html?id=1043"
     },
@@ -157,9 +157,9 @@
         "symmetry"
       ],
       "askedIn": [
-        "sig",
-        "five-rings",
-        "jane-street"
+        "Susquehanna International Group",
+        "Five Rings",
+        "Jane Street"
       ],
       "url": "https://quantvault.org/problem-1054-sum-of-weights-from-pairwise-sums.html"
     },
@@ -174,8 +174,8 @@
         "two-pointers-sliding"
       ],
       "askedIn": [
-        "tower-research",
-        "hft"
+        "Tower Research Capital",
+        "HFT"
       ],
       "url": "https://quantvault.org/problem-1057-three-sum.html"
     },
@@ -205,7 +205,7 @@
         "symmetry"
       ],
       "askedIn": [
-        "squarepoint"
+        "Squarepoint Capital"
       ],
       "url": "https://quantvault.org/problems.html?id=1073"
     },
@@ -219,7 +219,7 @@
         "numerical-methods"
       ],
       "askedIn": [
-        "jpmorgan"
+        "JPMorgan"
       ],
       "url": "https://quantvault.org/problem-1085-approximating-zeros-of-a-continuous-function.html"
     },
@@ -246,8 +246,8 @@
         "number-theory"
       ],
       "askedIn": [
-        "jane-street",
-        "belvedere-trading"
+        "Jane Street",
+        "Belvedere Trading"
       ],
       "url": "https://quantvault.org/problem-1106-counting-digit-occurrences-in-a-range.html"
     },
@@ -261,8 +261,8 @@
         "combinatorics"
       ],
       "askedIn": [
-        "jane-street",
-        "imc"
+        "Jane Street",
+        "IMC Trading"
       ],
       "url": "https://quantvault.org/problem-1122-dividing-students-into-labeled-groups.html"
     },
@@ -279,7 +279,7 @@
         "symmetry"
       ],
       "askedIn": [
-        "sig"
+        "Susquehanna International Group"
       ],
       "url": "https://quantvault.org/problem-113-monty-hall-with-100-doors.html"
     },
@@ -299,7 +299,7 @@
         "matrix operations"
       ],
       "askedIn": [
-        "two-sigma"
+        "Two Sigma"
       ],
       "url": "https://quantvault.org/problems.html?id=115"
     },
@@ -315,10 +315,10 @@
         "number-theory"
       ],
       "askedIn": [
-        "hft",
-        "hrt",
-        "jump-trading",
-        "gts"
+        "HFT",
+        "Hudson River Trading",
+        "Jump Trading",
+        "GTS"
       ],
       "url": "https://quantvault.org/problem-1154-largest-fancy-number-at-most-n.html"
     },
@@ -333,8 +333,8 @@
         "generating-functions"
       ],
       "askedIn": [
-        "two-sigma",
-        "squarepoint"
+        "Two Sigma",
+        "Squarepoint Capital"
       ],
       "url": "https://quantvault.org/problem-1156-limit-of-integer-partition-count.html"
     },
@@ -350,7 +350,7 @@
         "streaming-algorithms"
       ],
       "askedIn": [
-        "citadel"
+        "Citadel"
       ],
       "url": "https://quantvault.org/problem-1163-maximum-drawdown-in-a-sliding-window.html"
     },
@@ -364,7 +364,7 @@
         "combinatorics"
       ],
       "askedIn": [
-        "jane-street"
+        "Jane Street"
       ],
       "url": "https://quantvault.org/problem-12-mislabeled-bins.html"
     },
@@ -379,8 +379,8 @@
         "uniform-distribution"
       ],
       "askedIn": [
-        "worldquant",
-        "headlands"
+        "WorldQuant",
+        "Headlands Technologies"
       ],
       "url": "https://quantvault.org/problem-120-optimal-stopping-for-maximum-of-uniforms.html"
     },
@@ -395,7 +395,7 @@
         "game-theory"
       ],
       "askedIn": [
-        "jane-street"
+        "Jane Street"
       ],
       "url": "https://quantvault.org/problem-1203-restricted-rock-paper-scissors-nash-equilibrium.html"
     },
@@ -409,7 +409,7 @@
         "combinatorics"
       ],
       "askedIn": [
-        "wincent-capital-management"
+        "Wincent Capital Management"
       ],
       "url": "https://quantvault.org/problem-1212-sharing-a-secret-locks-and-keys.html"
     },
@@ -425,7 +425,7 @@
         "two-pointers-sliding"
       ],
       "askedIn": [
-        "citadel"
+        "Citadel"
       ],
       "url": "https://quantvault.org/problem-1234-two-sum-on-a-sorted-array.html"
     },
@@ -443,7 +443,7 @@
         "uniform-distribution"
       ],
       "askedIn": [
-        "two-sigma"
+        "Two Sigma"
       ],
       "url": "https://quantvault.org/problem-126-order-statistics-expectations-and-densities-for-uniform-samp.html"
     },
@@ -460,7 +460,7 @@
         "variance"
       ],
       "askedIn": [
-        "two-sigma"
+        "Two Sigma"
       ],
       "url": "https://quantvault.org/problem-1265-eigenvalue-interpretation-in-pca.html"
     },
@@ -478,11 +478,11 @@
         "linear-systems"
       ],
       "askedIn": [
-        "jump-trading",
-        "sig",
-        "gts",
-        "pdt-partners",
-        "eclipse"
+        "Jump Trading",
+        "Susquehanna International Group",
+        "GTS",
+        "PDT Partners",
+        "Eclipse"
       ],
       "url": "https://quantvault.org/problem-127-pattern-race-hth-vs-hht.html"
     },
@@ -498,7 +498,7 @@
         "adverse-selection"
       ],
       "askedIn": [
-        "drw"
+        "DRW"
       ],
       "url": "https://quantvault.org/problem-1285-market-making-the-population-guessing-game.html"
     },
@@ -512,8 +512,8 @@
         "game-theory"
       ],
       "askedIn": [
-        "citadel",
-        "jane-street"
+        "Citadel",
+        "Jane Street"
       ],
       "url": "https://quantvault.org/problem-1289-minimax-card-number-assignment.html"
     },
@@ -527,9 +527,9 @@
         "numerical-methods"
       ],
       "askedIn": [
-        "citadel",
-        "voleon",
-        "goldman-sachs"
+        "Citadel",
+        "Voleon Group",
+        "Goldman Sachs"
       ],
       "url": "https://quantvault.org/problem-1293-newton-s-method-for-square-roots.html"
     },
@@ -546,7 +546,7 @@
         "symmetry"
       ],
       "askedIn": [
-        "jane-street"
+        "Jane Street"
       ],
       "url": "https://quantvault.org/problem-13-monty-hall-with-envelopes.html"
     },
@@ -562,9 +562,9 @@
         "inclusion-exclusion"
       ],
       "askedIn": [
-        "goldman-sachs",
-        "citadel",
-        "citi"
+        "Goldman Sachs",
+        "Citadel",
+        "Citi"
       ],
       "url": "https://quantvault.org/problem-131-probability-no-one-gets-their-own-hat.html"
     },
@@ -579,7 +579,7 @@
         "discrete-probability"
       ],
       "askedIn": [
-        "sig"
+        "Susquehanna International Group"
       ],
       "url": "https://quantvault.org/problem-132-probability-two-friends-sit-adjacent-in-a-row.html"
     },
@@ -593,8 +593,8 @@
         "combinatorics"
       ],
       "askedIn": [
-        "imc",
-        "citadel"
+        "IMC Trading",
+        "Citadel"
       ],
       "url": "https://quantvault.org/problem-1323-single-elimination-tournament-bracket-count.html"
     },
@@ -616,9 +616,9 @@
         "volatility"
       ],
       "askedIn": [
-        "two-sigma",
-        "bank-of-america",
-        "jpmorgan"
+        "Two Sigma",
+        "Bank of America",
+        "JPMorgan"
       ],
       "url": "https://quantvault.org/problems.html?id=133"
     },
@@ -637,7 +637,7 @@
         "uniform-distribution"
       ],
       "askedIn": [
-        "two-sigma"
+        "Two Sigma"
       ],
       "url": "https://quantvault.org/problem-133-probability-a-random-triangle-contains-the-center-of-a-circl.html"
     },
@@ -651,7 +651,7 @@
         "dynamic-programming"
       ],
       "askedIn": [
-        "jpmorgan"
+        "JPMorgan"
       ],
       "url": "https://quantvault.org/problem-1360-binomial-tree-option-pricer.html"
     },
@@ -667,7 +667,7 @@
         "put-call-parity"
       ],
       "askedIn": [
-        "jpmorgan"
+        "JPMorgan"
       ],
       "url": "https://quantvault.org/problem-1361-black-scholes-assumptions-and-the-american-call-delta.html"
     },
@@ -684,10 +684,10 @@
         "game-theory"
       ],
       "askedIn": [
-        "akuna-capital",
-        "jump-trading",
-        "imc",
-        "citadel"
+        "Akuna Capital",
+        "Jump Trading",
+        "IMC Trading",
+        "Citadel"
       ],
       "url": "https://quantvault.org/problem-1366-card-game-redraw-vs-switch-option.html"
     },
@@ -704,7 +704,7 @@
         "poisson-process"
       ],
       "askedIn": [
-        "optiver"
+        "Optiver"
       ],
       "url": "https://quantvault.org/problem-137-simpson-s-paradox-with-poisson-scoring.html"
     },
@@ -720,14 +720,14 @@
         "expected-value"
       ],
       "askedIn": [
-        "citadel",
-        "optiver",
-        "sig",
-        "de-shaw",
-        "virtu",
-        "headlands",
-        "point72",
-        "drw"
+        "Citadel",
+        "Optiver",
+        "Susquehanna International Group",
+        "D. E. Shaw",
+        "Virtu Financial",
+        "Headlands Technologies",
+        "Point72",
+        "DRW"
       ],
       "url": "https://quantvault.org/problem-14-optimal-stopping-three-roll-dice-game.html"
     },
@@ -744,7 +744,7 @@
         "normal-distribution"
       ],
       "askedIn": [
-        "worldquant"
+        "WorldQuant"
       ],
       "url": "https://quantvault.org/problem-1400-false-discovery-in-alpha-mining.html"
     },
@@ -758,9 +758,9 @@
         "optimization"
       ],
       "askedIn": [
-        "citadel",
-        "voleon",
-        "renaissance"
+        "Citadel",
+        "Voleon Group",
+        "Renaissance Technologies"
       ],
       "url": "https://quantvault.org/problem-1424-k-means-clustering-from-scratch.html"
     },
@@ -776,7 +776,7 @@
         "variance"
       ],
       "askedIn": [
-        "citadel"
+        "Citadel"
       ],
       "url": "https://quantvault.org/problem-1437-mean-as-the-minimizer-of-squared-loss.html"
     },
@@ -795,7 +795,7 @@
         "volatility"
       ],
       "askedIn": [
-        "jpmorgan"
+        "JPMorgan"
       ],
       "url": "https://quantvault.org/problem-1451-numerical-monte-carlo-greek-estimation.html"
     },
@@ -811,7 +811,7 @@
         "variance"
       ],
       "askedIn": [
-        "citadel"
+        "Citadel"
       ],
       "url": "https://quantvault.org/problem-1456-omitted-variable-bias-and-suppressor-variables.html"
     },
@@ -827,7 +827,7 @@
         "symmetry"
       ],
       "askedIn": [
-        "citadel"
+        "Citadel"
       ],
       "url": "https://quantvault.org/problem-146-total-score-of-a-random-partitioning-game.html"
     },
@@ -855,7 +855,7 @@
         "regression"
       ],
       "askedIn": [
-        "tower-research"
+        "Tower Research Capital"
       ],
       "url": "https://quantvault.org/problem-1480-r-squared-invariance-under-transformations.html"
     },
@@ -871,7 +871,7 @@
         "variance"
       ],
       "askedIn": [
-        "squarepoint"
+        "Squarepoint Capital"
       ],
       "url": "https://quantvault.org/problem-1482-range-of-reverse-regression-slope-given-forward-slope.html"
     },
@@ -891,9 +891,9 @@
         "symmetry"
       ],
       "askedIn": [
-        "hrt",
-        "citadel",
-        "optiver"
+        "Hudson River Trading",
+        "Citadel",
+        "Optiver"
       ],
       "url": "https://quantvault.org/problems.html?id=15"
     },
@@ -909,9 +909,9 @@
         "volatility"
       ],
       "askedIn": [
-        "optiver",
-        "sig",
-        "jane-street"
+        "Optiver",
+        "Susquehanna International Group",
+        "Jane Street"
       ],
       "url": "https://quantvault.org/problem-1502-theta-gamma-relationship-and-delta-hedged-p-l.html"
     },
@@ -926,7 +926,7 @@
         "matrix-operations"
       ],
       "askedIn": [
-        "citadel"
+        "Citadel"
       ],
       "url": "https://quantvault.org/problem-1510-vector-projection-and-gram-schmidt-orthogonalization.html"
     },
@@ -960,7 +960,7 @@
         "variance"
       ],
       "askedIn": [
-        "tower-research"
+        "Tower Research Capital"
       ],
       "url": "https://quantvault.org/problem-1515-winsorization-impact-on-ols.html"
     },
@@ -975,8 +975,8 @@
         "variance"
       ],
       "askedIn": [
-        "two-sigma",
-        "five-rings"
+        "Two Sigma",
+        "Five Rings"
       ],
       "url": "https://quantvault.org/problem-152-variance-and-expectation-inequality.html"
     },
@@ -994,7 +994,7 @@
         "adverse-selection"
       ],
       "askedIn": [
-        "barclays"
+        "Barclays"
       ],
       "url": "https://quantvault.org/problem-1529-bayesian-update-from-a-no-trade-event.html"
     },
@@ -1016,7 +1016,7 @@
         "poisson process"
       ],
       "askedIn": [
-        "drw"
+        "DRW"
       ],
       "url": "https://quantvault.org/problems.html?id=153"
     },
@@ -1048,7 +1048,7 @@
         "joint-distribution"
       ],
       "askedIn": [
-        "jane-street"
+        "Jane Street"
       ],
       "url": "https://quantvault.org/problem-154-weekend-rain-bounds-via-frechet-hoeffding.html"
     },
@@ -1064,8 +1064,8 @@
         "regression"
       ],
       "askedIn": [
-        "citadel",
-        "voleon"
+        "Citadel",
+        "Voleon Group"
       ],
       "url": "https://quantvault.org/problem-1543-computing-ols-when-the-design-matrix-is-too-large-for-memory.html"
     },
@@ -1081,7 +1081,7 @@
         "matrix-operations"
       ],
       "askedIn": [
-        "citadel"
+        "Citadel"
       ],
       "url": "https://quantvault.org/problem-1548-correlation-range-with-four-variables.html"
     },
@@ -1099,7 +1099,7 @@
         "variance"
       ],
       "askedIn": [
-        "citadel"
+        "Citadel"
       ],
       "url": "https://quantvault.org/problem-1549-correlation-of-sum-and-difference.html"
     },
@@ -1118,7 +1118,7 @@
         "symmetry"
       ],
       "askedIn": [
-        "citadel"
+        "Citadel"
       ],
       "url": "https://quantvault.org/problem-155-absorption-probability-on-a-finite-random-walk.html"
     },
@@ -1161,7 +1161,7 @@
         "greedy"
       ],
       "askedIn": [
-        "citi"
+        "Citi"
       ],
       "url": "https://quantvault.org/problem-1618-maximum-non-overlapping-interval-scheduling.html"
     },
@@ -1178,7 +1178,7 @@
         "variance"
       ],
       "askedIn": [
-        "sixie-capital-management"
+        "Sixie Capital Management"
       ],
       "url": "https://quantvault.org/problem-1638-ols-with-correlated-errors.html"
     },
@@ -1195,7 +1195,7 @@
         "streaming-algorithms"
       ],
       "askedIn": [
-        "citi"
+        "Citi"
       ],
       "url": "https://quantvault.org/problem-1641-online-mean-and-variance-for-streaming-returns.html"
     },
@@ -1211,7 +1211,7 @@
         "variance"
       ],
       "askedIn": [
-        "two-sigma"
+        "Two Sigma"
       ],
       "url": "https://quantvault.org/problem-1673-reducing-portfolio-volatility.html"
     },
@@ -1229,7 +1229,7 @@
         "discrete probability"
       ],
       "askedIn": [
-        "drw"
+        "DRW"
       ],
       "url": "https://quantvault.org/problems.html?id=1702"
     },
@@ -1247,7 +1247,7 @@
         "geometric distribution"
       ],
       "askedIn": [
-        "gts"
+        "GTS"
       ],
       "url": "https://quantvault.org/problems.html?id=1708"
     },
@@ -1263,10 +1263,10 @@
         "variance"
       ],
       "askedIn": [
-        "citadel",
-        "two-sigma",
-        "renaissance",
-        "walleye-capital"
+        "Citadel",
+        "Two Sigma",
+        "Renaissance Technologies",
+        "Walleye Capital"
       ],
       "url": "https://quantvault.org/problem-1714-why-we-divide-by-n-1-in-sample-variance.html"
     },
@@ -1286,7 +1286,7 @@
         "discrete probability"
       ],
       "askedIn": [
-        "radix-trading"
+        "Radix Trading"
       ],
       "url": "https://quantvault.org/problems.html?id=1718"
     },
@@ -1301,8 +1301,8 @@
         "matrix-operations"
       ],
       "askedIn": [
-        "citadel",
-        "squarepoint"
+        "Citadel",
+        "Squarepoint Capital"
       ],
       "url": "https://quantvault.org/problem-1733-eigenvalues-of-the-all-ones-matrix.html"
     },
@@ -1335,7 +1335,7 @@
         "variance"
       ],
       "askedIn": [
-        "citadel"
+        "Citadel"
       ],
       "url": "https://quantvault.org/problem-1743-gradient-boosting-vs-random-forests-batch-normalization-and-.html"
     },
@@ -1371,7 +1371,7 @@
         "model-selection"
       ],
       "askedIn": [
-        "kepos-capital"
+        "Kepos Capital"
       ],
       "url": "https://quantvault.org/problem-1746-hyperparameter-selection-in-machine-learning.html"
     },
@@ -1403,7 +1403,7 @@
       "difficulty": "Easy",
       "tags": [],
       "askedIn": [
-        "barclays"
+        "Barclays"
       ],
       "url": "https://quantvault.org/problems.html?id=1749"
     },
@@ -1441,7 +1441,7 @@
         "symmetry"
       ],
       "askedIn": [
-        "flow-traders"
+        "Flow Traders"
       ],
       "url": "https://quantvault.org/problems.html?id=1771"
     },
@@ -1458,8 +1458,8 @@
         "normal-distribution"
       ],
       "askedIn": [
-        "bank-of-america",
-        "walleye-capital"
+        "Bank of America",
+        "Walleye Capital"
       ],
       "url": "https://quantvault.org/problem-1779-optimal-tender-price-for-a-block-trade.html"
     },
@@ -1475,7 +1475,7 @@
         "market-microstructure"
       ],
       "askedIn": [
-        "citadel"
+        "Citadel"
       ],
       "url": "https://quantvault.org/problem-1780-optimal-tick-improvement-for-a-market-maker.html"
     },
@@ -1491,7 +1491,7 @@
         "independence"
       ],
       "askedIn": [
-        "citadel"
+        "Citadel"
       ],
       "url": "https://quantvault.org/problem-1784-option-pricing-on-a-dice-product.html"
     },
@@ -1570,7 +1570,7 @@
         "numerical-methods"
       ],
       "askedIn": [
-        "barclays"
+        "Barclays"
       ],
       "url": "https://quantvault.org/problem-1794-quantile-regression-check-loss-kkt-conditions-and-scalable-o.html"
     },
@@ -1588,7 +1588,7 @@
         "symmetry"
       ],
       "askedIn": [
-        "hft"
+        "HFT"
       ],
       "url": "https://quantvault.org/problem-180-expected-sum-of-dice-rolls-until-a-target-face.html"
     },
@@ -1606,7 +1606,7 @@
         "variance"
       ],
       "askedIn": [
-        "two-sigma"
+        "Two Sigma"
       ],
       "url": "https://quantvault.org/problem-1804-sampling-multivariate-normals-via-spectral-decomposition.html"
     },
@@ -1650,9 +1650,9 @@
         "indicator variables"
       ],
       "askedIn": [
-        "jane-street",
-        "akuna-capital",
-        "drw"
+        "Jane Street",
+        "Akuna Capital",
+        "DRW"
       ],
       "url": "https://quantvault.org/problems.html?id=1812"
     },
@@ -1671,7 +1671,7 @@
         "adverse-selection"
       ],
       "askedIn": [
-        "jane-street"
+        "Jane Street"
       ],
       "url": "https://quantvault.org/problem-1816-take-it-or-leave-it-pricing-with-adverse-selection.html"
     },
@@ -1697,8 +1697,8 @@
       "difficulty": "Medium",
       "tags": [],
       "askedIn": [
-        "belvedere-trading",
-        "gts"
+        "Belvedere Trading",
+        "GTS"
       ],
       "url": "https://quantvault.org/problems.html?id=1822"
     },
@@ -1713,7 +1713,7 @@
         "portfolio-theory"
       ],
       "askedIn": [
-        "old-mission"
+        "Old Mission Capital"
       ],
       "url": "https://quantvault.org/problem-1827-basket-return-and-dollar-p-l-calculation.html"
     },
@@ -1742,8 +1742,8 @@
         "greeks"
       ],
       "askedIn": [
-        "optiver",
-        "jump-trading"
+        "Optiver",
+        "Jump Trading"
       ],
       "url": "https://quantvault.org/problem-1839-delta-of-a-digital-call-option.html"
     },
@@ -1757,8 +1757,8 @@
         "game-theory"
       ],
       "askedIn": [
-        "old-mission",
-        "drw"
+        "Old Mission Capital",
+        "DRW"
       ],
       "url": "https://quantvault.org/problem-1855-implied-probabilities-and-bookmaker-overround.html"
     },
@@ -1780,8 +1780,8 @@
         "joint distribution"
       ],
       "askedIn": [
-        "squarepoint",
-        "optiver"
+        "Squarepoint Capital",
+        "Optiver"
       ],
       "url": "https://quantvault.org/problems.html?id=1856"
     },
@@ -1797,8 +1797,8 @@
         "dynamic-programming"
       ],
       "askedIn": [
-        "citadel",
-        "jane-street"
+        "Citadel",
+        "Jane Street"
       ],
       "url": "https://quantvault.org/problem-1858-knowledge-gradient-for-two-bernoulli-arms.html"
     },
@@ -1828,11 +1828,11 @@
         "variance"
       ],
       "askedIn": [
-        "squarepoint",
-        "two-sigma",
-        "bloomberg",
-        "aqr",
-        "voleon"
+        "Squarepoint Capital",
+        "Two Sigma",
+        "Bloomberg",
+        "AQR",
+        "Voleon Group"
       ],
       "url": "https://quantvault.org/problem-1866-ols-assumptions-violations-and-diagnostics.html"
     },
@@ -1851,7 +1851,7 @@
         "variance"
       ],
       "askedIn": [
-        "citadel"
+        "Citadel"
       ],
       "url": "https://quantvault.org/problem-1867-ols-coefficient-confidence-intervals.html"
     },
@@ -1875,11 +1875,11 @@
         "geometric distribution"
       ],
       "askedIn": [
-        "akuna-capital",
-        "de-shaw",
-        "five-rings",
-        "point72",
-        "gsa-capital"
+        "Akuna Capital",
+        "D. E. Shaw",
+        "Five Rings",
+        "Point72",
+        "GSA Capital"
       ],
       "url": "https://quantvault.org/problems.html?id=1873"
     },
@@ -1901,9 +1901,9 @@
         "uniform distribution"
       ],
       "askedIn": [
-        "citadel",
-        "five-rings",
-        "jpmorgan"
+        "Citadel",
+        "Five Rings",
+        "JPMorgan"
       ],
       "url": "https://quantvault.org/problems.html?id=1875"
     },
@@ -1923,9 +1923,9 @@
         "uniform distribution"
       ],
       "askedIn": [
-        "optiver",
-        "sig",
-        "voleon"
+        "Optiver",
+        "Susquehanna International Group",
+        "Voleon Group"
       ],
       "url": "https://quantvault.org/problems.html?id=1884"
     },
@@ -1939,7 +1939,7 @@
         "portfolio-theory"
       ],
       "askedIn": [
-        "ubs"
+        "UBS"
       ],
       "url": "https://quantvault.org/problem-1885-systematic-vs-idiosyncratic-risk.html"
     },
@@ -1955,7 +1955,7 @@
         "time-series"
       ],
       "askedIn": [
-        "citadel"
+        "Citadel"
       ],
       "url": "https://quantvault.org/problem-1893-acf-and-pacf-of-an-arma-1-1-process.html"
     },
@@ -1975,7 +1975,7 @@
         "joint distribution"
       ],
       "askedIn": [
-        "sig"
+        "Susquehanna International Group"
       ],
       "url": "https://quantvault.org/problems.html?id=1894"
     },
@@ -1995,9 +1995,9 @@
         "symmetry"
       ],
       "askedIn": [
-        "headlands",
-        "belvedere-trading",
-        "gts"
+        "Headlands Technologies",
+        "Belvedere Trading",
+        "GTS"
       ],
       "url": "https://quantvault.org/problems.html?id=1898"
     },
@@ -2021,9 +2021,9 @@
         "symmetry"
       ],
       "askedIn": [
-        "worldquant",
-        "akuna-capital",
-        "belvedere-trading"
+        "WorldQuant",
+        "Akuna Capital",
+        "Belvedere Trading"
       ],
       "url": "https://quantvault.org/problems.html?id=1899"
     },
@@ -2038,8 +2038,8 @@
         "indicator-variables"
       ],
       "askedIn": [
-        "two-sigma",
-        "drw"
+        "Two Sigma",
+        "DRW"
       ],
       "url": "https://quantvault.org/problem-19-the-secretary-problem.html"
     },
@@ -2061,8 +2061,8 @@
         "symmetry"
       ],
       "askedIn": [
-        "optiver",
-        "sig"
+        "Optiver",
+        "Susquehanna International Group"
       ],
       "url": "https://quantvault.org/problems.html?id=1912"
     },
@@ -2076,10 +2076,10 @@
         "fixed-income"
       ],
       "askedIn": [
-        "citi",
-        "jpmorgan",
-        "schonfeld",
-        "barclays"
+        "Citi",
+        "JPMorgan",
+        "Schonfeld",
+        "Barclays"
       ],
       "url": "https://quantvault.org/problem-1915-bond-duration-and-convexity-approximation.html"
     },
@@ -2095,8 +2095,8 @@
         "regression"
       ],
       "askedIn": [
-        "two-sigma",
-        "pdt-partners"
+        "Two Sigma",
+        "PDT Partners"
       ],
       "url": "https://quantvault.org/problem-1920-breusch-pagan-heteroskedasticity-test.html"
     },
@@ -2112,7 +2112,7 @@
         "order-statistics"
       ],
       "askedIn": [
-        "akuna-capital"
+        "Akuna Capital"
       ],
       "url": "https://quantvault.org/problem-193-maximum-of-multiple-dice-rolls.html"
     },
@@ -2129,8 +2129,8 @@
         "factor-models"
       ],
       "askedIn": [
-        "bank-of-america",
-        "walleye-capital"
+        "Bank of America",
+        "Walleye Capital"
       ],
       "url": "https://quantvault.org/problem-1937-cross-sectional-factor-model-estimation-and-diagnostics.html"
     },
@@ -2146,7 +2146,7 @@
         "time-series"
       ],
       "askedIn": [
-        "tower-research"
+        "Tower Research Capital"
       ],
       "url": "https://quantvault.org/problem-1945-detecting-the-direction-of-time-in-a-price-series.html"
     },
@@ -2176,9 +2176,9 @@
         "mean-reversion"
       ],
       "askedIn": [
-        "jane-street",
-        "worldquant",
-        "two-sigma"
+        "Jane Street",
+        "WorldQuant",
+        "Two Sigma"
       ],
       "url": "https://quantvault.org/problem-1956-estimating-the-hurst-exponent-via-rescaled-range-analysis.html"
     },
@@ -2197,7 +2197,7 @@
         "variance"
       ],
       "askedIn": [
-        "two-sigma"
+        "Two Sigma"
       ],
       "url": "https://quantvault.org/problem-1957-estimation-with-equicorrelated-normal-samples.html"
     },
@@ -2214,10 +2214,10 @@
         "portfolio-theory"
       ],
       "askedIn": [
-        "sig",
-        "de-shaw",
-        "imc",
-        "jane-street"
+        "Susquehanna International Group",
+        "D. E. Shaw",
+        "IMC Trading",
+        "Jane Street"
       ],
       "url": "https://quantvault.org/problem-196-optimal-card-betting-with-a-known-deck.html"
     },
@@ -2249,7 +2249,7 @@
         "portfolio-theory"
       ],
       "askedIn": [
-        "citadel"
+        "Citadel"
       ],
       "url": "https://quantvault.org/problem-1967-from-ml-signals-to-live-trades.html"
     },
@@ -2273,8 +2273,8 @@
         "independence"
       ],
       "askedIn": [
-        "sig",
-        "balyasny"
+        "Susquehanna International Group",
+        "Balyasny"
       ],
       "url": "https://quantvault.org/problems.html?id=1968"
     },
@@ -2312,11 +2312,11 @@
         "variance"
       ],
       "askedIn": [
-        "citadel",
-        "two-sigma",
-        "jane-street",
-        "barclays",
-        "renaissance"
+        "Citadel",
+        "Two Sigma",
+        "Jane Street",
+        "Barclays",
+        "Renaissance Technologies"
       ],
       "url": "https://quantvault.org/problem-1997-ljung-box-test-for-serial-correlation-in-returns.html"
     },
@@ -2331,8 +2331,8 @@
         "sorting-searching"
       ],
       "askedIn": [
-        "worldquant",
-        "point72"
+        "WorldQuant",
+        "Point72"
       ],
       "url": "https://quantvault.org/problem-2-poisoned-bottle-identification-with-binary-testing.html"
     },
@@ -2354,8 +2354,8 @@
         "symmetry"
       ],
       "askedIn": [
-        "imc",
-        "akuna-capital"
+        "IMC Trading",
+        "Akuna Capital"
       ],
       "url": "https://quantvault.org/problems.html?id=2000"
     },
@@ -2370,7 +2370,7 @@
         "model-selection"
       ],
       "askedIn": [
-        "worldquant"
+        "WorldQuant"
       ],
       "url": "https://quantvault.org/problem-2001-lookahead-bias-from-universe-membership-leakage.html"
     },
@@ -2392,8 +2392,8 @@
         "symmetry"
       ],
       "askedIn": [
-        "sig",
-        "citadel"
+        "Susquehanna International Group",
+        "Citadel"
       ],
       "url": "https://quantvault.org/problems.html?id=2001"
     },
@@ -2409,7 +2409,7 @@
         "matrix-operations"
       ],
       "askedIn": [
-        "citadel"
+        "Citadel"
       ],
       "url": "https://quantvault.org/problem-2007-maximizing-a-quadratic-form.html"
     },
@@ -2426,7 +2426,7 @@
         "symmetry"
       ],
       "askedIn": [
-        "two-sigma"
+        "Two Sigma"
       ],
       "url": "https://quantvault.org/problem-201-pirate-hat-puzzle-cooperative-parity-strategy.html"
     },
@@ -2444,7 +2444,7 @@
         "discrete probability"
       ],
       "askedIn": [
-        "sig"
+        "Susquehanna International Group"
       ],
       "url": "https://quantvault.org/problems.html?id=2010"
     },
@@ -2462,10 +2462,10 @@
         "discrete probability"
       ],
       "askedIn": [
-        "akuna-capital",
-        "goldman-sachs",
-        "jane-street",
-        "jpmorgan"
+        "Akuna Capital",
+        "Goldman Sachs",
+        "Jane Street",
+        "JPMorgan"
       ],
       "url": "https://quantvault.org/problems.html?id=2014"
     },
@@ -2479,7 +2479,7 @@
         "optimization"
       ],
       "askedIn": [
-        "citadel"
+        "Citadel"
       ],
       "url": "https://quantvault.org/problem-2016-minimum-of-x-x-on-0-1.html"
     },
@@ -2516,8 +2516,8 @@
         "pandas"
       ],
       "askedIn": [
-        "two-sigma",
-        "squarepoint"
+        "Two Sigma",
+        "Squarepoint Capital"
       ],
       "url": "https://quantvault.org/problem-2017-missing-data-imputation-and-regression-pipeline.html"
     },
@@ -2550,9 +2550,9 @@
         "uniform distribution"
       ],
       "askedIn": [
-        "sig",
-        "citadel",
-        "belvedere-trading"
+        "Susquehanna International Group",
+        "Citadel",
+        "Belvedere Trading"
       ],
       "url": "https://quantvault.org/problems.html?id=2023"
     },
@@ -2574,8 +2574,8 @@
         "variance"
       ],
       "askedIn": [
-        "two-sigma",
-        "aquatic-capital"
+        "Two Sigma",
+        "Aquatic Capital"
       ],
       "url": "https://quantvault.org/problems.html?id=2025"
     },
@@ -2611,7 +2611,7 @@
         "model-selection"
       ],
       "askedIn": [
-        "jane-street"
+        "Jane Street"
       ],
       "url": "https://quantvault.org/problem-2028-nonparametric-walk-forward-backtest-protocol.html"
     },
@@ -2626,8 +2626,8 @@
         "numerical-methods"
       ],
       "askedIn": [
-        "citadel",
-        "goldman-sachs"
+        "Citadel",
+        "Goldman Sachs"
       ],
       "url": "https://quantvault.org/problem-2029-numerical-function-minimization-via-gradient-descent.html"
     },
@@ -2641,8 +2641,8 @@
         "market-microstructure"
       ],
       "askedIn": [
-        "tower-research",
-        "bridgewater"
+        "Tower Research Capital",
+        "Bridgewater"
       ],
       "url": "https://quantvault.org/problem-2035-order-book-dynamics-and-price-formation.html"
     },
@@ -2658,7 +2658,7 @@
         "variance"
       ],
       "askedIn": [
-        "citadel"
+        "Citadel"
       ],
       "url": "https://quantvault.org/problem-2050-problems-with-l0-regularization.html"
     },
@@ -2676,7 +2676,7 @@
         "expected value"
       ],
       "askedIn": [
-        "sig"
+        "Susquehanna International Group"
       ],
       "url": "https://quantvault.org/problems.html?id=2051"
     },
@@ -2693,12 +2693,12 @@
         "variance"
       ],
       "askedIn": [
-        "citadel",
-        "aqr",
-        "headlands",
-        "voleon",
-        "drw",
-        "gsa-capital"
+        "Citadel",
+        "AQR",
+        "Headlands Technologies",
+        "Voleon Group",
+        "DRW",
+        "GSA Capital"
       ],
       "url": "https://quantvault.org/problem-2066-ridge-vs-lasso-regression.html"
     },
@@ -2734,7 +2734,7 @@
         "variance"
       ],
       "askedIn": [
-        "jane-street"
+        "Jane Street"
       ],
       "url": "https://quantvault.org/problem-2068-ridge-vs-lasso-shrinkage-in-the-svd-basis.html"
     },
@@ -2752,8 +2752,8 @@
         "normal distribution"
       ],
       "askedIn": [
-        "bank-of-america",
-        "drw"
+        "Bank of America",
+        "DRW"
       ],
       "url": "https://quantvault.org/problems.html?id=2077"
     },
@@ -2773,7 +2773,7 @@
         "symmetry"
       ],
       "askedIn": [
-        "jane-street"
+        "Jane Street"
       ],
       "url": "https://quantvault.org/problems.html?id=2085"
     },
@@ -2788,7 +2788,7 @@
         "greeks"
       ],
       "askedIn": [
-        "apt-research"
+        "Apt Research"
       ],
       "url": "https://quantvault.org/problem-2087-straddle-gamma-across-price-movement.html"
     },
@@ -2808,8 +2808,8 @@
         "independence"
       ],
       "askedIn": [
-        "worldquant",
-        "belvedere-trading"
+        "WorldQuant",
+        "Belvedere Trading"
       ],
       "url": "https://quantvault.org/problems.html?id=2092"
     },
@@ -2825,9 +2825,9 @@
         "random-walk"
       ],
       "askedIn": [
-        "bank-of-america",
-        "jpmorgan",
-        "drw"
+        "Bank of America",
+        "JPMorgan",
+        "DRW"
       ],
       "url": "https://quantvault.org/problem-2092-the-roll-spread-estimator.html"
     },
@@ -2843,8 +2843,8 @@
         "uniform-distribution"
       ],
       "askedIn": [
-        "sig",
-        "citadel"
+        "Susquehanna International Group",
+        "Citadel"
       ],
       "url": "https://quantvault.org/problem-21-acute-triangle-from-random-points-on-a-circle.html"
     },
@@ -2866,8 +2866,8 @@
         "variance"
       ],
       "askedIn": [
-        "citadel",
-        "aquatic-capital"
+        "Citadel",
+        "Aquatic Capital"
       ],
       "url": "https://quantvault.org/problems.html?id=2101"
     },
@@ -2883,7 +2883,7 @@
         "inclusion-exclusion"
       ],
       "askedIn": [
-        "balyasny"
+        "Balyasny"
       ],
       "url": "https://quantvault.org/problem-211-probability-of-a-void-suit-in-a-card-hand.html"
     },
@@ -2907,11 +2907,11 @@
         "sorting searching"
       ],
       "askedIn": [
-        "two-sigma",
-        "hrt",
-        "de-shaw",
-        "radix-trading",
-        "sig"
+        "Two Sigma",
+        "Hudson River Trading",
+        "D. E. Shaw",
+        "Radix Trading",
+        "Susquehanna International Group"
       ],
       "url": "https://quantvault.org/problems.html?id=211"
     },
@@ -2949,7 +2949,7 @@
         "stochastic-calculus"
       ],
       "askedIn": [
-        "citi"
+        "Citi"
       ],
       "url": "https://quantvault.org/problem-2122-cds-par-spread-derivation-under-constant-hazard-rate.html"
     },
@@ -2967,8 +2967,8 @@
         "model-selection"
       ],
       "askedIn": [
-        "optiver",
-        "pdt-partners"
+        "Optiver",
+        "PDT Partners"
       ],
       "url": "https://quantvault.org/problem-2126-comparing-forecasting-models-for-daily-asset-returns.html"
     },
@@ -3036,7 +3036,7 @@
         "independence"
       ],
       "askedIn": [
-        "akuna-capital"
+        "Akuna Capital"
       ],
       "url": "https://quantvault.org/problem-214-simulating-a-2-3-odds-ratio-with-fair-coins.html"
     },
@@ -3074,7 +3074,7 @@
         "random walk"
       ],
       "askedIn": [
-        "jane-street"
+        "Jane Street"
       ],
       "url": "https://quantvault.org/problems.html?id=2150"
     },
@@ -3090,7 +3090,7 @@
         "stochastic-calculus"
       ],
       "askedIn": [
-        "two-sigma"
+        "Two Sigma"
       ],
       "url": "https://quantvault.org/problem-2151-mdp-formulation-for-stock-trading.html"
     },
@@ -3114,7 +3114,7 @@
         "symmetry"
       ],
       "askedIn": [
-        "flow-traders"
+        "Flow Traders"
       ],
       "url": "https://quantvault.org/problems.html?id=2152"
     },
@@ -3131,7 +3131,7 @@
         "adverse-selection"
       ],
       "askedIn": [
-        "optiver"
+        "Optiver"
       ],
       "url": "https://quantvault.org/problem-2163-optimal-bid-ask-quotes-against-an-informed-trader.html"
     },
@@ -3147,7 +3147,7 @@
         "poisson-process"
       ],
       "askedIn": [
-        "two-sigma"
+        "Two Sigma"
       ],
       "url": "https://quantvault.org/problem-2172-revenue-optimization-with-poisson-demand.html"
     },
@@ -3171,7 +3171,7 @@
         "symmetry"
       ],
       "askedIn": [
-        "five-rings"
+        "Five Rings"
       ],
       "url": "https://quantvault.org/problems.html?id=2180"
     },
@@ -3207,8 +3207,8 @@
         "market-microstructure"
       ],
       "askedIn": [
-        "old-mission",
-        "flow-traders"
+        "Old Mission Capital",
+        "Flow Traders"
       ],
       "url": "https://quantvault.org/problem-2191-two-sided-market-making-with-overround.html"
     },
@@ -3224,7 +3224,7 @@
         "portfolio-theory"
       ],
       "askedIn": [
-        "bank-of-america"
+        "Bank of America"
       ],
       "url": "https://quantvault.org/problem-2193-var-and-es-via-peaks-over-threshold.html"
     },
@@ -3242,9 +3242,9 @@
         "symmetry"
       ],
       "askedIn": [
-        "worldquant",
-        "schonfeld",
-        "point72"
+        "WorldQuant",
+        "Schonfeld",
+        "Point72"
       ],
       "url": "https://quantvault.org/problem-22-airplane-boarding-problem.html"
     },
@@ -3272,7 +3272,7 @@
         "numerical-methods"
       ],
       "askedIn": [
-        "jpmorgan"
+        "JPMorgan"
       ],
       "url": "https://quantvault.org/problem-2206-newton-s-method-quadratic-convergence-proof-and-stopping-rul.html"
     },
@@ -3288,7 +3288,7 @@
         "model-selection"
       ],
       "askedIn": [
-        "two-sigma"
+        "Two Sigma"
       ],
       "url": "https://quantvault.org/problem-2208-onsite-data-analysis-project.html"
     },
@@ -3304,7 +3304,7 @@
         "put-call-parity"
       ],
       "askedIn": [
-        "two-sigma"
+        "Two Sigma"
       ],
       "url": "https://quantvault.org/problem-2210-replicating-arbitrary-payoffs-with-calls-and-puts.html"
     },
@@ -3348,7 +3348,7 @@
         "indicator variables"
       ],
       "askedIn": [
-        "sig"
+        "Susquehanna International Group"
       ],
       "url": "https://quantvault.org/problems.html?id=2216"
     },
@@ -3366,7 +3366,7 @@
         "symmetry"
       ],
       "askedIn": [
-        "belvedere-trading"
+        "Belvedere Trading"
       ],
       "url": "https://quantvault.org/problems.html?id=2217"
     },
@@ -3383,7 +3383,7 @@
         "variance"
       ],
       "askedIn": [
-        "optiver"
+        "Optiver"
       ],
       "url": "https://quantvault.org/problem-2220-black-scholes-monte-carlo-pricer.html"
     },
@@ -3405,7 +3405,7 @@
         "order statistics"
       ],
       "askedIn": [
-        "old-mission"
+        "Old Mission Capital"
       ],
       "url": "https://quantvault.org/problems.html?id=2224"
     },
@@ -3425,7 +3425,7 @@
         "adverse-selection"
       ],
       "askedIn": [
-        "two-sigma"
+        "Two Sigma"
       ],
       "url": "https://quantvault.org/problem-2233-cross-asset-market-making-with-correlated-fundamentals.html"
     },
@@ -3467,8 +3467,8 @@
         "symmetry"
       ],
       "askedIn": [
-        "schonfeld",
-        "sig"
+        "Schonfeld",
+        "Susquehanna International Group"
       ],
       "url": "https://quantvault.org/problems.html?id=2241"
     },
@@ -3488,9 +3488,9 @@
         "discrete probability"
       ],
       "askedIn": [
-        "jane-street",
-        "imc",
-        "citadel"
+        "Jane Street",
+        "IMC Trading",
+        "Citadel"
       ],
       "url": "https://quantvault.org/problems.html?id=2246"
     },
@@ -3512,8 +3512,8 @@
         "markov chains"
       ],
       "askedIn": [
-        "old-mission",
-        "sig"
+        "Old Mission Capital",
+        "Susquehanna International Group"
       ],
       "url": "https://quantvault.org/problems.html?id=2247"
     },
@@ -3532,8 +3532,8 @@
         "stochastic-calculus"
       ],
       "askedIn": [
-        "de-shaw",
-        "two-sigma"
+        "D. E. Shaw",
+        "Two Sigma"
       ],
       "url": "https://quantvault.org/problem-2251-martingale-property-of-brownian-motion.html"
     },
@@ -3559,7 +3559,7 @@
         "indicator variables"
       ],
       "askedIn": [
-        "qube-research-technologies"
+        "Qube Research & Technologies"
       ],
       "url": "https://quantvault.org/problems.html?id=2252"
     },
@@ -3583,9 +3583,9 @@
         "uniform distribution"
       ],
       "askedIn": [
-        "flow-traders",
-        "gts",
-        "citadel"
+        "Flow Traders",
+        "GTS",
+        "Citadel"
       ],
       "url": "https://quantvault.org/problems.html?id=2255"
     },
@@ -3602,7 +3602,7 @@
         "markov-chains"
       ],
       "askedIn": [
-        "wincent-capital-management"
+        "Wincent Capital Management"
       ],
       "url": "https://quantvault.org/problem-226-winning-from-deuce-with-a-weaker-serve.html"
     },
@@ -3619,7 +3619,7 @@
         "estimation"
       ],
       "askedIn": [
-        "squarepoint"
+        "Squarepoint Capital"
       ],
       "url": "https://quantvault.org/problem-2262-robust-kalman-filtering-handling-outlier-measurements.html"
     },
@@ -3673,7 +3673,7 @@
         "discrete probability"
       ],
       "askedIn": [
-        "optiver"
+        "Optiver"
       ],
       "url": "https://quantvault.org/problems.html?id=2280"
     },
@@ -3711,8 +3711,8 @@
         "order-statistics"
       ],
       "askedIn": [
-        "imc",
-        "flow-traders"
+        "IMC Trading",
+        "Flow Traders"
       ],
       "url": "https://quantvault.org/problem-229-all-evens-before-any-odd-on-a-fair-die.html"
     },
@@ -3728,7 +3728,7 @@
         "number theory"
       ],
       "askedIn": [
-        "optiver"
+        "Optiver"
       ],
       "url": "https://quantvault.org/problems.html?id=2295"
     },
@@ -3746,7 +3746,7 @@
         "relative motion"
       ],
       "askedIn": [
-        "goldman-sachs"
+        "Goldman Sachs"
       ],
       "url": "https://quantvault.org/problems.html?id=2296"
     },
@@ -3772,7 +3772,7 @@
         "number theory"
       ],
       "askedIn": [
-        "optiver"
+        "Optiver"
       ],
       "url": "https://quantvault.org/problems.html?id=2334"
     },
@@ -3798,8 +3798,8 @@
         "conditional-probability"
       ],
       "askedIn": [
-        "tower-research",
-        "drw"
+        "Tower Research Capital",
+        "DRW"
       ],
       "url": "https://quantvault.org/problem-235-bayesian-coin-identification.html"
     },
@@ -3821,9 +3821,9 @@
         "symmetry"
       ],
       "askedIn": [
-        "optiver",
-        "jane-street",
-        "balyasny"
+        "Optiver",
+        "Jane Street",
+        "Balyasny"
       ],
       "url": "https://quantvault.org/problems.html?id=2354"
     },
@@ -3867,8 +3867,8 @@
         "game theory"
       ],
       "askedIn": [
-        "citadel",
-        "drw"
+        "Citadel",
+        "DRW"
       ],
       "url": "https://quantvault.org/problems.html?id=2376"
     },
@@ -3886,8 +3886,8 @@
         "random-walk"
       ],
       "askedIn": [
-        "virtu",
-        "five-rings"
+        "Virtu Financial",
+        "Five Rings"
       ],
       "url": "https://quantvault.org/problem-238-biased-random-walk-reaching-position-1.html"
     },
@@ -3903,7 +3903,7 @@
         "numerical methods"
       ],
       "askedIn": [
-        "five-rings"
+        "Five Rings"
       ],
       "url": "https://quantvault.org/problems.html?id=2384"
     },
@@ -3937,7 +3937,7 @@
         "discrete-probability"
       ],
       "askedIn": [
-        "barclays"
+        "Barclays"
       ],
       "url": "https://quantvault.org/problem-24-bertrand-s-box-paradox.html"
     },
@@ -3974,7 +3974,7 @@
         "symmetry"
       ],
       "askedIn": [
-        "citadel"
+        "Citadel"
       ],
       "url": "https://quantvault.org/problem-241-corner-absorption-from-a-3x3-center.html"
     },
@@ -3998,9 +3998,9 @@
         "uniform distribution"
       ],
       "askedIn": [
-        "two-sigma",
-        "hft",
-        "tower-research"
+        "Two Sigma",
+        "HFT",
+        "Tower Research Capital"
       ],
       "url": "https://quantvault.org/problems.html?id=241"
     },
@@ -4014,7 +4014,7 @@
         "number-theory"
       ],
       "askedIn": [
-        "jump-trading"
+        "Jump Trading"
       ],
       "url": "https://quantvault.org/problem-244-day-of-the-week-for-january-1-2078.html"
     },
@@ -4050,7 +4050,7 @@
         "string-algorithms"
       ],
       "askedIn": [
-        "citadel"
+        "Citadel"
       ],
       "url": "https://quantvault.org/problem-245-edit-distance-levenshtein-distance.html"
     },
@@ -4070,9 +4070,9 @@
         "game theory"
       ],
       "askedIn": [
-        "two-sigma",
-        "virtu",
-        "balyasny"
+        "Two Sigma",
+        "Virtu Financial",
+        "Balyasny"
       ],
       "url": "https://quantvault.org/problems.html?id=2458"
     },
@@ -4094,7 +4094,7 @@
         "joint distribution"
       ],
       "askedIn": [
-        "jane-street"
+        "Jane Street"
       ],
       "url": "https://quantvault.org/problems.html?id=2461"
     },
@@ -4134,7 +4134,7 @@
         "inclusion exclusion"
       ],
       "askedIn": [
-        "balyasny"
+        "Balyasny"
       ],
       "url": "https://quantvault.org/problems.html?id=2467"
     },
@@ -4174,8 +4174,8 @@
         "geometric distribution"
       ],
       "askedIn": [
-        "imc",
-        "optiver"
+        "IMC Trading",
+        "Optiver"
       ],
       "url": "https://quantvault.org/problems.html?id=2498"
     },
@@ -4195,9 +4195,9 @@
         "uniform distribution"
       ],
       "askedIn": [
-        "jane-street",
-        "walleye-capital",
-        "schonfeld"
+        "Jane Street",
+        "Walleye Capital",
+        "Schonfeld"
       ],
       "url": "https://quantvault.org/problems.html?id=2502"
     },
@@ -4219,7 +4219,7 @@
         "symmetry"
       ],
       "askedIn": [
-        "jane-street"
+        "Jane Street"
       ],
       "url": "https://quantvault.org/problems.html?id=2505"
     },
@@ -4235,7 +4235,7 @@
         "number theory"
       ],
       "askedIn": [
-        "tgs-management-company"
+        "TGS Management Company"
       ],
       "url": "https://quantvault.org/problems.html?id=2507"
     },
@@ -4257,7 +4257,7 @@
         "number theory"
       ],
       "askedIn": [
-        "old-mission"
+        "Old Mission Capital"
       ],
       "url": "https://quantvault.org/problems.html?id=2532"
     },
@@ -4279,7 +4279,7 @@
         "symmetry"
       ],
       "askedIn": [
-        "imc"
+        "IMC Trading"
       ],
       "url": "https://quantvault.org/problems.html?id=2536"
     },
@@ -4299,8 +4299,8 @@
         "discrete probability"
       ],
       "askedIn": [
-        "two-sigma",
-        "jane-street"
+        "Two Sigma",
+        "Jane Street"
       ],
       "url": "https://quantvault.org/problems.html?id=255"
     },
@@ -4326,7 +4326,7 @@
         "joint distribution"
       ],
       "askedIn": [
-        "optiver"
+        "Optiver"
       ],
       "url": "https://quantvault.org/problems.html?id=2550"
     },
@@ -4344,8 +4344,8 @@
         "divide and conquer"
       ],
       "askedIn": [
-        "goldman-sachs",
-        "aqr"
+        "Goldman Sachs",
+        "AQR"
       ],
       "url": "https://quantvault.org/problems.html?id=2556"
     },
@@ -4363,8 +4363,8 @@
         "discrete probability"
       ],
       "askedIn": [
-        "drw",
-        "belvedere-trading"
+        "DRW",
+        "Belvedere Trading"
       ],
       "url": "https://quantvault.org/problems.html?id=2558"
     },
@@ -4382,9 +4382,9 @@
         "expected value"
       ],
       "askedIn": [
-        "sig",
-        "de-shaw",
-        "jane-street"
+        "Susquehanna International Group",
+        "D. E. Shaw",
+        "Jane Street"
       ],
       "url": "https://quantvault.org/problems.html?id=2561"
     },
@@ -4406,8 +4406,8 @@
         "independence"
       ],
       "askedIn": [
-        "jane-street",
-        "five-rings"
+        "Jane Street",
+        "Five Rings"
       ],
       "url": "https://quantvault.org/problems.html?id=2562"
     },
@@ -4429,8 +4429,8 @@
         "symmetry"
       ],
       "askedIn": [
-        "kokomo-capital",
-        "jane-street"
+        "Kokomo Capital",
+        "Jane Street"
       ],
       "url": "https://quantvault.org/problems.html?id=2566"
     },
@@ -4447,7 +4447,7 @@
         "random-walk"
       ],
       "askedIn": [
-        "optiver"
+        "Optiver"
       ],
       "url": "https://quantvault.org/problem-258-expected-rolls-to-reach-position-10-in-a-symmetric-random-wa.html"
     },
@@ -4467,7 +4467,7 @@
         "discrete probability"
       ],
       "askedIn": [
-        "jane-street"
+        "Jane Street"
       ],
       "url": "https://quantvault.org/problems.html?id=2633"
     },
@@ -4493,8 +4493,8 @@
         "variance"
       ],
       "askedIn": [
-        "goldman-sachs",
-        "drw"
+        "Goldman Sachs",
+        "DRW"
       ],
       "url": "https://quantvault.org/problems.html?id=2663"
     },
@@ -4516,10 +4516,10 @@
         "sorting searching"
       ],
       "askedIn": [
-        "teza-technologies",
-        "optiver",
-        "jump-trading",
-        "sig"
+        "Teza Technologies",
+        "Optiver",
+        "Jump Trading",
+        "Susquehanna International Group"
       ],
       "url": "https://quantvault.org/problems.html?id=2671"
     },
@@ -4539,9 +4539,9 @@
         "expected value"
       ],
       "askedIn": [
-        "akuna-capital",
-        "imc",
-        "optiver"
+        "Akuna Capital",
+        "IMC Trading",
+        "Optiver"
       ],
       "url": "https://quantvault.org/problems.html?id=2680"
     },
@@ -4559,9 +4559,9 @@
         "symmetry"
       ],
       "askedIn": [
-        "old-mission",
-        "optiver",
-        "imc"
+        "Old Mission Capital",
+        "Optiver",
+        "IMC Trading"
       ],
       "url": "https://quantvault.org/problem-270-half-kelly-betting-with-equal-wins-and-losses.html"
     },
@@ -4585,7 +4585,7 @@
         "markov chains"
       ],
       "askedIn": [
-        "akuna-capital"
+        "Akuna Capital"
       ],
       "url": "https://quantvault.org/problems.html?id=2714"
     },
@@ -4603,9 +4603,9 @@
         "greedy"
       ],
       "askedIn": [
-        "da-vinci-derivatives",
-        "virtu",
-        "squarepoint"
+        "Da Vinci Derivatives",
+        "Virtu Financial",
+        "Squarepoint Capital"
       ],
       "url": "https://quantvault.org/problems.html?id=2744"
     },
@@ -4627,7 +4627,7 @@
         "independence"
       ],
       "askedIn": [
-        "bnp-paribas"
+        "BNP Paribas"
       ],
       "url": "https://quantvault.org/problems.html?id=2796"
     },
@@ -4653,7 +4653,7 @@
         "variance"
       ],
       "askedIn": [
-        "two-sigma"
+        "Two Sigma"
       ],
       "url": "https://quantvault.org/problems.html?id=280"
     },
@@ -4673,9 +4673,9 @@
         "matrix operations"
       ],
       "askedIn": [
-        "two-sigma",
-        "citadel",
-        "drw"
+        "Two Sigma",
+        "Citadel",
+        "DRW"
       ],
       "url": "https://quantvault.org/problems.html?id=282"
     },
@@ -4699,7 +4699,7 @@
         "symmetry"
       ],
       "askedIn": [
-        "sig"
+        "Susquehanna International Group"
       ],
       "url": "https://quantvault.org/problems.html?id=2824"
     },
@@ -4719,7 +4719,7 @@
         "discrete probability"
       ],
       "askedIn": [
-        "ubs"
+        "UBS"
       ],
       "url": "https://quantvault.org/problems.html?id=2834"
     },
@@ -4739,8 +4739,8 @@
         "number theory"
       ],
       "askedIn": [
-        "akuna-capital",
-        "five-rings"
+        "Akuna Capital",
+        "Five Rings"
       ],
       "url": "https://quantvault.org/problems.html?id=2837"
     },
@@ -4758,7 +4758,7 @@
         "expected value"
       ],
       "askedIn": [
-        "barclays"
+        "Barclays"
       ],
       "url": "https://quantvault.org/problems.html?id=2849"
     },
@@ -4780,8 +4780,8 @@
         "two pointers sliding"
       ],
       "askedIn": [
-        "two-sigma",
-        "virtu"
+        "Two Sigma",
+        "Virtu Financial"
       ],
       "url": "https://quantvault.org/problems.html?id=286"
     },
@@ -4799,7 +4799,7 @@
         "string algorithms"
       ],
       "askedIn": [
-        "two-sigma"
+        "Two Sigma"
       ],
       "url": "https://quantvault.org/problems.html?id=287"
     },
@@ -4816,8 +4816,8 @@
         "martingale"
       ],
       "askedIn": [
-        "squarepoint",
-        "schonfeld"
+        "Squarepoint Capital",
+        "Schonfeld"
       ],
       "url": "https://quantvault.org/problem-29-expected-payoff-of-the-red-black-card-game.html"
     },
@@ -4839,9 +4839,9 @@
         "symmetry"
       ],
       "askedIn": [
-        "two-sigma",
-        "tower-research",
-        "squarepoint"
+        "Two Sigma",
+        "Tower Research Capital",
+        "Squarepoint Capital"
       ],
       "url": "https://quantvault.org/problems.html?id=294"
     },
@@ -4861,7 +4861,7 @@
         "expected value"
       ],
       "askedIn": [
-        "jane-street"
+        "Jane Street"
       ],
       "url": "https://quantvault.org/problems.html?id=2983"
     },
@@ -4879,7 +4879,7 @@
         "coupon-collector"
       ],
       "askedIn": [
-        "hrt"
+        "Hudson River Trading"
       ],
       "url": "https://quantvault.org/problem-30-expected-sum-of-rolls-in-the-coupon-collector-problem.html"
     },
@@ -4901,8 +4901,8 @@
         "greedy"
       ],
       "askedIn": [
-        "jane-street",
-        "virtu"
+        "Jane Street",
+        "Virtu Financial"
       ],
       "url": "https://quantvault.org/problems.html?id=3024"
     },
@@ -4924,7 +4924,7 @@
         "normal distribution"
       ],
       "askedIn": [
-        "jane-street"
+        "Jane Street"
       ],
       "url": "https://quantvault.org/problems.html?id=3032"
     },
@@ -4944,8 +4944,8 @@
         "streaming algorithms"
       ],
       "askedIn": [
-        "jane-street",
-        "hrt"
+        "Jane Street",
+        "Hudson River Trading"
       ],
       "url": "https://quantvault.org/problems.html?id=3119"
     },
@@ -4965,9 +4965,9 @@
         "sorting searching"
       ],
       "askedIn": [
-        "jane-street",
-        "voleon",
-        "balyasny"
+        "Jane Street",
+        "Voleon Group",
+        "Balyasny"
       ],
       "url": "https://quantvault.org/problems.html?id=3138"
     },
@@ -4991,7 +4991,7 @@
         "uniform distribution"
       ],
       "askedIn": [
-        "two-sigma"
+        "Two Sigma"
       ],
       "url": "https://quantvault.org/problems.html?id=3165"
     },
@@ -5011,8 +5011,8 @@
         "graph algorithms"
       ],
       "askedIn": [
-        "two-sigma",
-        "aqr"
+        "Two Sigma",
+        "AQR"
       ],
       "url": "https://quantvault.org/problems.html?id=3196"
     },
@@ -5028,7 +5028,7 @@
         "symmetry"
       ],
       "askedIn": [
-        "citi"
+        "Citi"
       ],
       "url": "https://quantvault.org/problem-325-aces-before-kings-probability-via-exchangeability.html"
     },
@@ -5048,9 +5048,9 @@
         "sorting searching"
       ],
       "askedIn": [
-        "two-sigma",
-        "bank-of-america",
-        "jump-trading"
+        "Two Sigma",
+        "Bank of America",
+        "Jump Trading"
       ],
       "url": "https://quantvault.org/problems.html?id=3250"
     },
@@ -5070,7 +5070,7 @@
         "two pointers sliding"
       ],
       "askedIn": [
-        "two-sigma"
+        "Two Sigma"
       ],
       "url": "https://quantvault.org/problems.html?id=326"
     },
@@ -5088,8 +5088,8 @@
         "two pointers sliding"
       ],
       "askedIn": [
-        "two-sigma",
-        "sig"
+        "Two Sigma",
+        "Susquehanna International Group"
       ],
       "url": "https://quantvault.org/problems.html?id=3291"
     },
@@ -5109,7 +5109,7 @@
         "model selection"
       ],
       "askedIn": [
-        "two-sigma"
+        "Two Sigma"
       ],
       "url": "https://quantvault.org/problems.html?id=332"
     },
@@ -5127,7 +5127,7 @@
         "two pointers sliding"
       ],
       "askedIn": [
-        "bank-of-america"
+        "Bank of America"
       ],
       "url": "https://quantvault.org/problems.html?id=3382"
     },
@@ -5143,7 +5143,7 @@
         "symmetry"
       ],
       "askedIn": [
-        "two-sigma"
+        "Two Sigma"
       ],
       "url": "https://quantvault.org/problem-34-five-points-on-a-hemisphere.html"
     },
@@ -5167,7 +5167,7 @@
         "uniform distribution"
       ],
       "askedIn": [
-        "two-sigma"
+        "Two Sigma"
       ],
       "url": "https://quantvault.org/problems.html?id=340"
     },
@@ -5185,9 +5185,9 @@
         "data structures"
       ],
       "askedIn": [
-        "bank-of-america",
-        "voleon",
-        "radix-trading"
+        "Bank of America",
+        "Voleon Group",
+        "Radix Trading"
       ],
       "url": "https://quantvault.org/problems.html?id=3437"
     },
@@ -5207,9 +5207,9 @@
         "sorting searching"
       ],
       "askedIn": [
-        "barclays",
-        "aqr",
-        "headlands"
+        "Barclays",
+        "AQR",
+        "Headlands Technologies"
       ],
       "url": "https://quantvault.org/problems.html?id=3464"
     },
@@ -5223,7 +5223,7 @@
         "combinatorics"
       ],
       "askedIn": [
-        "bank-of-america"
+        "Bank of America"
       ],
       "url": "https://quantvault.org/problem-35-four-switches-one-light-bulb.html"
     },
@@ -5238,9 +5238,9 @@
         "generating-functions"
       ],
       "askedIn": [
-        "citadel",
-        "five-rings",
-        "de-shaw"
+        "Citadel",
+        "Five Rings",
+        "D. E. Shaw"
       ],
       "url": "https://quantvault.org/problem-357-counting-proper-parenthesizations-catalan-numbers.html"
     },
@@ -5270,8 +5270,8 @@
         "variance"
       ],
       "askedIn": [
-        "citi",
-        "citadel"
+        "Citi",
+        "Citadel"
       ],
       "url": "https://quantvault.org/problems.html?id=3615"
     },
@@ -5289,10 +5289,10 @@
         "symmetry"
       ],
       "askedIn": [
-        "hrt",
-        "five-rings",
-        "optiver",
-        "jane-street"
+        "Hudson River Trading",
+        "Five Rings",
+        "Optiver",
+        "Jane Street"
       ],
       "url": "https://quantvault.org/problem-3667-turning-cards-until-the-first-ace.html"
     },
@@ -5314,7 +5314,7 @@
         "independence"
       ],
       "askedIn": [
-        "citi"
+        "Citi"
       ],
       "url": "https://quantvault.org/problems.html?id=3672"
     },
@@ -5330,7 +5330,7 @@
         "symmetry"
       ],
       "askedIn": [
-        "squarepoint"
+        "Squarepoint Capital"
       ],
       "url": "https://quantvault.org/problem-368-expected-adjacent-couples-at-a-round-table.html"
     },
@@ -5352,8 +5352,8 @@
         "expected value"
       ],
       "askedIn": [
-        "two-sigma",
-        "drw"
+        "Two Sigma",
+        "DRW"
       ],
       "url": "https://quantvault.org/problems.html?id=371"
     },
@@ -5375,7 +5375,7 @@
         "graph algorithms"
       ],
       "askedIn": [
-        "citi"
+        "Citi"
       ],
       "url": "https://quantvault.org/problems.html?id=3722"
     },
@@ -5410,10 +5410,10 @@
         "markov-chains"
       ],
       "askedIn": [
-        "old-mission",
-        "sig",
-        "citadel",
-        "akuna-capital"
+        "Old Mission Capital",
+        "Susquehanna International Group",
+        "Citadel",
+        "Akuna Capital"
       ],
       "url": "https://quantvault.org/problem-376-expected-flips-for-consecutive-heads.html"
     },
@@ -5429,8 +5429,8 @@
         "dynamic programming"
       ],
       "askedIn": [
-        "hrt",
-        "squarepoint"
+        "Hudson River Trading",
+        "Squarepoint Capital"
       ],
       "url": "https://quantvault.org/problems.html?id=3766"
     },
@@ -5450,7 +5450,7 @@
         "normal distribution"
       ],
       "askedIn": [
-        "hrt"
+        "Hudson River Trading"
       ],
       "url": "https://quantvault.org/problems.html?id=3773"
     },
@@ -5488,7 +5488,7 @@
         "random walk"
       ],
       "askedIn": [
-        "hrt"
+        "Hudson River Trading"
       ],
       "url": "https://quantvault.org/problems.html?id=3829"
     },
@@ -5508,8 +5508,8 @@
         "discrete probability"
       ],
       "askedIn": [
-        "old-mission",
-        "belvedere-trading"
+        "Old Mission Capital",
+        "Belvedere Trading"
       ],
       "url": "https://quantvault.org/problems.html?id=3863"
     },
@@ -5531,7 +5531,7 @@
         "independence"
       ],
       "askedIn": [
-        "old-mission"
+        "Old Mission Capital"
       ],
       "url": "https://quantvault.org/problems.html?id=3876"
     },
@@ -5547,8 +5547,8 @@
         "markov chains"
       ],
       "askedIn": [
-        "old-mission",
-        "drw"
+        "Old Mission Capital",
+        "DRW"
       ],
       "url": "https://quantvault.org/problems.html?id=3881"
     },
@@ -5568,7 +5568,7 @@
         "transformation of variables"
       ],
       "askedIn": [
-        "old-mission"
+        "Old Mission Capital"
       ],
       "url": "https://quantvault.org/problems.html?id=3887"
     },
@@ -5592,7 +5592,7 @@
         "transformation of variables"
       ],
       "askedIn": [
-        "old-mission"
+        "Old Mission Capital"
       ],
       "url": "https://quantvault.org/problems.html?id=3888"
     },
@@ -5612,7 +5612,7 @@
         "estimation"
       ],
       "askedIn": [
-        "old-mission"
+        "Old Mission Capital"
       ],
       "url": "https://quantvault.org/problems.html?id=3904"
     },
@@ -5632,7 +5632,7 @@
         "expected value"
       ],
       "askedIn": [
-        "old-mission"
+        "Old Mission Capital"
       ],
       "url": "https://quantvault.org/problems.html?id=3908"
     },
@@ -5654,7 +5654,7 @@
         "independence"
       ],
       "askedIn": [
-        "old-mission"
+        "Old Mission Capital"
       ],
       "url": "https://quantvault.org/problems.html?id=3920"
     },
@@ -5676,7 +5676,7 @@
         "kelly criterion"
       ],
       "askedIn": [
-        "old-mission"
+        "Old Mission Capital"
       ],
       "url": "https://quantvault.org/problems.html?id=3926"
     },
@@ -5695,10 +5695,10 @@
         "markov-chains"
       ],
       "askedIn": [
-        "jane-street",
-        "sig",
-        "optiver",
-        "jpmorgan"
+        "Jane Street",
+        "Susquehanna International Group",
+        "Optiver",
+        "JPMorgan"
       ],
       "url": "https://quantvault.org/problem-393-expected-rolls-for-a-consecutive-4-5-sequence.html"
     },
@@ -5710,7 +5710,7 @@
       "difficulty": "Medium",
       "tags": [],
       "askedIn": [
-        "optiver"
+        "Optiver"
       ],
       "url": "https://quantvault.org/problems.html?id=3976"
     },
@@ -5730,9 +5730,9 @@
         "normal distribution"
       ],
       "askedIn": [
-        "optiver",
-        "flow-traders",
-        "goldman-sachs"
+        "Optiver",
+        "Flow Traders",
+        "Goldman Sachs"
       ],
       "url": "https://quantvault.org/problems.html?id=3978"
     },
@@ -5752,7 +5752,7 @@
         "symmetry"
       ],
       "askedIn": [
-        "optiver"
+        "Optiver"
       ],
       "url": "https://quantvault.org/problems.html?id=3983"
     },
@@ -5776,10 +5776,10 @@
         "symmetry"
       ],
       "askedIn": [
-        "tower-research",
-        "barclays",
-        "two-sigma",
-        "citadel"
+        "Tower Research Capital",
+        "Barclays",
+        "Two Sigma",
+        "Citadel"
       ],
       "url": "https://quantvault.org/problems.html?id=4"
     },
@@ -5801,7 +5801,7 @@
         "streaming algorithms"
       ],
       "askedIn": [
-        "optiver"
+        "Optiver"
       ],
       "url": "https://quantvault.org/problems.html?id=4041"
     },
@@ -5825,7 +5825,7 @@
         "kelly criterion"
       ],
       "askedIn": [
-        "optiver"
+        "Optiver"
       ],
       "url": "https://quantvault.org/problems.html?id=4095"
     },
@@ -5847,7 +5847,7 @@
         "uniform distribution"
       ],
       "askedIn": [
-        "tower-research"
+        "Tower Research Capital"
       ],
       "url": "https://quantvault.org/problems.html?id=4129"
     },
@@ -5871,7 +5871,7 @@
         "variance"
       ],
       "askedIn": [
-        "tower-research"
+        "Tower Research Capital"
       ],
       "url": "https://quantvault.org/problems.html?id=4148"
     },
@@ -5890,7 +5890,7 @@
         "stochastic-calculus"
       ],
       "askedIn": [
-        "barclays"
+        "Barclays"
       ],
       "url": "https://quantvault.org/problem-416-first-passage-probabilities-and-optimal-barriers-for-brownia.html"
     },
@@ -5916,7 +5916,7 @@
         "variance"
       ],
       "askedIn": [
-        "tower-research"
+        "Tower Research Capital"
       ],
       "url": "https://quantvault.org/problems.html?id=4185"
     },
@@ -5933,7 +5933,7 @@
         "uniform-distribution"
       ],
       "askedIn": [
-        "sig"
+        "Susquehanna International Group"
       ],
       "url": "https://quantvault.org/problem-42-optimal-switching-in-the-two-envelope-problem.html"
     },
@@ -5953,8 +5953,8 @@
         "graph algorithms"
       ],
       "askedIn": [
-        "tower-research",
-        "bridgewater"
+        "Tower Research Capital",
+        "Bridgewater"
       ],
       "url": "https://quantvault.org/problems.html?id=4233"
     },
@@ -5970,8 +5970,8 @@
         "uniform-distribution"
       ],
       "askedIn": [
-        "citadel",
-        "pdt-partners"
+        "Citadel",
+        "PDT Partners"
       ],
       "url": "https://quantvault.org/problem-424-generate-uniform-1-7-from-uniform-1-5.html"
     },
@@ -5990,11 +5990,11 @@
         "adverse-selection"
       ],
       "askedIn": [
-        "citadel",
-        "barclays",
-        "bank-of-america",
-        "hrt",
-        "drw"
+        "Citadel",
+        "Barclays",
+        "Bank of America",
+        "Hudson River Trading",
+        "DRW"
       ],
       "url": "https://quantvault.org/problem-425-glosten-milgrom-zero-profit-bid-ask-quotes.html"
     },
@@ -6014,7 +6014,7 @@
         "regression"
       ],
       "askedIn": [
-        "two-sigma"
+        "Two Sigma"
       ],
       "url": "https://quantvault.org/problems.html?id=427"
     },
@@ -6030,7 +6030,7 @@
         "symmetry"
       ],
       "askedIn": [
-        "quadeye"
+        "Quadeye"
       ],
       "url": "https://quantvault.org/problem-43-parity-of-the-last-element-in-a-set-reduction-game.html"
     },
@@ -6048,8 +6048,8 @@
         "information theory"
       ],
       "askedIn": [
-        "worldquant",
-        "optiver"
+        "WorldQuant",
+        "Optiver"
       ],
       "url": "https://quantvault.org/problems.html?id=4338"
     },
@@ -6073,9 +6073,9 @@
         "variance"
       ],
       "askedIn": [
-        "jpmorgan",
-        "virtu",
-        "squarepoint"
+        "JPMorgan",
+        "Virtu Financial",
+        "Squarepoint Capital"
       ],
       "url": "https://quantvault.org/problems.html?id=4416"
     },
@@ -6095,7 +6095,7 @@
         "variance"
       ],
       "askedIn": [
-        "two-sigma"
+        "Two Sigma"
       ],
       "url": "https://quantvault.org/problems.html?id=444"
     },
@@ -6117,7 +6117,7 @@
         "stochastic calculus"
       ],
       "askedIn": [
-        "jpmorgan"
+        "JPMorgan"
       ],
       "url": "https://quantvault.org/problems.html?id=4498"
     },
@@ -6131,8 +6131,8 @@
         "game-theory"
       ],
       "askedIn": [
-        "jane-street",
-        "citadel"
+        "Jane Street",
+        "Citadel"
       ],
       "url": "https://quantvault.org/problem-450-lions-and-gazelle-backward-induction.html"
     },
@@ -6152,7 +6152,7 @@
         "inclusion exclusion"
       ],
       "askedIn": [
-        "two-sigma"
+        "Two Sigma"
       ],
       "url": "https://quantvault.org/problems.html?id=455"
     },
@@ -6176,7 +6176,7 @@
         "kelly criterion"
       ],
       "askedIn": [
-        "two-sigma"
+        "Two Sigma"
       ],
       "url": "https://quantvault.org/problems.html?id=4567"
     },
@@ -6193,7 +6193,7 @@
         "market-microstructure"
       ],
       "askedIn": [
-        "jane-street"
+        "Jane Street"
       ],
       "url": "https://quantvault.org/problem-459-minimal-market-spread-under-correlation-uncertainty.html"
     },
@@ -6210,7 +6210,7 @@
         "sorting-searching"
       ],
       "askedIn": [
-        "jpmorgan"
+        "JPMorgan"
       ],
       "url": "https://quantvault.org/problem-460-minimum-tests-to-find-the-broken-revision.html"
     },
@@ -6230,8 +6230,8 @@
         "discrete probability"
       ],
       "askedIn": [
-        "two-sigma",
-        "drw"
+        "Two Sigma",
+        "DRW"
       ],
       "url": "https://quantvault.org/problems.html?id=4611"
     },
@@ -6251,7 +6251,7 @@
         "portfolio theory"
       ],
       "askedIn": [
-        "akuna-capital"
+        "Akuna Capital"
       ],
       "url": "https://quantvault.org/problems.html?id=4679"
     },
@@ -6269,7 +6269,7 @@
         "uniform distribution"
       ],
       "askedIn": [
-        "jump-trading"
+        "Jump Trading"
       ],
       "url": "https://quantvault.org/problems.html?id=4705"
     },
@@ -6293,7 +6293,7 @@
         "coupon collector"
       ],
       "askedIn": [
-        "citadel"
+        "Citadel"
       ],
       "url": "https://quantvault.org/problems.html?id=473"
     },
@@ -6315,9 +6315,9 @@
         "matrix operations"
       ],
       "askedIn": [
-        "citadel",
-        "virtu",
-        "balyasny"
+        "Citadel",
+        "Virtu Financial",
+        "Balyasny"
       ],
       "url": "https://quantvault.org/problems.html?id=474"
     },
@@ -6333,8 +6333,8 @@
         "data structures"
       ],
       "askedIn": [
-        "citadel",
-        "jane-street"
+        "Citadel",
+        "Jane Street"
       ],
       "url": "https://quantvault.org/problems.html?id=475"
     },
@@ -6350,8 +6350,8 @@
         "markov-chains"
       ],
       "askedIn": [
-        "two-sigma",
-        "virtu"
+        "Two Sigma",
+        "Virtu Financial"
       ],
       "url": "https://quantvault.org/problem-475-pattern-waiting-time.html"
     },
@@ -6365,7 +6365,7 @@
         "game-theory"
       ],
       "askedIn": [
-        "tibra"
+        "Tibra"
       ],
       "url": "https://quantvault.org/problem-478-pirate-gold-division-extending-the-pattern.html"
     },
@@ -6381,11 +6381,11 @@
         "normal-distribution"
       ],
       "askedIn": [
-        "old-mission",
-        "two-sigma",
-        "arrowstreet-capital",
-        "tower-research",
-        "citadel"
+        "Old Mission Capital",
+        "Two Sigma",
+        "Arrowstreet Capital",
+        "Tower Research Capital",
+        "Citadel"
       ],
       "url": "https://quantvault.org/problem-481-posterior-fair-value-from-noisy-signal.html"
     },
@@ -6403,7 +6403,7 @@
         "random-walk"
       ],
       "askedIn": [
-        "optiver"
+        "Optiver"
       ],
       "url": "https://quantvault.org/problem-496-probability-the-last-die-roll-is-two-when-summing-past-100.html"
     },
@@ -6420,8 +6420,8 @@
         "independence"
       ],
       "askedIn": [
-        "jane-street",
-        "virtu"
+        "Jane Street",
+        "Virtu Financial"
       ],
       "url": "https://quantvault.org/problem-498-race-to-three-heads.html"
     },
@@ -6443,7 +6443,7 @@
         "martingale"
       ],
       "askedIn": [
-        "jump-trading"
+        "Jump Trading"
       ],
       "url": "https://quantvault.org/problems.html?id=4993"
     },
@@ -6459,7 +6459,7 @@
         "discrete-probability"
       ],
       "askedIn": [
-        "drw"
+        "DRW"
       ],
       "url": "https://quantvault.org/problem-50-witness-reliability-and-bayes-theorem.html"
     },
@@ -6476,7 +6476,7 @@
         "random-walk"
       ],
       "askedIn": [
-        "imc"
+        "IMC Trading"
       ],
       "url": "https://quantvault.org/problem-503-random-walk-on-a-table-expected-steps-to-fall-off.html"
     },
@@ -6496,7 +6496,7 @@
         "simulation"
       ],
       "askedIn": [
-        "aqr"
+        "AQR"
       ],
       "url": "https://quantvault.org/problems.html?id=5075"
     },
@@ -6514,7 +6514,7 @@
         "sorting searching"
       ],
       "askedIn": [
-        "virtu"
+        "Virtu Financial"
       ],
       "url": "https://quantvault.org/problems.html?id=5122"
     },
@@ -6532,7 +6532,7 @@
         "arrays"
       ],
       "askedIn": [
-        "virtu"
+        "Virtu Financial"
       ],
       "url": "https://quantvault.org/problems.html?id=5124"
     },
@@ -6552,8 +6552,8 @@
         "independence"
       ],
       "askedIn": [
-        "citadel",
-        "jane-street"
+        "Citadel",
+        "Jane Street"
       ],
       "url": "https://quantvault.org/problems.html?id=516"
     },
@@ -6569,7 +6569,7 @@
         "discrete-probability"
       ],
       "askedIn": [
-        "hrt"
+        "Hudson River Trading"
       ],
       "url": "https://quantvault.org/problem-519-the-other-ball-in-the-box.html"
     },
@@ -6584,7 +6584,7 @@
         "information-theory"
       ],
       "askedIn": [
-        "worldquant"
+        "WorldQuant"
       ],
       "url": "https://quantvault.org/problem-52-counterfeit-coin-with-one-weighing.html"
     },
@@ -6600,7 +6600,7 @@
         "data structures"
       ],
       "askedIn": [
-        "citadel"
+        "Citadel"
       ],
       "url": "https://quantvault.org/problems.html?id=521"
     },
@@ -6618,7 +6618,7 @@
         "two pointers sliding"
       ],
       "askedIn": [
-        "citadel"
+        "Citadel"
       ],
       "url": "https://quantvault.org/problems.html?id=522"
     },
@@ -6634,8 +6634,8 @@
         "game-theory"
       ],
       "askedIn": [
-        "headlands",
-        "jane-street"
+        "Headlands Technologies",
+        "Jane Street"
       ],
       "url": "https://quantvault.org/problem-522-three-way-duel-with-rational-players.html"
     },
@@ -6651,7 +6651,7 @@
         "two-pointers-sliding"
       ],
       "askedIn": [
-        "citadel"
+        "Citadel"
       ],
       "url": "https://quantvault.org/problem-524-trade-by-trade-realized-p-l-engine-with-fifo-matching.html"
     },
@@ -6668,9 +6668,9 @@
         "coupon-collector"
       ],
       "askedIn": [
-        "tower-research",
-        "drw",
-        "optiver"
+        "Tower Research Capital",
+        "DRW",
+        "Optiver"
       ],
       "url": "https://quantvault.org/problem-53-coupon-collector-s-problem.html"
     },
@@ -6688,7 +6688,7 @@
         "geometric probability"
       ],
       "askedIn": [
-        "point72"
+        "Point72"
       ],
       "url": "https://quantvault.org/problems.html?id=5309"
     },
@@ -6704,7 +6704,7 @@
         "uniform-distribution"
       ],
       "askedIn": [
-        "tower-research"
+        "Tower Research Capital"
       ],
       "url": "https://quantvault.org/problem-531-uniform-point-in-the-unit-disk-without-rejection.html"
     },
@@ -6728,7 +6728,7 @@
         "independence"
       ],
       "askedIn": [
-        "citadel"
+        "Citadel"
       ],
       "url": "https://quantvault.org/problems.html?id=538"
     },
@@ -6745,8 +6745,8 @@
         "variance"
       ],
       "askedIn": [
-        "jane-street",
-        "five-rings"
+        "Jane Street",
+        "Five Rings"
       ],
       "url": "https://quantvault.org/problem-54-expected-number-of-fixed-points-in-a-random-permutation.html"
     },
@@ -6766,7 +6766,7 @@
         "data structures"
       ],
       "askedIn": [
-        "jump-trading"
+        "Jump Trading"
       ],
       "url": "https://quantvault.org/problems.html?id=5408"
     },
@@ -6784,7 +6784,7 @@
         "arrays"
       ],
       "askedIn": [
-        "sig"
+        "Susquehanna International Group"
       ],
       "url": "https://quantvault.org/problems.html?id=5416"
     },
@@ -6802,7 +6802,7 @@
         "dynamic programming"
       ],
       "askedIn": [
-        "akuna-capital"
+        "Akuna Capital"
       ],
       "url": "https://quantvault.org/problems.html?id=5440"
     },
@@ -6822,7 +6822,7 @@
         "two pointers sliding"
       ],
       "askedIn": [
-        "citadel"
+        "Citadel"
       ],
       "url": "https://quantvault.org/problems.html?id=545"
     },
@@ -6839,11 +6839,11 @@
         "random-walk"
       ],
       "askedIn": [
-        "jump-trading",
-        "sig",
-        "hrt",
-        "drw",
-        "wincent-capital-management"
+        "Jump Trading",
+        "Susquehanna International Group",
+        "Hudson River Trading",
+        "DRW",
+        "Wincent Capital Management"
       ],
       "url": "https://quantvault.org/problem-56-gambler-s-ruin-on-a-fair-coin.html"
     },
@@ -6861,7 +6861,7 @@
         "expected value"
       ],
       "askedIn": [
-        "blackrock"
+        "BlackRock"
       ],
       "url": "https://quantvault.org/problems.html?id=5605"
     },
@@ -6879,8 +6879,8 @@
         "first-passage-time"
       ],
       "askedIn": [
-        "imc",
-        "optiver"
+        "IMC Trading",
+        "Optiver"
       ],
       "url": "https://quantvault.org/problem-585-expected-rolls-to-see-an-odd-number.html"
     },
@@ -6899,8 +6899,8 @@
         "independence"
       ],
       "askedIn": [
-        "hrt",
-        "optiver"
+        "Hudson River Trading",
+        "Optiver"
       ],
       "url": "https://quantvault.org/problem-587-expected-sum-until-rolling-a-1.html"
     },
@@ -6924,8 +6924,8 @@
         "symmetry"
       ],
       "askedIn": [
-        "hrt",
-        "flow-traders"
+        "Hudson River Trading",
+        "Flow Traders"
       ],
       "url": "https://quantvault.org/problems.html?id=60"
     },
@@ -6942,8 +6942,8 @@
         "independence"
       ],
       "askedIn": [
-        "akuna-capital",
-        "morgan-stanley"
+        "Akuna Capital",
+        "Morgan Stanley"
       ],
       "url": "https://quantvault.org/problem-60-two-children-and-a-boy.html"
     },
@@ -6965,7 +6965,7 @@
         "indicator variables"
       ],
       "askedIn": [
-        "virtu"
+        "Virtu Financial"
       ],
       "url": "https://quantvault.org/problems.html?id=6046"
     },
@@ -6983,8 +6983,8 @@
         "variance"
       ],
       "askedIn": [
-        "two-sigma",
-        "flow-traders"
+        "Two Sigma",
+        "Flow Traders"
       ],
       "url": "https://quantvault.org/problem-607-mean-and-variance-of-a-mixture-of-normals.html"
     },
@@ -7000,8 +7000,8 @@
         "data structures"
       ],
       "askedIn": [
-        "citadel",
-        "jump-trading"
+        "Citadel",
+        "Jump Trading"
       ],
       "url": "https://quantvault.org/problems.html?id=609"
     },
@@ -7017,8 +7017,8 @@
         "uniform-distribution"
       ],
       "askedIn": [
-        "citadel",
-        "goldman-sachs"
+        "Citadel",
+        "Goldman Sachs"
       ],
       "url": "https://quantvault.org/problem-612-monte-carlo-estimation-of-pi-and-e.html"
     },
@@ -7032,8 +7032,8 @@
         "relative-motion"
       ],
       "askedIn": [
-        "belvedere-trading",
-        "jane-street"
+        "Belvedere Trading",
+        "Jane Street"
       ],
       "url": "https://quantvault.org/problem-62-average-speed-over-two-laps.html"
     },
@@ -7055,7 +7055,7 @@
         "uniform distribution"
       ],
       "askedIn": [
-        "citadel"
+        "Citadel"
       ],
       "url": "https://quantvault.org/problems.html?id=631"
     },
@@ -7071,10 +7071,10 @@
         "sorting searching"
       ],
       "askedIn": [
-        "jane-street",
-        "virtu",
-        "gts",
-        "optiver"
+        "Jane Street",
+        "Virtu Financial",
+        "GTS",
+        "Optiver"
       ],
       "url": "https://quantvault.org/problems.html?id=6311"
     },
@@ -7094,7 +7094,7 @@
         "combinatorics"
       ],
       "askedIn": [
-        "wincent-capital-management"
+        "Wincent Capital Management"
       ],
       "url": "https://quantvault.org/problems.html?id=6312"
     },
@@ -7408,8 +7408,8 @@
         "symmetry"
       ],
       "askedIn": [
-        "worldquant",
-        "citadel"
+        "WorldQuant",
+        "Citadel"
       ],
       "url": "https://quantvault.org/problems.html?id=6335"
     },
@@ -7605,7 +7605,7 @@
         "matrix operations"
       ],
       "askedIn": [
-        "barclays"
+        "Barclays"
       ],
       "url": "https://quantvault.org/problems.html?id=6353"
     },
@@ -7645,7 +7645,7 @@
         "counting"
       ],
       "askedIn": [
-        "drw"
+        "DRW"
       ],
       "url": "https://quantvault.org/problems.html?id=6355"
     },
@@ -7699,7 +7699,7 @@
         "independence"
       ],
       "askedIn": [
-        "wincent-capital-management"
+        "Wincent Capital Management"
       ],
       "url": "https://quantvault.org/problems.html?id=6359"
     },
@@ -7721,9 +7721,9 @@
         "independence"
       ],
       "askedIn": [
-        "citadel",
-        "sig",
-        "drw"
+        "Citadel",
+        "Susquehanna International Group",
+        "DRW"
       ],
       "url": "https://quantvault.org/problems.html?id=636"
     },
@@ -7745,11 +7745,11 @@
         "discrete probability"
       ],
       "askedIn": [
-        "transmarket-group",
-        "sig",
-        "jane-street",
-        "belvedere-trading",
-        "citadel"
+        "TransMarket Group",
+        "Susquehanna International Group",
+        "Jane Street",
+        "Belvedere Trading",
+        "Citadel"
       ],
       "url": "https://quantvault.org/problems.html?id=6360"
     },
@@ -7771,9 +7771,9 @@
         "recursion"
       ],
       "askedIn": [
-        "optiver",
-        "squarepoint",
-        "two-sigma"
+        "Optiver",
+        "Squarepoint Capital",
+        "Two Sigma"
       ],
       "url": "https://quantvault.org/problems.html?id=6361"
     },
@@ -7825,8 +7825,8 @@
         "discrete-probability"
       ],
       "askedIn": [
-        "sig",
-        "virtu"
+        "Susquehanna International Group",
+        "Virtu Financial"
       ],
       "url": "https://quantvault.org/problem-637-probability-of-truth-given-corroboration.html"
     },
@@ -8228,7 +8228,7 @@
         "data structures"
       ],
       "askedIn": [
-        "citadel"
+        "Citadel"
       ],
       "url": "https://quantvault.org/problems.html?id=641"
     },
@@ -8244,8 +8244,8 @@
         "data structures"
       ],
       "askedIn": [
-        "tower-research",
-        "de-shaw"
+        "Tower Research Capital",
+        "D. E. Shaw"
       ],
       "url": "https://quantvault.org/problems.html?id=658"
     },
@@ -8259,7 +8259,7 @@
         "optimization"
       ],
       "askedIn": [
-        "tibra"
+        "Tibra"
       ],
       "url": "https://quantvault.org/problem-661-tyre-rotation-for-maximum-distance.html"
     },
@@ -8275,11 +8275,11 @@
         "divide-and-conquer"
       ],
       "askedIn": [
-        "citadel",
-        "bank-of-america",
-        "barclays",
-        "jpmorgan",
-        "jane-street"
+        "Citadel",
+        "Bank of America",
+        "Barclays",
+        "JPMorgan",
+        "Jane Street"
       ],
       "url": "https://quantvault.org/problem-666-24-game-solver.html"
     },
@@ -8295,9 +8295,9 @@
         "symmetry"
       ],
       "askedIn": [
-        "sig",
-        "tower-research",
-        "drw"
+        "Susquehanna International Group",
+        "Tower Research Capital",
+        "DRW"
       ],
       "url": "https://quantvault.org/problem-67-birthday-problem.html"
     },
@@ -8313,8 +8313,8 @@
         "symmetry"
       ],
       "askedIn": [
-        "citadel",
-        "drw"
+        "Citadel",
+        "DRW"
       ],
       "url": "https://quantvault.org/problem-68-blind-coin-flip-strategy.html"
     },
@@ -8331,9 +8331,9 @@
         "stick-breaking"
       ],
       "askedIn": [
-        "two-sigma",
-        "citadel",
-        "wincent-capital-management"
+        "Two Sigma",
+        "Citadel",
+        "Wincent Capital Management"
       ],
       "url": "https://quantvault.org/problem-7-breaking-a-stick-into-a-triangle.html"
     },
@@ -8366,7 +8366,7 @@
         "variance"
       ],
       "askedIn": [
-        "jump-trading"
+        "Jump Trading"
       ],
       "url": "https://quantvault.org/problems.html?id=708"
     },
@@ -8385,7 +8385,7 @@
         "stochastic-calculus"
       ],
       "askedIn": [
-        "blackrock"
+        "BlackRock"
       ],
       "url": "https://quantvault.org/problem-71-brownian-motion-exit-from-an-interval.html"
     },
@@ -8403,8 +8403,8 @@
         "two pointers sliding"
       ],
       "askedIn": [
-        "jump-trading",
-        "pdt-partners"
+        "Jump Trading",
+        "PDT Partners"
       ],
       "url": "https://quantvault.org/problems.html?id=711"
     },
@@ -8419,8 +8419,8 @@
         "matrix-operations"
       ],
       "askedIn": [
-        "two-sigma",
-        "hrt"
+        "Two Sigma",
+        "Hudson River Trading"
       ],
       "url": "https://quantvault.org/problem-713-eigenvalues-of-a-rank-1-matrix.html"
     },
@@ -8444,7 +8444,7 @@
         "symmetry"
       ],
       "askedIn": [
-        "hrt"
+        "Hudson River Trading"
       ],
       "url": "https://quantvault.org/problems.html?id=72"
     },
@@ -8470,9 +8470,9 @@
         "variance"
       ],
       "askedIn": [
-        "hrt",
-        "de-shaw",
-        "hft"
+        "Hudson River Trading",
+        "D. E. Shaw",
+        "HFT"
       ],
       "url": "https://quantvault.org/problems.html?id=729"
     },
@@ -8494,7 +8494,7 @@
         "uniform distribution"
       ],
       "askedIn": [
-        "sig"
+        "Susquehanna International Group"
       ],
       "url": "https://quantvault.org/problems.html?id=76"
     },
@@ -8516,8 +8516,8 @@
         "symmetry"
       ],
       "askedIn": [
-        "hft",
-        "radix-trading"
+        "HFT",
+        "Radix Trading"
       ],
       "url": "https://quantvault.org/problems.html?id=766"
     },
@@ -8535,8 +8535,8 @@
         "symmetry"
       ],
       "askedIn": [
-        "hrt",
-        "jane-street"
+        "Hudson River Trading",
+        "Jane Street"
       ],
       "url": "https://quantvault.org/problem-79-even-vs-odd-heads-and-coin-fairness.html"
     },
@@ -8566,7 +8566,7 @@
         "python"
       ],
       "askedIn": [
-        "hft"
+        "HFT"
       ],
       "url": "https://quantvault.org/problems.html?id=798"
     },
@@ -8581,7 +8581,7 @@
         "symmetry"
       ],
       "askedIn": [
-        "squarepoint"
+        "Squarepoint Capital"
       ],
       "url": "https://quantvault.org/problem-8-expected-time-for-all-ants-to-fall-off-a-stick.html"
     },
@@ -8598,7 +8598,7 @@
         "uniform-distribution"
       ],
       "askedIn": [
-        "optiver"
+        "Optiver"
       ],
       "url": "https://quantvault.org/problem-820-optimal-blind-buy-time-in-a-three-state-process.html"
     },
@@ -8620,7 +8620,7 @@
         "sorting searching"
       ],
       "askedIn": [
-        "citadel"
+        "Citadel"
       ],
       "url": "https://quantvault.org/problems.html?id=878"
     },
@@ -8638,8 +8638,8 @@
         "discrete probability"
       ],
       "askedIn": [
-        "citadel",
-        "balyasny"
+        "Citadel",
+        "Balyasny"
       ],
       "url": "https://quantvault.org/problems.html?id=889"
     },
@@ -8656,7 +8656,7 @@
         "symmetry"
       ],
       "askedIn": [
-        "citadel"
+        "Citadel"
       ],
       "url": "https://quantvault.org/problem-89-expected-number-of-local-maxima-in-a-circle.html"
     },
@@ -8674,10 +8674,10 @@
         "graph algorithms"
       ],
       "askedIn": [
-        "citadel",
-        "aqr",
-        "imc",
-        "jane-street"
+        "Citadel",
+        "AQR",
+        "IMC Trading",
+        "Jane Street"
       ],
       "url": "https://quantvault.org/problems.html?id=891"
     },
@@ -8693,11 +8693,11 @@
         "symmetry"
       ],
       "askedIn": [
-        "citadel",
-        "de-shaw",
-        "jane-street",
-        "virtu",
-        "schonfeld"
+        "Citadel",
+        "D. E. Shaw",
+        "Jane Street",
+        "Virtu Financial",
+        "Schonfeld"
       ],
       "url": "https://quantvault.org/problem-90-expected-number-of-loops-from-tying-rope-ends.html"
     },
@@ -8721,7 +8721,7 @@
         "factor models"
       ],
       "askedIn": [
-        "drw"
+        "DRW"
       ],
       "url": "https://quantvault.org/problems.html?id=91"
     },
@@ -8752,12 +8752,12 @@
         "independence"
       ],
       "askedIn": [
-        "hrt",
-        "five-rings",
-        "citadel",
-        "de-shaw",
-        "virtu",
-        "goldman-sachs"
+        "Hudson River Trading",
+        "Five Rings",
+        "Citadel",
+        "D. E. Shaw",
+        "Virtu Financial",
+        "Goldman Sachs"
       ],
       "url": "https://quantvault.org/problem-92-expected-number-of-uniforms-to-exceed-one.html"
     },
@@ -8789,8 +8789,8 @@
         "symmetry"
       ],
       "askedIn": [
-        "citadel",
-        "wincent-capital-management"
+        "Citadel",
+        "Wincent Capital Management"
       ],
       "url": "https://quantvault.org/problems.html?id=934"
     },
@@ -8806,7 +8806,7 @@
         "number-theory"
       ],
       "askedIn": [
-        "radix-trading"
+        "Radix Trading"
       ],
       "url": "https://quantvault.org/problem-961-finding-the-heavy-bean-with-a-balance-scale.html"
     },
@@ -8828,7 +8828,7 @@
         "variance"
       ],
       "askedIn": [
-        "citadel"
+        "Citadel"
       ],
       "url": "https://quantvault.org/problems.html?id=980"
     },
@@ -8842,9 +8842,9 @@
         "numerical-methods"
       ],
       "askedIn": [
-        "citadel",
-        "bridgewater",
-        "jump-trading"
+        "Citadel",
+        "Bridgewater",
+        "Jump Trading"
       ],
       "url": "https://quantvault.org/problem-984-limit-of-the-fibonacci-ratio.html"
     }

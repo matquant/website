@@ -20,9 +20,9 @@
   "question_format": "Proof",
   "intuition": "The Breeden-Litzenberger formula captures a deep idea: option prices across strikes collectively encode the market's full probabilistic view of where the underlying will end up. A call option is a bet on the right tail, and as you vary the strike you are varying how much of the tail you are capturing. Differentiating twice is like taking a limit of butterfly spreads -- you zoom in on the probability of landing at one specific point. The formula works because the payoff of an infinitely narrow butterfly converges to a Dirac delta function, which \"picks out\" the density at that strike.\n\nThis result is remarkably useful in practice. It lets you go from observable market prices to the full implied distribution without assuming any particular model (no Black-Scholes needed). Traders use it to see whether the market is pricing fat tails, skew, or event risk that a simple lognormal model would miss. It is also the foundation for variance swap pricing, since the fair variance strike depends on the entire implied distribution. The common mistake is applying the formula naively to noisy or illiquid option chains -- the second derivative amplifies noise, so some smoothing (typically via an implied vol interpolation) is essential before extracting a density.",
   "askedIn": [
-    "two-sigma",
-    "bank-of-america",
-    "jpmorgan"
+    "Two Sigma",
+    "Bank of America",
+    "JPMorgan"
   ],
   "roles": [
     "QR"

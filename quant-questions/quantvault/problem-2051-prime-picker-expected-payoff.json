@@ -17,7 +17,7 @@
   "question_format": "Calculation",
   "intuition": "This problem is pure expected value arithmetic: no clever tricks, just careful bookkeeping. The reason it shows up in trading interviews is that market makers need to compute expected values of payout structures quickly and accurately. Speed and precision on problems like this signal that you can price simple exotic payoffs on the fly.\n\nThe slightly negative EV is typical of how interview problems are designed: they want to see if you get the sign right and do not round prematurely. A common mistake is forgetting that 9 is composite (not prime) or miscounting the number of outcomes. In practice, this is the same skill as pricing a digital option with a discrete payoff schedule: enumerate states, multiply by probabilities, sum.",
   "askedIn": [
-    "sig"
+    "Susquehanna International Group"
   ],
   "roles": [
     "QT"

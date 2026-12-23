@@ -18,7 +18,7 @@
   "question_format": "Proof",
   "intuition": "The core principle here is **invariant maintenance** (a pairing strategy). Once you identify that the move set $\\{1, 2, 3\\}$ sums to 4, the winning strategy writes itself: force the remaining distance to be a multiple of 4 after every one of your turns. Your opponent is then powerless -- whatever they do, they break the invariant by at most 3, and you restore it. This pattern -- find a losing-position characterization, then maintain an invariant -- is the backbone of all combinatorial game theory.\n\nIn quant work, the deeper lesson is about **backward induction in adversarial environments**. Whether you are modeling a sequential auction, thinking through a multi-round negotiation, or analyzing optimal stopping in a game against a competitor, the right approach is always: start from the terminal condition and classify states backward. The Sprague-Grundy framework makes this precise for combinatorial games, and dynamic programming does the same for stochastic control problems. The common mistake is to think forward greedily -- \"what is the best move right now?\" -- without recognizing that a rational opponent will exploit the structure you are ignoring. The player who has internalized the P-position / N-position classification never makes a suboptimal move, because at every step they already know which states are traps.",
   "askedIn": [
-    "optiver"
+    "Optiver"
   ],
   "roles": [
     "QT"

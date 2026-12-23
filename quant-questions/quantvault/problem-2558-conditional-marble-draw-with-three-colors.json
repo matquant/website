@@ -17,8 +17,8 @@
   "question_format": "Calculation",
   "intuition": "This is a classic conditional probability problem that tests whether you can carefully set up a ratio of counting arguments. The subtlety is that \"one of them is blue\" means at least one blue, not exactly one -- and the complement method (total minus the unwanted) is cleaner than direct enumeration for both numerator and denominator.\n\nA common mistake is to assume equal counts and give a single number. In an interview, the right move is to note that the answer depends on the bag composition, write the general formula, then plug in a specific example to sanity-check. This shows you understand the structure rather than just guessing. The problem also illustrates why you should always verify conditional probability setups with extreme cases: if $r = 0$ the answer should be 1 (no red marbles exist), and indeed $(b + 2y - 1)/(2(y+b) - b - 1) = (b + 2y - 1)/(2y + b - 1) = 1$. Good.",
   "askedIn": [
-    "drw",
-    "belvedere-trading"
+    "DRW",
+    "Belvedere Trading"
   ],
   "roles": [
     "QT"

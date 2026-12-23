@@ -17,8 +17,8 @@
   "question_format": "Proof",
   "intuition": "Coin-weighing puzzles are really about information theory. Each weighing of a balance scale has 3 outcomes, so $k$ weighings produce at most $3^k$ distinguishable outcomes. You can identify 1 heavy coin out of $n$ candidates if and only if $3^k \\ge n$, i.e., $k \\ge \\lceil \\log_3 n \\rceil$. For $n = 8$, this gives $k \\ge 2$ since $3^2 = 9 \\ge 8$ but $3^1 = 3 < 8$.\n\nThe strategy of dividing into three equal (or near-equal) groups is optimal because it maximizes the information gained per weighing. Dividing into two halves (4 vs. 4) wastes the \"balanced\" outcome -- it can never occur when you know the heavy coin is on the scale. By dividing into thirds, every outcome narrows the candidates by a factor of 3, which is the maximum possible. This principle -- that ternary search is optimal for balance scale problems -- generalizes to larger versions (e.g., 27 coins in 3 weighings, 81 coins in 4 weighings).",
   "askedIn": [
-    "worldquant",
-    "optiver"
+    "WorldQuant",
+    "Optiver"
   ],
   "roles": [
     "SWE"

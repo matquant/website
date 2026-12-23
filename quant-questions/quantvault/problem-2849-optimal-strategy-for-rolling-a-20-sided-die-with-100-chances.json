@@ -18,7 +18,7 @@
   "question_format": "Proof",
   "intuition": "This problem is a trap -- it sounds like a hard dynamic programming puzzle, but the base game's answer is embarrassingly simple. Skipping a roll costs you a chance and gives you nothing back, and since every outcome on a d20 is strictly positive, there is never a reason to skip. In real quant interviews this tests whether you can recognize when a seemingly complex optimization has a trivial solution, rather than diving into unnecessary backward induction.\n\nThe follow-up earns its keep by isolating exactly what was missing. A threshold strategy pays only when accepting has an **opportunity cost** -- when taking this value forecloses something else. Free collection has no such cost, so the threshold collapses to \"accept everything\"; single-value collection makes acceptance terminal, and the optimal threshold jumps to $20$ whenever more than $22$ rolls remain. Same die, same budget, answers of $10.5$ and $19.98$ per play.\n\nIn trading this maps directly to capacity. If every positive-edge trade can be taken independently, take them all -- selectivity destroys value. The moment a trade consumes something scarce (risk limit, capital, the one slot in a portfolio, a counterparty's patience), a hurdle rate appears, and the right hurdle is precisely the expected value of what you could otherwise do with that slot. Most bad selectivity in practice comes from applying a hurdle where there is no scarcity; most bad greed comes from ignoring one where there is.",
   "askedIn": [
-    "barclays"
+    "Barclays"
   ],
   "roles": [
     "QT"

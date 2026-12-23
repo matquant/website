@@ -19,8 +19,8 @@
   "question_format": "Calculation",
   "intuition": "This problem is a clean example of first-passage times in Markov chains, which show up constantly in quantitative finance -- modeling default times, regime switches, or how long a strategy stays in a drawdown. The technique is always the same: define the expected hitting time from every state, condition on one transition, and solve the resulting linear system. For a two-state chain the system is trivial, but the method scales to any finite number of states.\n\nThe subtle point people miss is the role of the good state's stickiness. The good state has a $\\frac{4}{5}$ self-loop, so once you escape from defective to good, you are trapped there for an expected 5 steps. That is why $E_D = 3$ rather than something close to $\\frac{5}{3} \\approx 1.67$ (which would be the answer if defective were an absorbing state with no memory). The persistence of quality -- good begets good, bad begets bad -- is exactly the kind of serial correlation you see in real production processes and financial time series.",
   "askedIn": [
-    "old-mission",
-    "sig"
+    "Old Mission Capital",
+    "Susquehanna International Group"
   ],
   "roles": [
     "QR"

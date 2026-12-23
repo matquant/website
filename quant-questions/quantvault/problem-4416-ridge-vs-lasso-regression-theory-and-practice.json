@@ -20,9 +20,9 @@
   "question_format": "Proof",
   "intuition": "The geometric picture makes the ridge-vs-lasso difference click. Ridge's $L_2$ ball is smooth -- the OLS solution gets pulled toward the origin along a ray, but generically never lands on an axis. Lasso's $L_1$ diamond has corners on the axes, and the contours of the least-squares objective will generically first touch the diamond at a corner, which corresponds to some coefficients being exactly zero. This is why lasso does automatic variable selection while ridge does not.\n\nFor quants, this distinction matters because financial features are often noisy and redundant. Lasso's ability to zero out irrelevant features is valuable for building parsimonious trading signals. But lasso has a downside: when features are highly correlated (common in finance -- think sector factors), lasso arbitrarily picks one and zeros out the rest. Elastic net (a mix of $L_1$ and $L_2$) handles this better. In practice, you almost always want to combine regularization with a sensible CV scheme that respects temporal ordering, because the biggest risk in quant modeling is not bias or variance in isolation -- it is overfitting to historical patterns that do not persist.",
   "askedIn": [
-    "jpmorgan",
-    "virtu",
-    "squarepoint"
+    "JPMorgan",
+    "Virtu Financial",
+    "Squarepoint Capital"
   ],
   "roles": [
     "QR"

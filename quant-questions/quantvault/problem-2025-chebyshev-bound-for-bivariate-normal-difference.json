@@ -19,8 +19,8 @@
   "question_format": "Calculation",
   "intuition": "This problem illustrates how correlation tightens the distribution of a difference. When $\\rho = 0$ (independent), the bound is $2(1 - 0) = 2$, which is vacuous -- probabilities cannot exceed 1. When $\\rho = 1/2$, the bound is 1, still vacuous. Only at $\\rho > 1/2$ does Chebyshev give a non-trivial bound for this specific threshold. This is a reminder that Chebyshev is a weak inequality -- it holds for any distribution, which is its strength, but it pays for generality with looseness.\n\nThe $2(1 - \\rho)$ formula has a direct interpretation: it is just $\\text{Var}(X - Y)/\\sigma^2$, the variance of the difference scaled by the threshold variance. High correlation means the difference is tightly concentrated around zero, so the probability of a large deviation is small. In risk management, this is the principle behind pairs trading -- two highly correlated assets have a near-zero long-short P&L in normal conditions, and large deviations signal a potential mean-reversion opportunity.",
   "askedIn": [
-    "two-sigma",
-    "aquatic-capital"
+    "Two Sigma",
+    "Aquatic Capital"
   ],
   "roles": [
     "QR"

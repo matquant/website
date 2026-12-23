@@ -20,10 +20,10 @@
   "question_format": "Proof",
   "intuition": "The deep principle here is that symmetry can eliminate unknown parameters. You don't need to know $p$ or estimate it -- you just need to find events where $p$ appears the same way on both sides. Flipping twice and comparing gives you exactly that: HT and TH are mirror images of each other, so whatever $p$ does to one, it does identically to the other. This idea -- using symmetry to cancel unknowns -- shows up constantly in quantitative work. In market making, you might pair off symmetric exposures to cancel out an unknown parameter. In Monte Carlo simulation, antithetic variates use the same trick: pair a random draw with its mirror to reduce variance without knowing the distribution's details.\n\nThe efficiency question is also instructive. Von Neumann's trick throws away information (the discarded HH/TT pairs still carry entropy about $p$). Peres's recursive improvement shows that you can squeeze out nearly all the randomness, but the basic trick is already good enough for most practical purposes. The takeaway: a simple, provably correct method that wastes some efficiency is almost always better than a clever method that might be subtly wrong.",
   "askedIn": [
-    "tower-research",
-    "barclays",
-    "two-sigma",
-    "citadel"
+    "Tower Research Capital",
+    "Barclays",
+    "Two Sigma",
+    "Citadel"
   ],
   "roles": [
     "QT"

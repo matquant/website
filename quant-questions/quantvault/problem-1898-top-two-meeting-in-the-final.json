@@ -18,9 +18,9 @@
   "question_format": "Calculation",
   "intuition": "The key insight is that a single-elimination bracket is really two independent sub-brackets feeding into one final match. The only way the top two players meet in the final is if they start in opposite sub-brackets. Once you see this, the problem becomes a simple counting exercise: fix one player, count the fraction of remaining slots on the other side. The answer $2^{n-1} / (2^n - 1)$ is always just a hair above $1/2$, and it approaches $1/2$ as $n$ grows. That makes intuitive sense -- with a large number of players, the two halves are almost exactly equal in size, so it is almost a coin flip whether the second-best player lands on the same side or the opposite side.\n\nThis type of bracket-splitting argument shows up frequently in combinatorics and tournament design problems. The broader lesson is that when you have a recursive or hierarchical structure (like a binary tournament tree), the right move is to think about which level of the tree the event of interest occurs at, and then condition on the partition at that level. It is also a nice example of how symmetry simplifies counting -- by fixing one player's position, you avoid double-counting and reduce the problem to a single ratio.",
   "askedIn": [
-    "headlands",
-    "belvedere-trading",
-    "gts"
+    "Headlands Technologies",
+    "Belvedere Trading",
+    "GTS"
   ],
   "roles": [
     "QT"

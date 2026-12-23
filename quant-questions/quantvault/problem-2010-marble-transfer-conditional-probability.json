@@ -17,7 +17,7 @@
   "question_format": "Calculation",
   "intuition": "Notice that in the numerical answer, both branches contribute exactly $12/63$ -- the blue-transfer and red-transfer terms are equal. This is not a coincidence. Transferring a marble from Bin 1 to Bin 2 before drawing is equivalent, in expectation, to just drawing the second marble from a combined pool. More precisely, the expected probability of a blue draw from Bin 2 equals the blue fraction after accounting for the stochastic transfer, and the two branches balance because you are equally likely to add a blue (boosting the draw probability) or a red (hurting it), weighted exactly right.\n\nThis type of conditioning -- split on the unknown, compute conditional probabilities, weight and sum -- is the workhorse of discrete probability and shows up constantly in quant problems: market making under adverse selection (condition on whether the counterparty has information), sequential sampling (condition on the first draw to get a recursion), and Bayesian updating (condition on observed data). Whenever you see a two-stage process where the first stage affects the second, reach for the Law of Total Probability first.",
   "askedIn": [
-    "sig"
+    "Susquehanna International Group"
   ],
   "roles": [
     "QT"

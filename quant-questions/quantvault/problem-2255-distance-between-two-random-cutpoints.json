@@ -20,9 +20,9 @@
   "question_format": "Calculation",
   "intuition": "This problem is a geometric probability exercise: the joint distribution of $(X_1, X_2)$ is uniform on the rectangle $(0, 1/2) \\times (1/2, 1)$, and we want the fraction of that rectangle satisfying $X_2 - X_1 < 1/3$. Geometrically, the constraint $X_2 - X_1 < 1/3$ is the region below the line $X_2 = X_1 + 1/3$ inside the rectangle. Drawing the picture makes it clear why the lower bound on $x$ is $1/6$ -- that is where the line $X_2 = X_1 + 1/3$ enters the rectangle from the bottom edge at $X_2 = 1/2$.\n\nThe general technique of conditioning on one variable and integrating out the other is the workhorse of continuous probability. The subtle part is getting the integration bounds right -- the constraint intersects the support in a non-trivial way. In interviews, drawing the rectangle and the constraint region is the fastest way to avoid sign errors.",
   "askedIn": [
-    "flow-traders",
-    "gts",
-    "citadel"
+    "Flow Traders",
+    "GTS",
+    "Citadel"
   ],
   "roles": [
     "QT"

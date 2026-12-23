@@ -17,10 +17,10 @@
   "question_format": "Calculation",
   "intuition": "Counting card hands is a prototypical combinatorics problem because each step of the construction is independent and multiplicative. The key discipline is identifying exactly what makes a hand belong to a category and ensuring your counting choices map precisely onto that definition. Here, the two kicker ranks must be distinct (hence $\\binom{12}{2}$, not $12 \\times 11$) to avoid double-counting or including full houses.\n\nThree-of-a-kind ranks below two pair and full house in hand frequency and above straights and flushes, which makes intuitive sense: getting three of a rank is harder than getting two pairs (less specific) but easier than also pairing the kickers (full house). The $\\approx 2.1\\%$ probability means you expect to see it roughly once every 47 hands. In general, the skill of breaking a combinatorial count into independent steps -- rank choice, suit choice, kicker rank choice, kicker suit choice -- is directly applicable to portfolio construction, combinatorial trading problems, and any counting problem where you are assembling objects with multiple independent attributes.",
   "askedIn": [
-    "akuna-capital",
-    "goldman-sachs",
-    "jane-street",
-    "jpmorgan"
+    "Akuna Capital",
+    "Goldman Sachs",
+    "Jane Street",
+    "JPMorgan"
   ],
   "roles": [
     "QT"

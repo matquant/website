@@ -18,8 +18,8 @@
   "question_format": "Calculation",
   "intuition": "The entire problem collapses once you see the pass-through trick. Two identical particles bouncing off each other at equal speeds produce the exact same set of trajectories as two particles phasing through each other -- you just swap the labels. This trick appears everywhere in combinatorics and physics (it is sometimes called the \"ants on a pole\" lemma). Once collisions are irrelevant, each bug is an independent random walker, and the problem reduces to the expected maximum of i.i.d. uniforms -- a standard order-statistics calculation.\n\nThe broader lesson is about recognizing when complexity is illusory. The collision dynamics look like they create complicated dependencies between all 100 bugs, but the symmetry of identical particles wipes that out completely. In quant work, this pattern shows up whenever you can find an invariant or relabeling that simplifies a seemingly coupled system into independent components -- for example, decomposing a correlated portfolio into independent principal components, or recognizing that a complex exotic option has the same payoff as a simpler combination of vanillas.",
   "askedIn": [
-    "citadel",
-    "wincent-capital-management"
+    "Citadel",
+    "Wincent Capital Management"
   ],
   "roles": [
     "QR"

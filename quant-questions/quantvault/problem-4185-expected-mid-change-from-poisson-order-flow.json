@@ -21,7 +21,7 @@
   "question_format": "Calculation",
   "intuition": "This problem illustrates Poisson thinning, one of the most useful tricks in stochastic modeling for markets. When arrivals are Poisson and each arrival independently triggers an event with some probability, the triggered events are also Poisson with a scaled rate. This lets you collapse a two-layer randomness (random number of orders, then random impact per order) into a single-layer problem. In real market microstructure, this decomposition shows up constantly: order arrivals are roughly Poisson, and each order's impact depends on size, aggression, and book state. The net flow over short intervals is well-modeled as the difference of two independent Poisson streams, giving you fast formulas for the mean drift and volatility of the mid.\n\nThe practical takeaway: the expected mid change per second is just $\\lambda_b p_b - \\lambda_s p_s$, and the variance is $\\lambda_b p_b + \\lambda_s p_s$. Notice the variance always adds regardless of direction -- buy pressure and sell pressure both contribute to uncertainty. This is why even in a \"balanced\" market where the expected drift is near zero, the mid still jiggles around. In an interview, leading with the thinning argument and stating the mean and variance in one line shows you understand the structure rather than grinding through conditional expectations.",
   "askedIn": [
-    "tower-research"
+    "Tower Research Capital"
   ],
   "roles": [
     "QR"

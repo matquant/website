@@ -17,7 +17,7 @@
   "question_format": "Coding",
   "intuition": "The prefix sum transformation is the standard trick for turning subarray sum problems into pair-counting problems. Once you see that $\\text{sum}(A[i+1..j]) = P_j - P_i$, the problem reduces to: as you scan $j$ from left to right, how many of the previously seen $P_i$ values fall in the window $[P_j - R, P_j - L]$? This is exactly a dynamic range-counting query, which a Fenwick tree handles in $O(\\log n)$ per operation.\n\nThe subtlety with negative numbers is that prefix sums are not monotonically increasing, so you cannot use a two-pointer approach. Coordinate compression solves the problem of having prefix sums spread across a huge range (up to $10^{14}$) -- by mapping them to consecutive ranks, the Fenwick tree stays $O(n)$ in size. An alternative $O(n \\log n)$ approach uses merge sort to count inversions in a modified sense, but the Fenwick tree approach is more intuitive and easier to implement correctly.",
   "askedIn": [
-    "bank-of-america"
+    "Bank of America"
   ],
   "roles": [
     "SWE"

@@ -14,7 +14,7 @@
   "question_format": "Proof",
   "intuition": "This problem is fundamentally about deterministic dynamics on a finite state space. Any deterministic map on a finite set must eventually cycle -- no exceptions. This is a discrete version of Poincare recurrence. The interesting content is finding the transient length (how long before you enter the cycle) and the minimal period (the length of the cycle itself).\n\nThe toggle rule here creates a kind of 'carry propagation' pattern: each lamp's state depends on its neighbor's state one step ago, creating a delayed cellular automaton on the cycle graph $C_4$. These systems can produce surprisingly long cycles relative to their state space size. In practice, understanding the periodicity of deterministic rules on finite state spaces is essential for pseudorandom number generators, shift registers, and certain types of market microstructure models where agents have finite memory and deterministic response rules.",
   "askedIn": [
-    "optiver"
+    "Optiver"
   ],
   "roles": [
     "QR"

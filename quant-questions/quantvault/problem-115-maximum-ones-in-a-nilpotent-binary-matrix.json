@@ -18,7 +18,7 @@
   "question_format": "Proof",
   "intuition": "The core principle here is that nilpotency kills rank. The condition $A^2 = 0$ forces the column space into the null space, which immediately halves the maximum rank. Once you know the rank is at most $\\lfloor n/2 \\rfloor$, the problem becomes purely combinatorial: how many $1$s can a $\\{0,1\\}$ matrix of bounded rank have? The answer is the area of the largest rectangle you can cut, $r \\times (n - r)$, maximized at the midpoint -- a classic AM-GM / rectangle-perimeter argument.\n\nThis pattern shows up frequently in combinatorics and graph theory. A $\\{0,1\\}$ matrix is just the adjacency matrix of a bipartite-style directed graph, and $A^2 = 0$ means there are no directed paths of length 2. Maximizing edges under that constraint is equivalent to the Zarankiewicz / Turan-type extremal question. The block construction is the directed analogue of a complete bipartite graph. In quant interviews, problems like this test whether you can translate an algebraic condition (nilpotency) into a geometric one (rank bound) and then optimize combinatorially.",
   "askedIn": [
-    "two-sigma"
+    "Two Sigma"
   ],
   "roles": [
     "QR"

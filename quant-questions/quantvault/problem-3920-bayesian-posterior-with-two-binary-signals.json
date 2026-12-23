@@ -19,7 +19,7 @@
   "question_format": "Calculation",
   "intuition": "This problem beautifully illustrates the likelihood ratio framework for Bayesian updating. Each signal has a likelihood ratio of $7/3$ when it matches the event and $3/7$ when it does not. With one matching and one not matching, the ratios multiply to 1 -- perfect cancellation. The posterior equals the prior because the evidence is exactly as likely under either hypothesis.\n\nThis is a fundamental concept in quantitative trading. When you receive conflicting signals of equal quality, they wash out -- your belief should not change. Market makers encounter this constantly: one model says buy, another says sell, and if both have equal track records, the net signal is zero. The key insight is that you should track likelihood ratios (not just \"how many signals agree\") because that is what determines how beliefs should update. Two strong agreeing signals are much more informative than ten weak signals that split 6-4.",
   "askedIn": [
-    "old-mission"
+    "Old Mission Capital"
   ],
   "roles": [
     "QR"

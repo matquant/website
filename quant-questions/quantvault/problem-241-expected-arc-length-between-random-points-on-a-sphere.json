@@ -20,9 +20,9 @@
   "question_format": "Calculation",
   "intuition": "The answer $\\pi/2$ -- dead center of $[0, \\pi]$ -- is forced by symmetry, not coincidence. The antipodal map $\\mathbf{v} \\mapsto -\\mathbf{v}$ preserves the uniform distribution and sends $\\theta$ to $\\pi - \\theta$, so the distribution of $\\theta$ is symmetric about $\\pi/2$ and the mean must sit there. Equivalently: the density $f(\\theta) = \\tfrac{1}{2}\\sin\\theta$ is symmetric about $\\pi/2$.\n\nA subtlety worth being able to articulate: writing $E[\\theta] = \\arccos(E[\\cos\\theta]) = \\arccos(0)$ is NOT a valid step in general -- $\\arccos$ is nonlinear, so Jensen-type gaps are expected. It happens to give the right value here because $\\arccos$ has the point symmetry $\\arccos(-u) = \\pi - \\arccos(u)$: with $U = \\cos\\theta$ distributed symmetrically about $0$, the nonlinear distortion above $u = 0$ exactly cancels the distortion below it.\n\nTwo takeaways that travel well. First, Archimedes' hat-box theorem -- the projection of a uniform point on the sphere onto any axis is $U[-1,1]$ -- is the workhorse fact behind most sphere problems. Second, before integrating anything, look for a measure-preserving map (reflection, antipode, rotation) that turns your quantity $X$ into $c - X$; if you find one, $E[X] = c/2$ for free. Common follow-up: the expected straight-line (chord) distance is $E[2\\sin(\\theta/2)] = 4/3 \\approx 1.333$, which is shorter than the arc $\\pi/2 \\approx 1.571$ -- a quick check that you know the difference between chord and arc.",
   "askedIn": [
-    "two-sigma",
-    "hft",
-    "tower-research"
+    "Two Sigma",
+    "HFT",
+    "Tower Research Capital"
   ],
   "roles": [
     "QT"

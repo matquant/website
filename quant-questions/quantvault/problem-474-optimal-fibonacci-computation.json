@@ -19,9 +19,9 @@
   "question_format": "Coding",
   "intuition": "The jump from $O(n)$ to $O(\\log n)$ for Fibonacci is a special case of a powerful general technique: any linear recurrence of order $k$ can be written as a $k \\times k$ matrix multiplication, and then fast exponentiation gives you the $n$-th term in $O(k^3 \\log n)$ time. This same idea appears constantly in quant work -- computing transition probabilities in Markov chains after $n$ steps, pricing path-dependent derivatives on lattices, and solving coupled linear difference equations in signal processing.\n\nThe deeper lesson is about recognizing when a problem has *multiplicative structure* that lets you skip ahead. Naive iteration touches every step from 1 to $n$. Matrix exponentiation exploits the fact that doubling the exponent only costs one extra multiplication. Whenever you see a recurrence and large $n$, your first instinct should be: \"Can I write this as a matrix power?\" Nine times out of ten, the answer is yes, and it turns an intractable computation into a fast one.",
   "askedIn": [
-    "citadel",
-    "virtu",
-    "balyasny"
+    "Citadel",
+    "Virtu Financial",
+    "Balyasny"
   ],
   "roles": [
     "SWE"

@@ -17,8 +17,8 @@
   "question_format": "Coding",
   "intuition": "This problem is really just the grade-school addition algorithm implemented on a linked list. The reverse storage order is actually convenient -- it means you process digits from least significant to most significant, exactly as you would when adding by hand. The carry propagation is the only thing that couples one digit position to the next.\n\nIn practice, this pattern shows up whenever you need to process two streams of data element-by-element with some local state (the carry). The optimization discussion is relevant for low-latency systems where allocation overhead and branch misprediction matter -- on a trading system's hot path, the difference between heap-allocating each node vs. using a pre-allocated buffer can be the difference between making and missing a fill.",
   "askedIn": [
-    "jump-trading",
-    "pdt-partners"
+    "Jump Trading",
+    "PDT Partners"
   ],
   "roles": [
     "SWE"

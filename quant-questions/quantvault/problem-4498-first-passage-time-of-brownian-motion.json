@@ -19,7 +19,7 @@
   "question_format": "Proof",
   "intuition": "The result $P(\\tau_a \\leq t) = 2\\Phi(-a/\\sqrt{t})$ encodes a deep asymmetry: the probability of a path ever touching level $a$ by time $t$ is exactly double the probability of being above $a$ at time $t$. The factor of 2 is the reflection principle in a single number. It says that half of all paths that hit $a$ come back below it by time $t$ -- those are the paths you would \"miss\" if you only looked at the terminal value. This is why path-dependent products require genuine path-by-path analysis, not just terminal distribution arguments.\n\nThe infinite expected hitting time ($E[\\tau_a] = +\\infty$) is one of those facts that surprises people who are used to finite-mean distributions. Brownian motion is recurrent -- it will definitely hit $a$ eventually -- but the heavy $t^{-3/2}$ tail means that rare, extremely long excursions drag the mean to infinity. The same phenomenon appears in heavy-tailed return distributions and explains why some risk metrics (like expected shortfall under fat-tailed models) can blow up. In barrier option pricing, the practical takeaway is this: never assess barrier risk by looking at where the asset is likely to end up -- look at where the path is likely to wander. The running maximum is the relevant object, and it lives in a fundamentally different distribution than the terminal value.",
   "askedIn": [
-    "jpmorgan"
+    "JPMorgan"
   ],
   "roles": [
     "QR"

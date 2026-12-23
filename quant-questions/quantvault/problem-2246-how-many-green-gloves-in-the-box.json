@@ -18,9 +18,9 @@
   "question_format": "Calculation",
   "intuition": "This is a classic \"work backwards from the probability\" problem. You are given the answer ($P = 1/2$) and asked to find the parameter ($n$). The hypergeometric setup (sampling without replacement) gives a rational function of $n$, which reduces to a quadratic. The key insight is that $P = 1/2$ is surprisingly high, which immediately tells you $n$ must be very small -- there can be at most 1 green glove for the blue-pair probability to be that large.\n\nIn practice, this type of reasoning shows up when calibrating models. If you observe a certain empirical frequency and want to infer the population parameter, you are doing exactly this -- inverting a probability formula. The quadratic structure here is simple, but the same logic extends to maximum likelihood estimation in more complex settings.",
   "askedIn": [
-    "jane-street",
-    "imc",
-    "citadel"
+    "Jane Street",
+    "IMC Trading",
+    "Citadel"
   ],
   "roles": [
     "QT"

@@ -21,9 +21,9 @@
   "question_format": "Calculation",
   "intuition": "This problem illustrates why comparing means is not enough -- you need to measure the gap in units of standard deviation. The dice sum leads by 50 points on average, but that only matters relative to the combined variability of both quantities. The key move is forming the difference $W = X - Y$ and recognizing that because $X$ and $Y$ are independent sums of many trials, CLT makes $W$ approximately normal. Once you have that, the entire problem reduces to computing a z-score.\n\nThis pattern shows up constantly in quantitative work. Whenever you are comparing two noisy quantities -- P&L of two strategies, fill rates on two venues, signal strength across two models -- the question is never just \"which mean is bigger?\" but \"how many standard deviations apart are they?\" A 50-point edge that is 2.4 sigma is very reliable (99%+). The same 50-point edge with ten times the variance would be only 0.75 sigma and far less convincing. Building the habit of immediately converting gaps into z-scores is one of the most useful reflexes in applied probability.",
   "askedIn": [
-    "hrt",
-    "de-shaw",
-    "hft"
+    "Hudson River Trading",
+    "D. E. Shaw",
+    "HFT"
   ],
   "roles": [
     "QR"

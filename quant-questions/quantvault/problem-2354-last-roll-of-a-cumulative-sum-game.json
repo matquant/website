@@ -19,9 +19,9 @@
   "question_format": "Calculation",
   "intuition": "The key insight is that the last roll is not uniform over $\\{1, \\ldots, 6\\}$ -- it is size-biased. Larger faces are more likely as final rolls because they can \"absorb\" a wider range of pre-terminal sums. Face 6 wins because it covers 6 consecutive pre-terminal values ($994$ through $999$), while face 1 can only be the last roll if the pre-terminal sum is exactly $999$. The resulting distribution $P(k) = k/21$ is a classic example of size-biased sampling, where an outcome's probability is proportional to its size.\n\nThis pattern shows up throughout quant work. In renewal processes -- think trade arrival times, coupon payments, or tick data -- the interval that contains a fixed observation point tends to be longer than a typical interval. The inspector paradox (also called the waiting-time paradox or bus paradox) is the continuous analog: if buses arrive at rate $\\lambda$ with some variability, the gap you land in when you show up at a random time is longer in expectation than the average gap. Understanding size-biased sampling helps you avoid a subtle error: when you condition on being in some interval or window, you are not picking a typical interval -- you are picking a size-weighted one.",
   "askedIn": [
-    "optiver",
-    "jane-street",
-    "balyasny"
+    "Optiver",
+    "Jane Street",
+    "Balyasny"
   ],
   "roles": [
     "QT"

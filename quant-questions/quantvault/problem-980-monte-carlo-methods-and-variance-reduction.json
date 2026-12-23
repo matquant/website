@@ -19,7 +19,7 @@
   "question_format": "Conceptual",
   "intuition": "The fundamental bottleneck with Monte Carlo is the $1/\\sqrt{N}$ convergence rate -- to halve the error, you need four times the samples. All variance reduction techniques work by injecting known information about the problem to reduce the portion of randomness that is \"wasted\" on things you already know. Antithetic variates exploit the symmetry of the distribution. Control variates subtract out the noise you can predict analytically. Importance sampling concentrates your computational budget on the part of the space that matters. The common thread: the more prior knowledge you encode, the less you need to brute-force.\n\nIn practice on a trading desk, control variates are the most common because there is almost always a simpler derivative with a known price that is correlated with the exotic you are pricing. Importance sampling is the most powerful but also the most dangerous -- a poorly chosen proposal distribution can make things much worse. The skill is knowing which technique to reach for given the problem structure.",
   "askedIn": [
-    "citadel"
+    "Citadel"
   ],
   "roles": [
     "QR"

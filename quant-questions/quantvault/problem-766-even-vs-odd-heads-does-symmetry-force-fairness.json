@@ -19,8 +19,8 @@
   "question_format": "Proof",
   "intuition": "The core trick here is the binomial theorem used as an alternating-sign evaluator. When you compute $\\sum_k (-1)^k \\binom{n}{k} p^k (1-p)^{n-k}$, you are essentially evaluating the generating function of the Binomial distribution at $-1$ (in the sense that you are replacing $p$ with $-p$ in the standard expansion). The result $(1-2p)^n$ is sometimes called the \"signed moment generating function trick\" and appears constantly in combinatorics and probability -- whenever you want to separate even-indexed and odd-indexed terms in a sum.\n\nThe broader lesson is about injectivity: just because a condition sounds like it should have many solutions does not mean it does. Here, the symmetry condition P(even) = P(odd) looks like it might hold for a range of biased coins, but the algebraic structure forces exactly one solution. This comes up in quant interviews a lot -- problems that appear to have ambiguous answers are often designed to test whether you can nail down uniqueness rigorously rather than just guessing 'yes it must be fair' by intuition.",
   "askedIn": [
-    "hft",
-    "radix-trading"
+    "HFT",
+    "Radix Trading"
   ],
   "roles": [
     "QT"

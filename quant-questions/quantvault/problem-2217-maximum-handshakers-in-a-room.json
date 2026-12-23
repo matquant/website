@@ -17,7 +17,7 @@
   "question_format": "Proof",
   "intuition": "The key insight is that handshakes are symmetric, so a single missing handshake always disqualifies exactly two people from being universal. The constraint says at least one person is non-universal, but that person's missing partner is automatically non-universal too -- you can never have just one non-universal person. Beyond those two, nothing stops everyone else from shaking hands with the entire room, including the two \"deficient\" people.\n\nThis is really a graph theory observation dressed up in a social setting. In graph language, you're asking for the maximum number of universal vertices (degree $N-1$) in a graph on $N$ vertices where at least one vertex is not universal. The complement graph must have at least one edge, and every edge removes two vertices from the universal set. It's a nice example of how symmetry constraints (here, the undirectedness of handshakes) can force stronger conclusions than you might initially expect.",
   "askedIn": [
-    "belvedere-trading"
+    "Belvedere Trading"
   ],
   "roles": [
     "QT"

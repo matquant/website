@@ -14,8 +14,8 @@
   "question_format": "Proof",
   "intuition": "This puzzle is the physical version of the Shamir three-pass protocol in cryptography. The core idea is that two commutative operations (locking and unlocking) can be layered and peeled in a way that transfers a secret without ever sharing a key. In the cryptographic version, \"locking\" is encryption and \"unlocking\" is decryption, and the requirement is that the operations commute (i.e., encrypt-with-A then encrypt-with-B can be undone by decrypt-with-A then decrypt-with-B, regardless of order).\n\nThis shows up in quant interviews not because you will implement Shamir's protocol on a trading desk, but because it tests whether you can reason about constraints and invariants. The key invariant is: the document is always behind at least one lock. The protocol maintains this invariant through every step while ensuring that by the end, the only remaining lock belongs to the recipient.",
   "askedIn": [
-    "belvedere-trading",
-    "gts"
+    "Belvedere Trading",
+    "GTS"
   ],
   "roles": [
     "QT"

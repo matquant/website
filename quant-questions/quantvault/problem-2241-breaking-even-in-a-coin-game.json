@@ -20,8 +20,8 @@
   "question_format": "Calculation",
   "intuition": "This problem is a classic random walk with absorbing barriers, which shows up everywhere in finance -- gambler's ruin, barrier option pricing, drawdown analysis. The key insight is that the absorbing barriers barely matter here. Out of 252 balanced paths (5 heads, 5 tails), only 2 hit the boundary. Why so few? Because the walk starts at the midpoint of a 10-wide interval and only runs for 10 steps. Reaching a barrier from the center requires 5 consecutive moves in the same direction, which is extremely unlikely given the constraint that the walk must also return to center. In general, when the number of steps roughly equals the width of the corridor and you start near the middle, absorption is rare and the \"free\" walk is a good approximation.\n\nThe enumeration technique here -- count all paths with the right endpoint, then subtract the bad ones -- is the ballot problem / reflection principle in disguise. For more complex barrier problems (longer walks, asymmetric start, two-sided barriers), you would use the reflection principle or the transition matrix of the absorbed walk. But for small cases like this, direct counting is fastest and least error-prone.",
   "askedIn": [
-    "schonfeld",
-    "sig"
+    "Schonfeld",
+    "Susquehanna International Group"
   ],
   "roles": [
     "QT"

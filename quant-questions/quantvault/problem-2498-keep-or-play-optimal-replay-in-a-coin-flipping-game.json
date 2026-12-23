@@ -18,8 +18,8 @@
   "question_format": "Calculation",
   "intuition": "The core principle here is one you see constantly in trading and risk management: compare what you have to your outside option. Your first-round payout is a known quantity; the second round is a fresh draw from the same distribution. Replaying is profitable exactly when your current position is below the expected value of that fresh draw. Since payouts are discrete multiples of $h$ and the expected single-round value is exactly $h$, the only outcome worse than the benchmark is zero heads -- and that bright-line threshold makes the strategy trivially simple.\n\nThe memoryless property of the geometric distribution is doing real work here. Once you have flipped at least one head, your future flips look exactly like a brand-new game -- so your conditional expected payout given at least one head is $h$ (the one head you already have) plus $h$ (the expected additional heads from the remaining flips), giving $2h$. This memoryless structure shows up whenever you model arrival times or waiting processes in markets, and recognizing it immediately simplifies many interview problems.",
   "askedIn": [
-    "imc",
-    "optiver"
+    "IMC Trading",
+    "Optiver"
   ],
   "roles": [
     "QT"

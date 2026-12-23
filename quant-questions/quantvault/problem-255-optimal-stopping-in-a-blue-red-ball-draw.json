@@ -18,8 +18,8 @@
   "question_format": "Proof",
   "intuition": "The key structural insight is that sampling without replacement makes this problem tractable and, in a precise sense, more favorable than sampling with replacement. Each red ball you draw is gone -- it can no longer hurt you. So observing a red actually improves the urn's composition for future draws. This is why even a state like $(2, 3)$ -- where reds outnumber blues 3-to-2 -- still has positive option value ($V(2,3) = 1/5$): there is a real chance of drawing both blues before the reds overwhelm you, and you can always bail out.\n\nThis problem is a prototype for a much broader class of stopping problems in trading and risk management: whenever you hold an option to exit a position (stop-loss triggers, callable bonds, American options), the right framework is backward induction on the remaining state space. The common mistake is to frame it as a rule over cumulative P&L (\"stop if I am up $X$\") rather than over the residual distribution of future outcomes. P&L is irrelevant -- what matters is the forward-looking continuation value. The DP makes this precise: you stop when the expected value of drawing next, integrated over all possible future paths from the new state, is negative.",
   "askedIn": [
-    "two-sigma",
-    "jane-street"
+    "Two Sigma",
+    "Jane Street"
   ],
   "roles": [
     "QT"

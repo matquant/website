@@ -18,7 +18,7 @@
   "question_format": "Calculation",
   "intuition": "This is the most fundamental application of Bayes' theorem: flipping a conditional probability. You know the infection rate given gender, but you want the gender given infection status. The key insight is that even a moderate difference in conditional rates (3% vs. 1%) produces a dramatic shift in the posterior (75% vs. 25%) when the base rates are equal. In practice, this pattern shows up constantly -- in medical testing (disease prevalence vs. test accuracy), in trading (signal accuracy vs. base rate of profitable trades), and in fraud detection. The concrete counting approach (\"imagine 10,000 people\") is almost always the fastest way to get the answer in an interview and avoids formula errors.",
   "askedIn": [
-    "ubs"
+    "UBS"
   ],
   "roles": [
     "QR"

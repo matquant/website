@@ -18,7 +18,7 @@
   "question_format": "Open-ended",
   "intuition": "Hedonic pricing models have been used in real estate for decades. The modern version of this problem is really a lesson in how to correctly combine multiple data modalities and avoid the many ways a model can appear to work in development but fail in production. The leakage risks are subtle: spatial autocorrelation means that random splits overestimate generalization, temporal leakage from aggregate features (like neighborhood medians computed on the whole dataset) inflates held-out performance, and photo quality is a confounder that can encode landlord sophistication rather than property quality.\n\nThe fairness issue is important and practical. Geospatial features are powerful predictors of rent, but they also absorb decades of discriminatory housing policy. A model that predicts rent accurately using neighborhood features is not necessarily fair -- it may perpetuate existing pricing disparities. This is not a reason to remove geospatial features (they are too predictive), but it is a reason to audit model outputs across demographic groups and to be explicit with stakeholders about what the model is and is not doing.",
   "askedIn": [
-    "two-sigma"
+    "Two Sigma"
   ],
   "roles": [
     "SWE"

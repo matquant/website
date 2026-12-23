@@ -16,7 +16,7 @@
   "question_format": "Calculation",
   "intuition": "The elegant move here is recognizing that $2^{1000}$ and $5^{1000}$ are complementary -- they multiply to $10^{1000}$. That product has 1001 digits, and the two factors must \"share\" those digits. If one gets $a$ digits and the other gets $b$, then roughly $a + b \\approx 1001$. The precision comes from the floor function: $\\lfloor x \\rfloor + \\lfloor c - x \\rfloor = c - 1$ whenever $x$ is not an integer. The non-integer condition is exactly what saves us from an off-by-one error, and it holds here because no power of 2 can ever be a power of 10.\n\nThis style of reasoning -- find a product or sum that forces the answer, then handle the integer/non-integer boundary carefully -- shows up constantly in quant interviews and in practice whenever you are counting bits, digits, or precision levels in floating-point arithmetic. The broader lesson: when a problem involves two quantities that multiply to a round number, start by exploiting that product. It usually pins down the answer almost immediately.",
   "askedIn": [
-    "tgs-management-company"
+    "TGS Management Company"
   ],
   "roles": [
     "QT"

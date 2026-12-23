@@ -19,7 +19,7 @@
   "question_format": "Proof",
   "intuition": "This problem is a value-of-information (VOI) calculation. The core trade-off is universal: information reduces uncertainty and improves decisions, but collecting information has a cost. The optimal stopping point is where the marginal value of one more signal equals its marginal cost. That the marginal value is decreasing (more signals help less once you already have a good estimate) is what makes the problem have a finite solution.\n\nIn real trading, this maps directly to research budget allocation. How many days of alternative data should you buy to calibrate a signal? How many parameter samples in a Monte Carlo do you need before the estimate is good enough to trade on? The answer is always: until the marginal cost of one more observation equals the marginal improvement in expected P&L from better accuracy. The $c^{*}$ threshold is particularly useful -- it tells you which data sources are worth looking at at all, before you worry about how much to buy.",
   "askedIn": [
-    "jane-street"
+    "Jane Street"
   ],
   "roles": [
     "QR"

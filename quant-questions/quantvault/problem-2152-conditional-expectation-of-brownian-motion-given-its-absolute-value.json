@@ -20,7 +20,7 @@
   "question_format": "Calculation",
   "intuition": "The answer being zero (regardless of the magnitude $|W_t|$ and regardless of $s$) is a clean illustration of how partial information can leave you with no predictive power. Conditioning on $|W_t|$ tells you the process strayed far from zero by time $t$, but gives you no information about which direction. Since Brownian motion is symmetric around zero, the positive and negative scenarios are equally likely and their effects on $E[W_s]$ perfectly cancel.\n\nThe Brownian bridge is the key building block here: conditional on a future endpoint, the Brownian motion interpolates linearly in expectation. This result shows up in practice when you observe the magnitude of a price move but not its direction -- for example, when you know a stock moved a lot overnight but have not yet seen the direction. Your best estimate of where it was at any intermediate time remains the unconditional expectation (zero, or whatever the drift implies), precisely because the two directions are equally likely given only the magnitude.",
   "askedIn": [
-    "flow-traders"
+    "Flow Traders"
   ],
   "roles": [
     "QR"

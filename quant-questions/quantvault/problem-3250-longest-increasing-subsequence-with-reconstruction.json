@@ -18,9 +18,9 @@
   "question_format": "Coding",
   "intuition": "Patience sorting gets its name from the card game Patience (Solitaire). Imagine dealing cards into piles where you can only place a card on top of a pile whose top card is greater than or equal to the card you are dealing, and you always choose the leftmost valid pile (or start a new pile if none works). The number of piles at the end equals the LIS length. The reason is subtle: each pile corresponds to a \"level\" in the subsequence hierarchy, and the invariant that pile tops are increasing means you can always stitch together one element from each pile into a valid increasing subsequence.\n\nThis pattern shows up constantly in algorithm design: maintaining a compact summary of the search space (here, the `tails` array) that supports fast updates. The same \"replace the first element that is too big\" idea appears in problems about scheduling, covering, and greedy optimization. The reconstruction trick -- storing predecessor pointers during the forward pass and walking them backward -- is a universal technique for recovering solutions from DP and greedy algorithms. In interviews, forgetting reconstruction is the most common mistake; candidates find the length but cannot produce the actual subsequence.",
   "askedIn": [
-    "two-sigma",
-    "bank-of-america",
-    "jump-trading"
+    "Two Sigma",
+    "Bank of America",
+    "Jump Trading"
   ],
   "roles": [
     "SWE"

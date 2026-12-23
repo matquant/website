@@ -19,8 +19,8 @@
   "question_format": "Calculation",
   "intuition": "The core idea is that matching a multiset is easier when there are more permutations of that multiset -- three distinct values can be rearranged in 6 ways, while three identical values can only appear one way. So even though all-distinct rolls are harder to match in spirit (more specific values to hit), they benefit from having more favorable orderings. Conditioning on the multiplicity structure is the natural decomposition because it cleanly separates \"which values\" from \"how many ways to arrange them.\"\n\nThis pattern -- conditioning on the type of outcome to handle symmetry-breaking -- shows up constantly in combinatorial probability. Dice, cards, balls-in-bins problems all benefit from partitioning by the \"shape\" of the outcome (how many repeats, how many distinct elements). Whenever you see a problem where order does not matter but you are counting ordered outcomes, think about grouping by multiplicity pattern first.",
   "askedIn": [
-    "optiver",
-    "sig"
+    "Optiver",
+    "Susquehanna International Group"
   ],
   "roles": [
     "QT"

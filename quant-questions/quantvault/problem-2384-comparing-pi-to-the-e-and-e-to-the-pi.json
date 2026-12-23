@@ -16,7 +16,7 @@
   "question_format": "Calculation",
   "intuition": "The deep reason $e^{\\pi} > \\pi^e$ is that the function $x^{1/x}$ (equivalently $\\ln(x)/x$) is uniquely maximized at $x = e$. This means $e$ is special: among all positive reals, $e$ raised to the power $1/e$ is the largest. So for any $x \\neq e$, the \"cross-exponentiation\" $e^x$ always beats $x^e$.\n\nThis is a classic interview warm-up that tests whether you can convert a messy comparison into clean calculus. The technique -- take logs, study the resulting function, find its extremum -- is a universal trick for comparing expressions involving exponents. It shows up in information theory (why natural log is natural), in optimization (why $e$ appears in growth problems), and in quick mental math for sanity-checking numerical results.",
   "askedIn": [
-    "five-rings"
+    "Five Rings"
   ],
   "roles": [
     "QT"

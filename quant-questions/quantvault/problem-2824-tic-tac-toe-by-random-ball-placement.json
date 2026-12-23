@@ -20,7 +20,7 @@
   "question_format": "Calculation",
   "intuition": "This problem is a clean exercise in setting up the right sample space. The key modeling choice is whether the balls are distinguishable or not -- here they are, since each ball is independently dropped. That gives a uniform sample space of size $9^3$ (minus the excluded all-same-square cases). Once you frame it that way, the counting is mechanical: 8 lines, $3!$ orderings each, done. The constraint that all three balls cannot occupy the same square barely changes the denominator (removing 9 out of 729) and does not affect the numerator at all, since winning arrangements always have one ball per square.\n\nThe broader lesson is about careful sample-space construction. In interview combinatorics, most mistakes come from misidentifying whether objects are distinguishable, whether order matters, or whether sampling is with or without replacement. Getting those choices right at the start makes the counting trivial. Here, recognizing that each ball is an independent uniform draw instantly gives you the right denominator, and the rest follows.",
   "askedIn": [
-    "sig"
+    "Susquehanna International Group"
   ],
   "roles": [
     "QT"

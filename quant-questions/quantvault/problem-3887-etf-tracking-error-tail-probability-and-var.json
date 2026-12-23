@@ -18,7 +18,7 @@
   "question_format": "Calculation",
   "intuition": "This problem is a clean application of normal distribution mechanics that every quant should be able to do in their head. The key ratio to internalize: $1\\%$ threshold at $0.40\\%$ vol is $2.5\\sigma$, and the two-tailed probability beyond $2.5\\sigma$ is about $1.2\\%$ -- slightly more than the $1\\%$ VaR threshold. That means the $1\\%$ absolute deviation threshold is just barely above the 99th percentile level.\n\nIn practice, tracking error analysis is fundamental to ETF operations and index fund management. Risk teams monitor whether the fund is consistently within its tracking error budget. A 93 bps one-day VaR for a 40 bps daily vol fund means that on the worst 1% of days, the fund underperforms its benchmark by nearly a full percentage point -- that is significant and would trigger review. The relationship VaR $= \\sigma \\cdot z_{\\alpha}$ is worth memorizing: it is the building block for all normal-model risk calculations.",
   "askedIn": [
-    "old-mission"
+    "Old Mission Capital"
   ],
   "roles": [
     "QR"
