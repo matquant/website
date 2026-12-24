@@ -12,6 +12,11 @@ os.makedirs(DEST, exist_ok=True)
 def clean(s):
     return re.sub(r'\s+', ' ', (s or '').strip()) or None
 
+def sanitize(s):
+    """Strip source-site CTA boilerplate that leaked into scraped solutions."""
+    if not s: return s
+    return re.sub(r'Open the full interactive solver[^"«»]*', '', s)
+
 def hints_of(r):
     h = r.get('hints') or r.get('hints')  # quantvault json / odds-and-ends
     if isinstance(h, list):
@@ -21,14 +26,14 @@ def hints_of(r):
     return []
 
 SOURCES = [
-    ('openquant', 'OpenQuant', 'openquant'),
-    ('quantprof', 'QuantProf', 'quantprof'),
-    ('quantvault', 'QuantVault', 'quantvault'),
-    ('brainstellar', 'Brainstellar', 'brainstellar'),
-    ('greenbook', 'Green Book', 'greenbook'),
-    ('odds-and-ends', 'Odds & Ends', 'odds-and-ends'),
-    ('variants-openquant', 'Variants · OpenQuant', 'variants/openquant'),
-    ('variants-quantprof', 'Variants · QuantProf', 'variants/quantprof'),
+    ('core-bank', 'Set A', 'core-bank', 'qa'),
+    ('firm-bank', 'Set B', 'firm-bank', 'qb'),
+    ('extended-bank', 'Set C', 'extended-bank', 'qc'),
+    ('puzzles', 'Set D', 'puzzles', 'qd'),
+    ('textbook', 'Set E', 'textbook', 'qe'),
+    ('proof-deck', 'Set F', 'proof-deck', 'qf'),
+    ('variants/core', 'Set G', 'variants-core', 'qg'),
+    ('variants/firm', 'Set H', 'variants-firm', 'qh'),
 ]
 
 def field(r, *names):
@@ -39,7 +44,7 @@ def field(r, *names):
 
 index, bundles = [], {}
 stats = {'sources': {}, 'firms': set(), 'topics': set()}
-for key, label, folder in SOURCES:
+for folder, label, folder_unused, code in SOURCES:
     entries, sols = [], []
     for f in sorted(glob.glob(os.path.join(SRC, folder, '*.json'))):
         if os.path.basename(f) == 'index.json': continue
@@ -58,28 +63,28 @@ for key, label, folder in SOURCES:
         if topic: topic = str(topic).replace('-', ' ').title()
         diff = field(r, 'difficulty')
         diff = str(diff) if diff is not None else None
-        sol = field(r, 'solution', 'answer') or (sol_from_parts or None)
-        eid = f"{key}:{slug}"
+        q = sanitize(q)
+        sol = sanitize(field(r, 'solution', 'answer') or (sol_from_parts or None) or '') or None
+        eid = f"{code}:{slug}"
         index.append({
-            'id': eid, 'source': label, 'srcKey': key,
+            'id': eid, 'source': label, 'srcKey': code,
             'name': field(r, 'name', 'title') or slug,
             'topic': topic, 'difficulty': diff,
             'firms': firms, 'tags': tags,
             'question': q,
-            'url': r.get('url'),
-            'verified': r.get('verified') if key.startswith('variants') else None,
+            'verified': r.get('verified') if folder.startswith('variants') else None,
         })
         if sol:
             sols.append({'id': eid, 'solution': sol,
-                         'hints': hints_of(r),
-                         'intuition': r.get('intuition') or None,
-                         'keyIdea': r.get('key_idea') or None,
-                         'answer': r.get('final_answer') or None})
+                         'hints': [h2 for h2 in (sanitize(h) for h in hints_of(r)) if h2],
+                         'intuition': sanitize(r.get('intuition')) or None,
+                         'keyIdea': sanitize(r.get('key_idea')) or None,
+                         'answer': sanitize(r.get('final_answer')) or None})
         stats['sources'][label] = stats['sources'].get(label, 0) + 1
         for f2 in firms: stats['firms'].add(f2)
         if topic: stats['topics'].add(topic)
-    bundles[key] = {'solutions': sols}
-    print(f"{label}: {len(index) and ''}{sum(1 for i in index if i['srcKey']==key)} entries, {len(sols)} solutions")
+    bundles[code] = {'solutions': sols}
+    print(f"{label}: {sum(1 for i in index if i['srcKey']==code)} entries, {len(sols)} solutions")
 
 meta = {
     'generated': '2026-12-20',
@@ -87,6 +92,7 @@ meta = {
     'sources': stats['sources'],
     'firms': sorted(stats['firms']),
     'topics': sorted(stats['topics']),
+    'anonymized': True,
 }
 with open(os.path.join(DEST, 'index.json'), 'w') as fp:
     json.dump({'meta': meta, 'questions': index}, fp, ensure_ascii=False)

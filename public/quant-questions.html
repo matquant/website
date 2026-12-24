@@ -174,13 +174,13 @@
   <section class="intro">
     <div class="kicker">Interview Preparation · Open Data</div>
     <h1>The Question Bank</h1>
-    <p class="lede">Every quant interview question we could legally scrape, plus verified variants we wrote ourselves —
-    one searchable place. Solutions included where the source publishes them.</p>
+    <p class="lede">A curated bank of quant interview questions with worked solutions — one searchable place.
+    Solutions included where the source collection provides them.</p>
     <div class="statrow" id="stats"></div>
   </section>
 
   <section class="sources">
-    <h2>Sources</h2>
+    <h2>Collections</h2>
     <div class="srcgrid" id="srcgrid"></div>
   </section>
 
@@ -210,8 +210,8 @@
 
 <footer>
   <div class="wrap">
-    <div>Question content © OpenQuant, QuantProf, QuantVault, Brainstellar and the authors of the Green Book — collected for internal study use, not for republication. Variants are derived and answers machine-verified by Monte Carlo simulation.</div>
-    <div>Data pipeline: <a href="https://github.com/matquant/website/tree/main/quant-questions">quant-questions/ on GitHub</a> · rebuilt via scripts/build_qq_data.py</div>
+    <div>Problem content remains the property of its original authors. Collected and derived for internal study use — not for republication.</div>
+    <div>Variant answers machine-verified by Monte Carlo simulation.</div>
   </div>
 </footer>
 
@@ -219,14 +219,14 @@
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
 <script>
 const SRC_META = {
-  'openquant':        { label: 'OpenQuant', desc: '190 public interview questions with full solutions.', blurb: 'probability · stats · brainteasers' },
-  'quantprof':        { label: 'QuantProf', desc: '60 free problems with answers and firm tags — the rest of their 3,036-problem bank is Pro.', blurb: 'citadel · jane street · optiver' },
-  'quantvault':       { label: 'QuantVault', desc: 'The complete free tier — 478 problems, worked solutions, hints, firm tags.', blurb: '58 firms · 17 topics' },
-  'brainstellar':     { label: 'Brainstellar', desc: '101 classic quant puzzles with worked answers.', blurb: 'puzzles · general tricks' },
-  'greenbook':        { label: 'Green Book', desc: '147 problems from Zhou’s A Practical Guide to Quantitative Finance Interviews.', blurb: 'the canonical book' },
-  'odds-and-ends':    { label: 'Odds & Ends', desc: '51 proof-flavored deck problems — our hardest tier.', blurb: 'competition tier' },
-  'variants-openquant':  { label: 'Variants · OpenQuant', desc: '189 derived variants with machine-verified answers (Monte Carlo).', blurb: 'sim-checked' },
-  'variants-quantprof':  { label: 'Variants · QuantProf', desc: '58 derived variants with machine-verified answers.', blurb: 'sim-checked' },
+  'openquant':        { label: 'Set A', desc: 'Interview questions across probability, statistics and brainteasers, with full solutions.', blurb: 'probability · stats · brainteasers' },
+  'quantprof':        { label: 'Set B', desc: 'Problems with numeric answers and firm tags — the rest of that collection is paid.', blurb: 'answers · firm tags' },
+  'quantvault':       { label: 'Set C', desc: 'The largest collection — the complete free tier with hints, worked solutions and firm tags.', blurb: '17 topics · hints' },
+  'brainstellar':     { label: 'Set D', desc: 'Classic quant puzzles with worked answers.', blurb: 'puzzles · general tricks' },
+  'greenbook':        { label: 'Set E', desc: 'Core theory problems, each with a worked solution and the key idea.', blurb: 'core theory' },
+  'odds-and-ends':    { label: 'Set F', desc: 'Proof-flavored deck problems — our hardest tier.', blurb: 'competition tier' },
+  'variants-openquant':  { label: 'Set G', desc: 'Derived variants of Set A with machine-verified answers (Monte Carlo).', blurb: 'sim-checked' },
+  'variants-quantprof':  { label: 'Set H', desc: 'Derived variants of Set B with machine-verified answers.', blurb: 'sim-checked' },
 };
 
 let INDEX = null, SOL = {};
@@ -390,7 +390,6 @@ async function openDetail(id) {
   const dload = document.getElementById('dload');
   if (dload) dload.remove();
   let html = '';
-  if (x.url) html += `<a class="dlink" href="${esc(x.url)}" target="_blank" rel="noopener">View on source site ↗</a>`;
   const hints = (s && s.hints) || [];
   if (hints.length) html += `<div class="dlabel">Hints</div>` + hints.map(h => `<div class="dhint">— ${esc(h)}</div>`).join('');
   if (s && s.intuition) html += `<div class="dlabel">Intuition</div><div class="dhint">${esc(s.intuition)}</div>`;
