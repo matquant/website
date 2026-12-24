@@ -231,6 +231,7 @@ const SRC_META = {
 
 let INDEX = null, SOL = {};
 const KEY2CODE = { openquant: 'qa', quantprof: 'qb', quantvault: 'qc', brainstellar: 'qd', greenbook: 'qe', 'odds-and-ends': 'qf', 'variants-openquant': 'qg', 'variants-quantprof': 'qh' };
+const CODE2LABEL = Object.fromEntries(Object.entries(KEY2CODE).map(([k, c]) => [c, SRC_META[k].label]));
 let state = { q: '', source: '', topic: '', diff: '', firm: '', page: 1 };
 const PAGE = 24;
 const $ = id => document.getElementById(id);
@@ -336,7 +337,7 @@ function render() {
   const pages = Math.max(1, Math.ceil(list.length / PAGE));
   state.page = Math.min(state.page, pages);
   const slice = list.slice((state.page - 1) * PAGE, state.page * PAGE);
-  $('count').textContent = `${list.length} question${list.length === 1 ? '' : 's'}${state.source ? ' · ' + (SRC_META[state.source] || {}).label : ''}`;
+  $('count').textContent = `${list.length} question${list.length === 1 ? '' : 's'}${state.source ? ' · ' + (CODE2LABEL[state.source] || '') : ''}`;
   $('clear').hidden = !(state.source || state.topic || state.diff || state.firm || state.q);
   if (!slice.length) { $('qlist').innerHTML = `<div class="empty">Nothing matches. Loosen the filters or clear the search.</div>`; $('pager').innerHTML = ''; return; }
   $('qlist').innerHTML = slice.map(x => {
