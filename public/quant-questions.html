@@ -230,6 +230,7 @@ const SRC_META = {
 };
 
 let INDEX = null, SOL = {};
+const KEY2CODE = { openquant: 'qa', quantprof: 'qb', quantvault: 'qc', brainstellar: 'qd', greenbook: 'qe', 'odds-and-ends': 'qf', 'variants-openquant': 'qg', 'variants-quantprof': 'qh' };
 let state = { q: '', source: '', topic: '', diff: '', firm: '', page: 1 };
 const PAGE = 24;
 const $ = id => document.getElementById(id);
@@ -304,12 +305,12 @@ async function loadIndex() {
   $('srcgrid').innerHTML = order.map(k => {
     const sm = SRC_META[k];
     const cnt = m.sources[sm.label] || 0;
-    return `<button class="srccard" data-src="${k}"><span class="n"><b>${esc(sm.label)}</b><span class="cnt">${cnt}</span></span><p>${esc(sm.desc)}</p><span class="firms">${esc(sm.blurb)}</span></button>`;
+    return `<button class="srccard" data-src="${KEY2CODE[k]}"><span class="n"><b>${esc(sm.label)}</b><span class="cnt">${cnt}</span></span><p>${esc(sm.desc)}</p><span class="firms">${esc(sm.blurb)}</span></button>`;
   }).join('');
   $('srcgrid').querySelectorAll('button').forEach(b =>
     b.addEventListener('click', () => { state.source = b.dataset.src; state.page = 1; syncControls(); render(); window.scrollTo({top: $('browser').offsetTop - 70, behavior: 'smooth'}); }));
   // selects
-  $('fSource').innerHTML = '<option value="">All collections</option>' + order.map(k => `<option value="${esc(k)}">${esc(SRC_META[k].label)}</option>`).join('');
+  $('fSource').innerHTML = '<option value="">All collections</option>' + order.map(k => `<option value="${esc(KEY2CODE[k])}">${esc(SRC_META[k].label)}</option>`).join('');
   $('fSource').setAttribute('aria-label', 'Filter by collection');
   const topics = [...m.topics].sort();
   const diffs = [...new Set(INDEX.questions.map(x => x.difficulty).filter(Boolean))].sort();
