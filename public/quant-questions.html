@@ -309,6 +309,8 @@ async function loadIndex() {
   $('srcgrid').querySelectorAll('button').forEach(b =>
     b.addEventListener('click', () => { state.source = b.dataset.src; state.page = 1; syncControls(); render(); window.scrollTo({top: $('browser').offsetTop - 70, behavior: 'smooth'}); }));
   // selects
+  $('fSource').innerHTML = '<option value="">All collections</option>' + order.map(k => `<option value="${esc(k)}">${esc(SRC_META[k].label)}</option>`).join('');
+  $('fSource').setAttribute('aria-label', 'Filter by collection');
   const topics = [...m.topics].sort();
   const diffs = [...new Set(INDEX.questions.map(x => x.difficulty).filter(Boolean))].sort();
   $('fTopic').innerHTML = '<option value="">All topics</option>' + topics.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('');
