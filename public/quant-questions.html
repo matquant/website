@@ -423,6 +423,19 @@ function syncControls() {
   $('fFirm').value = state.firm;
   $('q').value = state.q;
 }
+// deep links: quant-questions.html?src=qc&topic=Probability&diff=Easy&q=monty
+(function readParams() {
+  const p = new URLSearchParams(location.search);
+  if (p.get('src')) { state.source = p.get('src'); }
+  if (p.get('topic')) { state.topic = p.get('topic'); }
+  if (p.get('diff')) { state.diff = p.get('diff'); }
+  if (p.get('firm')) { state.firm = p.get('firm'); }
+  if (p.get('q')) { state.q = p.get('q'); }
+  if (p.toString()) {
+    const apply = () => { syncControls(); render(); };
+    const iv = setInterval(() => { if (INDEX) { clearInterval(iv); apply(); } }, 100);
+  }
+})();
 
 let deb;
 $('q').addEventListener('input', e => {

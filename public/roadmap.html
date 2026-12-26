@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quant Trading Roadmap — Michigan Algorithmic Traders</title>
+<meta name="description" content="Research-backed roadmap to quant trading internships: sophomore programs, timelines, skill plan, mental-math benchmarks, resources.">
+<link rel="icon" type="image/png" href="/Favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0c; --surface: #111114; --surface-hi: #1a1a1e;
+    --maize: #FFCB05; --navy: #00274C; --text: #f2f2f2; --muted: #a7abb4;
+    --line: #ffffff10; --green: #9fd6b8;
+    --mono: 'IBM Plex Mono', monospace; --sans: 'Instrument Sans', system-ui, sans-serif; --display: 'Fraunces', Georgia, serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font: 15.5px/1.6 var(--sans); }
+  a { color: inherit; }
+  .topbar { display: flex; align-items: center; gap: 14px; height: 62px; padding: 0 clamp(16px, 4vw, 48px); border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--bg); z-index: 30; }
+  .brandmark { width: 30px; height: 30px; border-radius: 8px; background: var(--navy); color: var(--maize); font: 700 16px var(--display); display: grid; place-items: center; }
+  .topbar b { font: 600 15px var(--sans); }
+  .topbar small { color: var(--muted); font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: 1.6px; }
+  .topbar .spacer { flex: 1; }
+  .tb { font: 500 13px var(--sans); color: var(--muted); padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); }
+  .tb:hover { color: var(--maize); border-color: #FFCB0533; }
+  .tb.on { color: var(--maize); border-color: #FFCB0540; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
+  .intro { padding: 52px 0 30px; border-bottom: 1px solid var(--line); }
+  .kicker { font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: 2.2px; color: var(--maize); margin-bottom: 14px; }
+  h1 { font: 500 clamp(30px, 4.6vw, 46px)/1.08 var(--display); letter-spacing: -.5px; }
+  .lede { color: var(--muted); max-width: 700px; margin-top: 14px; font-size: 16px; }
+  h2 { font: 500 clamp(22px, 3vw, 30px)/1.15 var(--display); margin: 0 0 16px; }
+  h3 { font: 600 16px var(--sans); margin: 0 0 8px; }
+  section { padding: 38px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: 0; }
+  p + p { margin-top: 12px; }
+  .alert {
+    margin-top: 22px; background: var(--surface); border: 1px solid #FFCB0540; border-radius: 14px; padding: 20px 22px;
+  }
+  .alert h3 { color: var(--maize); font: 600 15px var(--sans); margin-bottom: 10px; }
+  .deadlines { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin-top: 14px; }
+  .deadlines div { background: var(--surface-hi); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .deadlines b { font: 600 14px var(--sans); display: block; }
+  .deadlines .d { color: var(--maize); font: 500 12px var(--mono); margin: 4px 0; }
+  .deadlines span { color: var(--muted); font-size: 12px; }
+  .phases { margin-top: 8px; }
+  .phase { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 18px 0; border-top: 1px solid var(--line); }
+  .phase:first-child { border-top: 0; }
+  .phase .when { font: 500 13px var(--mono); color: var(--maize); }
+  .phase .when small { display: block; color: var(--muted); margin-top: 4px; }
+  .phase h3 { margin-bottom: 6px; }
+  .phase ul { margin: 8px 0 0 18px; color: #d9dbe1; }
+  .phase li { margin: 4px 0; }
+  .bars { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin-top: 14px; }
+  .bars .row { display: flex; gap: 10px; align-items: center; padding: 5px 0; color: #d9dbe1; }
+  .bars .pct { font: 500 12px var(--mono); color: var(--maize); width: 46px; flex-shrink: 0; }
+  table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+  th { text-align: left; font: 500 10.5px var(--mono); text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 14px; }
+  td b { font-weight: 600; }
+  td .url { font: 400 12px var(--mono); color: var(--muted); word-break: break-all; }
+  td .price { color: var(--maize); font: 500 12px var(--mono); white-space: nowrap; }
+  .qb { display: inline-flex; align-items: center; gap: 6px; background: var(--maize); color: #173a31; font: 600 13px var(--sans); border-radius: 9px; padding: 9px 14px; }
+  .qb:hover { background: #ffe0a5; }
+  .qblinks { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; margin-top: 12px; }
+  .qblinks a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 11px 14px; font-size: 13.5px; transition: border-color .15s; }
+  .qblinks a:hover { border-color: #FFCB0533; }
+  .qblinks small { color: var(--muted); display: block; margin-top: 2px; }
+  .srcnote { color: var(--muted); font-size: 12.5px; margin-top: 16px; }
+  .srcnote a { color: var(--maize); }
+  footer { border-top: 1px solid var(--line); padding: 26px clamp(16px, 4vw, 48px) 44px; color: var(--muted); font-size: 12.5px; }
+  footer .wrap { display: flex; flex-direction: column; gap: 8px; }
+  @media (max-width: 640px) { .phase { grid-template-columns: 1fr; gap: 6px; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brandmark">M</div>
+  <b>Quant Trading Roadmap</b>
+  <small>Michigan Algorithmic Traders</small>
+  <div class="spacer"></div>
+  <a class="tb" href="/quant-questions.html">Question Bank</a>
+  <a class="tb" href="/">← matquant.io</a>
+</header>
+
+<div class="wrap">
+  <section class="intro">
+    <div class="kicker">Research-backed · Dec 2026 · Deep-research agent fleet (100+ cited sources)</div>
+    <h1>The Quant Trading Roadmap</h1>
+    <p class="lede">A research-synthesized plan from where you are now (UMich DS + Financial Math, sophomore) to a quant
+    trading offer — sequenced around the reality of the 2027–28 recruiting calendar, matched to the 1,274-question bank,
+    with every claim sourced in the research notes below.</p>
+  </section>
+
+  <section id="now">
+    <h2>⚠️ Read this first: your class year changes the play</h2>
+    <p>Most Summer 2027 trading internships target the class of 2028 — with a May 2029 graduation you're gated out of
+    most of them. But <b>sophomore-discovery programs explicitly admit class of 2029 and fast-track into Summer 2028
+    internship interviews.</b> Those deadlines are <b>January–February 2027 — weeks away.</b></p>
+    <div class="alert">
+      <h3>Sophomore program deadlines (verify on the firm's page before applying)</h3>
+      <div class="deadlines">
+        <div><b>Discover DRW: Trading</b><div class="d">Jan 22, 2027</div><span>Chicago Mar 4–6 or Apr 1–3 · fast-track to 2028 interviews</span></div>
+        <div><b>Optiver FutureFocus</b><div class="d">Feb 1, 2027</div><span>Amsterdam, May 10 event · class of 2029 explicitly eligible</span></div>
+        <div><b>Citadel Securities Spark</b><div class="d">Feb 9, 2027</div><span>Mar 2027 cohorts · direct pathway to 2028 QT internship</span></div>
+        <div><b>IMC Launchpad Chicago</b><div class="d">Open now</div><span>Opened Dec 1, 2026 · QT program Mar 18–19 · no deadline listed</span></div>
+      </div>
+      <p style="margin-top:12px;color:var(--muted);font-size:13px">Also live: Citadel Datathon (apps close Jan 11), Optiver US Quant Intern Summer 2027
+      (Austin — admits Dec 2027–Jun 2029 grads with sophomore standing), Tower Research Summer 2027, Flow Traders Summer 2027 (NY).</p>
+    </div>
+    <p style="margin-top:16px;color:var(--muted);font-size:13.5px">Apply to all four. These are discovery programs — acceptance rates are far kinder than internship OAs, and they
+    fast-track or shortcut the next cycle. Meanwhile the contests below are resume signal <em>and</em> practice.</p>
+  </section>
+
+  <section id="phases">
+    <h2>The phases</h2>
+    <div class="phases">
+      <div class="phase"><div class="when">Now → Jan<small>weeks 0–4</small></div>
+        <div><h3>Phase 1 — Applications up + diagnostic baseline</h3>
+          <ul>
+            <li>Submit all four sophomore-program applications above (tailor "why trading" per firm)</li>
+            <li>Sit a full diagnostic: one OA sim (80in8.com) + 10 Green Book problems cold — "it'll go badly, and you'll learn more from it than from a week of reading"</li>
+            <li>Start the daily mental-math tax: 10–15 min Zetamac, every day (target bands below)</li>
+            <li>Register for the intercollegiate contests (QIS/MIG usually organize teams)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="phase"><div class="when">Feb → Mar<small>weeks 4–12</small></div>
+        <div><h3>Phase 2 — Probability core + weekly rhythm</h3>
+          <ul>
+            <li>Green Book ch. 2→4: every problem, 15–20 min cold attempt before reading the solution, misses logged</li>
+            <li>Weekly shape: 3× 90-min problem sessions + daily mental math + 1× 2-hr games night (Figgie/dice-MM with QIS or MIG peers) + Sunday error log</li>
+            <li>Spring contests: IMC Prosperity, WorldQuant IQC, Jane Street spring puzzles</li>
+            <li>Zetamac trajectory: 45+ by March, 55+ by June (community competitive band is 55–70)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="phase"><div class="when">Apr → May<small>weeks 12–20</small></div>
+        <div><h3>Phase 3 — Market making + mocks</h3>
+          <ul>
+            <li>Market-making reps: quote dice/card contracts aloud — "fair value 10.5, σ≈3, so 9.5 at 11.5, one lot" — honest wide markets beat falsely tight ones</li>
+            <li>Mocks: 1 every 2 weeks from April, weekly from May; ≥1 with a target-firm contact. "Mocks are worth ~10× solo practice once you're past fundamentals"</li>
+            <li>Add the 3 behavioral stories: decision under uncertainty (judged by process), a mistake you fixed, a market you follow</li>
+            <li>Coding light: LeetCode easies→mediums 3–5/day only if targeting firms with coding rounds (HRT, DRW, Tower, Citadel)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="phase"><div class="when">Jun → Aug 2027<small>the main event</small></div>
+        <div><h3>Phase 4 — Summer 2028 junior-cycle applications</h3>
+          <ul>
+            <li>Applications for Summer 2028 internships (the penultimate-year cycle — the one that converts to offers) open Jun–Aug 2027; OAs arrive 48–72h after applying, so prep firm formats 6–8 weeks before</li>
+            <li>Target list from the firm table below; cast wide — "do not only apply to Jane Street and Citadel"</li>
+            <li>Weekly cadence through summer: same rhythm, plus 2–3 mocks/wk and firm research weeks</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skill targets &amp; time split</h2>
+    <div class="bars">
+      <div class="row"><span class="pct">55%</span><span>Probability / EV problem volume (Green Book + bank below)</span></div>
+      <div class="row"><span class="pct">15%</span><span>Mental math speed (daily 10–15 min — a filter, not a skills test)</span></div>
+      <div class="row"><span class="pct">15%</span><span>Market making / games / Figgie</span></div>
+      <div class="row"><span class="pct">15%</span><span>Mocks, error log, firm research</span></div>
+    </div>
+    <p style="margin-top:14px;color:var(--muted);font-size:13.5px">Benchmarks that matter (community bands, not official): Zetamac 2-min <b>55–70 = competitive</b>, 70+ = strong.
+    Optiver 80-in-8: ~55 passes, ~70 competitive. SIG's OA has no speed drills — it's probability/brainteasers with a calculator. Jane Street doesn't test mental math speed at all — it's problem-solving depth.</p>
+    <div class="qb" style="margin-top:18px"><a href="/quant-questions.html">Open the 1,274-question bank →</a></div>
+  </section>
+
+  <section id="drill">
+    <h2>Drill the bank by what firms actually test</h2>
+    <p class="lede" style="font-size:14px">Deep links into the question bank, mapped to the topic taxonomy from the firm-process research. Prevalence ranked by how often each area appears in trading interviews.</p>
+    <div class="qblinks">
+      <a href="/quant-questions.html?topic=Probability">Probability &amp; EV<small>#1 area — 36+ in Set C alone; every set has it</small></a>
+      <a href="/quant-questions.html?topic=Expectation">Expectation &amp; first-step analysis<small>28 in Set C; martingale/optional-stopping style</small></a>
+      <a href="/quant-questions.html?topic=Combinatorics">Combinatorics &amp; counting<small>15 in Set C; SIG OA specialty</small></a>
+      <a href="/quant-questions.html?topic=Brain+Teaser">Brainteasers<small>62+ across sets; warm-up canon</small></a>
+      <a href="/quant-questions.html?topic=Game+Theory">Game theory &amp; market making<small>Set C + Set F hardest tier</small></a>
+      <a href="/quant-questions.html?topic=Statistics">Statistics &amp; testing<small>QR-weighted; Jump/Citadel ask traders too</small></a>
+      <a href="/quant-questions.html?topic=Market+Microstructure">Market microstructure<small>Order book + MM theory</small></a>
+      <a href="/quant-questions.html?topic=Options+Pricing">Options &amp; greeks<small>11 in Set C; Akuna/Belvedere/Old Mission track</small></a>
+      <a href="/quant-questions.html?topic=Coding">Coding<small>OA track for HRT/DRW/Tower/Citadel</small></a>
+      <a href="/quant-questions.html?src=qf">Set F: proof tier<small>Hardest 51 — do these last</small></a>
+    </div>
+  </section>
+
+  <section id="resources">
+    <h2>Resources worth adding</h2>
+    <p class="lede" style="font-size:14px">Your scraped bank covers ~70% of paid question-bank value. The marginal buys, ranked by expected value per hour:</p>
+    <table>
+      <tr><th>Resource</th><th>Cost</th><th>Why</th></tr>
+      <tr><td><b>Green Book print</b> (Zhou)<div class="url">amazon.com/dp/1735028800</div></td><td class="price">$26</td><td>Most-cited single resource by offer-holders; do every problem cold</td></tr>
+      <tr><td><b>Zetamac</b><div class="url">arithmetic.zetamac.com</div></td><td class="price">free</td><td>Universal mental-math benchmark</td></tr>
+      <tr><td><b>Jane Street Probability &amp; Markets guide</b><div class="url">janestreet.com/probability-markets</div></td><td class="price">free</td><td>Firm-authored calibration of what JS asks</td></tr>
+      <tr><td><b>QuantVault Pro</b><div class="url">quantvault.org</div></td><td class="price">$59/3mo</td><td>42 scored MM games + 57 firm pipelines + OA sims (breadth play)</td></tr>
+      <tr><td><b>QuantGuide premium</b><div class="url">quantguide.io</div></td><td class="price">$35/mo</td><td>Timed reps, credited by top-firm interns</td></tr>
+      <tr><td><b>Fifty Challenging Problems in Probability</b> (Mosteller)<div class="url">amazon.com/dp/0486653552</div></td><td class="price">$10</td><td>Cheapest intuition-per-page</td></tr>
+      <tr><td><b>Trading Interview</b><div class="url">tradinginterview.com/packages</div></td><td class="price">$44.95/mo</td><td>Best verbal-MM rehearsal (free alt: marketmakinggames.com)</td></tr>
+      <tr><td><b>Figgie</b><div class="url">figgie.com</div></td><td class="price">free</td><td>Jane Street's own MM game — adverse selection reps</td></tr>
+      <tr><td><b>Natenberg, Option Volatility &amp; Pricing</b><div class="url">amazon.com/dp/0071818774</div></td><td class="price">~$76</td><td>Only if targeting options MM firms (Akuna/Belvedere/Old Mission)</td></tr>
+    </table>
+    <p class="srcnote">Full 40-resource catalog with quality signals: <a href="https://github.com/matquant/website/tree/main/roadmap">roadmap/research/ in the repo</a>. Firm OA replicas and sample tests: QuantVault's OA guide covers Optiver/Zap-N, Citadel, SIG, Akuna, Five Rings, DRW, Wincent formats.</p>
+  </section>
+
+  <section id="research">
+    <h2>Underlying research</h2>
+    <p class="lede" style="font-size:14px">Three deep-research reports (100+ cited sources, Dec 26 2026) — firm-by-firm processes and 2027 timeline intel, the 40-resource catalog, and prep-structure patterns from candidates who converted. Full text in the repo: <a href="https://github.com/matquant/website/tree/main/roadmap/research">roadmap/research/</a>.</p>
+    <table>
+      <tr><th>Report</th><th>Covers</th></tr>
+      <tr><td><b>1. Firm processes &amp; taxonomy</b><div class="url">roadmap/research/1-firm-processes-taxonomy.md</div></td><td>Per-firm interview stages/formats for 18 firms, Summer 2027 timeline intel (dates sourced, nothing invented), 13-area topic taxonomy with prevalence, public firm practice challenges (Figgie, IMC Prosperity, Citadel Terminal, OA replicas)</td></tr>
+      <tr><td><b>2. Resource catalog</b><div class="url">roadmap/research/2-resource-catalog.md</div></td><td>40+ resources across 8 skill areas with verified prices, quality signals from offer reports, ranked top 10</td></tr>
+      <tr><td><b>3. Prep structure</b><div class="url">roadmap/research/3-prep-structure.md</div></td><td>Timeline patterns, Zetamac/80-in-8 benchmarks, MM practice methods, mock cadence, 11 failure modes, UMich club intel (QIS/MIG/MFAMS/TAM), 5 weekly schedules</td></tr>
+    </table>
+    <p class="srcnote" style="margin-top:14px">Key sources: Jane Street, Citadel Securities, Optiver, IMC, DRW, Belvedere, Wincent, GSA career pages · r/quant, r/quantfinance, WSO threads (2024–2026) · tradermath.org, tradinginterview.com, everythingquant.com, quantvault.org firm guides · Glassdoor 2025–2026 reports. Candidate scores are self-reported; community benchmarks are not official cutoffs.</p>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>Research compiled Dec 26, 2026 with a 3-agent deep-research fleet; dates and prices sourced inline in the research files. Re-verify deadlines on firm pages before applying.</div>
+    <div><a href="/quant-questions.html">Question Bank</a> · <a href="/">matquant.io</a></div>
+  </div>
+</footer>
+</body>
+</html>
